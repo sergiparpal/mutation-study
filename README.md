@@ -369,6 +369,27 @@ Its scripts are `bin/subjects-campaign7.py`, `bin/generate-campaign7.sh`,
 `bin/agent-sandbox.py`, `bin/merge-agent-metrics.py` and helpers of
 `bin/campaign3-lib.sh` unchanged.
 
+The eighth campaign is under `data/campaign8/`. It uses the fourth campaign's
+115 post-cutoff subjects. One implementation-visible arm is shown the faulty
+revision, the parent of each fix commit, and asked to look for faults in the
+project. Its request is the sixth campaign's without the classes to look in.
+Its tests that fail on the faulty revision are its findings, and a finding
+that passes on the fix detects the fault. The campaign measures how often the
+agent asked to look, without being told where, detects the fault, and where it
+looks. The directory holds:
+
+- its protocol (`PROTOCOL.md`), fixed before any run on the subjects;
+- the subject list;
+- the output of the two sandbox checks;
+- the pilot (`pilot/`).
+
+Its scripts are `bin/subjects-campaign8.py`, `bin/generate-campaign8.sh`,
+`bin/run-campaign8.sh`, `bin/audit-campaign8.py`, `bin/measure-campaign8.sh`,
+`bin/mutation-campaign8.sh`, `bin/analyze-campaign8.py` and
+`bin/campaign8-lib.sh`, all committed with its protocol. They use
+`bin/campaign3-lib.sh`, `bin/AgentTestRunner.java`,
+`bin/ExcludedTestsFilter.java` and `bin/agent-sandbox.py` unchanged.
+
 ## What this does not show
 
 Several things, recorded here because they are easy to over-read from the

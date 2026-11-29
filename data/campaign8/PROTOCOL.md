@@ -1,13 +1,10 @@
-# Eighth campaign: protocol (draft)
+# Eighth campaign: protocol
 
-Draft of 29 November 2026. Its scripts are written, and the checks without
-the model and the pilot have been made, the same day (below). No run has been
-made on the subjects. Until the protocol is fixed, anything below can change.
-It will be fixed as the fifth to seventh campaigns' were: by the merge of the
-pull request that adds it. The merge commit, with the scripts as they are in
-it, is then the reference. Anything done differently afterwards is a
-deviation and is listed at the end, with its date and reason, before the step
-it affects.
+Fixed on 29 November 2026, before any run on the subjects, by the merge of the
+pull request that adds it (#41), after the checks without the model and the
+pilot below. The merge commit, with the scripts as they are in it, is the
+reference. Anything done differently afterwards is a deviation and is listed at
+the end, with its date and reason, before the step it affects.
 
 ## Why an eighth campaign
 
@@ -757,4 +754,4 @@ hours, measurement about an hour and mutation one to two hours.
 
 ## Deviations
 
-None. The protocol is not fixed yet.
+None.

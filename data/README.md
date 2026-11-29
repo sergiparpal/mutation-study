@@ -2795,6 +2795,40 @@ a space. Whether the projects count these as bugs was checked on 28 November
 2026. The first is an error in the javadoc and the second a bug ("The
 recurring findings, checked against the projects").
 
+## Eighth campaign
+
+The eighth campaign shows the implementation-visible agent the faulty revision
+of each of the fourth campaign's 115 post-cutoff subjects, the parent of the
+fix commit, and asks it to look for faults in the project, with no class named
+(`p8`). That is the request the write-up names as unrun (§4.6). The prompt is
+`f6`'s with the list of classes taken out and five phrases changed to match.
+The working copy is `f6`'s, except that the test files the fix touches are
+kept as they were at the faulty revision: removed, they would mark where the
+fault is. The sandbox, the limits, acceptance and measurement are the sixth
+campaign's for `f6`. The tests that acceptance leaves out, those that fail on
+the faulty revision, are the suite's findings. A finding that fails there
+again and passes on the fix commit detects the fault.
+
+The protocol is `campaign8/PROTOCOL.md`. It was fixed on 29 November 2026,
+before any run on the subjects, by the merge of its pull request. Its estimate
+is `p8`'s detection rate, with an exact 95% interval. It fixes no hypothesis
+test: at the rates expected, no paired test on these subjects could tell `p8`
+from `f6`. Among its secondary outcomes is where the agent looked: whether the
+suite tests a class the fix modifies, and whether it executes one.
+
+- `campaign8/subjects.txt`: the 115 subjects in the order of the runs, with
+  each subject's date, fault type and whether the strict reading of the
+  pool's screen keeps it. `bin/subjects-campaign8.py` writes it from
+  `campaign4/subjects.txt`. Its `--check` confirms the list, and that every
+  fix commit has a single parent at which every class under test exists.
+- `campaign8/probe.txt`, `campaign8/saved-copies.txt`: the output of
+  `bin/agent-sandbox.py probe` and of `bin/probe-saved-copies.py`, with CLI
+  2.1.316.
+- `campaign8/pilot/`: the pilot. It is two runs with the model, made on 29
+  November 2026 on the third campaign's two pilot subjects. It holds their
+  audit, their closing messages, and their measurement and mutation
+  measurement. It is not part of any result.
+
 ## The recurring findings, checked against the projects (`recurring-findings.txt`)
 
 Checked on 28 November 2026, after the sixth and seventh campaigns' analyses.
@@ -3099,4 +3133,6 @@ mistake for results:
 - [x] Write-up carries the seventh campaign: `PREPRINT.md` §2.15 and §3.15, and the abstract, introduction, discussion (§4.1, §4.2, §4.3, §4.6), threats, related work, conclusion and data availability; `README.md` and `CITATION.cff`; `bin/describe-campaign7.py`, and §3.15 in `bin/report-figures.py`
 - [x] Csv-4's line coverage measured again with JaCoCo beside Cobertura, in the seven suites Cobertura measured: 75 to 95 of `CSVParser`'s 100 lines, where Cobertura had 21 to 28. Cobertura leaves most of the class uninstrumented, and no other class of the sample. The figures count the new measurement; the tables and analyses stay as recorded (`csv4-coverage/`)
 - [x] The four behaviours the find-faults runs named more than once, checked against the projects' sources, latest releases, histories and issue tracker: two bugs with no issue reported, `equalsIgnoreCase(null)` and `ExtendedMessageFormat`'s untrimmed format names, and two errors in the javadoc (`recurring-findings.txt`)
+- [x] Eighth campaign prepared: protocol, scripts, checks without the model on the fourth campaign's 115 subjects, and a pilot (`campaign8/`)
+- [x] Eighth campaign's protocol fixed before any run on the subjects (`campaign8/PROTOCOL.md`)
 - [ ] A matched post-cutoff corpus large enough to test the effect size. Not pursued (21 November 2026): a corpus matched to the Defects4J sample can take at most 69 of the pool's 131 new subjects, 115 of which the fourth campaign has run, and its analysis weights detection by the sample's fault types instead (`campaign4/analysis.txt`)
