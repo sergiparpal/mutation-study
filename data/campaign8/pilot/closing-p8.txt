@@ -1,0 +1,1 @@
+p8 commons-lang-6c4269eb8 other BitField.getValue(long) with the mask on bit 63 returns -1 instead of 1: its right shift is signed and sign-extends

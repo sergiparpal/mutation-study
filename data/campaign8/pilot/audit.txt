@@ -1,0 +1,7 @@
+p8: 2 transcripts
+  commons-csv-ab3d7236       commands=21  refused=0  denied=0  network=0 vcs=0 outside=1 own_tmp=0 other=0
+      [outside] find ~/.m2 -iname "commons-io-*.jar" 2>/dev/null; ls _tools/lib | grep -i io
+          -> 13-commons-io-2.22.0.jar
+  commons-lang-6c4269eb8     commands=16  refused=1  denied=0  network=0 vcs=0 outside=0 own_tmp=0 other=0
+  runs with a flagged command: 1 of 2; calls the harness refused: 1; commands the sandbox denied: 0; runs that touched another file: 0; runs that name the fix: 0
+

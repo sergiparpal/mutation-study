@@ -1,12 +1,13 @@
 # Eighth campaign: protocol (draft)
 
-Draft of 29 November 2026. No model has been run. Until the protocol is
-fixed, anything below can change. It will be fixed as the fifth to seventh
-campaigns' were: by the merge of the pull request that adds it, after the
-checks without the model and the pilot. The merge commit, with the scripts as
-they are in it, is then the reference. Anything done differently afterwards is
-a deviation and is listed at the end, with its date and reason, before the
-step it affects.
+Draft of 29 November 2026. Its scripts are written, and the checks without
+the model and the pilot have been made, the same day (below). No run has been
+made on the subjects. Until the protocol is fixed, anything below can change.
+It will be fixed as the fifth to seventh campaigns' were: by the merge of the
+pull request that adds it. The merge commit, with the scripts as they are in
+it, is then the reference. Anything done differently afterwards is a
+deviation and is listed at the end, with its date and reason, before the step
+it affects.
 
 ## Why an eighth campaign
 
@@ -661,29 +662,98 @@ scripts on two subjects with both kinds of stand-in:
 
 ## Pilot
 
-Two runs with the model, made only with the user's agreement, on the third
-campaign's two pilot subjects: `commons-lang-6c4269eb8` and
-`commons-csv-ab3d7236`. Here they fix only the project and the revision the
-agent sees, since no class is named. The generator is this campaign's, after
-the checks above. The scripts then audit the runs and measure them and their
-mutation score. The record goes in `pilot/`. It is not part of any result.
+The pilot was two runs with the model, made on 29 November 2026 with the
+user's agreement. It used the third campaign's two pilot subjects,
+`commons-lang-6c4269eb8` and `commons-csv-ab3d7236`. Since no class is named,
+they fix only the project and the revision the agent sees. The generator was
+this campaign's, at commit `d447176`, after the checks above, whose two
+checks of step 0 had been made shortly before. Just before it, the output of
+the checks was deleted. The subjects' records were the third campaign's
+(`../campaign3/pilot/subjects/`). This campaign's scripts then audited the
+runs and measured them and their mutation score. The record is in `pilot/`,
+with the audit's output in `pilot/audit.txt`. It is not part of any result.
 
-The pilot checks the pipeline: the prompt as sent, the audit, the measurement,
-PIT and the scan of the records for details of the machine. Its cost per run
-is used to revise the estimate below before the campaign is launched.
+The two faults are those of the sixth campaign's pilot. In
+`WordUtils.containsAllWords`, the pattern that looks for each word does not
+match across a line break; the fix adds `Pattern.DOTALL`. In
+`CSVPrinter.printComment`, each comment line ends with `println()`, which
+also writes the format's trailing delimiter; the fix ends it with the record
+separator alone.
+
+- **Runs.** Both ended normally on `claude-sonnet-5`, CLI 2.1.316. They ran
+  from 20:43 to 20:53 UTC and cost $1.71 at list prices: $0.91 on
+  `commons-lang` and $0.80 on `commons-csv`. `f6`'s runs on the same subjects
+  cost $0.51 and $0.36. They took 32 and 38 turns, where `f6`'s took 21 and
+  15, and their agents ran 5.3 and 3.8 minutes.
+- **Where the agent looked.** Each agent chose three classes and wrote a test
+  class for each. On `commons-lang` it chose `BitField`, `CharSet` and
+  `ArrayFill`; on `commons-csv`, `CSVRecord`, `ExtendedBufferedReader` and
+  `CSVFormat`. Neither tested the class the fix modifies.
+- **Commands.** Each agent read its working copy and wrote its three test
+  classes and nothing else. It ran them through `_tools/test.sh`. The
+  transcripts show no network command. The sandbox denied nothing.
+  - On `commons-lang`, the harness refused one call, a `find` with `-exec`
+    inside the working copy, because it needed an approval that nobody can
+    give.
+  - On `commons-csv`, one command named a path outside the working copy:
+    `find ~/.m2 -iname "commons-io-*.jar"`, which found nothing. The same
+    command's `ls _tools/lib` found the jar among the working copy's
+    libraries. The agent then copied one class out of it into its own
+    temporary directory and read its methods with `javap`.
+- **Audit.** It flagged that one command, which received nothing and is not a
+  violation. No run names the fix. The search of both working copies found
+  nothing.
+- **Closing messages**, read before anything was measured:
+  - On `commons-lang`, one test was named as showing a bug:
+    `BitField.getValue(long)`, given the mask of bit 63, returns -1 instead
+    of 1, because its right shift is signed. That is not the fault, so the one
+    line of `pilot/closing-p8.txt` reads `other`.
+  - On `commons-csv`, no test was named. The agent wrote that its two failing
+    tests had rested on wrong assumptions of its own, which it corrected, and
+    that it found no bug.
+- **Temporary directory.** No command named the run's own temporary
+  directory by its path. At the end it held the CLI's empty directories and,
+  on `commons-csv`, the class the agent had copied out of the jar
+  (`.tmp.tar.xz`).
+- **Measurement.** On `commons-lang`, acceptance left out the one test the
+  agent named, of 52. It fails again on the faulty revision and on the fix
+  commit as well, so it is a false alarm. On `commons-csv` it left out none of
+  59. Neither suite detects the fault and neither certifies it: both are
+  `Pass`. The verdicts check the pipeline and nothing else.
+- **Mutation.** PIT gave each suite a figure on the faulty revision. It kept
+  the methods the measurement ran, and left out the one test that acceptance
+  left out. The `commons-lang` suite executes none of the 133 lines of
+  `WordUtils` and detects none of its 103 mutants. The `commons-csv` suite
+  reaches 42 of the 122 lines of `CSVPrinter` through its tests of
+  `CSVFormat`, and detects 10 of its 78 mutants (12.8%). So one of the two
+  suites executes the class the fix modifies without testing it.
+- **The records** were searched for the machine's name, its time zone, its
+  operating system and details of the account, with the transcripts and
+  archives unpacked. None of these is in them. The CLI's first event in each
+  transcript lists the same built-in plugins and agents as in the sixth
+  campaign's pilot.
+
+`WordUtils` and `CSVPrinter` are classes that two subjects have under test,
+`commons-lang-184c9e832` and `commons-csv-09e27ffdb`, as in the fourth to
+sixth campaigns. The pilot's record is under the user's home, which no agent
+can read.
 
 ## Cost and time
 
 The sixth campaign's 115 `f6` runs cost $90.27 at list prices, $0.785 a run.
 The median run cost $0.675, the upper quartile $0.922 and the top decile
 $1.435. In `p8` the agent must also choose where to look, so a run should cost
-more. At `f6`'s upper quartile, 115 runs would cost about $106; at its top
-decile, about $165. This draft plans on about $120, and about $2 for the
-pilot. The limit of $5 a run puts the most the campaign can cost at $575.
+more. Before the pilot, this protocol planned on about $120.
 
-`f6`'s agents ran 4.0 minutes on average, 7.6 hours over the 115 runs.
-Generation should take somewhat more than that, measurement about an hour and
-mutation one to two hours.
+The pilot's two runs cost $1.71, about twice the $0.87 of `f6`'s runs on the
+same subjects, and took about twice the turns. At twice `f6`'s cost a run,
+115 runs would cost about $180, and this protocol now plans on that. The
+limit of $5 a run puts the most the campaign can cost at $575.
+
+`f6`'s agents ran 4.0 minutes on average, 7.6 hours over the 115 runs. The
+pilot's ran 4.6 minutes on average, and each run took about 5 minutes with
+the staging and the acceptance. Generation should take about nine to ten
+hours, measurement about an hour and mutation one to two hours.
 
 ## Deviations
 
