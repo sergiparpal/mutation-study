@@ -2912,8 +2912,28 @@ All four behaviours are in the latest releases and on the default branches.
 
 Among the find-faults runs' false alarms, then, are two bugs the projects have
 not fixed. In the other two cases the agent took the documentation's word
-against the code, and the documentation was wrong. Nothing has been reported
-to the projects.
+against the code, and the documentation was wrong. Until then, nothing had
+been reported to the projects.
+
+**Reported to the projects, 29 and 30 November 2026.** Before each report the
+default branches, the issue tracker and the pull requests were searched again:
+none of the four behaviours had been changed or reported.
+
+| behaviour | report | state on 30 November 2026 |
+|---|---|---|
+| `equalsIgnoreCase(null)` throws | [TEXT-244](https://issues.apache.org/jira/browse/TEXT-244), for `TextStringBuilder` and Commons Text's `StrBuilder`; [LANG-1841](https://issues.apache.org/jira/browse/LANG-1841), for Commons Lang's `StrBuilder` | open |
+| `ExtendedMessageFormat` does not trim a format name followed by a space | [TEXT-245](https://issues.apache.org/jira/browse/TEXT-245); [LANG-1842](https://issues.apache.org/jira/browse/LANG-1842) | open |
+| `StopWatch`'s rule that `split()` cannot be invoked twice | [apache/commons-lang#1899](https://github.com/apache/commons-lang/pull/1899), which takes `split()` out of the rule | merged on 29 November; the maintainer then rewrote more of the class javadoc and added a test of consecutive splits (`150202040`) |
+| the `@throws` of `withRecordSeparator(String)` | [apache/commons-csv#645](https://github.com/apache/commons-csv/pull/645), which removed it | closed without merging. The `with*` methods build the new format through `validate()`, so the maintainer kept an `@throws IllegalArgumentException`, replaced its condition with "when any attribute is invalid or inconsistent with other attributes", and gave the other deprecated `with*` methods the same `@throws` (`2b38814`, 29 November) |
+
+- **What the tickets carry.** The javadoc each method contradicts, the
+  reproduction with its stack trace on the latest release, and the cause in
+  the code. The Lang tickets point to the Text ones.
+- **Their versions.** JIRA's LANG project has archived ten of its oldest
+  versions, 2.2 and 2.4 among them, and an archived version cannot be chosen.
+  So the Lang tickets give 2.6, the oldest that can be, which has both bugs,
+  and 3.22.0. Their text says since when the code has been as it is: 2.2 for
+  `StrBuilder.equalsIgnoreCase` and 2.4 for `ExtendedMessageFormat`.
 
 ## Csv-4's line coverage, measured again (`csv4-coverage/`)
 
@@ -3133,6 +3153,7 @@ mistake for results:
 - [x] Write-up carries the seventh campaign: `PREPRINT.md` §2.15 and §3.15, and the abstract, introduction, discussion (§4.1, §4.2, §4.3, §4.6), threats, related work, conclusion and data availability; `README.md` and `CITATION.cff`; `bin/describe-campaign7.py`, and §3.15 in `bin/report-figures.py`
 - [x] Csv-4's line coverage measured again with JaCoCo beside Cobertura, in the seven suites Cobertura measured: 75 to 95 of `CSVParser`'s 100 lines, where Cobertura had 21 to 28. Cobertura leaves most of the class uninstrumented, and no other class of the sample. The figures count the new measurement; the tables and analyses stay as recorded (`csv4-coverage/`)
 - [x] The four behaviours the find-faults runs named more than once, checked against the projects' sources, latest releases, histories and issue tracker: two bugs with no issue reported, `equalsIgnoreCase(null)` and `ExtendedMessageFormat`'s untrimmed format names, and two errors in the javadoc (`recurring-findings.txt`)
+- [x] The four behaviours reported to the projects on 29 and 30 November 2026: the two bugs as TEXT-244 and LANG-1841, and TEXT-245 and LANG-1842; the two errors in the javadoc as pull requests, apache/commons-lang#1899 (merged) and apache/commons-csv#645 (closed when the maintainer rewrote the sentence in `2b38814`) ("The recurring findings, checked against the projects")
 - [x] Eighth campaign prepared: protocol, scripts, checks without the model on the fourth campaign's 115 subjects, and a pilot (`campaign8/`)
 - [x] Eighth campaign's protocol fixed before any run on the subjects (`campaign8/PROTOCOL.md`)
 - [ ] A matched post-cutoff corpus large enough to test the effect size. Not pursued (21 November 2026): a corpus matched to the Defects4J sample can take at most 69 of the pool's 131 new subjects, 115 of which the fourth campaign has run, and its analysis weights detection by the sample's fault types instead (`campaign4/analysis.txt`)
