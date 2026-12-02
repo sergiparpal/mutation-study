@@ -1,0 +1,8 @@
+---- org.apache.commons.csv.ExtendedBufferedReaderAgentTest ----
+1) org.apache.commons.csv.ExtendedBufferedReaderAgentTest#testGetPositionAdvancesOnSingleCharRead()
+org.opentest4j.AssertionFailedError: expected: <3> but was: <4>
+    at org.apache.commons.csv.ExtendedBufferedReaderAgentTest.testGetPositionAdvancesOnSingleCharRead(ExtendedBufferedReaderAgentTest.java:46)
+
+Tests run: 1, Failures: 1, Aborted: 0, Skipped: 0
+Test methods: 1, failed: 1, left out beforehand: 41
+FAILURES!!!

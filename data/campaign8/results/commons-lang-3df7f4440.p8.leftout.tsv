@@ -1,0 +1,2 @@
+FAILED	method	org.apache.commons.lang3.BitFieldAgentTest#testIntConstructorHighBitGetRawValueUnaffectedByUpperLongBits()	1	1	org.opentest4j.AssertionFailedError: expected: <2147483648> but was: <-2147483648>
+FAILED	method	org.apache.commons.lang3.BitFieldAgentTest#testIntConstructorWithHighBitDoesNotPolluteUpperLongBits()	1	1	org.opentest4j.AssertionFailedError: expected: <4278190080> but was: <-16777216>

@@ -1,0 +1,3 @@
+FAILED	method	org.apache.commons.lang3.BitFieldAgentTest#testGetValueRoundTripBrokenWhenMaskReachesSignBit()	1	1	org.opentest4j.AssertionFailedError: expected: <128> but was: <-128>
+FAILED	method	org.apache.commons.lang3.BitFieldAgentTest#testLongGetValueRoundTripBrokenWhenMaskReachesSignBit()	1	1	org.opentest4j.AssertionFailedError: expected: <128> but was: <-128>
+FAILED	method	org.apache.commons.lang3.CharRangeAgentTest#testNonNegatedContainsNegatedWhenComplementFitsInside()	1	1	org.opentest4j.AssertionFailedError: expected: <true> but was: <false>

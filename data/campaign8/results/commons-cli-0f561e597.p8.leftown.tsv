@@ -1,0 +1,1 @@
+FAILED	method	org.apache.commons.cli.OptionValidatorAgentTest#testSingleSpaceIsDocumentedAsSpecialCaseAndShouldBeAccepted()	1	1	java.lang.IllegalArgumentException: Illegal option name ' '.

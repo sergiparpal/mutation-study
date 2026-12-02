@@ -1,0 +1,8 @@
+---- org.apache.commons.cli.OptionAgentTest ----
+1) org.apache.commons.cli.OptionAgentTest#testGetValuesReturnsEmptyArrayNotNullWhenNoValues()
+org.opentest4j.AssertionFailedError: actual array was <null>
+    at org.apache.commons.cli.OptionAgentTest.testGetValuesReturnsEmptyArrayNotNullWhenNoValues(OptionAgentTest.java:94)
+
+Tests run: 1, Failures: 1, Aborted: 0, Skipped: 0
+Test methods: 1, failed: 1, left out beforehand: 72
+FAILURES!!!

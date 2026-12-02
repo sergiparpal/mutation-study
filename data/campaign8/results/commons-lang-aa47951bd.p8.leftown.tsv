@@ -1,0 +1,2 @@
+FAILED	method	org.apache.commons.lang3.math.FractionAgentTest#testSubtract_resultAlwaysReducedEvenForUnreducedInputs()	1	1	org.opentest4j.AssertionFailedError: expected: <1> but was: <2>
+FAILED	method	org.apache.commons.lang3.math.FractionAgentTest#testAdd_resultAlwaysReducedEvenForUnreducedInputs()	1	1	org.opentest4j.AssertionFailedError: expected: <5> but was: <10>

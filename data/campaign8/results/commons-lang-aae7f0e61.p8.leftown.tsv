@@ -1,0 +1,2 @@
+FAILED	method	org.apache.commons.lang3.BitFieldAgentTest#testSingleTopBitRoundTrips()	1	1	org.opentest4j.AssertionFailedError: expected: <1> but was: <-1>
+FAILED	method	org.apache.commons.lang3.BitFieldAgentTest#testValueThatFillsTopByteRoundTripsWithoutSignCorruption()	1	1	org.opentest4j.AssertionFailedError: expected: <255> but was: <-1>

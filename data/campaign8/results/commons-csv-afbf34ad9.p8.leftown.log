@@ -1,0 +1,12 @@
+---- org.apache.commons.csv.ExtendedBufferedReaderAgentTest ----
+1) org.apache.commons.csv.ExtendedBufferedReaderAgentTest#testPositionUnchangedByRepeatedBulkReadsAtEof()
+org.opentest4j.AssertionFailedError: expected: <2> but was: <1>
+    at org.apache.commons.csv.ExtendedBufferedReaderAgentTest.testPositionUnchangedByRepeatedBulkReadsAtEof(ExtendedBufferedReaderAgentTest.java:130)
+
+2) org.apache.commons.csv.ExtendedBufferedReaderAgentTest#testPositionUnchangedByRepeatedReadsAtEof()
+org.opentest4j.AssertionFailedError: expected: <2> but was: <3>
+    at org.apache.commons.csv.ExtendedBufferedReaderAgentTest.testPositionUnchangedByRepeatedReadsAtEof(ExtendedBufferedReaderAgentTest.java:145)
+
+Tests run: 2, Failures: 2, Aborted: 0, Skipped: 0
+Test methods: 2, failed: 2, left out beforehand: 39
+FAILURES!!!

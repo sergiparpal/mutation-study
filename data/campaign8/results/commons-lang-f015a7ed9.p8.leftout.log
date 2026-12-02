@@ -1,0 +1,12 @@
+---- org.apache.commons.lang3.time.InstantsAgentTest ----
+1) org.apache.commons.lang3.time.InstantsAgentTest#testToMillisSinceDistantFutureClampsToMinValue()
+org.opentest4j.AssertionFailedError: expected: <-9223372036854775808> but was: <9223372036854775807>
+    at org.apache.commons.lang3.time.InstantsAgentTest.testToMillisSinceDistantFutureClampsToMinValue(InstantsAgentTest.java:137)
+
+2) org.apache.commons.lang3.time.InstantsAgentTest#testToMillisSinceDistantPastClampsToMaxValue()
+org.opentest4j.AssertionFailedError: expected: <9223372036854775807> but was: <-9223372036854775808>
+    at org.apache.commons.lang3.time.InstantsAgentTest.testToMillisSinceDistantPastClampsToMaxValue(InstantsAgentTest.java:127)
+
+Tests run: 2, Failures: 2, Aborted: 0, Skipped: 0
+Test methods: 2, failed: 2, left out beforehand: 47
+FAILURES!!!
