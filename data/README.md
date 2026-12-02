@@ -1933,7 +1933,11 @@ tests in other test classes of Commons Lang. Examples are `testBigDecimal` in
 
 The records were searched for details of the machine they were made on before
 they were committed, inside the compressed transcripts and archives too.
-Nothing needed redacting.
+Nothing needed redacting. *Corrected on 2 December 2026:* the search did not
+look inside a state file of the CLI that two of the archives of the runs'
+temporary directories hold. Two of that file's flags depend on the account's
+usage, and they were redacted then ("Account usage in the runs' temporary
+directories").
 
 ### The audit
 
@@ -2870,7 +2874,10 @@ account's usage, and their values are replaced by `"[redacted]"`. The archive
 was rebuilt with the same members, in the same order and with the same
 metadata, and the file still reads as JSON. The records were searched for
 details of the machine and the account before they were committed, inside the
-compressed transcripts and archives too. Nothing else needed redacting.
+compressed transcripts and archives too. Nothing else needed redacting. The
+same file had been published in seven archives of the fourth to sixth
+campaigns, and its two values were redacted there on 2 December 2026 too
+("Account usage in the runs' temporary directories").
 
 ### The audit
 
@@ -3225,6 +3232,41 @@ mutation score and the tests of the hypotheses do not change.
 | second campaign: fall(detection) − fall(line coverage) | +48.9 [+24.0, +69.8] | +48.8 [+23.9, +69.7] |
 | seventh campaign, complete set: `f7`, `m7`, difference | 83.0%, 82.4%, +0.5 [−3.0, +3.7] | 83.8%, 83.2%, +0.6 [−2.9, +3.8] |
 
+## Account usage in the runs' temporary directories (redacted 2 December 2026)
+
+From the fourth campaign on, each run's record keeps what the run left in its
+own temporary directory, as `<subject>.tmp.tar.xz`. Now and then the CLI
+leaves a state file of its own there, `cache-break-state-<session>.json`. Two
+of its flags, `isUsingOverage` and `is1hCacheTTL`, depend on the state of the
+account's usage. The study's records are meant to hold none: the generators
+drop the CLI's usage-limit events from the transcripts. The searches made
+before the fourth to sixth campaigns' runs were committed did not look inside
+that file, and seven archives were published with it:
+
+- `campaign4/runs-m4/commons-cli-f3ba9c951.tmp.tar.xz`
+- `campaign4/runs-s4/commons-lang-3e50a7f9c.tmp.tar.xz`
+- `campaign5/runs-b5/commons-lang-184c9e832.tmp.tar.xz`
+- `campaign5/runs-b5/commons-lang-8425918f9.tmp.tar.xz`
+- `campaign5/runs-b5/commons-lang-a0ffef035.tmp.tar.xz`
+- `campaign6/runs-f6/commons-lang-355f24676.tmp.tar.xz`
+- `campaign6/runs-f6/commons-lang-f4bdd4e1d.tmp.tar.xz`
+
+The eighth campaign's search found the same file in one of its archives
+before its runs were committed, and redacted the two values there ("Eighth
+campaign"). On 2 December 2026 they were replaced by `"[redacted]"` in the
+seven archives above too.
+
+- Each archive was rebuilt with the same members, in the same order and with
+  the same metadata.
+- The state file still reads as JSON, and it differs from the original in
+  those two values only.
+- No script of the study reads these archives, so no figure changes.
+- A search of every file under `data/`, with the compressed transcripts and
+  archives unpacked, finds no other record of the account's usage.
+
+The earlier versions of the seven archives remain in the repository's
+history.
+
 ## Infrastructure failures and exclusions
 
 Each project contributed its own, all recorded here because they are easy to
@@ -3319,4 +3361,5 @@ mistake for results:
 - [x] Eighth campaign's protocol fixed before any run on the subjects (`campaign8/PROTOCOL.md`)
 - [x] Eighth campaign run: the 115 subjects in one arm, 115 runs, audited, measured and analysed. Asked to look for faults in the project, without the classes named, `p8` detects none of the 112 faults with a verdict, 0.0% with an exact interval to 3.2%; 5 of its 112 suites test a class the fix modifies, and the pooled mutation score is 1.4%. No deviation; one archive redacted; another job shared the machine during the end of the measurement and the mutation measurement (`campaign8/`)
 - [x] Write-up carries the eighth campaign: `PREPRINT.md` §2.16 and §3.16, and the abstract, introduction, discussion (§4.1, §4.2, §4.3, §4.6), threats, related work, conclusion and data availability; `README.md` and `CITATION.cff`; `bin/describe-campaign8.py`, and §3.16 in `bin/report-figures.py`
+- [x] Account usage redacted in seven published archives of the fourth to sixth campaigns: the two flags of the CLI's state file, as in the eighth campaign (2 December 2026; "Account usage in the runs' temporary directories")
 - [ ] A matched post-cutoff corpus large enough to test the effect size. Not pursued (21 November 2026): a corpus matched to the Defects4J sample can take at most 69 of the pool's 131 new subjects, 115 of which the fourth campaign has run, and its analysis weights detection by the sample's fault types instead (`campaign4/analysis.txt`)
