@@ -1,0 +1,1 @@
+trigger name	src/test/java/org/apache/commons/lang3/math/FractionTest.java:332	void testFactory_double() {

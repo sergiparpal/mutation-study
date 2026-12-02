@@ -1,0 +1,8 @@
+org.apache.commons.lang3.ArchUtils
+org.apache.commons.lang3.AutoCloseables
+org.apache.commons.lang3.CachedRandomBits
+org.apache.commons.lang3.CharRange
+org.apache.commons.lang3.CharSet
+org.apache.commons.lang3.CharSetUtils
+org.apache.commons.lang3.ClassPathUtils
+org.apache.commons.lang3.JavaVersion

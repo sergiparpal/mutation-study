@@ -1,0 +1,7 @@
+./src/test/java/org/apache/commons/lang3/BitFieldAgentTest.java
+./src/test/java/org/apache/commons/lang3/LongRangeAgentTest.java
+./src/test/java/org/apache/commons/lang3/RangeAgentTest.java
+./src/test/java/org/apache/commons/lang3/time/DurationUtilsAgentTest.java
+./src/test/java/org/apache/commons/lang3/time/FastTimeZoneAgentTest.java
+./src/test/java/org/apache/commons/lang3/time/GmtTimeZoneAgentTest.java
+./src/test/java/org/apache/commons/lang3/time/StopWatchAgentTest.java

@@ -1,0 +1,4 @@
+./src/test/java/org/apache/commons/cli/DeprecatedAttributesAgentTest.java
+./src/test/java/org/apache/commons/cli/OptionAgentTest.java
+./src/test/java/org/apache/commons/cli/OptionGroupAgentTest.java
+./src/test/java/org/apache/commons/cli/TypeHandlerAgentTest.java

@@ -1,0 +1,8 @@
+./.m2.txt
+./.mainlist.txt
+./.t2.txt
+./.t2raw.txt
+./.testlist.txt
+./src/test/java/org/apache/commons/lang3/NumberRangeAgentTest.java
+./src/test/java/org/apache/commons/lang3/reflect/MemberUtilsAgentTest.java
+./src/test/java/org/apache/commons/lang3/text/translate/CharSequenceTranslatorAgentTest.java

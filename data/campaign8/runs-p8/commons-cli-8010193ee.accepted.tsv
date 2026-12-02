@@ -1,0 +1,15 @@
+SUCCESSFUL	method	org.apache.commons.cli.AmbiguousOptionExceptionAgentTest#testMessageWithMultipleMatches()	1	0	
+SUCCESSFUL	method	org.apache.commons.cli.AmbiguousOptionExceptionAgentTest#testGetMatchingOptionsIsSameInstance()	1	0	
+SUCCESSFUL	method	org.apache.commons.cli.AmbiguousOptionExceptionAgentTest#testMessageWithSingleMatch()	1	0	
+SUCCESSFUL	method	org.apache.commons.cli.AmbiguousOptionExceptionAgentTest#testMessageWithEmptyMatches()	1	0	
+SUCCESSFUL	method	org.apache.commons.cli.AmbiguousOptionExceptionAgentTest#testIsUnrecognizedOptionException()	1	0	
+SUCCESSFUL	method	org.apache.commons.cli.AmbiguousOptionExceptionAgentTest#testGetOption()	1	0	
+SUCCESSFUL	method	org.apache.commons.cli.CharAgentTest#testValuesAreDistinct()	1	0	
+SUCCESSFUL	method	org.apache.commons.cli.CharAgentTest#testValues()	1	0	
+SUCCESSFUL	method	org.apache.commons.cli.MissingArgumentExceptionAgentTest#testMessageConstructorHasNullOption()	1	0	
+SUCCESSFUL	method	org.apache.commons.cli.MissingArgumentExceptionAgentTest#testOptionConstructorUsesLongOptWhenShortOptAbsent()	1	0	
+SUCCESSFUL	method	org.apache.commons.cli.MissingArgumentExceptionAgentTest#testIsParseException()	1	0	
+SUCCESSFUL	method	org.apache.commons.cli.MissingArgumentExceptionAgentTest#testOptionConstructorUsesShortOpt()	1	0	
+SUCCESSFUL	method	org.apache.commons.cli.help.TableDefinitionAgentTest#testFromRowsIterableIsNotCopied()	1	0	
+SUCCESSFUL	method	org.apache.commons.cli.help.TableDefinitionAgentTest#testFromReturnsGivenReferences()	1	0	
+SUCCESSFUL	method	org.apache.commons.cli.help.TableDefinitionAgentTest#testFromNullCaption()	1	0	

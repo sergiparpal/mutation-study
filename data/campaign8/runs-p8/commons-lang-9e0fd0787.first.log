@@ -1,0 +1,11 @@
+1) org.apache.commons.lang3.RandomStringUtilsAgentTest#testRandom_negativeCount_messageReportsCount()
+org.opentest4j.AssertionFailedError: Expected message to mention the offending count -7, but was: Requested random string length 0 is less than 0. ==> expected: <true> but was: <false>
+    at org.apache.commons.lang3.RandomStringUtilsAgentTest.testRandom_negativeCount_messageReportsCount(RandomStringUtilsAgentTest.java:72)
+
+2) org.apache.commons.lang3.RandomStringUtilsAgentTest#testRandom_negativeCountWithRange_messageReportsCount()
+org.opentest4j.AssertionFailedError: Expected message to mention the offending count -3, but was: Requested random string length 20 is less than 0. ==> expected: <true> but was: <false>
+    at org.apache.commons.lang3.RandomStringUtilsAgentTest.testRandom_negativeCountWithRange_messageReportsCount(RandomStringUtilsAgentTest.java:83)
+
+Tests run: 94, Failures: 2, Aborted: 0, Skipped: 0
+Test methods: 94, failed: 2
+FAILURES!!!

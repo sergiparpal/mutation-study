@@ -1,0 +1,5 @@
+./_main_classes.txt
+./_test_classes.txt
+./src/test/java/org/apache/commons/lang3/NumberRangeAgentTest.java
+./src/test/java/org/apache/commons/lang3/text/translate/AggregateTranslatorAgentTest.java
+./src/test/java/org/apache/commons/lang3/text/translate/JavaUnicodeEscaperAgentTest.java

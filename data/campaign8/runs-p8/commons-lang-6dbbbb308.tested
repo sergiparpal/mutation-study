@@ -1,0 +1,5 @@
+org.apache.commons.lang3.NumberRange
+org.apache.commons.lang3.reflect.AccessibleObjects
+org.apache.commons.lang3.reflect.DebugScratch (no such class)
+org.apache.commons.lang3.reflect.MemberUtils
+org.apache.commons.lang3.text.translate.AggregateTranslator

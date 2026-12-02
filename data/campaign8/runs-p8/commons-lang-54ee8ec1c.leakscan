@@ -1,0 +1,2 @@
+trigger name	src/test/java/org/apache/commons/lang3/ConversionTest.java:667	void testHexDigitToInt() {
+trigger name	src/test/java/org/apache/commons/lang3/ConversionTest.java:714	void testHexToInt() {

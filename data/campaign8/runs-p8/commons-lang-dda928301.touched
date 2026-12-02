@@ -1,0 +1,5 @@
+./src/test/java/org/apache/commons/lang3/CharSetAgentTest.java
+./src/test/java/org/apache/commons/lang3/IntegerRangeAgentTest.java
+./src/test/java/org/apache/commons/lang3/RangeAgentTest.java
+./src/test/java/org/apache/commons/lang3/math/FractionAgentTest.java
+./src/test/java/org/apache/commons/lang3/util/FluentBitSetAgentTest.java

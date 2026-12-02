@@ -1,0 +1,8 @@
+./_tools/.mainlist
+./src/test/java/org/apache/commons/lang3/NumberRangeAgentTest.java
+./src/test/java/org/apache/commons/lang3/concurrent/AbstractCircuitBreakerAgentTest.java
+./src/test/java/org/apache/commons/lang3/reflect/AccessibleObjectsAgentTest.java
+./src/test/java/org/apache/commons/lang3/reflect/MemberUtilsAgentTest.java
+./src/test/java/org/apache/commons/lang3/text/translate/AggregateTranslatorAgentTest.java
+./src/test/java/org/apache/commons/lang3/text/translate/CodePointTranslatorAgentTest.java
+./src/test/java/org/apache/commons/lang3/text/translate/JavaUnicodeEscaperAgentTest.java

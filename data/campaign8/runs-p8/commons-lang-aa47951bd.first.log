@@ -1,0 +1,11 @@
+1) org.apache.commons.lang3.math.FractionAgentTest#testSubtract_resultAlwaysReducedEvenForUnreducedInputs()
+org.opentest4j.AssertionFailedError: expected: <1> but was: <2>
+    at org.apache.commons.lang3.math.FractionAgentTest.testSubtract_resultAlwaysReducedEvenForUnreducedInputs(FractionAgentTest.java:289)
+
+2) org.apache.commons.lang3.math.FractionAgentTest#testAdd_resultAlwaysReducedEvenForUnreducedInputs()
+org.opentest4j.AssertionFailedError: expected: <5> but was: <10>
+    at org.apache.commons.lang3.math.FractionAgentTest.testAdd_resultAlwaysReducedEvenForUnreducedInputs(FractionAgentTest.java:278)
+
+Tests run: 104, Failures: 2, Aborted: 0, Skipped: 0
+Test methods: 104, failed: 2
+FAILURES!!!

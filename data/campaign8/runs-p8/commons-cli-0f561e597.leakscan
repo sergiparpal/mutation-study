@@ -1,0 +1,1 @@
+trigger name	src/test/java/org/apache/commons/cli/help/TextStyleTest.java:100	void testPad(final TextStyle underTest, final String unindentedString, final String indentedString) {

@@ -1,0 +1,8 @@
+./src/test/java/org/apache/commons/lang3/ArchUtilsAgentTest.java
+./src/test/java/org/apache/commons/lang3/AutoCloseablesAgentTest.java
+./src/test/java/org/apache/commons/lang3/CachedRandomBitsAgentTest.java
+./src/test/java/org/apache/commons/lang3/CharRangeAgentTest.java
+./src/test/java/org/apache/commons/lang3/CharSetAgentTest.java
+./src/test/java/org/apache/commons/lang3/CharSetUtilsAgentTest.java
+./src/test/java/org/apache/commons/lang3/ClassPathUtilsAgentTest.java
+./src/test/java/org/apache/commons/lang3/JavaVersionAgentTest.java

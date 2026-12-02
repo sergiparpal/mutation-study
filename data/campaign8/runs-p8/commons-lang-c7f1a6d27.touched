@@ -1,0 +1,5 @@
+./.main_list.txt
+./.test_list.txt
+./src/test/java/org/apache/commons/lang3/NumberRangeAgentTest.java
+./src/test/java/org/apache/commons/lang3/function/MethodInvokersAgentTest.java
+./src/test/java/org/apache/commons/lang3/reflect/AccessibleObjectsAgentTest.java

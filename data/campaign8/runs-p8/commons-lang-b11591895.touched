@@ -1,0 +1,6 @@
+./.main_classes.txt
+./.tested_classes.txt
+./src/test/java/org/apache/commons/lang3/reflect/AccessibleObjectsAgentTest.java
+./src/test/java/org/apache/commons/lang3/reflect/MemberUtilsAgentTest.java
+./src/test/java/org/apache/commons/lang3/text/translate/AggregateTranslatorAgentTest.java
+./src/test/java/org/apache/commons/lang3/text/translate/JavaUnicodeEscaperAgentTest.java

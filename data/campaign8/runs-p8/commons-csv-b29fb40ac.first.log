@@ -1,0 +1,19 @@
+1) org.apache.commons.csv.ExtendedBufferedReaderAgentTest#testGetPositionUnchangedWhenBulkReadHitsEof()
+org.opentest4j.AssertionFailedError: expected: <2> but was: <1>
+    at org.apache.commons.csv.ExtendedBufferedReaderAgentTest.testGetPositionUnchangedWhenBulkReadHitsEof(ExtendedBufferedReaderAgentTest.java:173)
+
+2) org.apache.commons.csv.ExtendedBufferedReaderAgentTest#testBytesReadAccumulatesAcrossMultipleBulkReadsWithOffset()
+org.opentest4j.AssertionFailedError: expected: <6> but was: <1>
+    at org.apache.commons.csv.ExtendedBufferedReaderAgentTest.testBytesReadAccumulatesAcrossMultipleBulkReadsWithOffset(ExtendedBufferedReaderAgentTest.java:149)
+
+3) org.apache.commons.csv.ExtendedBufferedReaderAgentTest#testBytesReadAsciiWithNonZeroOffsetMatchesCharacterCount()
+org.opentest4j.AssertionFailedError: expected: <5> but was: <2>
+    at org.apache.commons.csv.ExtendedBufferedReaderAgentTest.testBytesReadAsciiWithNonZeroOffsetMatchesCharacterCount(ExtendedBufferedReaderAgentTest.java:136)
+
+4) org.apache.commons.csv.ExtendedBufferedReaderAgentTest#testGetPositionAdvancesWithSingleCharReads()
+org.opentest4j.AssertionFailedError: expected: <3> but was: <4>
+    at org.apache.commons.csv.ExtendedBufferedReaderAgentTest.testGetPositionAdvancesWithSingleCharReads(ExtendedBufferedReaderAgentTest.java:55)
+
+Tests run: 63, Failures: 4, Aborted: 0, Skipped: 0
+Test methods: 63, failed: 4
+FAILURES!!!

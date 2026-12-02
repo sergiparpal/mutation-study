@@ -1,0 +1,2 @@
+org.apache.commons.lang3.CharSequenceUtilsAgentTest#testLastIndexOfSupplementaryCodePointAtEndStringBuilder()
+org.apache.commons.lang3.CharSequenceUtilsAgentTest#testLastIndexOfSupplementaryCodePointAtEndNonString()

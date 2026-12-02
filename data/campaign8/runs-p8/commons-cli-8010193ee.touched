@@ -1,0 +1,4 @@
+./src/test/java/org/apache/commons/cli/AmbiguousOptionExceptionAgentTest.java
+./src/test/java/org/apache/commons/cli/CharAgentTest.java
+./src/test/java/org/apache/commons/cli/MissingArgumentExceptionAgentTest.java
+./src/test/java/org/apache/commons/cli/help/TableDefinitionAgentTest.java

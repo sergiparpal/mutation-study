@@ -1,0 +1,13 @@
+1) org.apache.commons.lang3.time.FastTimeZoneAgentTest#testOutOfRangeHoursReturnsNullPerJavadocContract()
+java.lang.IllegalArgumentException: 25 hours out of range
+    at org.apache.commons.lang3.time.GmtTimeZone.<init>(GmtTimeZone.java:46)
+    at org.apache.commons.lang3.time.FastTimeZone.getGmtTimeZone(FastTimeZone.java:62)
+    at org.apache.commons.lang3.time.FastTimeZoneAgentTest.testOutOfRangeHoursReturnsNullPerJavadocContract(FastTimeZoneAgentTest.java:90)
+
+2) org.apache.commons.lang3.time.StopWatchAgentTest#testSplitTwiceThrows()
+org.opentest4j.AssertionFailedError: Expected java.lang.IllegalStateException to be thrown, but nothing was thrown.
+    at org.apache.commons.lang3.time.StopWatchAgentTest.testSplitTwiceThrows(StopWatchAgentTest.java:130)
+
+Tests run: 101, Failures: 2, Aborted: 0, Skipped: 0
+Test methods: 101, failed: 2
+FAILURES!!!

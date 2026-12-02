@@ -1,0 +1,5 @@
+./.mainnames.txt
+./.testnames.txt
+./src/test/java/org/apache/commons/lang3/concurrent/AtomicInitializerAgentTest.java
+./src/test/java/org/apache/commons/lang3/concurrent/LazyInitializerAgentTest.java
+./src/test/java/org/apache/commons/lang3/concurrent/MemoizerAgentTest.java

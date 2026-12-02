@@ -1,0 +1,2 @@
+org.apache.commons.lang3.time.InstantsAgentTest#testToMillisSinceDistantFutureClampsToMinValue()
+org.apache.commons.lang3.time.InstantsAgentTest#testToMillisSinceDistantPastClampsToMaxValue()

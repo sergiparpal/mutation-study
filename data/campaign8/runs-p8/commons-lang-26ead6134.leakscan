@@ -1,0 +1,9 @@
+trigger name	src/test/java/org/apache/commons/lang3/ArrayUtilsTest.java:5873	void testSubarrChar() {
+trigger name	src/test/java/org/apache/commons/lang3/ArrayUtilsTest.java:5591	void testSubarrayBoolean() {
+trigger name	src/test/java/org/apache/commons/lang3/ArrayUtilsTest.java:5631	void testSubarrayByte() {
+trigger name	src/test/java/org/apache/commons/lang3/ArrayUtilsTest.java:5659	void testSubarrayDouble() {
+trigger name	src/test/java/org/apache/commons/lang3/ArrayUtilsTest.java:5687	void testSubarrayFloat() {
+trigger name	src/test/java/org/apache/commons/lang3/ArrayUtilsTest.java:5715	void testSubarrayInt() {
+trigger name	src/test/java/org/apache/commons/lang3/ArrayUtilsTest.java:5743	void testSubarrayLong() {
+trigger name	src/test/java/org/apache/commons/lang3/ArrayUtilsTest.java:5797	void testSubarrayObject() {
+trigger name	src/test/java/org/apache/commons/lang3/ArrayUtilsTest.java:5833	void testSubarrayShort() {

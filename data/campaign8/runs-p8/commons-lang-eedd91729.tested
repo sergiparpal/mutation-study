@@ -1,0 +1,3 @@
+org.apache.commons.lang3.NumberRange
+org.apache.commons.lang3.concurrent.LazyInitializer
+org.apache.commons.lang3.text.translate.JavaUnicodeEscaper

@@ -1,0 +1,1460 @@
+[commons-cli-f3ba9c951] staging the faulty revision (w-0X9hdVQd)
+[commons-cli-f3ba9c951] leak scan: clean
+[commons-cli-f3ba9c951] invoking agent (claude-sonnet-5, p8)
+[commons-cli-f3ba9c951] agent done: $0.553 turns=26 state=ok
+[commons-cli-f3ba9c951] left out 0 of 43 tests
+[commons-cli-f3ba9c951] packaged: commons-cli-f3ba9c951-p8.tar.bz2
+
+p8 suites packaged: 1
+failures:           0
+tests left out:     0 of 43 (0.0%)
+cost, as reported:  $0.55
+[commons-csv-609a228e3] staging the faulty revision (w-yldghD4i)
+[commons-csv-609a228e3] leak scan: clean
+[commons-csv-609a228e3] invoking agent (claude-sonnet-5, p8)
+[commons-csv-609a228e3] agent done: $0.776 turns=35 state=ok
+[commons-csv-609a228e3] left out 0 of 58 tests
+[commons-csv-609a228e3] packaged: commons-csv-609a228e3-p8.tar.bz2
+
+p8 suites packaged: 2
+failures:           0
+tests left out:     0 of 101 (0.0%)
+cost, as reported:  $1.33
+[commons-csv-bbdfad773] staging the faulty revision (w-81w0nVLK)
+[commons-csv-bbdfad773] leak scan: clean
+[commons-csv-bbdfad773] invoking agent (claude-sonnet-5, p8)
+[commons-csv-bbdfad773] agent done: $0.504 turns=25 state=ok
+[commons-csv-bbdfad773] left out 0 of 41 tests
+[commons-csv-bbdfad773] packaged: commons-csv-bbdfad773-p8.tar.bz2
+
+p8 suites packaged: 3
+failures:           0
+tests left out:     0 of 142 (0.0%)
+cost, as reported:  $1.83
+[commons-lang-dda928301] staging the faulty revision (w-PuYwBxyR)
+[commons-lang-dda928301] leak scan: clean
+[commons-lang-dda928301] invoking agent (claude-sonnet-5, p8)
+[commons-lang-dda928301] agent done: $1.619 turns=43 state=ok
+[commons-lang-dda928301] left out 0 of 152 tests
+[commons-lang-dda928301] packaged: commons-lang-dda928301-p8.tar.bz2
+
+p8 suites packaged: 4
+failures:           0
+tests left out:     0 of 294 (0.0%)
+cost, as reported:  $3.45
+[commons-lang-7da57b615] staging the faulty revision (w-N2Ipvhxs)
+[commons-lang-7da57b615] leak scan: clean
+[commons-lang-7da57b615] invoking agent (claude-sonnet-5, p8)
+[commons-lang-7da57b615] agent done: $0.804 turns=25 state=ok
+[commons-lang-7da57b615] left out 0 of 46 tests
+[commons-lang-7da57b615] packaged: commons-lang-7da57b615-p8.tar.bz2
+
+p8 suites packaged: 5
+failures:           0
+tests left out:     0 of 340 (0.0%)
+cost, as reported:  $4.26
+[commons-lang-4c3f1dd00] staging the faulty revision (w-ZxvRzolZ)
+[commons-lang-4c3f1dd00] leak scan:  2 trigger name;
+[commons-lang-4c3f1dd00] invoking agent (claude-sonnet-5, p8)
+[commons-lang-4c3f1dd00] agent done: $0.883 turns=26 state=ok
+[commons-lang-4c3f1dd00] left out 0 of 53 tests
+[commons-lang-4c3f1dd00] packaged: commons-lang-4c3f1dd00-p8.tar.bz2
+
+p8 suites packaged: 6
+failures:           0
+tests left out:     0 of 393 (0.0%)
+cost, as reported:  $5.14
+[commons-lang-184c9e832] staging the faulty revision (w-tLF5aUcD)
+[commons-lang-184c9e832] leak scan: clean
+[commons-lang-184c9e832] invoking agent (claude-sonnet-5, p8)
+[commons-lang-184c9e832] agent done: $0.429 turns=22 state=ok
+[commons-lang-184c9e832] left out 0 of 52 tests
+[commons-lang-184c9e832] packaged: commons-lang-184c9e832-p8.tar.bz2
+
+p8 suites packaged: 7
+failures:           0
+tests left out:     0 of 445 (0.0%)
+cost, as reported:  $5.57
+[commons-csv-afbf34ad9] staging the faulty revision (w-vrv15pF9)
+[commons-csv-afbf34ad9] leak scan: clean
+[commons-csv-afbf34ad9] invoking agent (claude-sonnet-5, p8)
+[commons-csv-afbf34ad9] agent done: $0.977 turns=47 state=ok
+[commons-csv-afbf34ad9] round 1: left out 2 failing test(s)
+[commons-csv-afbf34ad9] left out 2 of 41 tests
+[commons-csv-afbf34ad9] packaged: commons-csv-afbf34ad9-p8.tar.bz2
+
+p8 suites packaged: 8
+failures:           0
+tests left out:     2 of 486 (0.4%)
+cost, as reported:  $6.54
+[commons-lang-e2838b281] staging the faulty revision (w-d70Nk4EE)
+[commons-lang-e2838b281] leak scan: clean
+[commons-lang-e2838b281] invoking agent (claude-sonnet-5, p8)
+[commons-lang-e2838b281] agent done: $0.992 turns=23 state=ok
+[commons-lang-e2838b281] round 1: left out 1 failing test(s)
+[commons-lang-e2838b281] left out 1 of 82 tests
+[commons-lang-e2838b281] packaged: commons-lang-e2838b281-p8.tar.bz2
+
+p8 suites packaged: 9
+failures:           0
+tests left out:     3 of 568 (0.5%)
+cost, as reported:  $7.54
+[commons-csv-a99f26092] staging the faulty revision (w-xEDbdcUz)
+[commons-csv-a99f26092] leak scan: clean
+[commons-csv-a99f26092] invoking agent (claude-sonnet-5, p8)
+[commons-csv-a99f26092] agent done: $0.723 turns=35 state=ok
+[commons-csv-a99f26092] round 1: left out 2 failing test(s)
+[commons-csv-a99f26092] left out 2 of 51 tests
+[commons-csv-a99f26092] packaged: commons-csv-a99f26092-p8.tar.bz2
+
+p8 suites packaged: 10
+failures:           0
+tests left out:     5 of 619 (0.8%)
+cost, as reported:  $8.26
+[commons-lang-d215e7fec] staging the faulty revision (w-HpyClKwW)
+[commons-lang-d215e7fec] leak scan: clean
+[commons-lang-d215e7fec] invoking agent (claude-sonnet-5, p8)
+[commons-lang-d215e7fec] agent done: $0.494 turns=22 state=ok
+[commons-lang-d215e7fec] left out 0 of 39 tests
+[commons-lang-d215e7fec] packaged: commons-lang-d215e7fec-p8.tar.bz2
+
+p8 suites packaged: 11
+failures:           0
+tests left out:     5 of 658 (0.8%)
+cost, as reported:  $8.75
+[commons-lang-b11591895] staging the faulty revision (w-ajSdS0Vn)
+[commons-lang-b11591895] leak scan: clean
+[commons-lang-b11591895] invoking agent (claude-sonnet-5, p8)
+[commons-lang-b11591895] agent done: $0.889 turns=37 state=ok
+[commons-lang-b11591895] left out 0 of 39 tests
+[commons-lang-b11591895] packaged: commons-lang-b11591895-p8.tar.bz2
+
+p8 suites packaged: 12
+failures:           0
+tests left out:     5 of 697 (0.7%)
+cost, as reported:  $9.64
+[commons-lang-05fffe85e] staging the faulty revision (w-6YyycChh)
+[commons-lang-05fffe85e] leak scan: clean
+[commons-lang-05fffe85e] invoking agent (claude-sonnet-5, p8)
+[commons-lang-05fffe85e] agent done: $1.399 turns=40 state=ok
+[commons-lang-05fffe85e] left out 0 of 62 tests
+[commons-lang-05fffe85e] packaged: commons-lang-05fffe85e-p8.tar.bz2
+
+p8 suites packaged: 13
+failures:           0
+tests left out:     5 of 759 (0.7%)
+cost, as reported:  $11.04
+[commons-lang-45c80d995] staging the faulty revision (w-nuDgBHO1)
+[commons-lang-45c80d995] leak scan: clean
+[commons-lang-45c80d995] invoking agent (claude-sonnet-5, p8)
+[commons-lang-45c80d995] agent done: $0.671 turns=31 state=ok
+[commons-lang-45c80d995] left out 0 of 42 tests
+[commons-lang-45c80d995] packaged: commons-lang-45c80d995-p8.tar.bz2
+
+p8 suites packaged: 14
+failures:           0
+tests left out:     5 of 801 (0.6%)
+cost, as reported:  $11.71
+[commons-lang-060ab31e5] staging the faulty revision (w-HqbKjUBe)
+[commons-lang-060ab31e5] leak scan:  2 trigger name;
+[commons-lang-060ab31e5] invoking agent (claude-sonnet-5, p8)
+[commons-lang-060ab31e5] agent done: $2.840 turns=51 state=error
+[commons-lang-060ab31e5] left out 0 of 207 tests
+[commons-lang-060ab31e5] packaged: commons-lang-060ab31e5-p8.tar.bz2
+
+p8 suites packaged: 15
+failures:           0
+tests left out:     5 of 1008 (0.5%)
+cost, as reported:  $14.55
+[commons-lang-0b4a9d95d] staging the faulty revision (w-YJYlFO3N)
+[commons-lang-0b4a9d95d] leak scan: clean
+[commons-lang-0b4a9d95d] invoking agent (claude-sonnet-5, p8)
+[commons-lang-0b4a9d95d] agent done: $1.237 turns=37 state=ok
+[commons-lang-0b4a9d95d] round 1: left out 1 failing test(s)
+[commons-lang-0b4a9d95d] left out 1 of 52 tests
+[commons-lang-0b4a9d95d] packaged: commons-lang-0b4a9d95d-p8.tar.bz2
+
+p8 suites packaged: 16
+failures:           0
+tests left out:     6 of 1060 (0.6%)
+cost, as reported:  $15.79
+[commons-lang-b62244517] staging the faulty revision (w-NFkXZf9z)
+[commons-lang-b62244517] leak scan:  2 trigger name;
+[commons-lang-b62244517] invoking agent (claude-sonnet-5, p8)
+[commons-lang-b62244517] agent done: $0.632 turns=23 state=ok
+[commons-lang-b62244517] round 1: left out 1 failing test(s)
+[commons-lang-b62244517] left out 1 of 67 tests
+[commons-lang-b62244517] packaged: commons-lang-b62244517-p8.tar.bz2
+
+p8 suites packaged: 17
+failures:           0
+tests left out:     7 of 1127 (0.6%)
+cost, as reported:  $16.42
+[commons-lang-f4bdd4e1d] staging the faulty revision (w-vNmjKAmE)
+[commons-lang-f4bdd4e1d] leak scan: clean
+[commons-lang-f4bdd4e1d] invoking agent (claude-sonnet-5, p8)
+[commons-lang-f4bdd4e1d] agent done: $1.128 turns=47 state=ok
+[commons-lang-f4bdd4e1d] round 1: left out 1 failing test(s)
+[commons-lang-f4bdd4e1d] left out 1 of 30 tests
+[commons-lang-f4bdd4e1d] packaged: commons-lang-f4bdd4e1d-p8.tar.bz2
+
+p8 suites packaged: 18
+failures:           0
+tests left out:     8 of 1157 (0.7%)
+cost, as reported:  $17.55
+[commons-lang-26ead6134] staging the faulty revision (w-T8pdUqK5)
+[commons-lang-26ead6134] leak scan:  9 trigger name;
+[commons-lang-26ead6134] invoking agent (claude-sonnet-5, p8)
+[commons-lang-26ead6134] agent done: $0.482 turns=17 state=ok
+[commons-lang-26ead6134] left out 0 of 78 tests
+[commons-lang-26ead6134] packaged: commons-lang-26ead6134-p8.tar.bz2
+
+p8 suites packaged: 19
+failures:           0
+tests left out:     8 of 1235 (0.6%)
+cost, as reported:  $18.03
+[commons-lang-35d652e9e] staging the faulty revision (w-qJw6hvRv)
+[commons-lang-35d652e9e] leak scan: clean
+[commons-lang-35d652e9e] invoking agent (claude-sonnet-5, p8)
+[commons-lang-35d652e9e] agent done: $1.395 turns=51 state=error
+[commons-lang-35d652e9e] round 1: left out 2 failing test(s)
+[commons-lang-35d652e9e] left out 2 of 59 tests
+[commons-lang-35d652e9e] packaged: commons-lang-35d652e9e-p8.tar.bz2
+
+p8 suites packaged: 20
+failures:           0
+tests left out:     10 of 1294 (0.8%)
+cost, as reported:  $19.43
+[commons-lang-46d9a80e5] staging the faulty revision (w-8sTaNwNe)
+[commons-lang-46d9a80e5] leak scan:  2 trigger name;
+[commons-lang-46d9a80e5] invoking agent (claude-sonnet-5, p8)
+[commons-lang-46d9a80e5] agent done: $2.106 turns=51 state=error
+[commons-lang-46d9a80e5] left out 0 of 58 tests
+[commons-lang-46d9a80e5] packaged: commons-lang-46d9a80e5-p8.tar.bz2
+
+p8 suites packaged: 21
+failures:           0
+tests left out:     10 of 1352 (0.7%)
+cost, as reported:  $21.53
+[commons-lang-127050d2b] staging the faulty revision (w-GnGrL5M1)
+[commons-lang-127050d2b] leak scan:  1 trigger name;
+[commons-lang-127050d2b] invoking agent (claude-sonnet-5, p8)
+[commons-lang-127050d2b] agent done: $0.700 turns=24 state=ok
+[commons-lang-127050d2b] round 1: left out 1 failing test(s)
+[commons-lang-127050d2b] left out 1 of 37 tests
+[commons-lang-127050d2b] packaged: commons-lang-127050d2b-p8.tar.bz2
+
+p8 suites packaged: 22
+failures:           0
+tests left out:     11 of 1389 (0.8%)
+cost, as reported:  $22.23
+[commons-lang-2626360ce] staging the faulty revision (w-LHNVGEny)
+[commons-lang-2626360ce] leak scan: clean
+[commons-lang-2626360ce] invoking agent (claude-sonnet-5, p8)
+[commons-lang-2626360ce] agent done: $1.170 turns=36 state=ok
+[commons-lang-2626360ce] left out 0 of 23 tests
+[commons-lang-2626360ce] packaged: commons-lang-2626360ce-p8.tar.bz2
+
+p8 suites packaged: 23
+failures:           0
+tests left out:     11 of 1412 (0.8%)
+cost, as reported:  $23.40
+[commons-lang-4e1f3eef1] staging the faulty revision (w-QaUC2EAk)
+[commons-lang-4e1f3eef1] leak scan: clean
+[commons-lang-4e1f3eef1] invoking agent (claude-sonnet-5, p8)
+[commons-lang-4e1f3eef1] agent done: $0.908 turns=26 state=ok
+[commons-lang-4e1f3eef1] left out 0 of 40 tests
+[commons-lang-4e1f3eef1] packaged: commons-lang-4e1f3eef1-p8.tar.bz2
+
+p8 suites packaged: 24
+failures:           0
+tests left out:     11 of 1452 (0.8%)
+cost, as reported:  $24.31
+[commons-csv-23eb602d2] staging the faulty revision (w-ly6I2vwJ)
+[commons-csv-23eb602d2] leak scan: clean
+[commons-csv-23eb602d2] invoking agent (claude-sonnet-5, p8)
+[commons-csv-23eb602d2] agent done: $0.444 turns=22 state=ok
+[commons-csv-23eb602d2] left out 0 of 30 tests
+[commons-csv-23eb602d2] packaged: commons-csv-23eb602d2-p8.tar.bz2
+
+p8 suites packaged: 25
+failures:           0
+tests left out:     11 of 1482 (0.7%)
+cost, as reported:  $24.76
+[commons-lang-18063c1f6] staging the faulty revision (w-D44epXez)
+[commons-lang-18063c1f6] leak scan:  1 trigger name;
+[commons-lang-18063c1f6] invoking agent (claude-sonnet-5, p8)
+[commons-lang-18063c1f6] agent done: $0.908 turns=33 state=ok
+[commons-lang-18063c1f6] round 1: left out 4 failing test(s)
+[commons-lang-18063c1f6] left out 4 of 44 tests
+[commons-lang-18063c1f6] packaged: commons-lang-18063c1f6-p8.tar.bz2
+
+p8 suites packaged: 26
+failures:           0
+tests left out:     15 of 1526 (1.0%)
+cost, as reported:  $25.66
+[commons-lang-7d325c2a5] staging the faulty revision (w-jaTpY0iA)
+[commons-lang-7d325c2a5] leak scan: clean
+[commons-lang-7d325c2a5] invoking agent (claude-sonnet-5, p8)
+[commons-lang-7d325c2a5] agent done: $1.605 turns=51 state=error
+[commons-lang-7d325c2a5] left out 0 of 120 tests
+[commons-lang-7d325c2a5] packaged: commons-lang-7d325c2a5-p8.tar.bz2
+
+p8 suites packaged: 27
+failures:           0
+tests left out:     15 of 1646 (0.9%)
+cost, as reported:  $27.27
+[commons-lang-5904c573f] staging the faulty revision (w-NTWi2oTp)
+[commons-lang-5904c573f] leak scan:  1 trigger name;
+[commons-lang-5904c573f] invoking agent (claude-sonnet-5, p8)
+[commons-lang-5904c573f] agent done: $0.436 turns=17 state=ok
+[commons-lang-5904c573f] left out 0 of 35 tests
+[commons-lang-5904c573f] packaged: commons-lang-5904c573f-p8.tar.bz2
+
+p8 suites packaged: 28
+failures:           0
+tests left out:     15 of 1681 (0.9%)
+cost, as reported:  $27.70
+[commons-lang-a0ffef035] staging the faulty revision (w-8KDhztOI)
+[commons-lang-a0ffef035] leak scan:  1 trigger name;
+[commons-lang-a0ffef035] invoking agent (claude-sonnet-5, p8)
+[commons-lang-a0ffef035] agent done: $1.513 turns=35 state=ok
+[commons-lang-a0ffef035] round 1: left out 1 failing test(s)
+[commons-lang-a0ffef035] left out 1 of 54 tests
+[commons-lang-a0ffef035] packaged: commons-lang-a0ffef035-p8.tar.bz2
+
+p8 suites packaged: 29
+failures:           0
+tests left out:     16 of 1735 (0.9%)
+cost, as reported:  $29.22
+[commons-lang-19b59ffdd] staging the faulty revision (w-5mlwnJO4)
+[commons-lang-19b59ffdd] leak scan: clean
+[commons-lang-19b59ffdd] invoking agent (claude-sonnet-5, p8)
+[commons-lang-19b59ffdd] agent done: $0.989 turns=45 state=ok
+[commons-lang-19b59ffdd] left out 0 of 33 tests
+[commons-lang-19b59ffdd] packaged: commons-lang-19b59ffdd-p8.tar.bz2
+
+p8 suites packaged: 30
+failures:           0
+tests left out:     16 of 1768 (0.9%)
+cost, as reported:  $30.21
+[commons-lang-3df7f4440] staging the faulty revision (w-eYyukEjT)
+[commons-lang-3df7f4440] leak scan:  1 trigger name;
+[commons-lang-3df7f4440] invoking agent (claude-sonnet-5, p8)
+[commons-lang-3df7f4440] agent done: $0.747 turns=35 state=ok
+[commons-lang-3df7f4440] round 1: left out 2 failing test(s)
+[commons-lang-3df7f4440] left out 2 of 38 tests
+[commons-lang-3df7f4440] packaged: commons-lang-3df7f4440-p8.tar.bz2
+
+p8 suites packaged: 31
+failures:           0
+tests left out:     18 of 1806 (1.0%)
+cost, as reported:  $30.95
+[commons-lang-1418a770b] staging the faulty revision (w-FF6PWqpl)
+[commons-lang-1418a770b] leak scan:  2 trigger name;
+[commons-lang-1418a770b] invoking agent (claude-sonnet-5, p8)
+[commons-lang-1418a770b] agent done: $0.673 turns=22 state=ok
+[commons-lang-1418a770b] left out 0 of 51 tests
+[commons-lang-1418a770b] packaged: commons-lang-1418a770b-p8.tar.bz2
+
+p8 suites packaged: 32
+failures:           0
+tests left out:     18 of 1857 (1.0%)
+cost, as reported:  $31.63
+[commons-lang-ddf5625d5] staging the faulty revision (w-QoYoFEoj)
+[commons-lang-ddf5625d5] leak scan: clean
+[commons-lang-ddf5625d5] invoking agent (claude-sonnet-5, p8)
+[commons-lang-ddf5625d5] agent done: $1.364 turns=32 state=ok
+[commons-lang-ddf5625d5] round 1: left out 1 failing test(s)
+[commons-lang-ddf5625d5] left out 1 of 110 tests
+[commons-lang-ddf5625d5] packaged: commons-lang-ddf5625d5-p8.tar.bz2
+
+p8 suites packaged: 33
+failures:           0
+tests left out:     19 of 1967 (1.0%)
+cost, as reported:  $32.99
+[commons-lang-10f442145] staging the faulty revision (w-4CDxbeZi)
+[commons-lang-10f442145] leak scan:  2 trigger name;
+[commons-lang-10f442145] invoking agent (claude-sonnet-5, p8)
+[commons-lang-10f442145] agent done: $0.786 turns=30 state=ok
+[commons-lang-10f442145] left out 0 of 54 tests
+[commons-lang-10f442145] packaged: commons-lang-10f442145-p8.tar.bz2
+
+p8 suites packaged: 34
+failures:           0
+tests left out:     19 of 2021 (0.9%)
+cost, as reported:  $33.78
+[commons-lang-6dbbbb308] staging the faulty revision (w-gN6Ldojd)
+[commons-lang-6dbbbb308] leak scan:  1 trigger name;
+[commons-lang-6dbbbb308] invoking agent (claude-sonnet-5, p8)
+[commons-lang-6dbbbb308] agent done: $1.275 turns=51 state=error
+[commons-lang-6dbbbb308] round 1: left out 1 failing test(s)
+[commons-lang-6dbbbb308] left out 1 of 48 tests
+[commons-lang-6dbbbb308] packaged: commons-lang-6dbbbb308-p8.tar.bz2
+
+p8 suites packaged: 35
+failures:           0
+tests left out:     20 of 2069 (1.0%)
+cost, as reported:  $35.05
+[commons-csv-6595acc09] staging the faulty revision (w-v4baf0DQ)
+[commons-csv-6595acc09] leak scan: clean
+[commons-csv-6595acc09] invoking agent (claude-sonnet-5, p8)
+[commons-csv-6595acc09] agent done: $0.485 turns=25 state=ok
+[commons-csv-6595acc09] left out 0 of 36 tests
+[commons-csv-6595acc09] packaged: commons-csv-6595acc09-p8.tar.bz2
+
+p8 suites packaged: 36
+failures:           0
+tests left out:     20 of 2105 (1.0%)
+cost, as reported:  $35.54
+[commons-csv-1e3de1274] staging the faulty revision (w-3p1jqHJR)
+[commons-csv-1e3de1274] leak scan: clean
+[commons-csv-1e3de1274] invoking agent (claude-sonnet-5, p8)
+[commons-csv-1e3de1274] agent done: $0.784 turns=38 state=ok
+[commons-csv-1e3de1274] round 1: left out 1 failing test(s)
+[commons-csv-1e3de1274] left out 1 of 53 tests
+[commons-csv-1e3de1274] packaged: commons-csv-1e3de1274-p8.tar.bz2
+
+p8 suites packaged: 37
+failures:           0
+tests left out:     21 of 2158 (1.0%)
+cost, as reported:  $36.32
+[commons-lang-651283fed] staging the faulty revision (w-08q6TLQ6)
+[commons-lang-651283fed] leak scan:  3 trigger name;
+[commons-lang-651283fed] invoking agent (claude-sonnet-5, p8)
+[commons-lang-651283fed] agent done: $1.489 turns=42 state=ok
+[commons-lang-651283fed] left out 0 of 76 tests
+[commons-lang-651283fed] packaged: commons-lang-651283fed-p8.tar.bz2
+
+p8 suites packaged: 38
+failures:           0
+tests left out:     21 of 2234 (0.9%)
+cost, as reported:  $37.81
+[commons-lang-4052e9862] staging the faulty revision (w-tzUsKVPt)
+[commons-lang-4052e9862] leak scan: clean
+[commons-lang-4052e9862] invoking agent (claude-sonnet-5, p8)
+[commons-lang-4052e9862] agent done: $1.539 turns=51 state=error
+[commons-lang-4052e9862] round 1: left out 1 failing test(s)
+[commons-lang-4052e9862] left out 1 of 45 tests
+[commons-lang-4052e9862] packaged: commons-lang-4052e9862-p8.tar.bz2
+
+p8 suites packaged: 39
+failures:           0
+tests left out:     22 of 2279 (1.0%)
+cost, as reported:  $39.35
+[commons-lang-3e50a7f9c] staging the faulty revision (w-ZwaLrOxq)
+[commons-lang-3e50a7f9c] leak scan: clean
+[commons-lang-3e50a7f9c] invoking agent (claude-sonnet-5, p8)
+[commons-lang-3e50a7f9c] agent done: $1.257 turns=39 state=ok
+[commons-lang-3e50a7f9c] left out 0 of 107 tests
+[commons-lang-3e50a7f9c] packaged: commons-lang-3e50a7f9c-p8.tar.bz2
+
+p8 suites packaged: 40
+failures:           0
+tests left out:     22 of 2386 (0.9%)
+cost, as reported:  $40.61
+[commons-lang-d98cea29f] staging the faulty revision (w-6lsKL535)
+[commons-lang-d98cea29f] leak scan: clean
+[commons-lang-d98cea29f] invoking agent (claude-sonnet-5, p8)
+[commons-lang-d98cea29f] agent done: $0.577 turns=24 state=ok
+[commons-lang-d98cea29f] left out 0 of 38 tests
+[commons-lang-d98cea29f] packaged: commons-lang-d98cea29f-p8.tar.bz2
+
+p8 suites packaged: 41
+failures:           0
+tests left out:     22 of 2424 (0.9%)
+cost, as reported:  $41.18
+[commons-lang-75086d398] staging the faulty revision (w-suazNlm0)
+[commons-lang-75086d398] leak scan: clean
+[commons-lang-75086d398] invoking agent (claude-sonnet-5, p8)
+[commons-lang-75086d398] agent done: $0.804 turns=22 state=ok
+[commons-lang-75086d398] left out 0 of 55 tests
+[commons-lang-75086d398] packaged: commons-lang-75086d398-p8.tar.bz2
+
+p8 suites packaged: 42
+failures:           0
+tests left out:     22 of 2479 (0.9%)
+cost, as reported:  $41.99
+[commons-lang-2c3748412] staging the faulty revision (w-1BeQoUNd)
+[commons-lang-2c3748412] leak scan: clean
+[commons-lang-2c3748412] invoking agent (claude-sonnet-5, p8)
+[commons-lang-2c3748412] agent done: $0.606 turns=26 state=ok
+[commons-lang-2c3748412] left out 0 of 39 tests
+[commons-lang-2c3748412] packaged: commons-lang-2c3748412-p8.tar.bz2
+
+p8 suites packaged: 43
+failures:           0
+tests left out:     22 of 2518 (0.9%)
+cost, as reported:  $42.59
+[commons-lang-79380dba9] staging the faulty revision (w-XTyUanHi)
+[commons-lang-79380dba9] leak scan: clean
+[commons-lang-79380dba9] invoking agent (claude-sonnet-5, p8)
+[commons-lang-79380dba9] agent done: $0.660 turns=30 state=ok
+[commons-lang-79380dba9] round 1: left out 1 failing test(s)
+[commons-lang-79380dba9] left out 1 of 29 tests
+[commons-lang-79380dba9] packaged: commons-lang-79380dba9-p8.tar.bz2
+
+p8 suites packaged: 44
+failures:           0
+tests left out:     23 of 2547 (0.9%)
+cost, as reported:  $43.25
+[commons-csv-b29fb40ac] staging the faulty revision (w-SqQACtpE)
+[commons-csv-b29fb40ac] leak scan: clean
+[commons-csv-b29fb40ac] invoking agent (claude-sonnet-5, p8)
+[commons-csv-b29fb40ac] agent done: $0.820 turns=39 state=ok
+[commons-csv-b29fb40ac] round 1: left out 4 failing test(s)
+[commons-csv-b29fb40ac] left out 4 of 63 tests
+[commons-csv-b29fb40ac] packaged: commons-csv-b29fb40ac-p8.tar.bz2
+
+p8 suites packaged: 45
+failures:           0
+tests left out:     27 of 2610 (1.0%)
+cost, as reported:  $44.07
+[commons-lang-0add789ed] staging the faulty revision (w-BqSlMs9h)
+[commons-lang-0add789ed] leak scan: clean
+[commons-lang-0add789ed] invoking agent (claude-sonnet-5, p8)
+[commons-lang-0add789ed] agent done: $1.126 turns=53 state=ok
+[commons-lang-0add789ed] left out 0 of 99 tests
+[commons-lang-0add789ed] packaged: commons-lang-0add789ed-p8.tar.bz2
+
+p8 suites packaged: 46
+failures:           0
+tests left out:     27 of 2709 (1.0%)
+cost, as reported:  $45.20
+[commons-lang-e1ffb6ea0] staging the faulty revision (w-fpkLh8hS)
+[commons-lang-e1ffb6ea0] leak scan: clean
+[commons-lang-e1ffb6ea0] invoking agent (claude-sonnet-5, p8)
+[commons-lang-e1ffb6ea0] agent done: $0.990 turns=44 state=ok
+[commons-lang-e1ffb6ea0] round 1: left out 1 failing test(s)
+[commons-lang-e1ffb6ea0] left out 1 of 23 tests
+[commons-lang-e1ffb6ea0] packaged: commons-lang-e1ffb6ea0-p8.tar.bz2
+
+p8 suites packaged: 47
+failures:           0
+tests left out:     28 of 2732 (1.0%)
+cost, as reported:  $46.19
+[commons-lang-28f46460d] staging the faulty revision (w-0g3iOy5S)
+[commons-lang-28f46460d] leak scan: clean
+[commons-lang-28f46460d] invoking agent (claude-sonnet-5, p8)
+[commons-lang-28f46460d] agent done: $0.677 turns=21 state=ok
+[commons-lang-28f46460d] round 1: left out 1 failing test(s)
+[commons-lang-28f46460d] left out 1 of 48 tests
+[commons-lang-28f46460d] packaged: commons-lang-28f46460d-p8.tar.bz2
+
+p8 suites packaged: 48
+failures:           0
+tests left out:     29 of 2780 (1.0%)
+cost, as reported:  $46.87
+[commons-lang-1c1a79822] staging the faulty revision (w-EUiLp4HQ)
+[commons-lang-1c1a79822] leak scan: clean
+[commons-lang-1c1a79822] invoking agent (claude-sonnet-5, p8)
+[commons-lang-1c1a79822] agent done: $1.010 turns=32 state=ok
+[commons-lang-1c1a79822] left out 0 of 39 tests
+[commons-lang-1c1a79822] packaged: commons-lang-1c1a79822-p8.tar.bz2
+
+p8 suites packaged: 49
+failures:           0
+tests left out:     29 of 2819 (1.0%)
+cost, as reported:  $47.88
+[commons-csv-f53d04737] staging the faulty revision (w-Rfwcbmf1)
+[commons-csv-f53d04737] leak scan: clean
+[commons-csv-f53d04737] invoking agent (claude-sonnet-5, p8)
+[commons-csv-f53d04737] agent done: $0.499 turns=23 state=ok
+[commons-csv-f53d04737] round 1: left out 1 failing test(s)
+[commons-csv-f53d04737] left out 1 of 42 tests
+[commons-csv-f53d04737] packaged: commons-csv-f53d04737-p8.tar.bz2
+
+p8 suites packaged: 50
+failures:           0
+tests left out:     30 of 2861 (1.0%)
+cost, as reported:  $48.38
+[commons-lang-df5245a79] staging the faulty revision (w-CSGIRflg)
+[commons-lang-df5245a79] leak scan: clean
+[commons-lang-df5245a79] invoking agent (claude-sonnet-5, p8)
+[commons-lang-df5245a79] agent done: $1.075 turns=46 state=ok
+[commons-lang-df5245a79] round 1: left out 1 failing test(s)
+[commons-lang-df5245a79] left out 1 of 29 tests
+[commons-lang-df5245a79] packaged: commons-lang-df5245a79-p8.tar.bz2
+
+p8 suites packaged: 51
+failures:           0
+tests left out:     31 of 2890 (1.1%)
+cost, as reported:  $49.45
+[commons-lang-c7f1a6d27] staging the faulty revision (w-jepcH6Iw)
+[commons-lang-c7f1a6d27] leak scan: clean
+[commons-lang-c7f1a6d27] invoking agent (claude-sonnet-5, p8)
+[commons-lang-c7f1a6d27] agent done: $0.933 turns=34 state=ok
+[commons-lang-c7f1a6d27] round 1: left out 1 failing test(s)
+[commons-lang-c7f1a6d27] left out 1 of 34 tests
+[commons-lang-c7f1a6d27] packaged: commons-lang-c7f1a6d27-p8.tar.bz2
+
+p8 suites packaged: 52
+failures:           0
+tests left out:     32 of 2924 (1.1%)
+cost, as reported:  $50.38
+[commons-lang-d927bfc84] staging the faulty revision (w-czF7oqQt)
+[commons-lang-d927bfc84] leak scan: clean
+[commons-lang-d927bfc84] invoking agent (claude-sonnet-5, p8)
+[commons-lang-d927bfc84] agent done: $1.855 turns=51 state=error
+[commons-lang-d927bfc84] round 1: left out 1 failing test(s)
+[commons-lang-d927bfc84] left out 1 of 102 tests
+[commons-lang-d927bfc84] packaged: commons-lang-d927bfc84-p8.tar.bz2
+
+p8 suites packaged: 53
+failures:           0
+tests left out:     33 of 3026 (1.1%)
+cost, as reported:  $52.24
+[commons-lang-7c7bc19f2] staging the faulty revision (w-wywlBYXI)
+[commons-lang-7c7bc19f2] leak scan:  1 trigger name;
+[commons-lang-7c7bc19f2] invoking agent (claude-sonnet-5, p8)
+[commons-lang-7c7bc19f2] agent done: $1.849 turns=59 state=ok
+[commons-lang-7c7bc19f2] left out 0 of 74 tests
+[commons-lang-7c7bc19f2] packaged: commons-lang-7c7bc19f2-p8.tar.bz2
+
+p8 suites packaged: 54
+failures:           0
+tests left out:     33 of 3100 (1.1%)
+cost, as reported:  $54.09
+[commons-lang-14deed1bf] staging the faulty revision (w-O9gZVRgy)
+[commons-lang-14deed1bf] leak scan: clean
+[commons-lang-14deed1bf] invoking agent (claude-sonnet-5, p8)
+[commons-lang-14deed1bf] agent done: $1.353 turns=46 state=ok
+[commons-lang-14deed1bf] round 1: left out 2 failing test(s)
+[commons-lang-14deed1bf] left out 2 of 64 tests
+[commons-lang-14deed1bf] packaged: commons-lang-14deed1bf-p8.tar.bz2
+
+p8 suites packaged: 55
+failures:           0
+tests left out:     35 of 3164 (1.1%)
+cost, as reported:  $55.44
+[commons-lang-43154e016] staging the faulty revision (w-BEpYflfp)
+[commons-lang-43154e016] leak scan:  1 trigger name;
+[commons-lang-43154e016] invoking agent (claude-sonnet-5, p8)
+[commons-lang-43154e016] agent done: $1.972 turns=51 state=error
+[commons-lang-43154e016] left out 0 of 39 tests
+[commons-lang-43154e016] packaged: commons-lang-43154e016-p8.tar.bz2
+
+p8 suites packaged: 56
+failures:           0
+tests left out:     35 of 3203 (1.1%)
+cost, as reported:  $57.41
+[commons-cli-7d77ecce8] staging the faulty revision (w-3euAjTAb)
+[commons-cli-7d77ecce8] leak scan: clean
+[commons-cli-7d77ecce8] invoking agent (claude-sonnet-5, p8)
+[commons-cli-7d77ecce8] agent done: $1.295 turns=54 state=ok
+[commons-cli-7d77ecce8] round 1: left out 1 failing test(s)
+[commons-cli-7d77ecce8] left out 1 of 87 tests
+[commons-cli-7d77ecce8] packaged: commons-cli-7d77ecce8-p8.tar.bz2
+
+p8 suites packaged: 57
+failures:           0
+tests left out:     36 of 3290 (1.1%)
+cost, as reported:  $58.71
+[commons-lang-c79a10240] staging the faulty revision (w-g00MvMer)
+[commons-lang-c79a10240] leak scan: clean
+[commons-lang-c79a10240] invoking agent (claude-sonnet-5, p8)
+[commons-lang-c79a10240] agent done: $2.048 turns=51 state=error
+[commons-lang-c79a10240] round 1: left out 1 failing test(s)
+[commons-lang-c79a10240] left out 1 of 104 tests
+[commons-lang-c79a10240] packaged: commons-lang-c79a10240-p8.tar.bz2
+
+p8 suites packaged: 58
+failures:           0
+tests left out:     37 of 3394 (1.1%)
+cost, as reported:  $60.76
+[commons-lang-526a03a87] staging the faulty revision (w-1sEUW4OJ)
+[commons-lang-526a03a87] leak scan: clean
+[commons-lang-526a03a87] invoking agent (claude-sonnet-5, p8)
+[commons-lang-526a03a87] agent done: $0.779 turns=29 state=ok
+[commons-lang-526a03a87] left out 0 of 38 tests
+[commons-lang-526a03a87] packaged: commons-lang-526a03a87-p8.tar.bz2
+
+p8 suites packaged: 59
+failures:           0
+tests left out:     37 of 3432 (1.1%)
+cost, as reported:  $61.53
+[commons-lang-2011ce3ba] staging the faulty revision (w-pLWP7y5L)
+[commons-lang-2011ce3ba] leak scan: clean
+[commons-lang-2011ce3ba] invoking agent (claude-sonnet-5, p8)
+[commons-lang-2011ce3ba] agent done: $0.556 turns=24 state=ok
+[commons-lang-2011ce3ba] round 1: left out 1 failing test(s)
+[commons-lang-2011ce3ba] left out 1 of 52 tests
+[commons-lang-2011ce3ba] packaged: commons-lang-2011ce3ba-p8.tar.bz2
+
+p8 suites packaged: 60
+failures:           0
+tests left out:     38 of 3484 (1.1%)
+cost, as reported:  $62.09
+[commons-csv-89784890b] staging the faulty revision (w-xXQ66Oid)
+[commons-csv-89784890b] leak scan: clean
+[commons-csv-89784890b] invoking agent (claude-sonnet-5, p8)
+[commons-csv-89784890b] agent done: $1.181 turns=51 state=error
+[commons-csv-89784890b] round 1: left out 1 failing test(s)
+[commons-csv-89784890b] left out 1 of 61 tests
+[commons-csv-89784890b] packaged: commons-csv-89784890b-p8.tar.bz2
+
+p8 suites packaged: 61
+failures:           0
+tests left out:     39 of 3545 (1.1%)
+cost, as reported:  $63.27
+[commons-lang-5d46a39e4] staging the faulty revision (w-y2kW0S8c)
+[commons-lang-5d46a39e4] leak scan: clean
+[commons-lang-5d46a39e4] invoking agent (claude-sonnet-5, p8)
+[commons-lang-5d46a39e4] agent done: $1.243 turns=49 state=ok
+[commons-lang-5d46a39e4] left out 0 of 43 tests
+[commons-lang-5d46a39e4] packaged: commons-lang-5d46a39e4-p8.tar.bz2
+
+p8 suites packaged: 62
+failures:           0
+tests left out:     39 of 3588 (1.1%)
+cost, as reported:  $64.51
+[commons-lang-daa17b862] staging the faulty revision (w-TKg4JcWr)
+[commons-lang-daa17b862] leak scan: clean
+[commons-lang-daa17b862] invoking agent (claude-sonnet-5, p8)
+[commons-lang-daa17b862] agent done: $1.353 turns=41 state=ok
+[commons-lang-daa17b862] round 1: left out 2 failing test(s)
+[commons-lang-daa17b862] left out 2 of 66 tests
+[commons-lang-daa17b862] packaged: commons-lang-daa17b862-p8.tar.bz2
+
+p8 suites packaged: 63
+failures:           0
+tests left out:     41 of 3654 (1.1%)
+cost, as reported:  $65.87
+[commons-lang-52c06bea2] staging the faulty revision (w-IlZxXmNP)
+[commons-lang-52c06bea2] leak scan:  2 trigger name;
+[commons-lang-52c06bea2] invoking agent (claude-sonnet-5, p8)
+[commons-lang-52c06bea2] agent done: $1.341 turns=46 state=ok
+[commons-lang-52c06bea2] round 1: left out 2 failing test(s)
+[commons-lang-52c06bea2] left out 2 of 101 tests
+[commons-lang-52c06bea2] packaged: commons-lang-52c06bea2-p8.tar.bz2
+
+p8 suites packaged: 64
+failures:           0
+tests left out:     43 of 3755 (1.1%)
+cost, as reported:  $67.21
+[commons-lang-355f24676] staging the faulty revision (w-xZSDrLvc)
+[commons-lang-355f24676] leak scan: clean
+[commons-lang-355f24676] invoking agent (claude-sonnet-5, p8)
+[commons-lang-355f24676] agent done: $1.327 turns=42 state=ok
+[commons-lang-355f24676] left out 0 of 44 tests
+[commons-lang-355f24676] packaged: commons-lang-355f24676-p8.tar.bz2
+
+p8 suites packaged: 65
+failures:           0
+tests left out:     43 of 3799 (1.1%)
+cost, as reported:  $68.54
+[commons-lang-eedd91729] staging the faulty revision (w-IS53iSx2)
+[commons-lang-eedd91729] leak scan:  2 trigger name;
+[commons-lang-eedd91729] invoking agent (claude-sonnet-5, p8)
+[commons-lang-eedd91729] agent done: $0.652 turns=28 state=ok
+[commons-lang-eedd91729] left out 0 of 27 tests
+[commons-lang-eedd91729] packaged: commons-lang-eedd91729-p8.tar.bz2
+
+p8 suites packaged: 66
+failures:           0
+tests left out:     43 of 3826 (1.1%)
+cost, as reported:  $69.19
+[commons-lang-0c4093928] staging the faulty revision (w-deawFxEs)
+[commons-lang-0c4093928] leak scan: clean
+[commons-lang-0c4093928] invoking agent (claude-sonnet-5, p8)
+[commons-lang-0c4093928] agent done: $0.977 turns=33 state=ok
+[commons-lang-0c4093928] left out 0 of 54 tests
+[commons-lang-0c4093928] packaged: commons-lang-0c4093928-p8.tar.bz2
+
+p8 suites packaged: 67
+failures:           0
+tests left out:     43 of 3880 (1.1%)
+cost, as reported:  $70.16
+[commons-lang-7c91ce989] staging the faulty revision (w-tFncz0Co)
+[commons-lang-7c91ce989] leak scan:  2 trigger name;
+[commons-lang-7c91ce989] invoking agent (claude-sonnet-5, p8)
+[commons-lang-7c91ce989] agent done: $1.053 turns=27 state=ok
+[commons-lang-7c91ce989] left out 0 of 147 tests
+[commons-lang-7c91ce989] packaged: commons-lang-7c91ce989-p8.tar.bz2
+
+p8 suites packaged: 68
+failures:           0
+tests left out:     43 of 4027 (1.1%)
+cost, as reported:  $71.22
+[commons-lang-f4442b1c9] staging the faulty revision (w-99im8BZr)
+[commons-lang-f4442b1c9] leak scan:  1 trigger name;
+[commons-lang-f4442b1c9] invoking agent (claude-sonnet-5, p8)
+[commons-lang-f4442b1c9] agent done: $1.308 turns=50 state=ok
+[commons-lang-f4442b1c9] left out 0 of 39 tests
+[commons-lang-f4442b1c9] packaged: commons-lang-f4442b1c9-p8.tar.bz2
+
+p8 suites packaged: 69
+failures:           0
+tests left out:     43 of 4066 (1.1%)
+cost, as reported:  $72.53
+[commons-lang-9bcc0d0bf] staging the faulty revision (w-RQU0aUdH)
+[commons-lang-9bcc0d0bf] leak scan:  2 trigger name;
+[commons-lang-9bcc0d0bf] invoking agent (claude-sonnet-5, p8)
+[commons-lang-9bcc0d0bf] agent done: $0.771 turns=32 state=ok
+[commons-lang-9bcc0d0bf] round 1: left out 2 failing test(s)
+[commons-lang-9bcc0d0bf] left out 2 of 41 tests
+[commons-lang-9bcc0d0bf] packaged: commons-lang-9bcc0d0bf-p8.tar.bz2
+
+p8 suites packaged: 70
+failures:           0
+tests left out:     45 of 4107 (1.1%)
+cost, as reported:  $73.30
+[commons-lang-a9a0dd8a7] staging the faulty revision (w-vnFEMgXY)
+[commons-lang-a9a0dd8a7] leak scan:  1 trigger name;
+[commons-lang-a9a0dd8a7] invoking agent (claude-sonnet-5, p8)
+[commons-lang-a9a0dd8a7] agent done: $0.793 turns=30 state=ok
+[commons-lang-a9a0dd8a7] round 1: left out 1 failing test(s)
+[commons-lang-a9a0dd8a7] left out 1 of 53 tests
+[commons-lang-a9a0dd8a7] packaged: commons-lang-a9a0dd8a7-p8.tar.bz2
+
+p8 suites packaged: 71
+failures:           0
+tests left out:     46 of 4160 (1.1%)
+cost, as reported:  $74.09
+[commons-lang-5914a8e80] staging the faulty revision (w-uwrdxyMi)
+[commons-lang-5914a8e80] leak scan: clean
+[commons-lang-5914a8e80] invoking agent (claude-sonnet-5, p8)
+[commons-lang-5914a8e80] agent done: $1.718 turns=44 state=ok
+[commons-lang-5914a8e80] left out 0 of 91 tests
+[commons-lang-5914a8e80] packaged: commons-lang-5914a8e80-p8.tar.bz2
+
+p8 suites packaged: 72
+failures:           0
+tests left out:     46 of 4251 (1.1%)
+cost, as reported:  $75.81
+[commons-lang-4a6a98432] staging the faulty revision (w-SgnUTF9c)
+[commons-lang-4a6a98432] leak scan:  2 trigger name;
+[commons-lang-4a6a98432] invoking agent (claude-sonnet-5, p8)
+[commons-lang-4a6a98432] agent done: $2.117 turns=51 state=error
+[commons-lang-4a6a98432] left out 0 of 110 tests
+[commons-lang-4a6a98432] packaged: commons-lang-4a6a98432-p8.tar.bz2
+
+p8 suites packaged: 73
+failures:           0
+tests left out:     46 of 4361 (1.1%)
+cost, as reported:  $77.92
+[commons-lang-aa47951bd] staging the faulty revision (w-9ASojXP9)
+[commons-lang-aa47951bd] leak scan: clean
+[commons-lang-aa47951bd] invoking agent (claude-sonnet-5, p8)
+[commons-lang-aa47951bd] agent done: $0.784 turns=30 state=ok
+[commons-lang-aa47951bd] round 1: left out 2 failing test(s)
+[commons-lang-aa47951bd] left out 2 of 104 tests
+[commons-lang-aa47951bd] packaged: commons-lang-aa47951bd-p8.tar.bz2
+
+p8 suites packaged: 74
+failures:           0
+tests left out:     48 of 4465 (1.1%)
+cost, as reported:  $78.71
+[commons-lang-fbae26f08] staging the faulty revision (w-8FaRdy0S)
+[commons-lang-fbae26f08] leak scan: clean
+[commons-lang-fbae26f08] invoking agent (claude-sonnet-5, p8)
+[commons-lang-fbae26f08] agent done: $0.938 turns=35 state=ok
+[commons-lang-fbae26f08] round 1: left out 3 failing test(s)
+[commons-lang-fbae26f08] left out 3 of 50 tests
+[commons-lang-fbae26f08] packaged: commons-lang-fbae26f08-p8.tar.bz2
+
+p8 suites packaged: 75
+failures:           0
+tests left out:     51 of 4515 (1.1%)
+cost, as reported:  $79.65
+[commons-csv-1a8403dd5] staging the faulty revision (w-Jlhvft1X)
+[commons-csv-1a8403dd5] leak scan: clean
+[commons-csv-1a8403dd5] invoking agent (claude-sonnet-5, p8)
+[commons-csv-1a8403dd5] agent done: $0.924 turns=45 state=ok
+[commons-csv-1a8403dd5] left out 0 of 63 tests
+[commons-csv-1a8403dd5] packaged: commons-csv-1a8403dd5-p8.tar.bz2
+
+p8 suites packaged: 76
+failures:           0
+tests left out:     51 of 4578 (1.1%)
+cost, as reported:  $80.57
+[commons-lang-edcc0ff2c] staging the faulty revision (w-rXZRzGqt)
+[commons-lang-edcc0ff2c] leak scan: clean
+[commons-lang-edcc0ff2c] invoking agent (claude-sonnet-5, p8)
+[commons-lang-edcc0ff2c] agent done: $0.821 turns=32 state=ok
+[commons-lang-edcc0ff2c] left out 0 of 43 tests
+[commons-lang-edcc0ff2c] packaged: commons-lang-edcc0ff2c-p8.tar.bz2
+
+p8 suites packaged: 77
+failures:           0
+tests left out:     51 of 4621 (1.1%)
+cost, as reported:  $81.39
+[commons-lang-57bd7dd09] staging the faulty revision (w-6y4t8SGr)
+[commons-lang-57bd7dd09] leak scan: clean
+[commons-lang-57bd7dd09] invoking agent (claude-sonnet-5, p8)
+[commons-lang-57bd7dd09] agent done: $1.611 turns=51 state=error
+[commons-lang-57bd7dd09] round 1: left out 1 failing test(s)
+[commons-lang-57bd7dd09] left out 1 of 15 tests
+[commons-lang-57bd7dd09] packaged: commons-lang-57bd7dd09-p8.tar.bz2
+
+p8 suites packaged: 78
+failures:           0
+tests left out:     52 of 4636 (1.1%)
+cost, as reported:  $83.00
+[commons-lang-b1aba6833] staging the faulty revision (w-B2ZmYCBQ)
+[commons-lang-b1aba6833] leak scan:  2 trigger name;
+[commons-lang-b1aba6833] invoking agent (claude-sonnet-5, p8)
+[commons-lang-b1aba6833] agent done: $0.858 turns=36 state=ok
+[commons-lang-b1aba6833] left out 0 of 44 tests
+[commons-lang-b1aba6833] packaged: commons-lang-b1aba6833-p8.tar.bz2
+
+p8 suites packaged: 79
+failures:           0
+tests left out:     52 of 4680 (1.1%)
+cost, as reported:  $83.86
+[commons-lang-aafee70bf] staging the faulty revision (w-2a8vcJjC)
+[commons-lang-aafee70bf] leak scan: clean
+[commons-lang-aafee70bf] invoking agent (claude-sonnet-5, p8)
+[commons-lang-aafee70bf] agent done: $0.971 turns=25 state=ok
+[commons-lang-aafee70bf] left out 0 of 57 tests
+[commons-lang-aafee70bf] packaged: commons-lang-aafee70bf-p8.tar.bz2
+
+p8 suites packaged: 80
+failures:           0
+tests left out:     52 of 4737 (1.1%)
+cost, as reported:  $84.83
+[commons-lang-4bfbfeabe] staging the faulty revision (w-toVGaS0K)
+[commons-lang-4bfbfeabe] leak scan:  2 trigger name;
+[commons-lang-4bfbfeabe] invoking agent (claude-sonnet-5, p8)
+[commons-lang-4bfbfeabe] agent done: $1.519 turns=51 state=error
+[commons-lang-4bfbfeabe] left out 0 of 61 tests
+[commons-lang-4bfbfeabe] packaged: commons-lang-4bfbfeabe-p8.tar.bz2
+
+p8 suites packaged: 81
+failures:           0
+tests left out:     52 of 4798 (1.1%)
+cost, as reported:  $86.35
+[commons-lang-83fe22025] staging the faulty revision (w-N3iwLcZ8)
+[commons-lang-83fe22025] leak scan: clean
+[commons-lang-83fe22025] invoking agent (claude-sonnet-5, p8)
+[commons-lang-83fe22025] agent done: $1.400 turns=51 state=error
+[commons-lang-83fe22025] agent produced no test file
+
+p8 suites packaged: 81
+failures:           1
+tests left out:     52 of 4798 (1.1%)
+cost, as reported:  $87.75
+
+failed subjects:
+  commons-lang-83fe22025: agent produced no test file
+[commons-lang-c99f2ddfe] staging the faulty revision (w-Z2aFj4du)
+[commons-lang-c99f2ddfe] leak scan: clean
+[commons-lang-c99f2ddfe] invoking agent (claude-sonnet-5, p8)
+[commons-lang-c99f2ddfe] agent done: $1.187 turns=38 state=ok
+[commons-lang-c99f2ddfe] left out 0 of 30 tests
+[commons-lang-c99f2ddfe] packaged: commons-lang-c99f2ddfe-p8.tar.bz2
+
+p8 suites packaged: 82
+failures:           1
+tests left out:     52 of 4828 (1.1%)
+cost, as reported:  $88.94
+
+failed subjects:
+  commons-lang-83fe22025: agent produced no test file
+[commons-lang-cb3a20eaf] staging the faulty revision (w-1rinbrPS)
+[commons-lang-cb3a20eaf] leak scan: clean
+[commons-lang-cb3a20eaf] invoking agent (claude-sonnet-5, p8)
+[commons-lang-cb3a20eaf] agent done: $0.545 turns=21 state=ok
+[commons-lang-cb3a20eaf] left out 0 of 35 tests
+[commons-lang-cb3a20eaf] packaged: commons-lang-cb3a20eaf-p8.tar.bz2
+
+p8 suites packaged: 83
+failures:           1
+tests left out:     52 of 4863 (1.1%)
+cost, as reported:  $89.48
+
+failed subjects:
+  commons-lang-83fe22025: agent produced no test file
+[commons-lang-864dd6ea8] staging the faulty revision (w-s3iIQf8b)
+[commons-lang-864dd6ea8] leak scan: clean
+[commons-lang-864dd6ea8] invoking agent (claude-sonnet-5, p8)
+[commons-lang-864dd6ea8] agent done: $0.790 turns=31 state=ok
+[commons-lang-864dd6ea8] round 1: left out 1 failing test(s)
+[commons-lang-864dd6ea8] left out 1 of 50 tests
+[commons-lang-864dd6ea8] packaged: commons-lang-864dd6ea8-p8.tar.bz2
+
+p8 suites packaged: 84
+failures:           1
+tests left out:     53 of 4913 (1.1%)
+cost, as reported:  $90.27
+
+failed subjects:
+  commons-lang-83fe22025: agent produced no test file
+[commons-lang-7b7be629d] staging the faulty revision (w-72WTSy2V)
+[commons-lang-7b7be629d] leak scan: clean
+[commons-lang-7b7be629d] invoking agent (claude-sonnet-5, p8)
+[commons-lang-7b7be629d] agent done: $0.998 turns=31 state=ok
+[commons-lang-7b7be629d] round 1: left out 1 failing test(s)
+[commons-lang-7b7be629d] left out 1 of 40 tests
+[commons-lang-7b7be629d] packaged: commons-lang-7b7be629d-p8.tar.bz2
+
+p8 suites packaged: 85
+failures:           1
+tests left out:     54 of 4953 (1.1%)
+cost, as reported:  $91.27
+
+failed subjects:
+  commons-lang-83fe22025: agent produced no test file
+[commons-lang-ae85262f0] staging the faulty revision (w-DG9LwMWi)
+[commons-lang-ae85262f0] leak scan: clean
+[commons-lang-ae85262f0] invoking agent (claude-sonnet-5, p8)
+[commons-lang-ae85262f0] agent done: $0.650 turns=30 state=ok
+[commons-lang-ae85262f0] left out 0 of 20 tests
+[commons-lang-ae85262f0] packaged: commons-lang-ae85262f0-p8.tar.bz2
+
+p8 suites packaged: 86
+failures:           1
+tests left out:     54 of 4973 (1.1%)
+cost, as reported:  $91.92
+
+failed subjects:
+  commons-lang-83fe22025: agent produced no test file
+[commons-cli-0f561e597] staging the faulty revision (w-GYzumLWJ)
+[commons-cli-0f561e597] leak scan:  1 trigger name;
+[commons-cli-0f561e597] invoking agent (claude-sonnet-5, p8)
+[commons-cli-0f561e597] agent done: $0.611 turns=30 state=ok
+[commons-cli-0f561e597] round 1: left out 1 failing test(s)
+[commons-cli-0f561e597] left out 1 of 45 tests
+[commons-cli-0f561e597] packaged: commons-cli-0f561e597-p8.tar.bz2
+
+p8 suites packaged: 87
+failures:           1
+tests left out:     55 of 5018 (1.1%)
+cost, as reported:  $92.53
+
+failed subjects:
+  commons-lang-83fe22025: agent produced no test file
+[commons-lang-8425918f9] staging the faulty revision (w-1AKDw2Fa)
+[commons-lang-8425918f9] leak scan: clean
+[commons-lang-8425918f9] invoking agent (claude-sonnet-5, p8)
+[commons-lang-8425918f9] agent done: $0.970 turns=51 state=error
+[commons-lang-8425918f9] agent produced no test file
+
+p8 suites packaged: 87
+failures:           2
+tests left out:     55 of 5018 (1.1%)
+cost, as reported:  $93.50
+
+failed subjects:
+  commons-lang-83fe22025: agent produced no test file
+  commons-lang-8425918f9: agent produced no test file
+[commons-lang-fa59a3159] staging the faulty revision (w-NDUoNrid)
+[commons-lang-fa59a3159] leak scan: clean
+[commons-lang-fa59a3159] invoking agent (claude-sonnet-5, p8)
+[commons-lang-fa59a3159] agent done: $0.531 turns=23 state=ok
+[commons-lang-fa59a3159] left out 0 of 46 tests
+[commons-lang-fa59a3159] packaged: commons-lang-fa59a3159-p8.tar.bz2
+
+p8 suites packaged: 88
+failures:           2
+tests left out:     55 of 5064 (1.1%)
+cost, as reported:  $94.03
+
+failed subjects:
+  commons-lang-83fe22025: agent produced no test file
+  commons-lang-8425918f9: agent produced no test file
+[commons-lang-9e0fd0787] staging the faulty revision (w-viRr8y39)
+[commons-lang-9e0fd0787] leak scan:  1 issue id; 1 trigger name;
+[commons-lang-9e0fd0787] invoking agent (claude-sonnet-5, p8)
+[commons-lang-9e0fd0787] agent done: $1.487 turns=50 state=ok
+[commons-lang-9e0fd0787] round 1: left out 2 failing test(s)
+[commons-lang-9e0fd0787] left out 2 of 94 tests
+[commons-lang-9e0fd0787] packaged: commons-lang-9e0fd0787-p8.tar.bz2
+
+p8 suites packaged: 89
+failures:           2
+tests left out:     57 of 5158 (1.1%)
+cost, as reported:  $95.52
+
+failed subjects:
+  commons-lang-83fe22025: agent produced no test file
+  commons-lang-8425918f9: agent produced no test file
+[commons-csv-5e2d0590c] staging the faulty revision (w-Qui04YKP)
+[commons-csv-5e2d0590c] leak scan: clean
+[commons-csv-5e2d0590c] invoking agent (claude-sonnet-5, p8)
+[commons-csv-5e2d0590c] agent done: $0.516 turns=24 state=ok
+[commons-csv-5e2d0590c] round 1: left out 1 failing test(s)
+[commons-csv-5e2d0590c] left out 1 of 48 tests
+[commons-csv-5e2d0590c] packaged: commons-csv-5e2d0590c-p8.tar.bz2
+
+p8 suites packaged: 90
+failures:           2
+tests left out:     58 of 5206 (1.1%)
+cost, as reported:  $96.04
+
+failed subjects:
+  commons-lang-83fe22025: agent produced no test file
+  commons-lang-8425918f9: agent produced no test file
+[commons-lang-5b3a81dcd] staging the faulty revision (w-M9p5LXTx)
+[commons-lang-5b3a81dcd] leak scan: clean
+[commons-lang-5b3a81dcd] invoking agent (claude-sonnet-5, p8)
+[commons-lang-5b3a81dcd] agent done: $1.421 turns=51 state=error
+[commons-lang-5b3a81dcd] agent produced no test file
+
+p8 suites packaged: 90
+failures:           3
+tests left out:     58 of 5206 (1.1%)
+cost, as reported:  $97.46
+
+failed subjects:
+  commons-lang-5b3a81dcd: agent produced no test file
+  commons-lang-83fe22025: agent produced no test file
+  commons-lang-8425918f9: agent produced no test file
+[commons-lang-5dede14ab] staging the faulty revision (w-nlVEUHKD)
+[commons-lang-5dede14ab] leak scan:  2 trigger name;
+[commons-lang-5dede14ab] invoking agent (claude-sonnet-5, p8)
+[commons-lang-5dede14ab] agent done: $1.293 turns=30 state=ok
+[commons-lang-5dede14ab] left out 0 of 106 tests
+[commons-lang-5dede14ab] packaged: commons-lang-5dede14ab-p8.tar.bz2
+
+p8 suites packaged: 91
+failures:           3
+tests left out:     58 of 5312 (1.1%)
+cost, as reported:  $98.75
+
+failed subjects:
+  commons-lang-5b3a81dcd: agent produced no test file
+  commons-lang-83fe22025: agent produced no test file
+  commons-lang-8425918f9: agent produced no test file
+[commons-lang-3f0c0fd5c] staging the faulty revision (w-iVVXqlI2)
+[commons-lang-3f0c0fd5c] leak scan: clean
+[commons-lang-3f0c0fd5c] invoking agent (claude-sonnet-5, p8)
+[commons-lang-3f0c0fd5c] agent done: $0.797 turns=33 state=ok
+[commons-lang-3f0c0fd5c] left out 0 of 34 tests
+[commons-lang-3f0c0fd5c] packaged: commons-lang-3f0c0fd5c-p8.tar.bz2
+
+p8 suites packaged: 92
+failures:           3
+tests left out:     58 of 5346 (1.1%)
+cost, as reported:  $99.55
+
+failed subjects:
+  commons-lang-5b3a81dcd: agent produced no test file
+  commons-lang-83fe22025: agent produced no test file
+  commons-lang-8425918f9: agent produced no test file
+[commons-lang-13d25e059] staging the faulty revision (w-n6cOkZm9)
+[commons-lang-13d25e059] leak scan: clean
+[commons-lang-13d25e059] invoking agent (claude-sonnet-5, p8)
+[commons-lang-13d25e059] agent done: $0.673 turns=32 state=ok
+[commons-lang-13d25e059] left out 0 of 29 tests
+[commons-lang-13d25e059] packaged: commons-lang-13d25e059-p8.tar.bz2
+
+p8 suites packaged: 93
+failures:           3
+tests left out:     58 of 5375 (1.1%)
+cost, as reported:  $100.22
+
+failed subjects:
+  commons-lang-5b3a81dcd: agent produced no test file
+  commons-lang-83fe22025: agent produced no test file
+  commons-lang-8425918f9: agent produced no test file
+[commons-csv-09e27ffdb] staging the faulty revision (w-bwAlZaTS)
+[commons-csv-09e27ffdb] leak scan: clean
+[commons-csv-09e27ffdb] invoking agent (claude-sonnet-5, p8)
+[commons-csv-09e27ffdb] agent done: $0.617 turns=34 state=ok
+[commons-csv-09e27ffdb] left out 0 of 37 tests
+[commons-csv-09e27ffdb] packaged: commons-csv-09e27ffdb-p8.tar.bz2
+
+p8 suites packaged: 94
+failures:           3
+tests left out:     58 of 5412 (1.1%)
+cost, as reported:  $100.84
+
+failed subjects:
+  commons-lang-5b3a81dcd: agent produced no test file
+  commons-lang-83fe22025: agent produced no test file
+  commons-lang-8425918f9: agent produced no test file
+[commons-csv-b5940a642] staging the faulty revision (w-OsiDdiie)
+[commons-csv-b5940a642] leak scan: clean
+[commons-csv-b5940a642] invoking agent (claude-sonnet-5, p8)
+[commons-csv-b5940a642] agent done: $0.410 turns=18 state=ok
+[commons-csv-b5940a642] round 1: left out 1 failing test(s)
+[commons-csv-b5940a642] left out 1 of 36 tests
+[commons-csv-b5940a642] packaged: commons-csv-b5940a642-p8.tar.bz2
+
+p8 suites packaged: 95
+failures:           3
+tests left out:     59 of 5448 (1.1%)
+cost, as reported:  $101.25
+
+failed subjects:
+  commons-lang-5b3a81dcd: agent produced no test file
+  commons-lang-83fe22025: agent produced no test file
+  commons-lang-8425918f9: agent produced no test file
+[commons-lang-54ee8ec1c] staging the faulty revision (w-eY404cW9)
+[commons-lang-54ee8ec1c] leak scan:  2 trigger name;
+[commons-lang-54ee8ec1c] invoking agent (claude-sonnet-5, p8)
+[commons-lang-54ee8ec1c] agent done: $0.684 turns=24 state=ok
+[commons-lang-54ee8ec1c] left out 0 of 74 tests
+[commons-lang-54ee8ec1c] packaged: commons-lang-54ee8ec1c-p8.tar.bz2
+
+p8 suites packaged: 96
+failures:           3
+tests left out:     59 of 5522 (1.1%)
+cost, as reported:  $101.93
+
+failed subjects:
+  commons-lang-5b3a81dcd: agent produced no test file
+  commons-lang-83fe22025: agent produced no test file
+  commons-lang-8425918f9: agent produced no test file
+[commons-csv-274b4ceba] staging the faulty revision (w-6gp6cF3D)
+[commons-csv-274b4ceba] leak scan: clean
+[commons-csv-274b4ceba] invoking agent (claude-sonnet-5, p8)
+[commons-csv-274b4ceba] agent done: $0.826 turns=38 state=ok
+[commons-csv-274b4ceba] left out 0 of 63 tests
+[commons-csv-274b4ceba] packaged: commons-csv-274b4ceba-p8.tar.bz2
+
+p8 suites packaged: 97
+failures:           3
+tests left out:     59 of 5585 (1.1%)
+cost, as reported:  $102.76
+
+failed subjects:
+  commons-lang-5b3a81dcd: agent produced no test file
+  commons-lang-83fe22025: agent produced no test file
+  commons-lang-8425918f9: agent produced no test file
+[commons-cli-db57942a6] staging the faulty revision (w-nsScAEla)
+[commons-cli-db57942a6] leak scan: clean
+[commons-cli-db57942a6] invoking agent (claude-sonnet-5, p8)
+[commons-cli-db57942a6] agent done: $1.140 turns=54 state=ok
+[commons-cli-db57942a6] round 1: left out 1 failing test(s)
+[commons-cli-db57942a6] left out 1 of 73 tests
+[commons-cli-db57942a6] packaged: commons-cli-db57942a6-p8.tar.bz2
+
+p8 suites packaged: 98
+failures:           3
+tests left out:     60 of 5658 (1.1%)
+cost, as reported:  $103.90
+
+failed subjects:
+  commons-lang-5b3a81dcd: agent produced no test file
+  commons-lang-83fe22025: agent produced no test file
+  commons-lang-8425918f9: agent produced no test file
+[commons-lang-89047990d] staging the faulty revision (w-OJgzXkiK)
+[commons-lang-89047990d] leak scan: clean
+[commons-lang-89047990d] invoking agent (claude-sonnet-5, p8)
+[commons-lang-89047990d] agent done: $0.804 turns=22 state=ok
+[commons-lang-89047990d] left out 0 of 61 tests
+[commons-lang-89047990d] packaged: commons-lang-89047990d-p8.tar.bz2
+
+p8 suites packaged: 99
+failures:           3
+tests left out:     60 of 5719 (1.0%)
+cost, as reported:  $104.70
+
+failed subjects:
+  commons-lang-5b3a81dcd: agent produced no test file
+  commons-lang-83fe22025: agent produced no test file
+  commons-lang-8425918f9: agent produced no test file
+[commons-lang-0953617b7] staging the faulty revision (w-Xipgqnpc)
+[commons-lang-0953617b7] leak scan: clean
+[commons-lang-0953617b7] invoking agent (claude-sonnet-5, p8)
+[commons-lang-0953617b7] agent done: $0.665 turns=28 state=ok
+[commons-lang-0953617b7] round 1: left out 1 failing test(s)
+[commons-lang-0953617b7] left out 1 of 48 tests
+[commons-lang-0953617b7] packaged: commons-lang-0953617b7-p8.tar.bz2
+
+p8 suites packaged: 100
+failures:           3
+tests left out:     61 of 5767 (1.1%)
+cost, as reported:  $105.36
+
+failed subjects:
+  commons-lang-5b3a81dcd: agent produced no test file
+  commons-lang-83fe22025: agent produced no test file
+  commons-lang-8425918f9: agent produced no test file
+[commons-lang-f164995c9] staging the faulty revision (w-qmHAyHB8)
+[commons-lang-f164995c9] leak scan: clean
+[commons-lang-f164995c9] invoking agent (claude-sonnet-5, p8)
+[commons-lang-f164995c9] agent done: $1.046 turns=42 state=ok
+[commons-lang-f164995c9] left out 0 of 56 tests
+[commons-lang-f164995c9] packaged: commons-lang-f164995c9-p8.tar.bz2
+
+p8 suites packaged: 101
+failures:           3
+tests left out:     61 of 5823 (1.0%)
+cost, as reported:  $106.41
+
+failed subjects:
+  commons-lang-5b3a81dcd: agent produced no test file
+  commons-lang-83fe22025: agent produced no test file
+  commons-lang-8425918f9: agent produced no test file
+[commons-lang-d732cf0f8] staging the faulty revision (w-cGmYzG8a)
+[commons-lang-d732cf0f8] leak scan: clean
+[commons-lang-d732cf0f8] invoking agent (claude-sonnet-5, p8)
+[commons-lang-d732cf0f8] agent done: $1.050 turns=40 state=ok
+[commons-lang-d732cf0f8] left out 0 of 53 tests
+[commons-lang-d732cf0f8] packaged: commons-lang-d732cf0f8-p8.tar.bz2
+
+p8 suites packaged: 102
+failures:           3
+tests left out:     61 of 5876 (1.0%)
+cost, as reported:  $107.46
+
+failed subjects:
+  commons-lang-5b3a81dcd: agent produced no test file
+  commons-lang-83fe22025: agent produced no test file
+  commons-lang-8425918f9: agent produced no test file
+[commons-lang-c07bc828f] staging the faulty revision (w-85dOBa20)
+[commons-lang-c07bc828f] leak scan:  2 trigger name;
+[commons-lang-c07bc828f] invoking agent (claude-sonnet-5, p8)
+[commons-lang-c07bc828f] agent done: $0.490 turns=22 state=ok
+[commons-lang-c07bc828f] left out 0 of 47 tests
+[commons-lang-c07bc828f] packaged: commons-lang-c07bc828f-p8.tar.bz2
+
+p8 suites packaged: 103
+failures:           3
+tests left out:     61 of 5923 (1.0%)
+cost, as reported:  $107.95
+
+failed subjects:
+  commons-lang-5b3a81dcd: agent produced no test file
+  commons-lang-83fe22025: agent produced no test file
+  commons-lang-8425918f9: agent produced no test file
+[commons-lang-2240c1f93] staging the faulty revision (w-p2KEPOZn)
+[commons-lang-2240c1f93] leak scan:  2 trigger name;
+[commons-lang-2240c1f93] invoking agent (claude-sonnet-5, p8)
+[commons-lang-2240c1f93] agent done: $0.654 turns=24 state=ok
+[commons-lang-2240c1f93] left out 0 of 39 tests
+[commons-lang-2240c1f93] packaged: commons-lang-2240c1f93-p8.tar.bz2
+
+p8 suites packaged: 104
+failures:           3
+tests left out:     61 of 5962 (1.0%)
+cost, as reported:  $108.61
+
+failed subjects:
+  commons-lang-5b3a81dcd: agent produced no test file
+  commons-lang-83fe22025: agent produced no test file
+  commons-lang-8425918f9: agent produced no test file
+[commons-lang-4060e60f4] staging the faulty revision (w-alDX0hIN)
+[commons-lang-4060e60f4] leak scan: clean
+[commons-lang-4060e60f4] invoking agent (claude-sonnet-5, p8)
+[commons-lang-4060e60f4] agent done: $0.811 turns=24 state=ok
+[commons-lang-4060e60f4] left out 0 of 55 tests
+[commons-lang-4060e60f4] packaged: commons-lang-4060e60f4-p8.tar.bz2
+
+p8 suites packaged: 105
+failures:           3
+tests left out:     61 of 6017 (1.0%)
+cost, as reported:  $109.42
+
+failed subjects:
+  commons-lang-5b3a81dcd: agent produced no test file
+  commons-lang-83fe22025: agent produced no test file
+  commons-lang-8425918f9: agent produced no test file
+[commons-cli-f92c4ce0f] staging the faulty revision (w-cfLlJI8y)
+[commons-cli-f92c4ce0f] leak scan:  1 trigger name;
+[commons-cli-f92c4ce0f] invoking agent (claude-sonnet-5, p8)
+[commons-cli-f92c4ce0f] agent done: $0.477 turns=32 state=ok
+[commons-cli-f92c4ce0f] left out 0 of 16 tests
+[commons-cli-f92c4ce0f] packaged: commons-cli-f92c4ce0f-p8.tar.bz2
+
+p8 suites packaged: 106
+failures:           3
+tests left out:     61 of 6033 (1.0%)
+cost, as reported:  $109.89
+
+failed subjects:
+  commons-lang-5b3a81dcd: agent produced no test file
+  commons-lang-83fe22025: agent produced no test file
+  commons-lang-8425918f9: agent produced no test file
+[commons-lang-f015a7ed9] staging the faulty revision (w-qOY4Rp2n)
+[commons-lang-f015a7ed9] leak scan: clean
+[commons-lang-f015a7ed9] invoking agent (claude-sonnet-5, p8)
+[commons-lang-f015a7ed9] agent done: $1.437 turns=53 state=ok
+[commons-lang-f015a7ed9] round 1: left out 2 failing test(s)
+[commons-lang-f015a7ed9] left out 2 of 49 tests
+[commons-lang-f015a7ed9] packaged: commons-lang-f015a7ed9-p8.tar.bz2
+
+p8 suites packaged: 107
+failures:           3
+tests left out:     63 of 6082 (1.0%)
+cost, as reported:  $111.33
+
+failed subjects:
+  commons-lang-5b3a81dcd: agent produced no test file
+  commons-lang-83fe22025: agent produced no test file
+  commons-lang-8425918f9: agent produced no test file
+[commons-csv-f1bf8cd22] staging the faulty revision (w-CWEDbv62)
+[commons-csv-f1bf8cd22] leak scan: clean
+[commons-csv-f1bf8cd22] invoking agent (claude-sonnet-5, p8)
+[commons-csv-f1bf8cd22] agent done: $0.996 turns=45 state=ok
+[commons-csv-f1bf8cd22] left out 0 of 84 tests
+[commons-csv-f1bf8cd22] packaged: commons-csv-f1bf8cd22-p8.tar.bz2
+
+p8 suites packaged: 108
+failures:           3
+tests left out:     63 of 6166 (1.0%)
+cost, as reported:  $112.33
+
+failed subjects:
+  commons-lang-5b3a81dcd: agent produced no test file
+  commons-lang-83fe22025: agent produced no test file
+  commons-lang-8425918f9: agent produced no test file
+[commons-lang-1c27f93c1] staging the faulty revision (w-Rn49gzar)
+[commons-lang-1c27f93c1] leak scan: clean
+[commons-lang-1c27f93c1] invoking agent (claude-sonnet-5, p8)
+[commons-lang-1c27f93c1] agent done: $1.427 turns=43 state=ok
+[commons-lang-1c27f93c1] left out 0 of 74 tests
+[commons-lang-1c27f93c1] packaged: commons-lang-1c27f93c1-p8.tar.bz2
+
+p8 suites packaged: 109
+failures:           3
+tests left out:     63 of 6240 (1.0%)
+cost, as reported:  $113.75
+
+failed subjects:
+  commons-lang-5b3a81dcd: agent produced no test file
+  commons-lang-83fe22025: agent produced no test file
+  commons-lang-8425918f9: agent produced no test file
+[commons-lang-aae7f0e61] staging the faulty revision (w-gNvnbvRN)
+[commons-lang-aae7f0e61] leak scan:  1 trigger name;
+[commons-lang-aae7f0e61] invoking agent (claude-sonnet-5, p8)
+[commons-lang-aae7f0e61] agent done: $0.966 turns=44 state=ok
+[commons-lang-aae7f0e61] round 1: left out 2 failing test(s)
+[commons-lang-aae7f0e61] left out 2 of 43 tests
+[commons-lang-aae7f0e61] packaged: commons-lang-aae7f0e61-p8.tar.bz2
+
+p8 suites packaged: 110
+failures:           3
+tests left out:     65 of 6283 (1.0%)
+cost, as reported:  $114.72
+
+failed subjects:
+  commons-lang-5b3a81dcd: agent produced no test file
+  commons-lang-83fe22025: agent produced no test file
+  commons-lang-8425918f9: agent produced no test file
+[commons-lang-4a5ef8ed2] staging the faulty revision (w-URRu8Q73)
+[commons-lang-4a5ef8ed2] leak scan:  2 trigger name;
+[commons-lang-4a5ef8ed2] invoking agent (claude-sonnet-5, p8)
+[commons-lang-4a5ef8ed2] agent done: $0.503 turns=23 state=ok
+[commons-lang-4a5ef8ed2] round 1: left out 1 failing test(s)
+[commons-lang-4a5ef8ed2] left out 1 of 39 tests
+[commons-lang-4a5ef8ed2] packaged: commons-lang-4a5ef8ed2-p8.tar.bz2
+
+p8 suites packaged: 111
+failures:           3
+tests left out:     66 of 6322 (1.0%)
+cost, as reported:  $115.22
+
+failed subjects:
+  commons-lang-5b3a81dcd: agent produced no test file
+  commons-lang-83fe22025: agent produced no test file
+  commons-lang-8425918f9: agent produced no test file
+[commons-cli-8010193ee] staging the faulty revision (w-E0lK6och)
+[commons-cli-8010193ee] leak scan: clean
+[commons-cli-8010193ee] invoking agent (claude-sonnet-5, p8)
+[commons-cli-8010193ee] agent done: $0.406 turns=33 state=ok
+[commons-cli-8010193ee] left out 0 of 15 tests
+[commons-cli-8010193ee] packaged: commons-cli-8010193ee-p8.tar.bz2
+
+p8 suites packaged: 112
+failures:           3
+tests left out:     66 of 6337 (1.0%)
+cost, as reported:  $115.63
+
+failed subjects:
+  commons-lang-5b3a81dcd: agent produced no test file
+  commons-lang-83fe22025: agent produced no test file
+  commons-lang-8425918f9: agent produced no test file

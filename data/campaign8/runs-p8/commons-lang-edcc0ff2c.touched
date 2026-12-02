@@ -1,0 +1,4 @@
+./_tools/.mainlist
+./src/test/java/org/apache/commons/lang3/text/translate/AggregateTranslatorAgentTest.java
+./src/test/java/org/apache/commons/lang3/util/FluentBitSetAgentTest.java
+./src/test/java/org/apache/commons/lang3/util/IterableStringTokenizerAgentTest.java

@@ -1,0 +1,7 @@
+1) org.apache.commons.lang3.CharRangeAgentTest#testContainsRange_plainContainsComplementOfLargerRange()
+org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
+    at org.apache.commons.lang3.CharRangeAgentTest.testContainsRange_plainContainsComplementOfLargerRange(CharRangeAgentTest.java:114)
+
+Tests run: 82, Failures: 1, Aborted: 0, Skipped: 0
+Test methods: 82, failed: 1
+FAILURES!!!

@@ -1,0 +1,7 @@
+./src/test/java/org/apache/commons/lang3/BitFieldAgentTest.java
+./src/test/java/org/apache/commons/lang3/CharRangeAgentTest.java
+./src/test/java/org/apache/commons/lang3/ConversionAgentTest.java
+./src/test/java/org/apache/commons/lang3/EnumUtilsAgentTest.java
+./src/test/java/org/apache/commons/lang3/ObjectUtilsAgentTest.java
+./src/test/java/org/apache/commons/lang3/RangeAgentTest.java
+./src/test/java/org/apache/commons/lang3/RegExUtilsAgentTest.java

@@ -1,0 +1,4 @@
+org.apache.commons.csv.ExtendedBufferedReaderAgentTest#testGetPositionUnchangedWhenBulkReadHitsEof()
+org.apache.commons.csv.ExtendedBufferedReaderAgentTest#testBytesReadAccumulatesAcrossMultipleBulkReadsWithOffset()
+org.apache.commons.csv.ExtendedBufferedReaderAgentTest#testBytesReadAsciiWithNonZeroOffsetMatchesCharacterCount()
+org.apache.commons.csv.ExtendedBufferedReaderAgentTest#testGetPositionAdvancesWithSingleCharReads()

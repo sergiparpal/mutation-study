@@ -1,0 +1,2 @@
+trigger name	src/test/java/org/apache/commons/lang3/reflect/MethodUtilsTest.java:1155	void testInvokeMethod1PlusVarArgs() throws Exception {
+trigger name	src/test/java/org/apache/commons/lang3/reflect/MethodUtilsTest.java:1333	void testInvokeStaticMethod1PlusVarArgs() throws Exception {

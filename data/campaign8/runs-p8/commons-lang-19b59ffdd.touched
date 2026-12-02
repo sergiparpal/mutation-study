@@ -1,0 +1,5 @@
+./src/test/java/org/apache/commons/lang3/NumberRangeAgentTest.java
+./src/test/java/org/apache/commons/lang3/concurrent/LazyInitializerAgentTest.java
+./src/test/java/org/apache/commons/lang3/function/MethodInvokersAgentTest.java
+./src/test/java/org/apache/commons/lang3/reflect/AccessibleObjectsAgentTest.java
+./src/test/java/org/apache/commons/lang3/text/translate/JavaUnicodeEscaperAgentTest.java

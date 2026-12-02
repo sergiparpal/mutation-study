@@ -1,0 +1,2 @@
+trigger name	src/test/java/org/apache/commons/lang3/ClassUtilsTest.java:1250	void testGetClassClassNotFound() throws Exception {
+trigger name	src/test/java/org/apache/commons/lang3/ClassUtilsTest.java:1277	void testGetClassInvalidArguments() throws Exception {

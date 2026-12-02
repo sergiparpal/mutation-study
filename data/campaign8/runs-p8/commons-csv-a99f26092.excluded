@@ -1,0 +1,2 @@
+org.apache.commons.csv.ExtendedBufferedReaderAgentTest#testRepeatedReadPastEofDoesNotAdvancePosition()
+org.apache.commons.csv.ExtendedBufferedReaderAgentTest#testReadArrayAtEndOfStreamReturnsEofAndSetsLastChar()

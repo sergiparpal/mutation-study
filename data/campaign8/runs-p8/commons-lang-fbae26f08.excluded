@@ -1,0 +1,3 @@
+org.apache.commons.lang3.BitFieldAgentTest#testGetValueRoundTripBrokenWhenMaskReachesSignBit()
+org.apache.commons.lang3.BitFieldAgentTest#testLongGetValueRoundTripBrokenWhenMaskReachesSignBit()
+org.apache.commons.lang3.CharRangeAgentTest#testNonNegatedContainsNegatedWhenComplementFitsInside()

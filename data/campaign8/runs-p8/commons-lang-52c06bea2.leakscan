@@ -1,0 +1,2 @@
+trigger name	src/test/java/org/apache/commons/lang3/ArrayUtilsTest.java:360	void testContainsDoubleNaN() {
+trigger name	src/test/java/org/apache/commons/lang3/ArrayUtilsTest.java:1135	void testIndexOfDoubleNaN() {
