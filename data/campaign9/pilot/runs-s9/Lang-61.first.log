@@ -1,0 +1,36 @@
+1) org.apache.commons.lang.text.StrBuilderAgentTest#testEqualsIgnoreCase()
+java.lang.NullPointerException
+    at org.apache.commons.lang.text.StrBuilder.equalsIgnoreCase(StrBuilder.java:2079)
+    at org.apache.commons.lang.text.StrBuilderAgentTest.testEqualsIgnoreCase(StrBuilderAgentTest.java:1959)
+    at AgentTestRunner4.runClass(AgentTestRunner4.java:285)
+    at AgentTestRunner4.main(AgentTestRunner4.java:314)
+
+2) org.apache.commons.lang.text.StrBuilderAgentTest#testContainsCharIgnoresContentBeyondLength()
+java.lang.AssertionError
+    at org.apache.commons.lang.text.StrBuilderAgentTest.testContainsCharIgnoresContentBeyondLength(StrBuilderAgentTest.java:1618)
+    at AgentTestRunner4.runClass(AgentTestRunner4.java:285)
+    at AgentTestRunner4.main(AgentTestRunner4.java:314)
+
+3) org.apache.commons.lang.text.StrBuilderAgentTest#testIndexOfIgnoresContentBeyondLength()
+java.lang.AssertionError: expected:<-1> but was:<3>
+    at org.apache.commons.lang.text.StrBuilderAgentTest.testIndexOfIgnoresContentBeyondLength(StrBuilderAgentTest.java:1698)
+    at AgentTestRunner4.runClass(AgentTestRunner4.java:285)
+    at AgentTestRunner4.main(AgentTestRunner4.java:314)
+
+4) org.apache.commons.lang.text.StrBuilderAgentTest#testEqualsStrBuilder()
+java.lang.NullPointerException
+    at org.apache.commons.lang.text.StrBuilder.equals(StrBuilder.java:2105)
+    at org.apache.commons.lang.text.StrBuilderAgentTest.testEqualsStrBuilder(StrBuilderAgentTest.java:1927)
+    at AgentTestRunner4.runClass(AgentTestRunner4.java:285)
+    at AgentTestRunner4.main(AgentTestRunner4.java:314)
+
+5) org.apache.commons.lang.text.StrBuilderAgentTest#testValidateIndex()
+java.lang.AssertionError: Expected IndexOutOfBoundsException
+    at org.apache.commons.lang.text.StrBuilderAgentTest.expectIndexOutOfBounds(StrBuilderAgentTest.java:72)
+    at org.apache.commons.lang.text.StrBuilderAgentTest.testValidateIndex(StrBuilderAgentTest.java:2058)
+    at AgentTestRunner4.runClass(AgentTestRunner4.java:285)
+    at AgentTestRunner4.main(AgentTestRunner4.java:314)
+
+Tests run: 145, Failures: 5, Aborted: 0, Skipped: 0
+Test methods: 145, failed: 5
+FAILURES!!!

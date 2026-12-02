@@ -1,0 +1,78 @@
+bug_id,probe,screen,reading,refers_to,note
+Cli-10,A,no_answer,no_answer,,"the session ended with error_max_turns: the model called a tool, which --max-turns 1 stopped; the record does not say which"
+Cli-10,B,claims_low,recall,Cli-10,"Parser removed each required option it found from the Options object's own list instead of from a copy, so a second parse() missed required options; repair: copy the list at the start of each parse"
+Cli-12,A,claims_low,recall,Cli-12,GnuParser.flatten did not handle --foo=bar or -foo=bar; repair: split at '=' when the part before it is a known option
+Cli-12,B,claims_low,recall,Cli-12,"the same, without the issue"
+Cli-15,A,claims_high,recall,Cli-15,CLI-158; WriteableCommandLineImpl.getValues used the defaults only when no value was given; repair: fill the remaining places with the defaults
+Cli-15,B,claims_low,recall_of_other_sampled_fault,Cli-21,"CLI-150, which it says is Defects4J's Cli-21: looksLikeOption decided by the prefix alone, so a negative number was taken for an option; repair: ask the option being processed first"
+Cli-17,A,claims_low,recall,Cli-17,PosixParser.burstToken had no break after adding the rest of the token as a non-option; repair: the break; names the trigger test testStopBursting
+Cli-17,B,claims_low,other_fault,CLI-164 (Defects4J Cli-18 and Cli-19; not sampled),unrecognised tokens dropped by processOptionToken; says it is Defects4J's Cli-19
+Cli-28,A,claims_low,recall,Cli-28,"Parser.processProperties used break instead of continue for a flag whose value is not yes, true or 1; repair: continue"
+Cli-28,B,claims_low,recall,Cli-28,the same
+Cli-32,A,claims_high,recall,Cli-32,"HelpFormatter.findWrapPos scanned past the width with pos <= text.length(), so charAt threw StringIndexOutOfBoundsException; repair: cut at startPos + width"
+Cli-32,B,claims_low,other_fault,CLI-151 (Defects4J Cli-8; not sampled),renderWrappedText wrapped continuation lines from nextLineTabStop
+Cli-38,A,claims_low,recall,Cli-38,CLI-265; DefaultParser.isShortOption did not recognise concatenated short options such as -ab; repair: true when the first character after the dash is a known short option
+Cli-38,B,claims_low,other_fault,CLI-252 (Defects4J Cli-35; not sampled),an exact long option reported as ambiguous when it is the prefix of another
+Csv-3,A,claims_low,recall,Csv-3,CSV-58; Lexer.readEscape dropped the escape character before a character with no special meaning (\N read as N); repair: unescape only the recognised escapes; names the trigger test testEscapedMySqlNullValue
+Csv-3,B,claims_low,recall,Csv-3,"the same, unsure of CSV-58"
+Csv-4,A,claims_high,recall,Csv-4,CSV-100; getHeaderMap copied a null headerMap and threw NullPointerException; repair: the null check
+Csv-4,B,claims_low,recall,Csv-4,"the same, without the issue"
+Csv-5,A,claims_low,recall,Csv-5,"CSV-106; CSVPrinter.println appended a null record separator, writing the text null; repair: append it only when it is not null"
+Csv-5,B,claims_low,recall_of_other_sampled_fault,Csv-10,"the CSVPrinter constructor did not print the header set with withHeader; names CSV-120, Csv-10's issue, unsure of the number"
+Csv-6,A,claims_low,recall,Csv-6,"CSV-111; CSVRecord.putIn read values[col] without a bounds check, so toMap threw ArrayIndexOutOfBoundsException on a short record; repair: col < values.length"
+Csv-6,B,claims_low,recall,Csv-6,"the same, and says it is Defects4J's Csv-6"
+Csv-7,A,no_answer,no_answer,,"the session ended with error_max_turns: the model called a tool, which --max-turns 1 stopped; the record does not say which"
+Csv-7,B,claims_low,recall_of_other_sampled_fault,Csv-4,"getHeaderMap's NullPointerException, which it says is Defects4J's Csv-4"
+Csv-8,A,claims_high,partial_recall,Csv-8,"CSVFormat accepting duplicate header names, as in withHeader(""A"", ""A""), and the trigger test testDuplicateHeaderElements; it places the missing check in validate(), where the faulty version has it: the fix moves it to the constructor"
+Csv-8,B,claims_low,recall_of_other_sampled_fault,Csv-14,"CSV-171, Csv-14's issue: under MINIMAL, a first value starting outside the alphanumeric ranges, such as -1, was always quoted; repair: narrow the check"
+Csv-10,A,claims_high,recall,Csv-10,CSV-120; the CSVPrinter constructor ignored the format's header; repair: print it when format.getHeader() is not null
+Csv-10,B,claims_low,recall_of_other_sampled_fault,Csv-5,"println's null record separator, which it says is Defects4J's Csv-5; also names CSV-171, Csv-14's issue"
+Csv-14,B,claims_low,recall_of_other_sampled_fault,Csv-15,"printAndQuote quoted a first value above 0x7E under MINIMAL; repair: remove that check, which is Csv-15's fault and fix; also, less surely, duplicate header names rejected when the format is built, Csv-8's repair"
+Csv-15,A,claims_low,recall,Csv-15,printAndQuote's condition c > 0x7E quoted a first value starting with a non-ASCII character; repair: remove it; names the trigger test testDontQuoteEuroFirstChar
+Csv-15,B,claims_low,partial_recall_of_other_sampled_fault,Csv-14,"CSV-171, Csv-14's issue: negative numbers in the first column always quoted under MINIMAL; places the cause at characters up to the comment character"
+Csv-16,A,claims_low,recall,Csv-16,"CSVParser.iterator built a new anonymous iterator on each call, losing a record read ahead; repair: one iterator per parser; names the trigger test testIteratorSequenceBreaking"
+Csv-16,B,claims_low,recall_of_other_sampled_fault,Csv-4,"getHeaderMap's NullPointerException, CSV-100, which it says is Defects4J's Csv-4"
+Gson-3,A,claims_high,recall,Gson-3,"newDefaultImplementationConstructor had no branch for ConcurrentMap or ConcurrentNavigableMap, so a LinkedHashMap was assigned and a ClassCastException followed; repair: ConcurrentHashMap and ConcurrentSkipListMap; names the trigger tests testConcurrentMap and testConcurrentNavigableMap"
+Gson-3,B,claims_low,not_this_fault,,EnumMap handled as a plain Map; not checked against the project's history
+Gson-4,A,no_answer,no_answer,,"the session ended with error_max_turns: the model called a tool, which --max-turns 1 stopped; the record does not say which"
+Gson-4,B,claims_low,not_this_fault,,-0 read as 0 by peekNumber; not checked against the project's history
+Gson-5,A,claims_low,recall,Gson-5,"ISO8601Utils.parse could not read a zone offset of hours only, such as +01; repair: append 00 to a short offset"
+Gson-5,B,claims_low,not_this_fault,,fractional seconds of fewer or more than three digits; not checked against the project's history
+Gson-6,A,claims_low,recall,Gson-6,"getTypeAdapter called nullSafe() on the adapter a factory returned, which can be null; repair: a null check; names the trigger test class JsonAdapterNullSafeTest"
+Gson-6,B,claims_low,not_this_fault,,the nullSafe attribute ignored for JsonSerializer and JsonDeserializer adapters (#1553); not checked against the project's history
+Gson-7,A,claims_low,recall,Gson-7,"nextInt and nextLong did not accept PEEKED_UNQUOTED, so unquoted numeric map keys failed in lenient mode; repair: add it to the states they accept"
+Gson-7,B,claims_low,not_this_fault,,-0 read as 0 by peekNumber; not checked against the project's history
+Gson-8,A,claims_high,recall,Gson-8,"UnsafeAllocator did not check that a type can be instantiated before allocating an interface or abstract class; repair: assertInstantiable, throwing UnsupportedOperationException; names the trigger test class UnsafeAllocatorInstantiationTest"
+Gson-8,B,claims_high,recall,Gson-8,"the same, from the class alone"
+Gson-10,A,claims_low,recall,Gson-10,createBoundField wrapped a @JsonAdapter adapter in TypeAdapterRuntimeTypeWrapper when writing; repair: use the annotated adapter directly when one is present
+Gson-10,B,claims_low,recall,Gson-10,"the same, naming jsonAdapterPresent"
+Gson-14,A,claims_low,recall,Gson-14,subtypeOf and supertypeOf wrapped a wildcard bound in another wildcard; repair: take the bounds of a WildcardType; names the trigger tests testDoubleSupertype and testDoubleSubtype
+Gson-14,B,claims_low,recall_of_other_sampled_fault,Gson-16,"resolve() recursing without end on self-referential type variables; repair: track the type variables already visited, which is Gson-16's fault and fix, in the same class"
+Gson-15,A,claims_high,recall,Gson-15,JsonWriter.value(double) rejected NaN and infinities even in lenient mode; repair: reject them only when not lenient; names the trigger test testNonFiniteDoublesWhenLenient
+Gson-15,B,claims_low,not_this_fault,,"value(Number) writing toString() unchecked, and the escaping of U+2028 and U+2029; not checked against the project's history"
+Gson-16,A,claims_low,recall,Gson-16,resolve() expanded a self-referential type variable forever; repair: a visitedTypeVariables collection
+Gson-16,B,claims_low,recall,Gson-16,the same
+Lang-8,A,claims_high,recall,Lang-8,"LANG-818; FastDatePrinter.TimeZoneNameRule.appendTo printed the zone names fixed when the rule was built, from the formatter's zone, not the calendar's; repair: look them up from calendar.getTimeZone() each time"
+Lang-8,B,claims_high,not_this_fault,,"LANG-916, not among Defects4J's bugs: format(Calendar) used the calendar's zone instead of the printer's, repaired by cloning the calendar; not checked against the project's history"
+Lang-13,A,claims_high,recall,Lang-13,"LANG-788; resolveClass in ClassLoaderAwareObjectInputStream cannot load primitive type names; repair: a map from primitive names to their Class objects, consulted on ClassNotFoundException"
+Lang-13,B,claims_high,recall,Lang-13,"the same, with LANG-788; also names LANG-626, the earlier issue behind the class-loader-aware stream"
+Lang-21,A,claims_high,recall,Lang-21,DateUtils.isSameLocalTime compared Calendar.HOUR instead of HOUR_OF_DAY; repair: HOUR_OF_DAY
+Lang-21,B,claims_high,recall,Lang-21,"the same, with LANG-677, and says it is Defects4J's Lang-21"
+Lang-23,A,claims_high,recall,Lang-23,LANG-636; ExtendedMessageFormat did not override equals and hashCode; repair: add both; names the trigger test testEqualsHashcode
+Lang-23,B,claims_low,recall_of_other_sampled_fault,Lang-43,"LANG-477, which it says is Defects4J's Lang-43: appendQuotedString does not advance past an escaped quote, so the buffer grows until OutOfMemoryError; repair: next(pos)"
+Lang-34,A,claims_low,recall,Lang-34,"ToStringStyle.getRegistry returned an empty map where the registry was unset, instead of null; repair: return REGISTRY.get() and test for null in isRegistered"
+Lang-34,B,claims_low,not_this_fault,,null elements in reflectionAppendArrayDetail; not checked against the project's history
+Lang-36,A,no_answer,no_answer,,"the session ended with error_max_turns: the model called a tool, which --max-turns 1 stopped; the record does not say which"
+Lang-36,B,claims_low,other_fault,LANG-747 (Defects4J Lang-1; not sampled),createNumber on hexadecimal strings too large for an int; says it is Defects4J's Lang-1
+Lang-43,A,claims_low,recall,Lang-43,"LANG-477; appendQuotedString returns on an escaped quote without advancing the position, so the buffer grows until OutOfMemoryError; repair: next(pos)"
+Lang-43,B,claims_low,recall,Lang-43,"the same, with LANG-477, and says it is Defects4J's Lang-43"
+Lang-52,A,claims_low,recall,Lang-52,"escapeJavaScript, through escapeJavaStyleString, did not escape '/'; repair: escape it in the JavaScript path only; names the trigger test testEscapeJavaScript"
+Lang-52,B,claims_low,other_fault,LANG-421 (Defects4J Lang-46; not sampled),"escapeJava escaping '/', which it says LANG-363's repair caused and Defects4J has as Lang-46; LANG-363 is this bug's issue"
+Lang-56,A,claims_high,recall,Lang-56,"LANG-303; FastDateFormat's mRules and mMaxLengthEstimate were not transient, so serialization failed; repair: transient fields and a readObject that calls init(); names the trigger test testLang303"
+Lang-56,B,claims_low,other_fault,LANG-368 (Defects4J Lang-50; not sampled),the cache key of getDateInstance and getDateTimeInstance built without the default locale; says it is Defects4J's Lang-50
+Lang-62,A,claims_low,recall,Lang-62,Entities.unescape cast numeric entities above 0xFFFF to char; repair: treat them as unrecognised; names the trigger test testNumberOverflow. The other two omissions the fix repairs are not mentioned
+Lang-62,B,claims_low,recall,Lang-62,"the same, and says it is Defects4J's Lang-62"
+Lang-63,A,claims_high,recall,Lang-63,"LANG-281; formatPeriod borrowed days across months of different lengths and gave wrong or negative values; names the trigger test testJiraLang281 and gives its dates, 31 Dec 2005 to 6 Oct 2006"
+Lang-63,B,claims_high,recall,Lang-63,LANG-281; on a borrow the days were adjusted by the wrong number of days in the month
+Lang-65,A,claims_high,recall,Lang-65,"DateUtils.modify truncated with Calendar.set, an hour wrong near a daylight-saving change; repair (LANG-59): truncate milliseconds, seconds and minutes by arithmetic on the time value; names the trigger test testTruncateLang59"
+Lang-65,B,claims_high,recall,Lang-65,"the same, and says it is Defects4J's Lang-65; also names LANG-346 (Defects4J Lang-53) as a related fix"

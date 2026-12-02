@@ -1,0 +1,7 @@
+org/apache/commons/lang/text/StrBuilderAgentTest.java: disabled org.apache.commons.lang.text.StrBuilderAgentTest#testContainsCharIgnoresContentBeyondLength()
+org/apache/commons/lang/text/StrBuilderAgentTest.java: disabled org.apache.commons.lang.text.StrBuilderAgentTest#testEqualsIgnoreCase()
+org/apache/commons/lang/text/StrBuilderAgentTest.java: disabled org.apache.commons.lang.text.StrBuilderAgentTest#testEqualsStrBuilder()
+org/apache/commons/lang/text/StrBuilderAgentTest.java: disabled org.apache.commons.lang.text.StrBuilderAgentTest#testIndexOfIgnoresContentBeyondLength()
+org/apache/commons/lang/text/StrBuilderAgentTest.java: disabled org.apache.commons.lang.text.StrBuilderAgentTest#testValidateIndex()
+disabled in org/apache/commons/lang/text/StrBuilderAgentTest.java: 5 of 5 keys
+check run: the archive runs the 140 tests acceptance kept; 0 of them fail there

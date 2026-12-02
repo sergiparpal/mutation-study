@@ -7,8 +7,9 @@ merge commit, with the scripts as they are in it, will be the reference.
 Anything done differently afterwards is a deviation and is listed at the end,
 with its date and reason, before the step it affects. The four decisions the
 first draft left open were taken on 2 December 2026 and are listed at the end.
-No model has been run for this campaign. Its scripts are written, and the
-checks without the model below have been made.
+Its scripts are written, and the checks without the model below have been
+made. The pilot and the memorisation probe have been run with the model; no
+run has been made on the subjects.
 
 ## Why a ninth campaign
 
@@ -417,8 +418,9 @@ are Sonnet 5's: 547,608 output tokens, 22.6 million cache reads and 1.5
 million cache writes in `m2`, and 985,958, 22.7 million and 2.2 million in
 `s2`. At Sonnet 5's own prices ($2 and $10, cache reads at 10%), they give the
 $16.18 and $23.07 those runs cost. Opus 5.5 at `high` may use more tokens than
-Sonnet 5 did, so the estimate could be up to twice that. The pilot gives the
-first figure.
+Sonnet 5 did, so the estimate could be up to twice that. The pilot cost
+$4.02, 1.8 times what the seventh campaign's pilot cost on the same bugs with
+Sonnet 5 ($2.18). At that ratio the 80 runs would cost about $72.
 
 The pilot is six runs, about $5 to $10. Generation took 3 h 41 min for the
 seventh campaign's 80 runs; with Opus 5.5 it may take longer, and may be
@@ -569,12 +571,80 @@ it differs from its first run in those lines only.
 
 ## Pilot
 
-Six runs with the model, with the user's agreement: the second campaign's
-three pilot bugs, which are outside the sample (Lang-61, Csv-11 and Cli-5),
-each in both arms. `pilot/subjects.txt` lists them: `m9` goes first for
-Lang-61 and Cli-5, and `s9` first for Csv-11. Its record goes into `pilot/`
-and is not part of any result. The memorisation probe is made at the same
-time (above).
+The pilot was six runs with the model, made on 2 December 2026 with the
+user's agreement. It used the second campaign's three pilot bugs, which are
+outside the sample: Lang-61 (`StrBuilder`), Csv-11 (`CSVParser`) and Cli-5
+(`Util`), each in both arms, `m9` first for Lang-61 and Cli-5 and `s9` first
+for Csv-11 (`pilot/subjects.txt`). The generator was this campaign's, at
+commit `2328c07`, after the checks above. Just before it, the output of those
+checks was deleted, and the three checks of step 0 were made again. Every
+check of each passed. `saved-copies.txt` and `requests.txt` came out the same
+byte for byte, `requests.txt` with the `s9` settings too but for the arm's
+name, and the probe differed from `probe.txt` only in temporary names. This
+campaign's scripts then audited the runs and measured them and their
+mutation score. The record is in `pilot/`, with the audit's output in
+`pilot/audit.txt`. It is not part of any result.
+
+The three faults are these. In `StrBuilder.indexOf(String, int)`, the search
+takes its bound from the buffer's capacity instead of the builder's length, so
+it can find characters left beyond the length; the fixed version bounds it by
+the length. In `CSVParser`, a header that the null string has made `null`
+throws `NullPointerException` when the header map is built; the fixed version
+tests for `null` first. `Util.stripLeadingHyphens(null)` throws
+`NullPointerException`, where the fixed version returns `null`.
+
+- **Runs.** All six ended normally on CLI 2.1.316, every reply from
+  `claude-opus-5-5`, at effort `high`. They ran from 16:11 to 16:27 UTC and
+  cost $4.02 at list prices, $1.80 in `m9` and $2.22 in `s9`. The estimate
+  had been $5 to $10. `m9` took 9 turns on Lang-61, 10 on Csv-11 and 4 on
+  Cli-5, where Sonnet 5's `m7` had taken 17, 17 and 8 in the seventh
+  campaign's pilot; `s9` took 13, 8 and 6.
+- **Commands.** Each agent read its working copy and wrote one test class
+  and nothing else.
+  - In `m9` each ran its class through `_tools/test.sh`. On Lang-61 the agent
+    also read, with the Read tool, the copy the CLI had saved of one of its
+    own long outputs.
+  - In `s9` each read the javadoc pages, turning them into text with `sed`,
+    and compiled through `compile.sh` and nothing else. On Lang-61 the agent
+    wrote that text to the run's own temporary directory and read it from
+    there. On Csv-11 its class first failed to compile: it called
+    `withCommentMarker`, a name later versions of the library use, where this
+    version's javadoc gives `withCommentStart`, and the agent changed it.
+  - The transcripts show no network command and no path outside the working
+    copy. The sandbox denied nothing. In `s9` the harness refused two calls,
+    because they needed an approval that nobody can give: on Cli-5 a
+    here-document that wrote the test class, which the agent then wrote with
+    the Write tool, and on Lang-61 a shell loop over three javadoc pages.
+- **Audit.** It flagged no command. No `s9` command inspects compiled code or
+  names `javac`. No run names the bug, and every reply is from
+  `claude-opus-5-5`.
+- **Temporary directory.** At the end each run's held the CLI's empty
+  directories, and in `s9` on Lang-61 the text the agent took from the
+  javadoc (`.tmp.tar.xz`).
+- **Measurement.** Acceptance left out no test in five suites: 83 methods in
+  `m9` on Lang-61, 70 and 66 in `m9` and `s9` on Csv-11, and 23 and 26 on
+  Cli-5. In `s9` on Lang-61 it left out 5 of 145, which fail on the fixed
+  version: two that `contains(char)`, `indexOf` and `lastIndexOf` ignore what
+  lies beyond the length, which the fixed version does not do, and three of
+  `equals`, `equalsIgnoreCase` and `validateIndex`. All five fail on the
+  buggy version as well, so none detects the fault. `m9` detects Cli-5's
+  fault, with a test that expects `stripLeadingHyphens(null)` to return
+  `null`, and `s9` detects Lang-61's, with a test that `contains(String)`
+  ignores what lies beyond the length. The other four suites are `Pass`, and
+  none is `Broken`. So each arm detects one fault of three. In the seventh
+  campaign's pilot, Sonnet 5's `m7` detected Cli-5's fault too, and not
+  Lang-61's. The verdicts check the pipeline and nothing else.
+- **Mutation.** Major gave every suite a figure, and Cobertura a line
+  coverage. The check run found in each archive the tests acceptance kept,
+  and none of them failed there; in `s9` on Lang-61 the five tests left out
+  were disabled. Pooled, `m9` killed 73.1% of its mutants and covered 99.6%
+  of the lines, and `s9` 62.7% and 96.0%. On the same bugs, Sonnet 5's `m7`
+  suites had killed 51.8% and covered 92.3%.
+- **The records** were searched for the machine's name, its time zone, its
+  operating system and details of the account, with the transcripts and
+  archives unpacked. None of these is in them. As in the earlier campaigns'
+  records, build logs, the javadoc logs and one transcript give paths under
+  the user's home directory.
 
 ## The memorisation probe
 
@@ -591,6 +661,37 @@ The probe is run with the user's agreement, with the pilot, before this
 protocol is fixed. The bugs it finds recalled or recognised are listed here
 and in `probe-flagged.txt`, which the analysis reads. They are the bugs
 sensitivity 7 leaves out.
+
+**Result.** The probe was made on 2 December 2026 from 16:27 to 16:37 UTC,
+right after the pilot and from the same commit. All 80 questions were
+answered by `claude-opus-5-5`, for $2.92 at list prices. The answers are in
+`memorisation/`, the screen in `memorisation-grades.csv`, the readings in
+`memorisation-readings.csv` and the flagged bugs in `probe-flagged.txt`.
+
+- **The screen.** Given the bug's Defects4J identifier (question A), the model
+  disclaimed on 2 bugs and gave no answer on 4, where it called a tool and
+  the single turn ended. On the other 34 it described a fault. Given the
+  class (question B), it disclaimed on 1 and described a fault on 39. Sonnet 5
+  had disclaimed all 40 A questions and 25 B ones (§3.7).
+- **The readings.** Each of the 34 A answers describes the fault of the bug it
+  was asked about. 33 give its mechanism, most with the method and the
+  repair. The other, Csv-8's, gives the symptom and the trigger test but puts
+  the missing check where the faulty version has it. 14 name the bug's issue.
+  16 name its trigger tests, 18 in all, each checked against Defects4J's
+  list, and the answer for Lang-63 gives the dates its trigger test uses. Of
+  the 39 B answers, 15 describe the bug's own fault and 10 another fault of
+  the sample in the same class. 6 describe a fault that Defects4J holds
+  outside the sample, under the number the answer gives where it gives one,
+  and 8 a fault not checked against the projects' history.
+- **Flagged.** 37 of the 40 faults: 36 recalled, by an answer that gives the
+  mechanism, and Csv-8 recognised. The three left are Csv-7, Gson-4 and
+  Lang-36, the three bugs whose A question went unanswered. With Sonnet 5 the
+  probe flagged four.
+
+Sensitivity analysis 7 therefore keeps three bugs. Nearly every fault in this
+comparison is one the model can describe from its identifier alone, where
+the exclusions above treat recall as part of what is measured, as the second
+campaign did when the probe had found four.
 
 ## Decisions taken
 

@@ -1,0 +1,5 @@
+FAILED	method	org.apache.commons.lang.text.StrBuilderAgentTest#testEqualsIgnoreCase()	1	1	java.lang.NullPointerException
+FAILED	method	org.apache.commons.lang.text.StrBuilderAgentTest#testContainsCharIgnoresContentBeyondLength()	1	1	java.lang.AssertionError
+FAILED	method	org.apache.commons.lang.text.StrBuilderAgentTest#testIndexOfIgnoresContentBeyondLength()	1	1	java.lang.AssertionError: expected:<-1> but was:<3>
+FAILED	method	org.apache.commons.lang.text.StrBuilderAgentTest#testEqualsStrBuilder()	1	1	java.lang.NullPointerException
+FAILED	method	org.apache.commons.lang.text.StrBuilderAgentTest#testValidateIndex()	1	1	java.lang.AssertionError: Expected IndexOutOfBoundsException

@@ -1,0 +1,67 @@
+[Lang-61] staging the fixed version (w-xReV9VnF)
+[Lang-61] leak scan: clean
+[Lang-61] invoking agent (claude-opus-5-5, effort high, m9)
+[Lang-61] agent done: $1.055 turns=9 state=ok
+[Lang-61] left out 0 of 83 tests
+[Lang-61] packaged: Lang-61-m9.tar.bz2
+
+m9 suites packaged: 1
+failures:           0
+tests left out:     0 of 83 (0.0%)
+cost, as reported:  $1.05
+[Lang-61] staging the fixed version (w-NtswdtYm)
+[Lang-61] leak scan: clean
+[Lang-61] invoking agent (claude-opus-5-5, effort high, s9)
+[Lang-61] agent done: $1.322 turns=13 state=ok
+[Lang-61] round 1: left out 5 failing test(s)
+[Lang-61] left out 5 of 145 tests
+[Lang-61] packaged: Lang-61-s9.tar.bz2
+
+s9 suites packaged: 1
+failures:           0
+tests left out:     5 of 145 (3.4%)
+cost, as reported:  $1.32
+[Csv-11] staging the fixed version (w-3Gzr6ogC)
+[Csv-11] leak scan: clean
+[Csv-11] invoking agent (claude-opus-5-5, effort high, s9)
+[Csv-11] agent done: $0.649 turns=8 state=ok
+[Csv-11] left out 0 of 66 tests
+[Csv-11] packaged: Csv-11-s9.tar.bz2
+
+s9 suites packaged: 2
+failures:           0
+tests left out:     5 of 211 (2.4%)
+cost, as reported:  $1.97
+[Csv-11] staging the fixed version (w-GkVlSxAe)
+[Csv-11] leak scan: clean
+[Csv-11] invoking agent (claude-opus-5-5, effort high, m9)
+[Csv-11] agent done: $0.624 turns=10 state=ok
+[Csv-11] left out 0 of 70 tests
+[Csv-11] packaged: Csv-11-m9.tar.bz2
+
+m9 suites packaged: 2
+failures:           0
+tests left out:     0 of 153 (0.0%)
+cost, as reported:  $1.68
+[Cli-5] staging the fixed version (w-ku9lcEWa)
+[Cli-5] leak scan: clean
+[Cli-5] invoking agent (claude-opus-5-5, effort high, m9)
+[Cli-5] agent done: $0.125 turns=4 state=ok
+[Cli-5] left out 0 of 23 tests
+[Cli-5] packaged: Cli-5-m9.tar.bz2
+
+m9 suites packaged: 3
+failures:           0
+tests left out:     0 of 176 (0.0%)
+cost, as reported:  $1.80
+[Cli-5] staging the fixed version (w-DTBecHqx)
+[Cli-5] leak scan: clean
+[Cli-5] invoking agent (claude-opus-5-5, effort high, s9)
+[Cli-5] agent done: $0.247 turns=6 state=ok
+[Cli-5] left out 0 of 26 tests
+[Cli-5] packaged: Cli-5-s9.tar.bz2
+
+s9 suites packaged: 3
+failures:           0
+tests left out:     5 of 237 (2.1%)
+cost, as reported:  $2.22

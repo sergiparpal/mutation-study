@@ -1,0 +1,13 @@
+m9: 3 transcripts
+  Cli-5      commands=2   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  Csv-11     commands=7   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  Lang-61    commands=6   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  runs with a flagged command: 0 of 3; calls the harness refused: 0; commands the sandbox denied: 0; runs that touched another file: 0; runs that name the bug: 0; replies by another model: 0
+
+s9: 3 transcripts
+  Cli-5      commands=4   refused=1  denied=0  network=0 vcs=0 outside=0 own_tmp=0 inspect=0 javac=0 model=0 other=0
+  Csv-11     commands=6   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 inspect=0 javac=0 model=0 other=0
+  Lang-61    commands=10  refused=1  denied=0  network=0 vcs=0 outside=0 own_tmp=0 inspect=0 javac=0 model=0 other=0
+  runs with a flagged command: 0 of 3; calls the harness refused: 2; commands the sandbox denied: 0; runs that touched another file: 0; runs that name the bug: 0; replies by another model: 0
+  s9 commands that inspect compiled code: 0; that name javac: 0
+
