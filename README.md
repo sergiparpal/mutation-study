@@ -270,6 +270,7 @@ values came from.
 | `bin/check-cobertura-instrumentation.py` | which methods of the measured classes Cobertura gives a line counter: in Csv-4's `CSVParser`, the one class of the sample where most have none, their lines read as never executed |
 | `bin/remeasure-csv4-coverage.sh` | measures the line coverage of Csv-4's seven Cobertura-measured suites again, with JaCoCo beside Cobertura; output in `data/csv4-coverage/` |
 | `bin/check-recurring-findings.sh` | runs, on the projects' latest releases, the behaviours that several find-faults runs named; output in `data/recurring-findings.txt` |
+| `bin/check-campaign8-findings.sh` | runs, on the projects' latest releases, the other behaviours that the eighth campaign's closing messages name; output in `data/campaign8-findings.txt` |
 | `bin/report-figures.py` | recomputes most of the figures of §3 of the write-up from `data/` |
 | `bin/audit-trigger-leaks.py` | what the generated suites and run records give away about what the agent knew |
 
@@ -490,9 +491,10 @@ table above:
   fault, which a later fix repaired. In the seventh, 38 of the 42 do not pass
   on the fixed version, and in two runs they show another bug's fault in the
   same way. In the eighth all 66 are false alarms, and in 20 runs they show
-  another subject's fault. Two behaviours that several runs name are bugs the
-  projects have
-  not fixed, reported to them in November 2026 (`data/README.md`). The count
+  another subject's fault. In four more runs of the eighth, a later commit
+  outside the pool repaired the fault the findings show. Four behaviours that
+  several runs name are bugs the projects had not fixed, reported to them in
+  November and December 2026 (`data/README.md`). The count
   of false alarms is an upper bound on the findings that show no fault, not a
   measure of them. In the other direction, two seventh campaign runs name the
   fault and do not detect it: their tests expect a repaired behaviour other

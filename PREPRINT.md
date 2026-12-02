@@ -2858,6 +2858,25 @@ So 20 of the 39 messages name the fault of another subject of the pool
 eighth campaigns did not run, four of them the third campaign's. One run,
 `commons-lang-fbae26f08`, names two.
 
+Whether the other behaviours are bugs was then checked against the projects'
+sources, releases, histories and issue trackers (`data/README.md`):
+
+- *Four more messages name a fault that a later commit repaired outside the
+  pool.* Two name the `lastIndexOf` of a supplementary code point in
+  `CharSequenceUtils`, and one the reduction in `Fraction.add`, both fixed in
+  commons-lang3 3.21.0. The fourth names a loop bound that the fix for CSV-329
+  also corrected. So 24 of the 39 messages name a fault that a later commit
+  repaired.
+- *Two behaviours are bugs the projects had not fixed.* `RandomStringUtils`
+  gives the end of the character range, not the count, in its message for a
+  negative count. And `CSVParser` reports one line for an empty input. Both
+  were reported in December 2026 (LANG-1843, CSV-332).
+- *The javadoc of Commons CLI's `Option.getValues()` promises an empty array
+  where the method returns `null`* (apache/commons-cli#456).
+- *The rest* are behaviours of internal classes that the public methods do not
+  reach, errors in the javadoc of two such classes, and one message that the
+  project's tests assert.
+
 The other seven suites with findings belong to runs that reached the turn
 limit with no message.
 
@@ -3244,7 +3263,9 @@ interval that runs to 3.2%. Two things bear on that figure:
 - *What it reports is not the fault, though some of it is real.* 39 messages
   name a bug, none of them its own subject's fault. Twenty name the fault of
   another subject, in code that a later fix repaired, ten of them the same
-  fault in `BitField`.
+  fault in `BitField`. Four more name a fault that a later commit repaired
+  outside the pool. Two behaviours that several runs name are bugs the
+  projects had not fixed (§3.16).
 
 On these faults, then, the regression setting credits an agent shown the
 repair with 24%. An agent told the classes finds 6%, and an agent told only to
@@ -4414,7 +4435,10 @@ The eighth campaign's scripts were committed with its protocol
 They use `bin/campaign3-lib.sh`, `bin/AgentTestRunner.java`,
 `bin/ExcludedTestsFilter.java` and `bin/agent-sandbox.py` unchanged.
 `bin/describe-campaign8.py`, written after the analysis, prints the
-descriptive figures of §3.16.
+descriptive figures of §3.16. `bin/check-campaign8-findings.sh`, with
+`bin/Campaign8Findings.java`, runs on the projects' latest releases the other
+behaviours that P8's closing messages name, and writes
+`data/campaign8-findings.txt`.
 
 Raw artifacts are under `data/`. For the first campaign: one directory per arm
 holding, for each bug, the record of the run (its closing message, cost and

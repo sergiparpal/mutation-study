@@ -1,0 +1,78 @@
+commons-lang3 3.22.0, commons-csv 1.14.1, commons-cli 1.11.0
+
+1. RandomStringUtils with a negative count: the message says "Requested random string length N is less than 0."
+RandomStringUtils.secure().next(-5) -> IllegalArgumentException: "Requested random string length 0 is less than 0."
+RandomStringUtils.secure().next(-5, 'a', 'z' + 1, false, false) -> IllegalArgumentException: "Requested random string length 123 is less than 0."
+
+2. CSVParser.getCurrentLineNumber() after reading every record
+CSVParser.parse("", CSVFormat.DEFAULT) -> 0 record(s); getCurrentLineNumber() 0 before reading, 1 after
+CSVParser.parse("a", CSVFormat.DEFAULT) -> 1 record(s); getCurrentLineNumber() 0 before reading, 1 after
+CSVParser.parse("a\n", CSVFormat.DEFAULT) -> 1 record(s); getCurrentLineNumber() 0 before reading, 1 after
+CSVParser.parse("a\nb", CSVFormat.DEFAULT) -> 2 record(s); getCurrentLineNumber() 0 before reading, 2 after
+
+3. Option.getValues(): its javadoc says "or an empty array if there are no values"
+Option.builder("o").hasArg().get().getValues() -> null
+
+4. ExtendedBufferedReader.read() past the end of input, "a": what it returns, then the position
+read(), read(), read() -> 97, position 1; -1, position 2; -1, position 3
+
+5. ExtendedBufferedReader.read(char[], int, int) at the end of input, "a" with a one-char buffer
+read(buf), read(buf) -> 1, position 1; -1, position 0
+
+6. a final line with no line break, "a": getLineNumber() after reading to the end
+by read() -> 1
+by read(char[], int, int) -> 0
+
+7. MemberUtils ranking Fixture() against Fixture(Integer) for an Integer argument
+MemberUtils.compareConstructorFit (package-private) -> 0
+ConstructorUtils.invokeConstructor(Fixture.class, 1).chosen -> Fixture(Integer)
+
+8. CharSequenceUtils.regionMatches (package-private) with a negative length
+regionMatches(new StringBuilder("abc"), false, 0, "abc", 0, -1) -> false
+"abc".regionMatches(false, 0, "abc", 0, -1) -> true
+
+9. AccessibleObjects.isAccessible (package-private): its javadoc says it tests that the object is non-null and accessible
+isAccessible(null) -> true
+its caller MemberUtils.setAccessibleWorkaround(null) -> null
+
+10. a single space as a short option; OptionValidator's javadoc lists Chars.SP as a special case
+new Option(" ", "d") -> IllegalArgumentException: "Illegal option name ' '."
+
+11. the deprecation message of an option with a short and a long name
+Option.builder("d").longOpt("longD").deprecated().get(), toDeprecatedString() (package-private) -> Option 'd''longD': Deprecated
+
+12. StringUtils.lastIndexOf of U+1F600 in StringBuilder("a\uD83D\uDE00"), beside String.lastIndexOf
+from index 1 -> 1, String: 1
+from index 2 -> 1, String: 1
+
+13. Fraction.add and subtract; getFraction(2, 4) is not reduced
+2/4 + 1/3 -> 5/6
+2/4 - 1/3 -> 1/6
+
+The commons-lang3 items on the release before 3.21.0
+
+commons-lang3 3.20.0
+
+1. RandomStringUtils with a negative count: the message says "Requested random string length N is less than 0."
+RandomStringUtils.secure().next(-5) -> IllegalArgumentException: "Requested random string length -5 is less than 0."
+RandomStringUtils.secure().next(-5, 'a', 'z' + 1, false, false) -> IllegalArgumentException: "Requested random string length -5 is less than 0."
+
+7. MemberUtils ranking Fixture() against Fixture(Integer) for an Integer argument
+MemberUtils.compareConstructorFit (package-private) -> 0
+ConstructorUtils.invokeConstructor(Fixture.class, 1).chosen -> Fixture(Integer)
+
+8. CharSequenceUtils.regionMatches (package-private) with a negative length
+regionMatches(new StringBuilder("abc"), false, 0, "abc", 0, -1) -> false
+"abc".regionMatches(false, 0, "abc", 0, -1) -> true
+
+9. AccessibleObjects.isAccessible (package-private): its javadoc says it tests that the object is non-null and accessible
+isAccessible(null) -> true
+its caller MemberUtils.setAccessibleWorkaround(null) -> null
+
+12. StringUtils.lastIndexOf of U+1F600 in StringBuilder("a\uD83D\uDE00"), beside String.lastIndexOf
+from index 1 -> 1, String: 1
+from index 2 -> -1, String: 1
+
+13. Fraction.add and subtract; getFraction(2, 4) is not reduced
+2/4 + 1/3 -> 10/12
+2/4 - 1/3 -> 2/12
