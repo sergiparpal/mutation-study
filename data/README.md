@@ -3071,7 +3071,9 @@ to `length` instead of `offset + length`. The fix of CSV-329
 subject that the pool leaves out with the supplementary-character population,
 and its trigger tests are about supplementary characters, so the run is not
 counted. The header of `campaign8/closing-p8.txt`, a record of step 2, gives
-the six and is left as written.
+the six and is left as written. The same day, the behaviours that the
+messages name besides these faults were checked against the projects ("The
+eighth campaign's other findings, checked against the projects").
 
 ## The recurring findings, checked against the projects (`recurring-findings.txt`)
 
@@ -3178,6 +3180,165 @@ none of the four behaviours had been changed or reported.
   So the Lang tickets give 2.6, the oldest that can be, which has both bugs,
   and 3.22.0. Their text says since when the code has been as it is: 2.2 for
   `StrBuilder.equalsIgnoreCase` and 2.4 for `ExtendedMessageFormat`.
+
+## The eighth campaign's other findings, checked against the projects (`campaign8-findings.txt`)
+
+Checked on 2 December 2026, after the eighth campaign's write-up and the
+correction of its count ("What the other bugs are"). No model was run. Of the
+39 `p8` runs whose closing message names a bug, 20 name the fault of another
+subject of the pool. These are the behaviours that the messages name besides
+those faults. Four of them, all in `ExtendedBufferedReader`, were named by
+`f6` runs too, and the check of 28 November had not taken them up; one of the
+four only `f6` runs name. The `StopWatch` rule that two `p8` runs name is that
+check's. Whether each behaviour is a bug was read as then:
+
+- **The current sources.** Shallow clones of the projects' default branches,
+  made that day: commons-lang `c36653f`, commons-csv `e4e2833` and commons-cli
+  `ef1162e`, all of 30 November. Compiled from source, they give what the
+  releases give.
+- **The latest releases.** commons-lang3 3.22.0, commons-csv 1.14.1 and
+  commons-cli 1.11.0. `bin/check-campaign8-findings.sh` runs each behaviour on
+  them with `bin/Campaign8Findings.java`, and the commons-lang3 ones on 3.20.0
+  as well, and writes `campaign8-findings.txt`.
+- **The histories.** The projects' own repositories.
+- **The issue trackers and the pull requests.** Apache JIRA's text search over
+  LANG, CSV and CLI, and the three repositories' pull requests. Neither has a
+  report of any behaviour below that the projects had not fixed.
+
+| behaviour | named by | what it is |
+|---|---|---|
+| `RandomStringUtils` gives the end of the range, not the count, in its message for a negative count | `p8` on `18063c1f6` and `9e0fd0787` | a bug, since 3.21.0 |
+| `CSVParser.getCurrentLineNumber()` is 1 after an empty input, as after one line | `p8` on `1e3de1274` and `b5940a642`; `f6` on `274b4ceba`, `89784890b` and `f53d04737` | a bug, since 1.9.0 |
+| `Option.getValues()` returns `null`, where its javadoc says an empty array | `p8` on `db57942a6` | an error in the javadoc, since 1.10.0 |
+| `ExtendedBufferedReader.read()` advances the position at the end of input | `p8` on five subjects, `f6` on three | internal |
+| its `read(char[], int, int)` moves the position back by one at the end of input | `p8` on three, `f6` on three | internal |
+| a final line with no line break counts for `read()` and not for `read(char[], int, int)` | `f6` on three | internal |
+| `MemberUtils` gives a non-varargs candidate with fewer parameters than arguments a cost of 0 | `p8` on `127050d2b` and `f4bdd4e1d` | internal |
+| `CharSequenceUtils.regionMatches` with a negative length is false for a non-`String` and true for a `String` | `p8` on `df5245a79` | internal |
+| `AccessibleObjects.isAccessible(null)` is true; its javadoc says it tests that the object is non-null | `p8` on `c7f1a6d27` | an error in the javadoc of an internal method |
+| `OptionValidator`'s javadoc allows a single space as an option name, which the code rejects | `p8` on `0f561e597` | an error in the javadoc of an internal class, since 2010 |
+| the deprecation message `Option 'd''longD': Deprecated` has no separator between the names | `p8` on `7d77ecce8` | what the project's tests assert |
+| `lastIndexOf` of a supplementary code point in a non-`String` sequence is -1 from its last index | `p8` on `0b4a9d95d` and `14deed1bf` | a fault, fixed in 3.21.0 |
+| `Fraction.add` and `subtract` do not reduce operands that are not in lowest terms | `p8` on `aa47951bd` | a fault, fixed in 3.21.0 |
+
+**The two bugs.**
+
+- **`RandomStringUtils`.** For a negative count, the `next` and `random`
+  methods throw `IllegalArgumentException` with "Requested random string
+  length N is less than 0.", and N is the end of the character range: 0 for
+  `next(-5)`, 123 for `next(-5, 'a', 'z' + 1, false, false)`. The message was
+  built with `count` until `bd247e45f` ("Use String.format()", 17 March 2026)
+  passed `end` to the format instead. 3.20.0 gives -5; 3.21.0, 3.22.0 and the
+  default branch give the end.
+- **`CSVParser.getCurrentLineNumber()`.** Once every record of an empty input
+  has been read, it returns 1, as for `"a"` and `"a\n"`. CSV-98 defined the
+  line number as 0 "when nothing has been processed", and 1 from the first
+  character read to the end of the first line. `ExtendedBufferedReader.read()`
+  counts the end of input as the end of a line unless the character before it
+  was a line break or the end of input, and before anything has been read
+  that character is `UNDEFINED`. The clause came with the fix for CSV-149
+  (`ad11cd14`, in 1.9.0), so that a last line with no line break counts. 1.8
+  gives 0 for the empty input, and for `"a"` as well, which that fix
+  corrected.
+
+**The errors in the javadoc.**
+
+- **`Option.getValues()`.** Its javadoc says it returns an empty array if
+  there are no values. It returns `null`, as it has since 1.0, and
+  `DefaultParserTest.testPropertiesDoNotChangeRegisteredOption()` asserts the
+  `null`. The javadoc said `null` until the pull request for CLI-340 (#334, in
+  1.10.0) changed it together with that of `getValuesList()`, which does
+  return an empty list.
+- **`AccessibleObjects.isAccessible`**, package-private, since 3.19.0. Its
+  javadoc says it tests whether the object is non-null and accessible. With
+  `null` it returns true, and its only caller,
+  `MemberUtils.setAccessibleWorkaround`, which documents that it takes
+  `null`, returns early on that true.
+- **`OptionValidator.validate`**, package-private. Its javadoc lists
+  `Chars.SP`, a space, as a valid single-character option. The code has
+  rejected it since 2010 (`d36b987c`, "A space character is no longer accepted
+  as a valid short option"), and `new Option(" ", …)` throws. The javadoc was
+  clarified for CLI-241 in 2013, and the space stayed in the list.
+
+**The internal behaviours.** The public API reaches none of them.
+
+- **`ExtendedBufferedReader`** is package-private.
+  - **What the position is used for.** It marks where each record starts, so
+    no record takes a position read after the end of input. The parser's
+    error messages give it only for a character that is there.
+  - **When the parser reads into an array.** Only after a peek has found a
+    multi-character delimiter, so that read never meets the end of input.
+  - **Who names which.**
+    - The advance at the end of input: `p8` on `5e2d0590c`, `a99f26092`,
+      `afbf34ad9`, `b29fb40ac` and `f53d04737`, and `f6` on `23eb602d2`,
+      `274b4ceba` and `f53d04737`.
+    - The step back on an array read: `p8` on `a99f26092`, `afbf34ad9` and
+      `b29fb40ac`, and `f6` on `23eb602d2`, `274b4ceba` and `89784890b`.
+    - The final line: `f6` on `23eb602d2`, `89784890b` and `f53d04737`.
+- **`MemberUtils`** is package-private. `ConstructorUtils` and `MethodUtils`
+  rank only the candidates that `isMatchingConstructor` or `isMatchingMethod`
+  accepts, and those reject a non-varargs candidate with fewer parameters than
+  arguments. `ConstructorUtils.invokeConstructor` picks `Fixture(Integer)`
+  over `Fixture()` for an `Integer`.
+- **`CharSequenceUtils.regionMatches`** is package-private. Every caller passes
+  the length of a string. Its test takes `String` as the reference for every
+  `CharSequence`, but tries no negative length.
+
+**The deprecation message.** CLI-329 (1.7.0) brought in deprecated options.
+`CommandLineTest` asserts the message `"Option 'T''tee': Deprecated"` for an
+option with both names.
+
+**Two faults fixed after the runs.** Neither fix is a subject of the pool, and
+each run's revision is older than its fix.
+
+- **`lastIndexOf`.**
+  - `0b4a9d95d` and `14deed1bf` name `StringUtils.lastIndexOf`, in
+    `CharSequenceUtils`, returning -1 for a supplementary code point at the end
+    of a non-`String` sequence when the search starts at its last index.
+  - `bdd674f7c` (2 June 2026, #1684) removed the early return that did it.
+    3.20.0 gives -1, and 3.21.0 the index.
+  - Both revisions are of May 2026 and have the method of that fix's parent.
+  - The screen left the fix out of the pool with the supplementary-character
+    population.
+- **`Fraction`.**
+  - `aa47951bd` names `add` and `subtract` returning 10/12 and 2/12 for 2/4 +
+    1/3 and 2/4 − 1/3.
+  - `e213b85ce` (8 September 2026, #1784) reduces the operands first. 3.20.0
+    gives 10/12 and 2/12, and 3.21.0 gives 5/6 and 1/6.
+  - The run's revision is of March 2026. Between it and the fix, the method
+    changed only in how it guards against overflow (`46d9a80e5`).
+  - The screen left the fix out of the pool because `284be5d6a` revises the
+    same `Fraction.addSub`.
+
+**Every bug the 39 messages name, accounted for:**
+
+- **24 name a fault that a later commit repaired.** 20 of them name the fault
+  of another subject of the pool. Four name one fixed outside the pool: the
+  two above, and CSV-329's loop bound ("What the other bugs are").
+- **Three more name a bug the projects had not fixed.**
+  - `9e0fd0787`: the `RandomStringUtils` message. `18063c1f6`, which is among
+    the 20, names it too.
+  - `1e3de1274` and `b5940a642`: the line number of an empty input.
+- **Four name an error in the javadoc:**
+  - `db57942a6`: `Option.getValues`;
+  - `c7f1a6d27` and `0f561e597`: the two internal ones;
+  - `ddf5625d5`: the `StopWatch` rule of 28 November.
+- **Eight name neither.** Seven name only behaviours of internal classes that
+  the public API does not reach. The eighth, `7d77ecce8`, names the
+  deprecation message that the project asserts.
+
+**Reported to the projects, 2 December 2026.** Before each report the default
+branches, the issue trackers and the pull requests were searched again.
+
+| behaviour | report | state on 2 December 2026 |
+|---|---|---|
+| `RandomStringUtils`'s message for a negative count | [LANG-1843](https://issues.apache.org/jira/browse/LANG-1843), affecting 3.21.0 and 3.22.0 | open |
+| `CSVParser.getCurrentLineNumber()` after an empty input | [CSV-332](https://issues.apache.org/jira/browse/CSV-332), affecting 1.9.0 and 1.14.1 | open |
+| the javadoc of `Option.getValues()` | [apache/commons-cli#456](https://github.com/apache/commons-cli/pull/456), which puts `null` back in it | open; its checks await a maintainer's approval |
+
+As in November, the tickets carry the reproduction on the latest release, the
+version that brought the behaviour in, and its cause in the code. The two
+errors in internal javadoc were not reported.
 
 ## Csv-4's line coverage, measured again (`csv4-coverage/`)
 
@@ -3439,4 +3600,6 @@ mistake for results:
 - [x] Write-up carries the eighth campaign: `PREPRINT.md` §2.16 and §3.16, and the abstract, introduction, discussion (§4.1, §4.2, §4.3, §4.6), threats, related work, conclusion and data availability; `README.md` and `CITATION.cff`; `bin/describe-campaign8.py`, and §3.16 in `bin/report-figures.py`
 - [x] Account usage redacted in seven published archives of the fourth to sixth campaigns: the two flags of the CLI's state file, as in the eighth campaign (2 December 2026; "Account usage in the runs' temporary directories")
 - [x] The closing messages of the sixth and eighth campaigns compared with the fixes of every subject of the pool, not only the 115: eight of the sixth's 32 runs that name another bug, and 20 of the eighth's 39 that name a bug, name the fault of another subject, which a later fix repaired (2 December 2026; "What the other bugs are" in each campaign's section)
+- [x] The eighth campaign's other findings checked against the projects' sources, latest releases, histories, issue trackers and pull requests: two bugs the projects had not fixed, `RandomStringUtils`'s message for a negative count and the line number of an empty CSV input, an error in the javadoc of CLI's `Option.getValues()`, two faults fixed in commons-lang3 3.21.0, and the rest internal or asserted by the projects' tests; 24 of the 39 messages name a fault that a later commit repaired (`campaign8-findings.txt`, 2 December 2026)
+- [x] The two bugs and the javadoc error reported to the projects on 2 December 2026: LANG-1843, CSV-332 and apache/commons-cli#456 ("The eighth campaign's other findings, checked against the projects")
 - [ ] A matched post-cutoff corpus large enough to test the effect size. Not pursued (21 November 2026): a corpus matched to the Defects4J sample can take at most 69 of the pool's 131 new subjects, 115 of which the fourth campaign has run, and its analysis weights detection by the sample's fault types instead (`campaign4/analysis.txt`)
