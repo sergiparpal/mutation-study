@@ -1,0 +1,17 @@
+kept	org.apache.commons.lang3.reflect.AccessibleObjectsAgentTest
+kept	org.apache.commons.lang3.reflect.AccessibleObjectsAgentTest#testIsAccessibleReflectsUnderlyingFlag()
+kept	org.apache.commons.lang3.reflect.AccessibleObjectsAgentTest#testSetAccessibleChangesInaccessibleObject()
+kept	org.apache.commons.lang3.reflect.AccessibleObjectsAgentTest#testSetAccessibleNoOpWhenAlreadyAccessible()
+kept	org.apache.commons.lang3.reflect.MemberUtilsAgentTest
+kept	org.apache.commons.lang3.reflect.MemberUtilsAgentTest#testCompareMethodFitPrefersExactTypeOverSuperclass()
+kept	org.apache.commons.lang3.reflect.MemberUtilsAgentTest#testCompareMethodFitPrefersNarrowerPrimitiveWidening()
+kept	org.apache.commons.lang3.reflect.MemberUtilsAgentTest#testIsMatchingMethodExactAndWidening()
+kept	org.apache.commons.lang3.reflect.MemberUtilsAgentTest#testIsMatchingMethodVarArgsAcceptsZeroOrMoreTrailingArgs()
+kept	org.apache.commons.lang3.reflect.MemberUtilsAgentTest#testIsMatchingMethodWrongArity()
+kept	org.apache.commons.lang3.reflect.MemberUtilsAgentTest#testIsPackageFalseForPublicProtectedPrivate()
+kept	org.apache.commons.lang3.reflect.MemberUtilsAgentTest#testIsPackageTrueForNoAccessModifier()
+kept	org.apache.commons.lang3.reflect.MemberUtilsAgentTest#testIsPublicAndIsAccessible()
+kept	org.apache.commons.lang3.reflect.MemberUtilsAgentTest#testIsPublicNullIsFalse()
+kept	org.apache.commons.lang3.reflect.MemberUtilsAgentTest#testIsStatic()
+kept	org.apache.commons.lang3.reflect.MemberUtilsAgentTest#testSetAccessibleWorkaroundOnPackagePrivateDeclaringClass()
+left out	org.apache.commons.lang3.reflect.AccessibleObjectsAgentTest#testIsAccessibleNullIsFalse()
