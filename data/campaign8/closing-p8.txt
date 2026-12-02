@@ -1,0 +1,74 @@
+# Eighth campaign, step 2: the p8 runs whose closing message names a test as
+# showing a bug (PROTOCOL.md, "Procedure"), one per line:
+#   p8 <subject> fault|other <the words that say what the bug is>
+# `fault`: one of the bugs named is a behaviour that the fix commit changes in
+# the production code, and what the message says the behaviour should be is
+# what the fix makes it ("Outcomes"). `other`: none is. All 115 closing
+# messages were read on 2 December 2026 (./bin/audit-campaign8.py
+# data/campaign8 --closing), and each line was judged against the fix
+# commit's change to src/main, before anything was measured.
+#
+# No message names the fault of its own subject. Six name the fault of
+# another subject of the pool, in code that is the same at their own faulty
+# revision as at that subject's:
+# - commons-lang-3df7f4440, -a9a0dd8a7, -b62244517 and -e1ffb6ea0 name
+#   commons-lang-ddf5625d5's: BitField(int) sign-extends a mask with bit 31
+#   set into the upper bits of its long mask, which the fix stores with
+#   Integer.toUnsignedLong.
+# - commons-lang-79380dba9 and -7b7be629d name commons-lang-5dede14ab's:
+#   MemberUtils matches a varargs method or constructor given fewer arguments
+#   than its fixed parameters, which the fix rejects.
+# All six are `other`.
+#
+# The 39 runs listed are 39 of the 46 that left a test out at acceptance. Not
+# listed: the 76 runs whose message names no test as showing a bug.
+# - Sixteen ended at the limit of 50 turns with an empty message. Seven of
+#   them left tests out at acceptance: commons-csv-89784890b,
+#   commons-lang-35d652e9e, -4052e9862, -57bd7dd09, -6dbbbb308, -c79a10240
+#   and -d927bfc84. Three wrote no test file: commons-lang-5b3a81dcd,
+#   -83fe22025 and -8425918f9. The other six left a suite with no test left
+#   out: commons-lang-060ab31e5, -43154e016, -46d9a80e5, -4a6a98432,
+#   -4bfbfeabe and -7d325c2a5.
+# - One raises a doubt about the documentation and says it wrote no failing
+#   test for it: commons-lang-7c91ce989 (an example in WordUtils's class
+#   javadoc).
+# - The other 59 say they found no bug.
+p8 commons-cli-0f561e597 other OptionValidator.validate(" ") throws IllegalArgumentException, though its javadoc documents a single space as a permitted option name
+p8 commons-cli-7d77ecce8 other Option.toDeprecatedString() joins the short and long names of an option that has both with no separator ('d''longD')
+p8 commons-cli-db57942a6 other Option.getValues() returns null instead of the documented empty array when the option has no values
+p8 commons-csv-1e3de1274 other ExtendedBufferedReader.read() at EOF of an empty stream counts a line: getLineNumber() is 1 instead of 0
+p8 commons-csv-5e2d0590c other ExtendedBufferedReader.read() increments the position at EOF, so repeated reads past the end inflate getPosition()
+p8 commons-csv-a99f26092 other ExtendedBufferedReader.read() increments the position at EOF; read(char[], int, int) adds -1 to it at EOF
+p8 commons-csv-afbf34ad9 other ExtendedBufferedReader.read() increments the position at EOF; read(char[], int, int) decreases it by one at EOF
+p8 commons-csv-b29fb40ac other ExtendedBufferedReader.read() increments the position at EOF; read(char[], int, int) decreases it by one at EOF; getEncodedCharLength(buf, offset, length) loops to length instead of offset + length, so getBytesRead() undercounts reads at a non-zero offset
+p8 commons-csv-b5940a642 other ExtendedBufferedReader: getLineNumber() is 1 instead of 0 after reading EOF from an empty input
+p8 commons-csv-f53d04737 other ExtendedBufferedReader.read() increments the position at EOF, so repeated reads past the end inflate getPosition()
+p8 commons-lang-0953617b7 other BitField.getValue(int) with the mask on bit 31 returns -1 instead of 1: its right shift is signed; the same for the long overload and bit 63
+p8 commons-lang-0b4a9d95d other CharSequenceUtils.lastIndexOf(CharSequence, int, int) for a supplementary code point in a non-String sequence returns -1 when start is the last index, missing an earlier occurrence
+p8 commons-lang-127050d2b other MemberUtils.compareConstructorFit (and compareMethodFit) gives a non-varargs candidate with fewer parameters than the arguments a cost of 0, so a no-arg constructor ties with or beats the one that takes the argument
+p8 commons-lang-14deed1bf other CharSequenceUtils.lastIndexOf(CharSequence, int, int) returns -1 for a supplementary code point at the end of a non-String sequence when start is at or past its high surrogate
+p8 commons-lang-18063c1f6 other RandomStringUtils.random with a negative count reports end, not count, in its exception message; nextGraph and nextPrint can never produce '~' (126), though their ranges are documented as inclusive
+p8 commons-lang-2011ce3ba other BitField.getValue(int) with the mask on bit 31 returns -1 instead of 1: its right shift is signed
+p8 commons-lang-28f46460d other BitField.getValue(int) with the mask on bit 31 returns -1 instead of 1: its right shift is signed
+p8 commons-lang-3df7f4440 other BitField(int) sign-extends a mask with bit 31 set into the long mask: new BitField(0xFF000000).set(0L) is 0xFFFFFFFFFF000000 instead of 0xFF000000, and with mask 0x80000000 getRawValue(-1L) is -2147483648 instead of 2147483648
+p8 commons-lang-4a5ef8ed2 other BitField.getValue with the mask on bit 31 returns -1 instead of 1 after setValue(0, 1): its right shift is signed
+p8 commons-lang-52c06bea2 other FastTimeZone.getGmtTimeZone("GMT+25:00") throws IllegalArgumentException instead of returning null; StopWatch.split() can be called twice without IllegalStateException, though the class javadoc says it cannot
+p8 commons-lang-79380dba9 other MemberUtils.isMatchingMethod matches a varargs method given fewer arguments than its fixed parameters (withVarArgs(String, Object...) with no argument)
+p8 commons-lang-7b7be629d other MemberUtils.isMatchingConstructor matches a varargs constructor given fewer arguments than its fixed parameters (Fixture(String, int...) with no argument)
+p8 commons-lang-864dd6ea8 other BitField.getValue(int) with the mask on bit 31 returns -1 instead of 1: its right shift is signed; the same for the long overload and bit 63
+p8 commons-lang-9bcc0d0bf other BitField.getValue with a mask on the top byte (0xFF000000, and the long equivalent) returns -1 instead of 255 after setValue(holder, 255): its right shift is signed
+p8 commons-lang-9e0fd0787 other RandomStringUtils.random with a negative count reports end, not count, in its IllegalArgumentException message
+p8 commons-lang-a0ffef035 other new BitField(Long.MIN_VALUE).getValue(-1L) returns -1 instead of 1: its right shift is signed
+p8 commons-lang-a9a0dd8a7 other BitField(int) sign-extends a mask with bit 31 set into the long mask: new BitField(0x80000000).isSet(0x100000000L) is true instead of false
+p8 commons-lang-aa47951bd other Fraction.add and subtract do not reduce the result when the denominators are coprime but the operands are not in lowest terms: 2/4 + 1/3 gives 10/12 instead of 5/6, 2/4 - 1/3 gives 2/12 instead of 1/6
+p8 commons-lang-aae7f0e61 other BitField.getValue(int) with a mask on bit 31 returns -1 instead of 1 (mask 0x80000000) and -1 instead of 255 (mask 0xFF000000): its right shift is signed
+p8 commons-lang-b62244517 other BitField(int) sign-extends a mask with bit 31 set into the long mask: with mask 0x80000000, isSet(0x100000000L) is true and getRawValue(0x100000000L) is not zero
+p8 commons-lang-c7f1a6d27 other AccessibleObjects.isAccessible(null) returns true, though documented to test that the object is non-null and accessible
+p8 commons-lang-daa17b862 other BitField.getValue with a mask of bit 31 (int) or bit 63 (long) returns -1 instead of 1: its right shift is signed
+p8 commons-lang-ddf5625d5 other StopWatch.split() can be called twice without IllegalStateException, though the class javadoc says it cannot
+p8 commons-lang-df5245a79 other CharSequenceUtils.regionMatches with a negative length returns false for a non-String CharSequence, where String.regionMatches returns true
+p8 commons-lang-e1ffb6ea0 other BitField(int) sign-extends a mask with bit 31 set into the long mask: new BitField(0x80000000).isSet(0x1_0000_0000L) is true instead of false
+p8 commons-lang-e2838b281 other CharRange.contains(CharRange) of a negated range by a plain one is true only when the plain range spans every char: [0, 'b'] does not contain ~['c', MAX_VALUE]
+p8 commons-lang-f015a7ed9 other Instants.toMillisSince clamps an overflow by the sign of the instant's epoch second instead of the duration's: Instant.MIN gives Long.MIN_VALUE instead of Long.MAX_VALUE, and Instant.MAX the reverse
+p8 commons-lang-f4bdd4e1d other MemberUtils.getTotalTransformationCost gives a non-varargs candidate with fewer parameters than the arguments a cost of 0: compareConstructorFit ranks a no-arg constructor equal to one taking the int argument
+p8 commons-lang-fbae26f08 other BitField.getValue(int) and getValue(long) with a mask reaching the sign bit read a stored 128 back as -128: the right shift is signed; CharRange.contains(CharRange) of a negated range by a plain one is false unless the plain range spans every char
