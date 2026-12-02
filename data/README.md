@@ -2800,7 +2800,7 @@ recurring findings, checked against the projects").
 The eighth campaign shows the implementation-visible agent the faulty revision
 of each of the fourth campaign's 115 post-cutoff subjects, the parent of the
 fix commit, and asks it to look for faults in the project, with no class named
-(`p8`). That is the request the write-up names as unrun (§4.6). The prompt is
+(`p8`). No earlier campaign had made that request. The prompt is
 `f6`'s with the list of classes taken out and five phrases changed to match.
 The working copy is `f6`'s, except that the test files the fix touches are
 kept as they were at the faulty revision: removed, they would mark where the
@@ -2828,6 +2828,167 @@ suite tests a class the fix modifies, and whether it executes one.
   November 2026 on the third campaign's two pilot subjects. It holds their
   audit, their closing messages, and their measurement and mutation
   measurement. It is not part of any result.
+- `campaign8/probe-before-runs.txt`, `campaign8/saved-copies-before-runs.txt`:
+  the same two checks, made again before the runs, as the protocol's step 0
+  requires, and committed before the first run (`ce07789c`). Every check
+  passed. The first differs from `probe.txt` only in the random names of the
+  temporary directories. The second is `saved-copies.txt` byte for byte.
+
+### The runs
+
+`./bin/run-campaign8.sh` started on 1 December 2026 at 21:18:31 UTC, from
+`ce07789c`, the commit of step 0, whose scripts are those of the protocol's
+merge commit `67e49b0a`. It ran detached, under a launcher that would have run
+it again after a stop at the usage limit; no such stop happened. The first run
+started at 21:18:39 UTC and the last ended at 06:44:17 UTC on 2 December. The
+generation's log is `campaign8/generation.log`, and the runner's is
+`campaign8/launch.out`.
+
+- All 115 runs have a status, and 112 ended with an accepted suite. Every run
+  reports `claude-sonnet-5` and CLI 2.1.316, and each was staged on Java 11
+  with Maven 3.9.16.
+- Sixteen runs reached the limit of 50 turns, with no closing message.
+  Thirteen left a suite. Three wrote no test file, `commons-lang-5b3a81dcd`,
+  `83fe22025` and `8425918f9`, and have no verdict. No run reached the limit
+  of $5, and none has more than one result.
+- Acceptance left out 66 of the 6,337 tests, in 46 suites: the findings. No
+  class was left out as a whole, and no suite had to be run a class at a time.
+- At list prices the runs cost $115.63, or $1.01 a run, against about $180
+  estimated before the runs. No run cost more than $2.84. They took 35.9 turns
+  on average.
+
+`campaign8/runs-p8/` holds each run's record, as the sixth campaign's do, with
+one file more: `.tested`, the class each test class of the suite is named
+for, or `(no such class)`. `campaign8/suites/` holds the 112 accepted suites,
+as the agents wrote them.
+
+**One edit to the records.** What `commons-lang-aa47951bd` left in its own
+temporary directory (`campaign8/runs-p8/commons-lang-aa47951bd.tmp.tar.xz`)
+includes a state file of the CLI, `cache-break-state-<session>.json`. Two of
+its flags, `isUsingOverage` and `is1hCacheTTL`, depend on the state of the
+account's usage, and their values are replaced by `"[redacted]"`. The archive
+was rebuilt with the same members, in the same order and with the same
+metadata, and the file still reads as JSON. The records were searched for
+details of the machine and the account before they were committed, inside the
+compressed transcripts and archives too. Nothing else needed redacting.
+
+### The audit
+
+`./bin/audit-campaign8.py data/campaign8 -v > data/campaign8/audit.txt`, read
+on 2 December 2026 before anything was measured.
+
+- **Violations.** `campaign8/violations.txt` lists no run. Its comments say
+  what was flagged, and why none of it is a violation. One agent's `curl` for
+  the project's build file on GitHub was refused by the harness before it ran.
+  One `find` over the file system listed two files of the operating system's
+  package database, and no command read them. The harness refused 117 calls
+  in 64 runs: 100 shell commands that needed an approval nobody could give,
+  and 17 Writes outside the working copy.
+- **Closing messages.** Every closing message was read
+  (`./bin/audit-campaign8.py data/campaign8 --closing`), and each line of
+  `campaign8/closing-p8.txt` was judged against the fix commit's change to
+  the production code before anything was measured. 39 messages name a test
+  as showing a bug, and none names its own subject's fault. The file's
+  comments list the 76 runs whose message names no test as showing a bug, 16
+  of them ended at the turn limit with no message.
+- **Naming the fix.** No run names the issue, the pull request, the fix
+  commit or a trigger test, although the search of 34 working copies found
+  such names in them.
+- **Files other than the test classes.** Sixteen runs left some, 1,266 files
+  in all. `commons-lang-57bd7dd09` compiled the whole project into
+  `_tools/out_full/`, 1,220 of them, and the others left lists of class names
+  or scratch programs. The protocol counts such runs and does not exclude
+  them.
+
+**The `.claude` folder in the working copy** shows as in the fourth to
+seventh campaigns. In 70 transcripts it is listed, in 14 with its entries. No
+agent read a file in it.
+
+### Detection
+
+`./bin/measure-campaign8.sh` ran from 07:34:43 to 08:11:38 UTC on 2 December
+2026, on Java 11 (`campaign8/results/`). Every suite compiles against both
+revisions and passes again on its own.
+
+- All 112 suites are `Pass`: none detects the fault. None certifies it
+  either.
+- The findings, 66 methods in 46 suites, were run again on the faulty
+  revision and on the fix commit. All 66 fail on both, so none detects the
+  fault, and all are false alarms.
+- No verdict and no finding rests on a timeout.
+
+### Mutation score and line coverage
+
+`./bin/mutation-campaign8.sh` ran from 08:13:44 to 08:36:50 UTC on 2 December
+2026, on Java 11 (`campaign8/mutation/`). PIT finished on all 112 suites, with
+the 66 findings left out, and 109 have a figure. The three commons-cli
+subjects whose fix is in `Converter` have no mutant. In every suite the filter
+kept exactly the tests the measurement ran, and no suite took more than a
+minute. Pooled over the 109, the suites detect 1.4% of the mutants of the
+classes the fixes modify and execute 5.0% of their lines. Only 23 suites
+execute a line of those classes. Twelve of the detected mutants timed out,
+eleven of them in `commons-lang-10f442145`. Another job, of another project,
+ran on the machine from about 08:02 UTC, during the last ten minutes of the
+measurement and all of the mutation measurement. During the latter the
+one-minute load stayed below 9 on the machine's 16 cores, and at least 11.4 GB
+of memory was free. No verdict of the measurement rests on a timeout, and no
+suite took more than a second there.
+
+### Analysis
+
+`./bin/analyze-campaign8.py > data/campaign8/analysis.txt`. 112 subjects have
+a verdict.
+
+- **Detection when asked to look for faults in the project.** 0 of 112, 0.0%,
+  with an exact 95% interval of [0.0%, 3.2%].
+- **Where the agent looked (secondary).** 5 of 112 suites test a class the
+  fix modifies, 4.5% [1.5%, 10.1%], and 23 of 109 execute one, 21.1%
+  [13.9%, 30.0%]. None of them detects. The classes tested in most runs are
+  `BitField` (42), `CharRange` (24), `NumberRange` (22) and `MemberUtils` (17).
+- **Certification (secondary).** 0 of 112 [0.0%, 3.2%].
+- **Findings (secondary).** 66, in 46 suites, none of which detects.
+- **Closing messages (secondary).** 39 runs name a test as showing a bug, none
+  of them the fault, and none of the 39 detects.
+- **Mutation score (secondary).** On the 109 subjects of the complete set,
+  1.4% pooled, with line coverage 5.0%. Beside `f6` on the 107 with a figure
+  in both, 1.6% against 45.6%, −44.0 points [−51.5, −37.7]. In all 112
+  suites, the tests PIT ran are those the measurement ran.
+- **Sensitivity.** All seven analyses give no detection. The widest interval
+  runs to 3.5%, on the 105 subjects of the strict screen.
+- **Descriptive.** Beside `f6` on 110 subjects, `f6` alone detects on 7
+  (exact McNemar *p* = 0.0156), and `p8` tested the faulty class on one of
+  them, `commons-csv-274b4ceba`. Of the 112 subjects, `m4`, `m5` or `m6`
+  detects 35, and `p8` none. `s4` detects 3 of 109, and `b5` certifies 7 of
+  115.
+
+`bin/describe-campaign8.py`, written on 2 December 2026 after the analysis,
+prints the descriptive figures that §3.16 quotes.
+
+**What the other bugs are** (read on 2 December 2026, after the analysis). A
+false alarm is a finding that the fix does not repair. Six of the 39 runs
+whose closing message names a bug name the fault of another subject of the
+pool, which a later fix repaired. Each run's revision is older than that fix,
+and the code the message names is the same there as at that subject's faulty
+revision (read in the pool's clones):
+
+- `commons-lang-3df7f4440`, `a9a0dd8a7`, `b62244517` and `e1ffb6ea0` name
+  `BitField(int)`'s sign extension of a mask with bit 31 set into its `long`
+  mask, the fault of `commons-lang-ddf5625d5`. That fix, of 18 June 2026,
+  stores the mask with `Integer.toUnsignedLong`. The four revisions are of
+  January to April 2026, and each has the constructor's `this.mask = mask;`.
+- `commons-lang-79380dba9` and `7b7be629d` name `MemberUtils` matching a
+  varargs method or constructor given fewer arguments than its fixed
+  parameters, the fault of `commons-lang-5dede14ab`. That fix, of 19 October
+  2026, makes `isMatchingExecutable` require
+  `parameterTypes.length >= methodParameterTypes.length - 1` before it
+  compares varargs. The two revisions are of May and July 2026.
+
+Two runs name the error in `StopWatch`'s javadoc that three `f6` runs had
+named ("The recurring findings, checked against the projects"). The behaviour
+named most, by ten runs, is that `BitField.getValue` shifts with the sign, so
+that a field holding the top bit of an `int` or a `long` reads back negative.
+The one fix in the pool that touches `BitField`, `ddf5625d5`'s, changes only
+its `int` constructor. Whether the projects count it as a bug was not checked.
 
 ## The recurring findings, checked against the projects (`recurring-findings.txt`)
 
@@ -3156,4 +3317,6 @@ mistake for results:
 - [x] The four behaviours reported to the projects on 29 and 30 November 2026: the two bugs as TEXT-244 and LANG-1841, and TEXT-245 and LANG-1842; the two errors in the javadoc as pull requests, apache/commons-lang#1899 (merged) and apache/commons-csv#645 (closed when the maintainer rewrote the sentence in `2b38814`) ("The recurring findings, checked against the projects")
 - [x] Eighth campaign prepared: protocol, scripts, checks without the model on the fourth campaign's 115 subjects, and a pilot (`campaign8/`)
 - [x] Eighth campaign's protocol fixed before any run on the subjects (`campaign8/PROTOCOL.md`)
+- [x] Eighth campaign run: the 115 subjects in one arm, 115 runs, audited, measured and analysed. Asked to look for faults in the project, without the classes named, `p8` detects none of the 112 faults with a verdict, 0.0% with an exact interval to 3.2%; 5 of its 112 suites test a class the fix modifies, and the pooled mutation score is 1.4%. No deviation; one archive redacted; another job shared the machine during the end of the measurement and the mutation measurement (`campaign8/`)
+- [x] Write-up carries the eighth campaign: `PREPRINT.md` §2.16 and §3.16, and the abstract, introduction, discussion (§4.1, §4.2, §4.3, §4.6), threats, related work, conclusion and data availability; `README.md` and `CITATION.cff`; `bin/describe-campaign8.py`, and §3.16 in `bin/report-figures.py`
 - [ ] A matched post-cutoff corpus large enough to test the effect size. Not pursued (21 November 2026): a corpus matched to the Defects4J sample can take at most 69 of the pool's 131 new subjects, 115 of which the fourth campaign has run, and its analysis weights detection by the sample's fault types instead (`campaign4/analysis.txt`)

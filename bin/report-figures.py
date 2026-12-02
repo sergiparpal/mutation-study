@@ -18,7 +18,8 @@ mutation score and coverage, and bin/describe-campaign4.py. §3.13 is the fifth:
 it runs bin/analyze-campaign5.py and bin/describe-campaign5.py. §3.14 is the
 sixth: it runs bin/analyze-campaign6.py and bin/describe-campaign6.py. §3.15
 is the seventh: it runs bin/analyze-campaign7.py and bin/describe-campaign7.py.
-If a script it runs fails, the report stops there, with a line naming the
+§3.16 is the eighth: it runs bin/analyze-campaign8.py and
+bin/describe-campaign8.py. If a script it runs fails, the report stops there, with a line naming the
 script, and exits with status 1.
 
 Not printed here: §3.3, a reading of the javadoc recorded in
@@ -35,7 +36,8 @@ data/README.md beside the tests that describe-campaign5.py lists, and the
 reading of the detecting tests of the sixth and seventh campaigns and of the
 other bugs their closing messages name (§3.14, §3.15), also in data/README.md.
 So are the dates of the fix commits that §3.15 compares, read in Defects4J's
-repositories.
+repositories, and, for §3.16, which of the eighth campaign's closing messages
+name another subject's fault, read in the pool's clones.
 
 Conventions, all of them stated in the write-up:
 
@@ -410,6 +412,12 @@ def report():
     run("-B", "bin/analyze-campaign7.py")
     section("§3.15  Seventh campaign: descriptive figures")
     run("-B", "bin/describe-campaign7.py")
+
+    # ---- §3.16 -----------------------------------------------------------
+    section("§3.16  Eighth campaign: the analysis fixed by its protocol")
+    run("-B", "bin/analyze-campaign8.py")
+    section("§3.16  Eighth campaign: descriptive figures")
+    run("-B", "bin/describe-campaign8.py")
 
 
 if __name__ == "__main__":
