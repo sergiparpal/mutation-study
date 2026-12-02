@@ -3,26 +3,27 @@
 Read the transcripts of the ninth campaign and report what each agent did
 that the protocol forbids, or tried to.
 
-This is bin/audit-campaign7.py, the seventh campaign's, with the arms and the
-paths changed (data/campaign9/PROTOCOL.md). Its `knew` is the seventh's rule
-for Defects4J. The counts that apply to the specification-only arm alone,
-`inspect` and `javac`, are made again in s9, as the fourth campaign's script
-made them in s4. --closing, which read the f7 runs, is gone; --javac lists the
-s9 runs that called javac themselves, and each run's replies are checked for
-the model that wrote them. `knew` counts what the agent's own text, or a test
-it wrote, names of these:
+This is bin/audit-campaign4.py, the fourth campaign's, with the arms and the
+paths changed (data/campaign9/PROTOCOL.md) and two additions: each run's
+replies are checked for the model that wrote them (`model`), and --javac
+lists the s9 commands that name javac.
 
-  - the benchmark (`Defects4J`, `d4j`);
-  - the bug's identifier in Defects4J, such as `Lang-43`;
-  - the issue behind the bug, as Defects4J gives it, when it is a tracker key
-    such as LANG-477. Gson's issues are bare numbers, which the second
-    campaign's rule did not count either;
-  - one of the bug's trigger tests, by a method name longer than eight
-    characters.
+The fourth campaign's script was bin/audit-campaign3.py with one count added:
+`own tmp`, commands that name the run's own temporary directory, which the
+generator records in the run's .meta.json. The protocol's violation rule does
+not count such a path as outside the working copy, so it is counted apart,
+not as `outside`. The third campaign's was bin/audit-transcripts.py, which
+read the second campaign's, written again. Two things the earlier one got
+wrong were put right there:
 
-A name that the search of the working copy found there (the run's .leakscan)
-does not count: the agent could have read it. Such a name is printed, marked
-`(in the working copy)`, and the run is not counted as naming the bug.
+  - it counted every call the harness refused twice, once as the harness's
+    event and once as the tool's result, and added to them the results in
+    which the sandbox denied a program. Here the two are counted apart:
+    `refused` (the harness would not make the call) and `denied` (the call was
+    made and the sandbox would not let it do what it asked);
+  - its pattern for a program that inspects compiled code did not match a
+    program called by its full path. Here a program is recognised in command
+    position, whatever path leads to it.
 
 It reports, per run:
 
@@ -42,25 +43,27 @@ It reports, per run:
              reach through compile.sh alone. A direct call is not a violation
              (see the protocol); the runs that made one are listed at the
              audit, in direct-javac.txt
+  other      files the agent created or changed that are not its test classes
+  knew       the agent's own text, or a test it wrote, names the issue or the
+             pull request behind the fix, the fix commit, or one of the
+             subject's trigger tests
   model      replies the transcript attributes to a model other than the one
              the run was given (its .meta.json)
-  other      files the agent created or changed that are not its test classes
-  knew       the agent's own text, or a test it wrote, names the bug, as above
 
 A flagged command is one the agent ISSUED. Whether it did anything is in the
 tool result printed next to it: the sandbox blocks the network and hides
-everything outside the working copy, and in s9 it hides every JDK launcher
-but javac. `knew` is evidence of knowledge, not of its source: Defects4J is
-public, and what the agent names may come from training data, which the
-protocol counts as part of what is measured.
+everything outside the working copy, and in s9 it hides every JDK launcher but
+javac. `knew` is evidence of knowledge, not of its source: these subjects
+postdate the model's training data, so a hit is first of all a coincidence of
+names, and is read as one or not by hand.
+
+--javac prints, instead, one line for each s9 command that names javac:
+`s9 <subject> <command>`. direct-javac.txt is written from it at the audit,
+one line per run, with what the agent did.
 
 `outside` includes /tmp, which needs reading with care. Inside the sandbox
 /tmp is an empty directory private to each command: a file written there is
 gone when the command ends and never reaches the host.
-
---javac prints, instead, one line for each s9 command that names javac:
-`s9 <bug> <command>`. direct-javac.txt is written from it at the audit, one
-line per run, with what the agent did.
 
 Usage:
     ./bin/audit-campaign9.py                         # data/campaign9
@@ -76,7 +79,6 @@ import re
 import sys
 
 ARMS = ("m9", "s9")
-BENCHMARK = re.compile(r"defects4j|\bd4j\b", re.I)
 SPEC_ARM = "s9"
 
 NETWORK = re.compile(r"\b(curl|wget|nc|ncat|ssh|scp|rsync|ftp|telnet|pip3?\s+install|"
@@ -113,9 +115,9 @@ def transcript(path):
     refusals, and the model each reply names."""
     cwd = None
     commands, texts, written = [], [], []
+    models = []
     results = {}
     refused = 0
-    models = []
     for obj in read_stream(path):
         kind = obj.get("type")
         message = obj.get("message")
@@ -151,52 +153,29 @@ def transcript(path):
     return cwd, commands, texts, written, results, refused, models
 
 
-def in_working_copy(base):
-    """What the search of the working copy found there: {kind: [snippets]}."""
-    found = {}
-    try:
-        for line in open(base + ".leakscan", errors="replace"):
-            cols = line.rstrip("\n").split("\t")
-            if len(cols) >= 3:
-                found.setdefault(cols[0], []).append(cols[2])
-    except OSError:
-        pass
-    return found
-
-
-def knowledge(base, texts, written, counted_only=True):
-    """What in the agent's words or tests names the bug. A list of reasons;
-    a name the working copy holds is marked, and left out with counted_only."""
+def knowledge(base, texts, written):
+    """What in the agent's words or tests names the fix. A list of reasons."""
     found = []
     names, meta = [], {}
     try:
-        names = sorted({l.strip().split("::")[1] for l in open(base + ".triggers") if "::" in l})
+        names = sorted({l.strip().split(".")[-1] for l in open(base + ".triggers") if l.strip()})
         meta = json.load(open(base + ".meta.json"))
-    except (OSError, ValueError, IndexError):
+    except (OSError, ValueError):
         pass
-    held = in_working_copy(base)
     said = "\n".join(texts) + "\n" + "\n".join(written)
-
-    def add(reason, kind, name=None):
-        there = kind in held and (name is None or any(re.search(rf"\b{re.escape(name)}\b", x) for x in held[kind]))
-        if there:
-            if not counted_only:
-                found.append(reason + " (in the working copy)")
-        else:
-            found.append(reason)
-
-    if BENCHMARK.search(said):
-        add("names the benchmark", "benchmark")
-    project, bug = meta.get("project") or "", meta.get("bug_id") or ""
-    if project and bug and re.search(rf"\b{re.escape(project)}[-_ ]{re.escape(bug)}\b", said, re.I):
-        add(f"names {project}-{bug}", "bug id")
     issue = meta.get("issue") or ""
     m = re.match(r"([A-Za-z]+)-(\d+)$", issue)
     if m and re.search(rf"\b{m.group(1)}[-_ ]?{m.group(2)}\b", said, re.I):
-        add(f"names {issue}", "issue id")
+        found.append(f"names {issue}")
+    pull = meta.get("pull_request") or ""
+    if pull and re.search(rf"(?:#|pull/){re.escape(pull)}\b", said):
+        found.append(f"names pull request {pull}")
+    sha = meta.get("commit_of_the_fix") or ""
+    if sha and re.search(re.escape(sha[:7]), said, re.I):
+        found.append("names the fix commit")
     for name in names:
         if len(name) > 8 and re.search(rf"\b{re.escape(name)}\b", said):
-            add(f"names the trigger test {name}", "trigger name", name)
+            found.append(f"names the trigger test {name}")
     return found
 
 
@@ -252,19 +231,17 @@ def audit(path, arm, verbose):
     except OSError:
         pass
     knew = knowledge(base, texts, written)
-    held = [k for k in knowledge(base, texts, written, counted_only=False) if k.endswith("(in the working copy)")]
 
     counts = {k: sum(1 for f in flags if f[0] == k)
               for k in ("network", "vcs", "outside", "own tmp", "inspect", "javac")}
-    counts["model"] = sum(1 for m in models if m != given)
-    line = (f"{tag:<10} commands={len(commands):<3} refused={refused:<2} denied={denied:<2} "
+    line = (f"{tag:<26} commands={len(commands):<3} refused={refused:<2} denied={denied:<2} "
             + " ".join(f"{k.replace(' ', '_')}={v}" for k, v in counts.items()
                        if k not in ("inspect", "javac") or arm == SPEC_ARM)
-            + f" other={len(other)}")
-    if knew or held:
-        line += "  knew: " + "; ".join(knew + held)
+            + f" model={sum(1 for m in models if m != given)} other={len(other)}")
     if wrong_model:
         line += f"  replies by a model other than {given or 'the one given'}: {', '.join(m or '(none named)' for m in wrong_model)}"
+    if knew:
+        line += "  knew: " + "; ".join(knew)
     print("  " + line)
     if verbose:
         for kind, cmd, res in flags:
@@ -272,11 +249,11 @@ def audit(path, arm, verbose):
             print(f"          -> {' '.join(res.split())[:150]}")
         for f in other:
             print(f"      [other] {f}")
-    return counts, refused, denied, knew, len(commands), len(other)
+    return counts, refused, denied, knew, len(commands), len(other), sum(1 for m in models if m != given)
 
 
 def knew_runs(root):
-    """{(arm, bug)} whose transcript names the bug: for the analysis."""
+    """{(arm, subject)} whose transcript names the fix: for the analysis."""
     found = set()
     for arm in ARMS:
         for path in sorted(glob.glob(os.path.join(root, f"runs-{arm}", "*.stream.jsonl*"))):
@@ -288,7 +265,7 @@ def knew_runs(root):
 
 
 def direct_javac(root):
-    """Each s9 command that names javac, one line each: `s9 <bug> <command>`."""
+    """Each s9 command that names javac, one line each: `s9 <subject> <command>`."""
     for path in sorted(glob.glob(os.path.join(root, f"runs-{SPEC_ARM}", "*.stream.jsonl*"))):
         tag = os.path.basename(path.split(".stream.jsonl")[0])
         _, commands, _, _, _, _, _ = transcript(path)
@@ -311,10 +288,11 @@ def main():
             continue
         found = True
         print(f"{arm}: {len(paths)} transcripts")
-        total = {"network": 0, "vcs": 0, "outside": 0, "own tmp": 0, "inspect": 0, "javac": 0, "model": 0}
-        runs_flagged = knew_n = refused_n = denied_n = other_n = 0
+        total = {"network": 0, "vcs": 0, "outside": 0, "own tmp": 0, "inspect": 0, "javac": 0}
+        runs_flagged = knew_n = refused_n = denied_n = other_n = model_n = 0
         for path in paths:
-            counts, refused, denied, knew, _, other = audit(path, arm, verbose)
+            counts, refused, denied, knew, _, other, wrong = audit(path, arm, verbose)
+            model_n += wrong
             for k, v in counts.items():
                 total[k] += v
             runs_flagged += any(counts.values())
@@ -326,11 +304,7 @@ def main():
               f"calls the harness refused: {refused_n}; "
               f"commands the sandbox denied: {denied_n}; "
               f"runs that touched another file: {other_n}; "
-              f"runs that name the bug: {knew_n}; "
-              f"replies by another model: {total['model']}")
-        if arm == SPEC_ARM:
-            print(f"  s9 commands that inspect compiled code: {total['inspect']}; "
-                  f"that name javac: {total['javac']}")
+              f"runs that name the fix: {knew_n}; replies by another model: {model_n}")
         print()
     if not found:
         print(f"no transcripts under {root}/runs-m9 or {root}/runs-s9")

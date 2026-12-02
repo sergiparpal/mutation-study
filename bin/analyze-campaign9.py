@@ -2,59 +2,62 @@
 """
 Ninth campaign: the analysis its protocol fixes (data/campaign9/PROTOCOL.md).
 
-Written with the protocol, before any run of the campaign. Its hypotheses,
-tests and decision rule are the second campaign's (bin/analyze-campaign2.py),
-with m9 and s9 in place of m2 and s2 and the seed of this campaign; its data
-are read as the seventh campaign's analysis (bin/analyze-campaign7.py) reads
-them. It reads
+Written and committed with the protocol, before any run of the campaign. It
+is bin/analyze-campaign4.py, the fourth campaign's, with the arms, the seed
+and the paths changed, one sensitivity analysis added and the descriptive
+comparisons replaced. It reads
 
-  data/campaign9/subjects.txt              the bugs, in the order of the runs,
-                                           with their fault type and issue
+  data/campaign9/subjects.txt              the subjects, in the order of the runs,
+                                           with the date of the fix, its fault
+                                           type and whether the strict reading of
+                                           the pool's screen keeps it
   data/campaign9/results/verdicts.csv      bin/measure-campaign9.sh
   data/campaign9/mutation/mutation.csv     bin/mutation-campaign9.sh
   data/campaign9/runs-<arm>/               the records of the runs
   data/campaign9/violations.txt            runs with a violation, decided at
-                                           the audit: `arm bug reason`
-  data/campaign9/direct-javac.txt          s9 runs in which the agent called
-                                           javac itself: `s9 bug reason`
-  data/campaign9/probe-flagged.txt         the bugs the memorisation probe with
-                                           Opus 5.5 finds recalled or
-                                           recognised: `bug reading`
-  data/campaign2/results/agent-metrics.csv m2's and s2's verdicts and figures,
-  data/campaign2/runs-<arm>/               and their records
-  data/campaign7/results/verdicts.csv      m7's verdicts, and its records
-  data/agent-metrics-final.csv             the first campaign's, among them the
-                                           six claude-opus-5 suites (agentopus)
+                                           the audit: `arm subject reason`
+  data/campaign9/direct-javac.txt          s9 runs that called javac themselves,
+                                           listed at the audit, same format
+  data/campaign9/probe-flagged.txt         the subjects the cutoff probe finds
+                                           recalled or recognised: `subject reading`
+  data/fault-taxonomy.csv                  the Defects4J sample, for the weights
+  data/campaign4/, data/campaign5/,        Sonnet 5's runs on the same subjects:
+  data/campaign6/                          m4 and s4, m5, m6
 
-and prints the primary analysis, the secondary outcomes, the sensitivity
-analyses and the descriptive comparisons, in that order. Nothing in it is
-chosen after the data.
+and prints the primary analysis, H2, the composition analysis, the
+sensitivity analyses and the descriptive comparisons, in that order. Nothing
+in it is chosen after the data.
 
 PRIMARY ANALYSIS
-  Paired set: the bugs with a detection verdict, Pass or Fail, in both arms,
-  runs with a violation left out. Complete set: the paired bugs that also
-  have a mutation score and a line-coverage figure in both arms.
+  Paired set: the subjects with a verdict, Pass or Fail, in both arms, runs
+  with a violation left out.
   H1: the arms differ in detection. Exact McNemar test, two-sided, at 0.05.
-  The difference m9 - s9 is given with a 95% percentile interval from a
-  bootstrap over bugs: 10,000 resamples, both arms of a bug kept together.
-  H2: detection falls further than mutation score does. Assessed only if H1
-  is rejected with m9 above s9. On the complete set, for detection rate D,
-  pooled mutation score M and pooled line coverage C,
-      fall(X) = 1 - X(s9) / X(m9)
-  The statistic is fall(D) - fall(M). Its 95% interval is a percentile
-  bootstrap over bugs: 10,000 resamples of the complete set with replacement,
-  both arms of a bug kept together, random.Random(20261202), bounds at
-  sorted[249] and sorted[9749]. A resample in which m9 detects no fault has no
-  fall(D): such resamples are left out, their number is printed, and the
-  bounds are taken at the same quantiles of the rest. H2 is supported if the
-  lower bound is above 0. The same is reported for fall(D) - fall(C).
+  The difference in detection rate is given with a 95% percentile interval
+  from a bootstrap over subjects: 10,000 resamples, both arms of a subject
+  kept together, random.Random(20261202).
+
+H2, ASSESSED ONLY IF H1 IS REJECTED WITH m9 ABOVE s9
+  The second campaign's H2, computed with that campaign's own functions
+  (bin/analyze-campaign2.py), as the fourth campaign computed it: on the
+  complete set (paired, and with a mutation score and a line-coverage figure
+  in both arms), fall(X) = 1 - X(s9) / X(m9) for detection rate, pooled
+  mutation score and pooled line coverage; the statistic is
+  fall(D) - fall(M), with that campaign's percentile bootstrap, its seed
+  (20261117) and its bounds. Supported if the lower bound is above zero.
+
+COMPOSITION (secondary, no decision rule)
+  The fourth campaign's: the detection rate of each fault type in each arm,
+  on the paired set, weighted by the type's share in the Defects4J sample,
+  with a bootstrap stratified by type, random.Random(20261202).
 
 Usage:
     ./bin/analyze-campaign9.py                 # data/campaign9
-    ./bin/analyze-campaign9.py <directory>     # a dry run's output, or made-up data
+    ./bin/analyze-campaign9.py <directory>     # a dry run's output
 """
 
+import collections
 import csv
+import glob
 import importlib.util
 import json
 import math
@@ -66,14 +69,11 @@ sys.dont_write_bytecode = True
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ARMS = ("m9", "s9")
-M_ARM, S_ARM = ARMS
 SEED = 20261202
 RESAMPLES = 10_000
 ALPHA = 0.05
-PROJECTS = ("Lang", "Csv", "Gson", "Cli")
-# the bugs the first memorisation probe, with Sonnet 5, found recalled (Lang-13,
-# Gson-16) or recognised (Lang-43, Lang-8): PREPRINT.md, section 3.7
-SONNET_PROBE = ("Lang-8", "Lang-13", "Lang-43", "Gson-16")
+WINDOW_END = "2026-09-22"   # the end of the window mined for the matched corpus
+TYPES = ("OMISSION", "ALGORITHM", "SUBSTITUTION", "STATE", "MISSING_CLAUSE", "API")
 
 
 def load(name, filename):
@@ -101,84 +101,57 @@ def interval(values):
     return values[int(0.025 * len(values))], values[math.ceil(0.975 * len(values)) - 1]
 
 
-def bootstrap(keys, stat):
-    """The second campaign's percentile interval of stat(resampled keys): None
-    or NaN values are left out and counted, and the bounds are then taken at
-    the same quantiles of the rest."""
-    rng = random.Random(SEED)
-    n = len(keys)
-    values, dropped = [], 0
+def bootstrap_difference(pairs, seed=SEED):
+    """95% interval of rate(first) - rate(second) over resampled pairs."""
+    rng = random.Random(seed)
+    n = len(pairs)
+    if n == 0:
+        return float("nan"), float("nan")
+    values = []
     for _ in range(RESAMPLES):
-        sample = [keys[i] for i in rng.choices(range(n), k=n)]
-        v = stat(sample)
-        if v is None or v != v:
-            dropped += 1
-        else:
-            values.append(v)
-    values.sort()
-    if len(values) < RESAMPLES * 0.5:
-        return None, None, dropped
-    lo = values[int(0.025 * len(values))] if dropped else values[249]
-    hi = values[math.ceil(0.975 * len(values)) - 1] if dropped else values[9749]
-    return lo, hi, dropped
+        sample = [pairs[i] for i in rng.choices(range(n), k=n)]
+        values.append(sum(a - b for a, b in sample) / n)
+    return interval(values)
 
-
-def fall(m, s):
-    return 1 - s / m if m else float("nan")
-
-
-# ---- reading ---------------------------------------------------------------------
 
 def read_subjects(root):
-    """[{tag, type, issue, project}] in the order of the file. A dry run's
+    """[{tag, date, type, strict}] in the order of the file. A dry run's
     directory may have no list of its own: then the campaign's is read."""
     path = os.path.join(root, "subjects.txt")
     if not os.path.exists(path):
         path = os.path.join(ROOT, "data", "campaign9", "subjects.txt")
-    types = sample_types()
     out = []
     for line in open(path):
         parts = line.split("#")[0].split()
         if parts:
-            out.append({"tag": parts[0], "type": parts[1] if len(parts) > 1 else types.get(parts[0], "-"),
-                        "issue": parts[2] if len(parts) > 2 else "-",
-                        "project": parts[0].rsplit("-", 1)[0]})
+            out.append({"tag": parts[0], "date": parts[1], "type": parts[2],
+                        "strict": parts[3] == "yes"})
     return out
 
 
-def sample_types():
-    """{bug: fault type} of the sample, as classified."""
-    out = {}
-    with open(os.path.join(ROOT, "data", "fault-taxonomy.csv"), newline="") as fh:
-        for r in csv.DictReader(fh):
-            if r["phase"] == "sample":
-                out[r["bug_id"]] = r["fault_type"]
-    return out
-
-
-def read_csv(path, key="subject"):
+def read_verdicts(root):
     """{(arm, tag): row}"""
+    path = os.path.join(root, "results", "verdicts.csv")
     out = {}
     if os.path.exists(path):
         with open(path) as fh:
             for r in csv.DictReader(fh):
-                out[(r["arm"], r[key])] = r
+                out[(r["arm"], r["subject"])] = r
     return out
 
 
-def read_d4j(path, source):
-    """{bug: row} of one source in a merged Defects4J table."""
+def read_mutation(root):
+    """{(arm, tag): row} from mutation/mutation.csv"""
+    path = os.path.join(root, "mutation", "mutation.csv")
     out = {}
     if os.path.exists(path):
         with open(path) as fh:
             for r in csv.DictReader(fh):
-                if r["test_suite_source"] == source:
-                    out[f"{r['project_id']}-{r['version_id'].rstrip('bf')}"] = r
+                out[(r["arm"], r["subject"])] = r
     return out
 
 
-def read_listed(root, name):
-    """{(arm, bug)} from a file of `arm bug reason` lines."""
+def read_violations(root, name="violations.txt"):
     path = os.path.join(root, name)
     out = set()
     if os.path.exists(path):
@@ -189,8 +162,448 @@ def read_listed(root, name):
     return out
 
 
+def status_of(root, arm, tag):
+    try:
+        return open(os.path.join(root, f"runs-{arm}", tag + ".status")).read().strip()
+    except OSError:
+        return ""
+
+
+class Data:
+    def __init__(self, root):
+        self.root = root
+        self.subjects = read_subjects(root)
+        self.tags = [s["tag"] for s in self.subjects]
+        self.info = {s["tag"]: s for s in self.subjects}
+        self.verdicts = read_verdicts(root)
+        self.mutation = read_mutation(root)
+        self.violations = read_violations(root)
+
+    def verdict(self, arm, tag, timeouts_pass=False):
+        row = self.verdicts.get((arm, tag))
+        if not row:
+            return None
+        v = row["verdict"]
+        if timeouts_pass and v == "Fail" and row.get("note") == "timeout":
+            return "Pass"
+        return v
+
+    def paired(self, tags, skip=(), timeouts_pass=False):
+        """Tags with Pass or Fail in both arms; runs in `skip` count as absent."""
+        out = []
+        for t in tags:
+            if any((a, t) in skip for a in ARMS):
+                continue
+            if all(self.verdict(a, t, timeouts_pass) in ("Pass", "Fail") for a in ARMS):
+                out.append(t)
+        return out
+
+    def detected(self, arm, tag, timeouts_pass=False):
+        return self.verdict(arm, tag, timeouts_pass) == "Fail"
+
+
+def contrast(data, tags, lines, label, skip=(), timeouts_pass=False, intent=False):
+    """Detection in the two arms over a set of subjects. Returns (n, m only, s only, p)."""
+    out = lines.append
+    if intent:
+        keys = list(tags)
+
+        def det(arm, t):
+            return data.verdict(arm, t) == "Fail"
+    else:
+        keys = data.paired(tags, skip, timeouts_pass)
+
+        def det(arm, t):
+            return data.detected(arm, t, timeouts_pass)
+    n = len(keys)
+    if n == 0:
+        out(f"  {label}: no subject")
+        return 0, 0, 0, 1.0
+    m = [det("m9", t) for t in keys]
+    s = [det("s9", t) for t in keys]
+    both = sum(a and b for a, b in zip(m, s))
+    m_only = sum(a and not b for a, b in zip(m, s))
+    s_only = sum(b and not a for a, b in zip(m, s))
+    neither = n - both - m_only - s_only
+    p = mcnemar(m_only, s_only)
+    lo, hi = bootstrap_difference(list(zip(m, s)))
+    out(f"  {label}: {n} subjects")
+    out(f"      detection  m9 {sum(m)}/{n} ({pct(sum(m) / n)})   s9 {sum(s)}/{n} ({pct(sum(s) / n)})")
+    out(f"      both {both}, m9 only {m_only}, s9 only {s_only}, neither {neither}")
+    out(f"      exact McNemar, two-sided: p = {p:.3g}")
+    out(f"      difference {100 * (sum(m) - sum(s)) / n:+.1f} points, "
+        f"95% bootstrap interval [{100 * lo:+.1f}, {100 * hi:+.1f}]")
+    return n, m_only, s_only, p
+
+
+def run_records(data, lines):
+    out = lines.append
+    out("Runs")
+    for arm in ARMS:
+        d = os.path.join(data.root, f"runs-{arm}")
+        statuses = {t: status_of(data.root, arm, t) for t in data.tags}
+        done = [t for t in data.tags if statuses[t]]
+        ok = [t for t in done if statuses[t] == "ok"]
+        cost = turns = 0.0
+        models, clis, commits, efforts = set(), set(), set(), set()
+        for t in done:
+            try:
+                r = json.load(open(os.path.join(d, t + ".json")))
+                cost += r.get("total_cost_usd") or 0
+                turns += r.get("num_turns") or 0
+            except (OSError, ValueError):
+                pass
+            try:
+                m = json.load(open(os.path.join(d, t + ".meta.json")))
+                models.add(m.get("model_reported_by_run") or m.get("model"))
+                clis.add(m.get("cli_reported_by_run") or m.get("cli"))
+                commits.add((m.get("commit") or "")[:7])
+                efforts.add(m.get("effort") or "")
+            except (OSError, ValueError):
+                pass
+        left = total = 0
+        for t in ok:
+            try:
+                a, b = open(os.path.join(d, t + ".pruned")).read().split()[:2]
+                left += int(a)
+                total += int(b)
+            except (OSError, ValueError):
+                pass
+        out(f"  {arm}: {len(done)} runs of {len(data.tags)}, {len(ok)} with an accepted suite; "
+            f"${cost:.2f} at list prices, {turns / len(done) if done else 0:.1f} turns a run")
+        out(f"      model {sorted(x for x in models if x)}  effort {sorted(x for x in efforts if x)}  "
+            f"CLI {sorted(x for x in clis if x)}  commits {sorted(x for x in commits if x)}")
+        out(f"      tests left out at acceptance: {left} of {total}"
+            + (f" ({pct(left / total)})" if total else ""))
+        for t in done:
+            if statuses[t] != "ok":
+                out(f"      no suite: {t}: {statuses[t]}")
+    out("")
+
+
+def without_verdict(data, lines):
+    out = lines.append
+    out("Subjects outside the paired set")
+    any_listed = False
+    for t in data.tags:
+        reasons = []
+        for arm in ARMS:
+            if (arm, t) in data.violations:
+                reasons.append(f"{arm}: violation")
+                continue
+            st = status_of(data.root, arm, t)
+            row = data.verdicts.get((arm, t))
+            if st != "ok":
+                reasons.append(f"{arm}: {st or 'no run'}")
+            elif not row:
+                reasons.append(f"{arm}: not measured")
+            elif row["verdict"] not in ("Pass", "Fail"):
+                reasons.append(f"{arm}: {row['verdict']} ({row.get('note') or 'no note'})")
+        if reasons:
+            any_listed = True
+            out(f"  {t}: " + "; ".join(reasons))
+    if not any_listed:
+        out("  none")
+    out("")
+
+
+# ---- H2 ----------------------------------------------------------------------
+
+def rows_for(arm, data, skip=()):
+    """The arm's suites in the format the second campaign's functions read."""
+    out = {}
+    for t in data.tags:
+        if (arm, t) in skip:
+            continue
+        v = data.verdicts.get((arm, t))
+        if not v:
+            continue
+        r = {"test_classification": v["verdict"]}
+        m = data.mutation.get((arm, t))
+        if m and m["status"] == "ok":
+            r.update(mut_generated=m["generated"], mut_killed=m["detected"],
+                     lines_total=m["lines_total"], lines_covered=m["lines_covered"])
+        out[t] = r
+    return out
+
+
+def h2(c2, M, S, label, lines):
+    """The second campaign's H2 on m9 and s9. Returns (point, lo, hi) or None."""
+    out = lines.append
+    paired = sorted(k for k in M if k in S and c2.has_verdict(M[k]) and c2.has_verdict(S[k]))
+    complete = [k for k in paired if all(f(x[k]) for x in (M, S)
+                                         for f in (c2.has_mutation, c2.has_coverage))]
+    out(label)
+    out(f"  paired set {len(paired)} subjects, complete set {len(complete)} subjects")
+    if not complete:
+        out("  no complete subject: nothing to compute")
+        return None
+    d_m, m_m, c_m = c2.rates(M, complete)
+    d_s, m_s, c_s = c2.rates(S, complete)
+    n_m = sum(c2.detected(M[k]) for k in complete)
+    n_s = sum(c2.detected(S[k]) for k in complete)
+    out(f"      detection       m9 {n_m}/{len(complete)} {pct(d_m)}  s9 {n_s}/{len(complete)} {pct(d_s)}"
+        f"  fall {pct(c2.fall(d_m, d_s))}")
+    out(f"      mutation score  m9 {pct(m_m)}  s9 {pct(m_s)}  fall {pct(c2.fall(m_m, m_s))}"
+        f"   (per-suite means {pct(c2.mean_mutation(M, complete))}, {pct(c2.mean_mutation(S, complete))})")
+    out(f"      line coverage   m9 {pct(c_m)}  s9 {pct(c_s)}  fall {pct(c2.fall(c_m, c_s))}")
+
+    def stat(which):
+        def f(ks):
+            dm_, mm_, cm_ = c2.rates(M, ks)
+            ds_, ms_, cs_ = c2.rates(S, ks)
+            if dm_ == 0:
+                return None
+            other = c2.fall(mm_, ms_) if which == "M" else c2.fall(cm_, cs_)
+            return c2.fall(dm_, ds_) - other
+        return f
+
+    result = None
+    for which, name in (("M", "mutation score"), ("C", "line coverage")):
+        point = stat(which)(complete)
+        lo, hi, dropped = c2.bootstrap(complete, stat(which))
+        if point is None or lo is None:
+            out(f"      fall(detection) - fall({name}): not defined (m9 detects nothing)")
+            continue
+        note = f"; {dropped} resamples without an m9 detection left out" if dropped else ""
+        out(f"      fall(detection) - fall({name}) = {100 * point:+.1f} points, "
+            f"95% bootstrap interval [{100 * lo:+.1f}, {100 * hi:+.1f}]{note}")
+        if which == "M":
+            result = (point, lo, hi)
+    return result
+
+
+# ---- composition -------------------------------------------------------------
+
+def sample_weights():
+    """{type: share} of the Defects4J sample, Csv-16 counted as STATE."""
+    counts = collections.Counter()
+    with open(os.path.join(ROOT, "data", "fault-taxonomy.csv"), newline="") as fh:
+        for r in csv.DictReader(fh):
+            if r["phase"] == "pilot":
+                continue
+            counts["STATE" if r["bug_id"] == "Csv-16" else r["fault_type"]] += 1
+    total = sum(counts.values())
+    return {t: counts[t] / total for t in TYPES}
+
+
+def weighted_difference(groups, weights):
+    """groups: {type: [(m detected, s detected)]}. Weighted rates and their
+    difference, over the types that have a subject; weights rescaled to them."""
+    present = [t for t in TYPES if weights[t] > 0 and groups.get(t)]
+    total = sum(weights[t] for t in present)
+    if not total:
+        return float("nan"), float("nan"), float("nan")
+    m = sum(weights[t] / total * sum(a for a, _ in groups[t]) / len(groups[t]) for t in present)
+    s = sum(weights[t] / total * sum(b for _, b in groups[t]) / len(groups[t]) for t in present)
+    return m, s, m - s
+
+
+def composition(data, lines, skip):
+    out = lines.append
+    weights = sample_weights()
+    keys = data.paired(data.tags, skip)
+    groups = collections.defaultdict(list)
+    for t in keys:
+        groups[data.info[t]["type"]].append((data.detected("m9", t), data.detected("s9", t)))
+    out("  type              weight   n   m9 detected   s9 detected")
+    for t in TYPES:
+        g = groups.get(t, [])
+        out(f"  {t:<16} {pct(weights[t]):>7} {len(g):>3}   "
+            f"{sum(a for a, _ in g):>4} {pct(sum(a for a, _ in g) / len(g)) if g else '-':>7}"
+            f"   {sum(b for _, b in g):>4} {pct(sum(b for _, b in g) / len(g)) if g else '-':>7}")
+    missing = [t for t in TYPES if weights[t] > 0 and not groups.get(t)]
+    if missing:
+        out(f"  no paired subject of type {', '.join(missing)}: the other weights are scaled to sum to one")
+    m, s, d = weighted_difference(groups, weights)
+    if d != d:
+        out("  nothing to weight")
+        return
+    rng = random.Random(SEED)
+    values = []
+    for _ in range(RESAMPLES):
+        resampled = {t: [g[i] for i in rng.choices(range(len(g)), k=len(g))]
+                     for t, g in groups.items() if g}
+        values.append(weighted_difference(resampled, weights)[2])
+    lo, hi = interval(values)
+    out(f"  weighted detection  m9 {pct(m)}  s9 {pct(s)}")
+    out(f"  weighted difference {100 * d:+.1f} points, 95% bootstrap interval "
+        f"(stratified by type) [{100 * lo:+.1f}, {100 * hi:+.1f}]")
+
+
+# ---- Sonnet 5 on the same subjects ---------------------------------------------
+
+def other_verdicts(campaign, arm):
+    """{tag: verdict} of another campaign's arm, its runs with a violation left out."""
+    base = os.path.join(ROOT, "data", f"campaign{campaign}")
+    skip = read_violations(base)
+    out = {}
+    path = os.path.join(base, "results", "verdicts.csv")
+    if os.path.exists(path):
+        with open(path) as fh:
+            for r in csv.DictReader(fh):
+                if r["arm"] == arm and (arm, r["subject"]) not in skip:
+                    out[r["subject"]] = r["verdict"]
+    return out
+
+
+def agreement(lines, label, first, second, tags):
+    """Two sets of verdicts on the same subjects: counts and Cohen's kappa."""
+    out = lines.append
+    keys = [t for t in tags if first.get(t) in ("Pass", "Fail") and second.get(t) in ("Pass", "Fail")]
+    n = len(keys)
+    if not n:
+        out(f"  {label}: no subject with a verdict in both")
+        return
+    a = [first[t] == "Fail" for t in keys]
+    b = [second[t] == "Fail" for t in keys]
+    both = sum(x and y for x, y in zip(a, b))
+    only_a = sum(x and not y for x, y in zip(a, b))
+    only_b = sum(y and not x for x, y in zip(a, b))
+    po = (n - only_a - only_b) / n
+    pa, pb = sum(a) / n, sum(b) / n
+    pe = pa * pb + (1 - pa) * (1 - pb)
+    # kappa is undefined when both give the same verdict on every subject
+    kappa = f"{(po - pe) / (1 - pe):.2f}" if pe < 1 else "undefined, one verdict throughout"
+    out(f"  {label}: {n} subjects; Fail in both {both}, only the first {only_a}, only the second "
+        f"{only_b}; agreement {pct(po)}, Cohen's kappa {kappa}")
+
+
+def same_subjects(data, lines, c2):
+    """m4 and s4, Sonnet 5's runs of the same conditions, on this campaign's
+    subjects, beside m9 and s9. Descriptive."""
+    out = lines.append
+    c4 = load("analyze4", "analyze-campaign4.py")
+    d4 = c4.Data(os.path.join(ROOT, "data", "campaign4"))
+    tags = data.tags
+    keys9 = data.paired(tags, data.violations)
+    keys4 = d4.paired(tags, d4.violations)
+    out(f"  Sonnet 5 (m4, s4), the fourth campaign, on these {len(tags)} subjects:")
+    n4 = len(keys4)
+    if n4:
+        m = sum(d4.detected("m4", t) for t in keys4)
+        s_ = sum(d4.detected("s4", t) for t in keys4)
+        m_only = sum(d4.detected("m4", t) and not d4.detected("s4", t) for t in keys4)
+        s_only = sum(d4.detected("s4", t) and not d4.detected("m4", t) for t in keys4)
+        out(f"      paired set {n4}; detection m4 {m}/{n4} ({pct(m / n4)})   s4 {s_}/{n4} ({pct(s_ / n4)});"
+            f" m4 only {m_only}, s4 only {s_only}; exact McNemar p = {mcnemar(m_only, s_only):.3g}")
+    both = [t for t in keys9 if t in set(keys4)]
+    out(f"  Subjects paired in both campaigns: {len(both)}")
+    if both:
+        pairs = [((data.detected("m9", t), data.detected("s9", t)),
+                  (d4.detected("m4", t), d4.detected("s4", t))) for t in both]
+        n = len(pairs)
+        d9 = sum(a - b for (a, b), _ in pairs) / n
+        dd4 = sum(a - b for _, (a, b) in pairs) / n
+        rng = random.Random(SEED)
+        values = []
+        for _ in range(RESAMPLES):
+            r = [pairs[i] for i in rng.choices(range(n), k=n)]
+            values.append(sum(a - b for (a, b), _ in r) / n - sum(a - b for _, (a, b) in r) / n)
+        lo, hi = interval(values)
+        out(f"      difference m9 - s9 {100 * d9:+.1f} points; m4 - s4 {100 * dd4:+.1f} points; "
+            f"Opus 5.5 - Sonnet 5 {100 * (d9 - dd4):+.1f} points, 95% bootstrap interval "
+            f"[{100 * lo:+.1f}, {100 * hi:+.1f}] (subjects resampled with both campaigns' verdicts)")
+
+    # H2's figures for each model, on the subjects in both complete sets
+    M9, S9 = rows_for("m9", data, data.violations), rows_for("s9", data, data.violations)
+    M4, S4 = c4.rows_for("m4", d4, d4.violations), c4.rows_for("s4", d4, d4.violations)
+
+    def complete(M, S):
+        return {k for k in M if k in S and c2.has_verdict(M[k]) and c2.has_verdict(S[k])
+                and all(f(x[k]) for x in (M, S) for f in (c2.has_mutation, c2.has_coverage))}
+
+    common = sorted(complete(M9, S9) & complete(M4, S4) & set(tags))
+
+    def falls(M, S, ks):
+        dm, mm, cm = c2.rates(M, ks)
+        ds, ms, cs = c2.rates(S, ks)
+        if dm == 0:
+            return None
+        return c2.fall(dm, ds), c2.fall(mm, ms), c2.fall(cm, cs)
+
+    out(f"  H2's figures for each model, on the {len(common)} subjects in both complete sets:")
+    f9, f4 = falls(M9, S9, common) if common else None, falls(M4, S4, common) if common else None
+    for name, f in (("Opus 5.5 (m9, s9)", f9), ("Sonnet 5 (m4, s4)", f4)):
+        if not common:
+            out(f"      {name}: not defined (no subject is in both complete sets)")
+        elif f is None:
+            out(f"      {name}: not defined (the implementation-visible arm detects nothing)")
+        else:
+            out(f"      {name}: fall(D) {pct(f[0])}, fall(M) {pct(f[1])}, fall(C) {pct(f[2])}; "
+                f"fall(D) - fall(M) {100 * (f[0] - f[1]):+.1f} points")
+    if f9 is not None and f4 is not None:
+        rng = random.Random(SEED)
+        values, dropped = [], 0
+        for _ in range(RESAMPLES):
+            ks = [common[i] for i in rng.choices(range(len(common)), k=len(common))]
+            a, b = falls(M9, S9, ks), falls(M4, S4, ks)
+            if a is None or b is None:
+                dropped += 1
+                continue
+            values.append((a[0] - a[1]) - (b[0] - b[1]))
+        if values:
+            lo, hi = interval(values)
+            out(f"      Opus 5.5 - Sonnet 5: {100 * ((f9[0] - f9[1]) - (f4[0] - f4[1])):+.1f} points, "
+                f"95% bootstrap interval [{100 * lo:+.1f}, {100 * hi:+.1f}]"
+                + (f"; {dropped} resamples in which an implementation-visible arm detects nothing left out" if dropped else ""))
+    out("  Besides the model, the CLI gives each model its own system prompt and tool descriptions;")
+    out("  the fourth campaign also ran without an effort flag, which gave Sonnet 5 effort high")
+
+    # bug by bug, and the variation between Sonnet 5's runs of one condition
+    v = {arm: {t: data.verdict(arm, t) for t in tags if (arm, t) not in data.violations} for arm in ARMS}
+    m4 = {t: d4.verdict("m4", t) for t in tags if ("m4", t) not in d4.violations}
+    s4 = {t: d4.verdict("s4", t) for t in tags if ("s4", t) not in d4.violations}
+    m5, m6 = other_verdicts(5, "m5"), other_verdicts(6, "m6")
+    out("  Verdicts subject by subject:")
+    agreement(lines, "m4 beside m9 (Sonnet 5 and Opus 5.5, implementation-visible)", m4, v["m9"], tags)
+    agreement(lines, "m5 beside m9", m5, v["m9"], tags)
+    agreement(lines, "m6 beside m9", m6, v["m9"], tags)
+    agreement(lines, "m4 beside m5 (Sonnet 5 run twice, for reference)", m4, m5, tags)
+    agreement(lines, "m4 beside m6 (the same)", m4, m6, tags)
+    agreement(lines, "m5 beside m6 (the same)", m5, m6, tags)
+    agreement(lines, "s4 beside s9 (Sonnet 5 and Opus 5.5, specification-only)", s4, v["s9"], tags)
+
+    # cost, turns and tests left out
+    out("  Sonnet 5's runs of these subjects, for comparison:")
+    for arm, base in (("m4", 4), ("s4", 4), ("m5", 5), ("m6", 6)):
+        d = os.path.join(ROOT, "data", f"campaign{base}", f"runs-{arm}")
+        cost = turns = 0.0
+        n = left = total = 0
+        for t in tags:
+            try:
+                r = json.load(open(os.path.join(d, t + ".json")))
+            except (OSError, ValueError):
+                continue
+            n += 1
+            cost += r.get("total_cost_usd") or 0
+            turns += r.get("num_turns") or 0
+            try:
+                a, b = open(os.path.join(d, t + ".pruned")).read().split()[:2]
+                left += int(a)
+                total += int(b)
+            except (OSError, ValueError):
+                pass
+        out(f"      {arm}: {n} runs, ${cost:.2f} at list prices, {turns / n if n else 0:.1f} turns a run; "
+            f"tests left out at acceptance {left} of {total}" + (f" ({pct(left / total)})" if total else ""))
+
+
+def by_group(data, lines, label, key):
+    out = lines.append
+    out(label)
+    paired = data.paired(data.tags, data.violations)
+    groups = collections.defaultdict(list)
+    for t in paired:
+        groups[key(t)].append(t)
+    for g in sorted(groups):
+        tags = groups[g]
+        m = sum(data.detected("m9", t) for t in tags)
+        s = sum(data.detected("s9", t) for t in tags)
+        out(f"  {g:<22} n={len(tags):>3}  m9 detected {m:>3}  s9 detected {s:>3}")
+
+
 def read_flagged(root):
-    """The bugs the probe with Opus 5.5 flagged, or None if it has not been read."""
+    """The subjects the cutoff probe flags, or None when there is no list."""
     path = os.path.join(root, "probe-flagged.txt")
     if not os.path.exists(path):
         path = os.path.join(ROOT, "data", "campaign9", "probe-flagged.txt")
@@ -204,599 +617,126 @@ def read_flagged(root):
     return tuple(out)
 
 
-def status_of(root, arm, tag):
-    try:
-        return open(os.path.join(root, f"runs-{arm}", tag + ".status")).read().strip()
-    except OSError:
-        return ""
-
-
-def is_count(x):
-    return isinstance(x, str) and x.isdigit()
-
-
-class Data:
-    def __init__(self, root):
-        self.root = root
-        self.subjects = read_subjects(root)
-        self.tags = [s["tag"] for s in self.subjects]
-        self.info = {s["tag"]: s for s in self.subjects}
-        self.verdicts = read_csv(os.path.join(root, "results", "verdicts.csv"))
-        self.mutation = read_csv(os.path.join(root, "mutation", "mutation.csv"), key="bug")
-        self.violations = read_listed(root, "violations.txt")
-        self.direct_javac = read_listed(root, "direct-javac.txt")
-
-    def detection(self, arm, tag, timeouts_none=False):
-        row = self.verdicts.get((arm, tag))
-        if not row:
-            return None
-        v = row["detection"]
-        if timeouts_none and v == "Fail" and row.get("detection_note") == "timeout":
-            return "Pass"
-        return v
-
-    def scored(self, arm, tag):
-        """A mutation row with a figure: status ok, mutants and lines counted."""
-        r = self.mutation.get((arm, tag))
-        return bool(r) and r["status"] == "ok" and is_count(r["mut_generated"]) \
-            and int(r["mut_generated"]) > 0 and is_count(r["mut_killed"]) \
-            and is_count(r["lines_total"]) and int(r["lines_total"]) > 0 \
-            and is_count(r["lines_covered"])
-
-    def arm(self, arm, skip=(), timeouts_none=False):
-        """{bug: {"v": Pass/Fail/..., "gen", "kill", "lt", "lc"}} for one arm,
-        runs in `skip` left out as if they had produced no suite."""
-        out = {}
-        for t in self.tags:
-            if (arm, t) in skip:
-                continue
-            v = self.detection(arm, t, timeouts_none)
-            if v is None:
-                continue
-            row = {"v": v}
-            if self.scored(arm, t):
-                r = self.mutation[(arm, t)]
-                row.update(gen=int(r["mut_generated"]), kill=int(r["mut_killed"]),
-                           lt=int(r["lines_total"]), lc=int(r["lines_covered"]))
-            out[t] = row
-        return out
-
-
-def second_campaign(arm):
-    """m2's or s2's rows, in the form Data.arm gives: from the second campaign's
-    merged table, runs with a violation left out (it listed none)."""
-    root = os.path.join(ROOT, "data", "campaign2")
-    rows = read_d4j(os.path.join(root, "results", "agent-metrics.csv"), arm)
-    viol = set()
-    path = os.path.join(root, "violations.txt")
-    if os.path.exists(path):
-        for line in open(path):
-            parts = line.split("#")[0].split()
-            if len(parts) >= 2:
-                viol.add((parts[0], parts[1]))
-    out = {}
-    for t, r in rows.items():
-        if (arm, t) in viol:
-            continue
-        row = {"v": r.get("test_classification") or ""}
-        if is_count(r.get("mut_generated")) and int(r["mut_generated"]) > 0 and is_count(r.get("mut_killed")) \
-                and is_count(r.get("lines_total")) and int(r["lines_total"]) > 0 and is_count(r.get("lines_covered")):
-            row.update(gen=int(r["mut_generated"]), kill=int(r["mut_killed"]),
-                       lt=int(r["lines_total"]), lc=int(r["lines_covered"]))
-        out[t] = row
-    return out
-
-
-# ---- H1 and H2 ---------------------------------------------------------------------
-
-def has_verdict(row):
-    return bool(row) and row["v"] in ("Pass", "Fail")
-
-
-def detected(row):
-    return bool(row) and row["v"] == "Fail"
-
-
-def has_figures(row):
-    return bool(row) and "gen" in row
-
-
-def rates(arm, keys):
-    """Detection rate, pooled mutation score, pooled line coverage."""
-    n = len(keys)
-    d = sum(detected(arm[k]) for k in keys) / n if n else float("nan")
-    gen = sum(arm[k]["gen"] for k in keys if has_figures(arm[k]))
-    kill = sum(arm[k]["kill"] for k in keys if has_figures(arm[k]))
-    lt = sum(arm[k]["lt"] for k in keys if has_figures(arm[k]))
-    lc = sum(arm[k]["lc"] for k in keys if has_figures(arm[k]))
-    return d, (kill / gen if gen else float("nan")), (lc / lt if lt else float("nan"))
-
-
-def mean_mutation(arm, keys):
-    vals = [arm[k]["kill"] / arm[k]["gen"] for k in keys if has_figures(arm[k])]
-    return sum(vals) / len(vals) if vals else float("nan")
-
-
-def sets(M, S, keys=None):
-    keys = keys if keys is not None else sorted(set(M) | set(S))
-    paired = [k for k in keys if k in M and k in S and has_verdict(M[k]) and has_verdict(S[k])]
-    complete = [k for k in paired if has_figures(M[k]) and has_figures(S[k])]
-    return paired, complete
-
-
-def h2_stat(M, S, which):
-    def f(ks):
-        dm_, mm_, cm_ = rates(M, ks)
-        ds_, ms_, cs_ = rates(S, ks)
-        if dm_ == 0:
-            return None
-        other = fall(mm_, ms_) if which == "M" else fall(cm_, cs_)
-        return fall(dm_, ds_) - other
-    return f
-
-
-def contrast(M, S, label, lines, keys=None, names=ARMS):
-    """H1 and H2 on the given arms; returns (h1, h2, p, m only, s only)."""
-    out = lines.append
-    mn, sn = names
-    paired, complete = sets(M, S, keys)
-    out(f"{label}")
-    out(f"  paired set {len(paired)} bugs, complete set {len(complete)} bugs")
-    if not paired:
-        out("  no paired bugs: nothing to test")
-        return None
-    both = sum(detected(M[k]) and detected(S[k]) for k in paired)
-    m_only = sum(detected(M[k]) and not detected(S[k]) for k in paired)
-    s_only = sum(detected(S[k]) and not detected(M[k]) for k in paired)
-    neither = len(paired) - both - m_only - s_only
-    dm = (both + m_only) / len(paired)
-    ds = (both + s_only) / len(paired)
-    p = mcnemar(m_only, s_only)
-    out(f"  H1  detection  {mn} {both + m_only}/{len(paired)} ({pct(dm)})   "
-        f"{sn} {both + s_only}/{len(paired)} ({pct(ds)})")
-    out(f"      both {both}, {mn} only {m_only}, {sn} only {s_only}, neither {neither}")
-    out(f"      exact McNemar, two-sided: p = {p:.3g}")
-    lo, hi, _ = bootstrap(paired, lambda ks: sum(detected(M[k]) for k in ks) / len(ks)
-                          - sum(detected(S[k]) for k in ks) / len(ks))
-    out(f"      difference {100 * (dm - ds):+.1f} points, 95% bootstrap interval "
-        f"[{100 * lo:+.1f}, {100 * hi:+.1f}]")
-    h1 = p < ALPHA and dm > ds
-    if p < ALPHA and ds > dm:
-        out("      *** the difference is significant in the direction opposite to the hypothesis ***")
-
-    if not complete:
-        out("  H2  no complete bugs")
-        return h1, None, p, m_only, s_only
-    d_m, m_m, c_m = rates(M, complete)
-    d_s, m_s, c_s = rates(S, complete)
-    out("  H2  on the complete set" + ("" if h1 else " (not assessed: H1 is not rejected with "
-                                       f"{mn} above {sn}; given as a description)") + ":")
-    out(f"      detection       {mn} {pct(d_m)}  {sn} {pct(d_s)}  fall {pct(fall(d_m, d_s))}")
-    out(f"      mutation score  {mn} {pct(m_m)}  {sn} {pct(m_s)}  fall {pct(fall(m_m, m_s))}"
-        f"   (per-suite means {pct(mean_mutation(M, complete))}, {pct(mean_mutation(S, complete))})")
-    out(f"      line coverage   {mn} {pct(c_m)}  {sn} {pct(c_s)}  fall {pct(fall(c_m, c_s))}")
-    h2 = None
-    for which, name in (("M", "mutation score"), ("C", "line coverage")):
-        point = h2_stat(M, S, which)(complete)
-        lo, hi, dropped = bootstrap(complete, h2_stat(M, S, which))
-        if point is None or lo is None:
-            out(f"      fall(detection) - fall({name}): not defined ({mn} detects nothing)")
-            continue
-        note = f"; {dropped} resamples without an {mn} detection left out" if dropped else ""
-        out(f"      fall(detection) - fall({name}) = {100 * point:+.1f} points, "
-            f"95% bootstrap interval [{100 * lo:+.1f}, {100 * hi:+.1f}]{note}")
-        if which == "M":
-            h2 = lo > 0
-    return h1, h2, p, m_only, s_only
-
-
-def decision(result, lines):
-    out = lines.append
-    out("Decision, by the rule fixed in the protocol:")
-    if not result:
-        out("  no paired bug, so no outcome")
-        return
-    h1, h2, p, m_only, s_only = result
-    if p >= ALPHA:
-        out("  H1 not rejected. With Opus 5.5 the comparison does not show the difference;")
-        out("  the interval says how far apart the two rates could be")
-    elif s_only > m_only:
-        out("  H1 rejected with s9 above m9. With Opus 5.5 the direction is reversed")
-    elif h2:
-        out("  H1 rejected with m9 above s9, and the interval of H2 lies above 0. With Opus 5.5")
-        out("  too, detection falls further than mutation score: the title's claim holds for a")
-        out("  second model, on the same bugs")
-    else:
-        out("  H1 rejected with m9 above s9, but the interval of H2 includes 0. With Opus 5.5")
-        out("  the arms differ in detection, but the fall is not shown to exceed that of")
-        out("  mutation score: the title's claim is shown for Sonnet 5 only")
-
-
-# ---- records, exclusions, secondary outcomes -----------------------------------------
-
-def run_records(root, tags, arms, lines, title="Runs"):
-    out = lines.append
-    out(title)
-    for arm in arms:
-        d = os.path.join(root, f"runs-{arm}")
-        statuses = {t: status_of(root, arm, t) for t in tags}
-        done = [t for t in tags if statuses[t]]
-        ok = [t for t in done if statuses[t] == "ok"]
-        cost = turns = 0.0
-        limited, refusals = [], []
-        models, clis, commits, efforts = set(), set(), set(), set()
-        for t in done:
-            try:
-                r = json.load(open(os.path.join(d, t + ".json")))
-                cost += r.get("total_cost_usd") or 0
-                turns += r.get("num_turns") or 0
-                if (r.get("subtype") or "").startswith("error_max_"):
-                    limited.append(t)
-                if r.get("stop_reason") == "refusal":
-                    refusals.append(t)
-            except (OSError, ValueError):
-                pass
-            try:
-                m = json.load(open(os.path.join(d, t + ".meta.json")))
-                models.add(m.get("model_reported_by_run") or m.get("model"))
-                clis.add(m.get("cli_reported_by_run") or m.get("cli"))
-                commits.add((m.get("commit") or "")[:7])
-                efforts.add(m.get("effort") or "the CLI's default")
-            except (OSError, ValueError):
-                pass
-        left = total = 0
-        for t in ok:
-            try:
-                a, b = open(os.path.join(d, t + ".pruned")).read().split()[:2]
-                left += int(a)
-                total += int(b)
-            except (OSError, ValueError):
-                pass
-        out(f"  {arm}: {len(done)} runs of {len(tags)}, {len(ok)} with an accepted suite; "
-            f"${cost:.2f} at list prices, {turns / len(done) if done else 0:.1f} turns a run")
-        out(f"      model {sorted(x for x in models if x)}  effort {sorted(efforts)}  "
-            f"CLI {sorted(x for x in clis if x)}  commits {sorted(x for x in commits if x)}")
-        out(f"      tests left out at acceptance: {left} of {total}"
-            + (f" ({pct(left / total)})" if total else ""))
-        out(f"      runs that reached the limit of turns or budget: {len(limited)}"
-            + (" — " + ", ".join(limited) if limited else ""))
-        if refusals:
-            out(f"      runs the API ended by declining to answer: {len(refusals)} — {', '.join(refusals)}")
-        for t in done:
-            if statuses[t] != "ok":
-                out(f"      no suite: {t}: {statuses[t]}")
-        cut = [f for f in os.listdir(os.path.join(d, "cut-short")) if f.endswith(".json")] \
-            if os.path.isdir(os.path.join(d, "cut-short")) else []
-        if cut:
-            out(f"      runs cut short by a usage limit and made again: {len(cut)}")
-    out("")
-
-
-def without_verdict(data, lines):
-    out = lines.append
-    out("Bugs outside the paired set")
-    listed = False
-    for t in data.tags:
-        reasons = []
-        for arm in ARMS:
-            if (arm, t) in data.violations:
-                reasons.append(f"{arm}: violation")
-                continue
-            st = status_of(data.root, arm, t)
-            row = data.verdicts.get((arm, t))
-            if st != "ok":
-                reasons.append(f"{arm}: {st or 'no run'}")
-            elif not row:
-                reasons.append(f"{arm}: not measured")
-            elif row["detection"] not in ("Pass", "Fail"):
-                reasons.append(f"{arm}: {row['detection']} ({row.get('detection_note') or 'no note'})")
-        if reasons:
-            listed = True
-            out(f"  {t}: " + "; ".join(reasons))
-    if not listed:
-        out("  none")
-    out("")
-
-
-def outside_complete(data, M, S, lines):
-    """Why each paired bug is outside the complete set, as the mutation step recorded it."""
-    out = lines.append
-    paired, complete = sets(M, S)
-    out(f"Paired bugs outside the complete set: {len(paired) - len(complete)}")
-    for t in paired:
-        if t in complete:
-            continue
-        why = []
-        for a in ARMS:
-            if data.scored(a, t):
-                continue
-            r = data.mutation.get((a, t))
-            why.append(f"{a} " + ((r["status"] + (f", {r['note']}" if r["note"] else "")) if r else "no row"))
-        out(f"  {t}: " + "; ".join(why))
-    corrected = sorted(f"{t} {a}" for (a, t), r in data.mutation.items()
-                       if "one-line correction of Cli.build.xml" in (r.get("note") or ""))
-    if corrected:
-        out(f"  measured through the one-line correction of Cli.build.xml: {', '.join(corrected)}")
-    out("")
-
-
-def kept_methods(data, lines):
-    """The methods kept in the archive Major measured, against those the
-    measurement ran on the fixed version."""
-    out = lines.append
-    out("The tests in the archive for Major against the tests the measurement ran")
-    checked = agree = 0
-    for arm in ARMS:
-        for t in data.tags:
-            r, v = data.mutation.get((arm, t)), data.verdicts.get((arm, t))
-            if not r or not v or r["status"] != "ok":
-                continue
-            checked += 1
-            if (r["methods_kept"] or "").isdigit() and r["methods_kept"] == v["methods_run_on_own"]:
-                agree += 1
-            else:
-                out(f"  {t} {arm}: kept {r['methods_kept']}, measurement ran {v['methods_run_on_own']}")
-    out(f"  {agree} of {checked} suites with a figure agree")
-    out("")
-
-
-def left_out(data, lines, skip):
-    out = lines.append
-    out("Tests left out at acceptance, run on the buggy version (secondary)")
-    for arm in ARMS:
-        suites = ran = passed = with_any = 0
-        for t in data.tags:
-            v = data.verdicts.get((arm, t))
-            if not v or (arm, t) in skip or not v.get("left_out_methods_run_on_other"):
-                continue
-            suites += 1
-            ran += int(v["left_out_methods_run_on_other"])
-            p = int(v["left_out_passing_on_other"] or 0)
-            passed += p
-            with_any += p > 0
-        out(f"  {arm}: {suites} suites had tests left out and run on the buggy version; "
-            f"{passed} of {ran} such methods pass there (expected the faulty behaviour), in {with_any} suites")
-    out("")
-
-
-def mutation_by_arm(M, S, lines):
-    out = lines.append
-    out("Mutation score and line coverage, pooled over each arm's suites with a figure (secondary)")
-    for name, arm in zip(ARMS, (M, S)):
-        keys = [k for k in arm if has_figures(arm[k])]
-        _, m, c = rates(arm, keys)
-        out(f"  {name}: {len(keys)} suites; pooled mutation score {pct(m)}, line coverage {pct(c)}")
-    paired, complete = sets(M, S)
-    for name, arm in zip(ARMS, (M, S)):
-        group = [k for k in complete if detected(arm[k])]
-        if group:
-            _, m, c = rates(arm, group)
-            out(f"  {name} suites in the complete set that detect: {len(group)}; "
-                f"pooled mutation score {pct(m)}, line coverage {pct(c)}")
-    out("")
-
-
-# ---- descriptive comparisons ------------------------------------------------------
-
-def agreement(lines, label, first, second, tags):
-    """Two sets of verdicts on the same bugs: counts and Cohen's kappa."""
-    out = lines.append
-    keys = [t for t in tags if first.get(t) in ("Pass", "Fail") and second.get(t) in ("Pass", "Fail")]
-    n = len(keys)
-    if not n:
-        out(f"  {label}: no bug with a verdict in both")
-        return
-    a = [first[t] == "Fail" for t in keys]
-    b = [second[t] == "Fail" for t in keys]
-    both = sum(x and y for x, y in zip(a, b))
-    only_a = sum(x and not y for x, y in zip(a, b))
-    only_b = sum(y and not x for x, y in zip(a, b))
-    po = (n - only_a - only_b) / n
-    pa, pb = sum(a) / n, sum(b) / n
-    pe = pa * pb + (1 - pa) * (1 - pb)
-    # kappa is undefined when both give the same verdict on every bug
-    kappa = f"{(po - pe) / (1 - pe):.2f}" if pe < 1 else "undefined, one verdict throughout"
-    out(f"  {label}: {n} bugs; Fail in both {both}, only the first {only_a}, only the second "
-        f"{only_b}; agreement {pct(po)}, Cohen's kappa {kappa}")
-
-
-def models_h2(M, S, M2, S2, lines):
-    """H2's figures for each model, and the difference between the two models'
-    statistics on the bugs in both complete sets."""
-    out = lines.append
-    out("H2's figures for each model (descriptive)")
-    _, c9 = sets(M, S)
-    _, c2 = sets(M2, S2)
-    both = [k for k in c9 if k in c2]
-    for label, (A, B), keys in (("Opus 5.5 (m9, s9), its complete set", (M, S), c9),
-                                ("Sonnet 5 (m2, s2), its complete set", (M2, S2), c2),
-                                ("Opus 5.5, on the bugs in both complete sets", (M, S), both),
-                                ("Sonnet 5, on the bugs in both complete sets", (M2, S2), both)):
-        if not keys:
-            out(f"  {label}: no bug")
-            continue
-        dm, mm, cm = rates(A, keys)
-        ds, ms, cs = rates(B, keys)
-        stat = h2_stat(A, B, "M")(keys)
-        out(f"  {label}: {len(keys)} bugs; fall(D) {pct(fall(dm, ds))}, fall(M) {pct(fall(mm, ms))}, "
-            f"fall(C) {pct(fall(cm, cs))}; fall(D) - fall(M) "
-            + (f"{100 * stat:+.1f} points" if stat is not None else "not defined"))
-    if both:
-        def diff(ks):
-            a = h2_stat(M, S, "M")(ks)
-            b = h2_stat(M2, S2, "M")(ks)
-            return None if a is None or b is None else a - b
-        point = diff(both)
-        lo, hi, dropped = bootstrap(both, diff)
-        if point is None or lo is None:
-            out("  Opus 5.5 - Sonnet 5, on those bugs: not defined")
-        else:
-            out(f"  Opus 5.5 - Sonnet 5, on those bugs: {100 * point:+.1f} points, 95% bootstrap interval "
-                f"[{100 * lo:+.1f}, {100 * hi:+.1f}]"
-                + (f"; {dropped} resamples in which m9 or m2 detects nothing left out" if dropped else ""))
-    out("  Besides the model, the campaigns differ in sandbox, acceptance, runner and date, and in the")
-    out("  system prompt and tool descriptions the CLI gives the model")
-    out("")
-
-
-def other_records(lines, tags):
-    """Cost, turns and tests left out of Sonnet 5's runs on the same bugs."""
-    out = lines.append
-    out("Sonnet 5's runs on the same bugs, for comparison")
-    for root, arms, kind in ((os.path.join(ROOT, "data", "campaign2"), ("m2", "s2"), "disabled"),
-                             (os.path.join(ROOT, "data", "campaign7"), ("m7",), "left out")):
-        for arm in arms:
-            d = os.path.join(root, f"runs-{arm}")
-            cost = turns = left = total = runs = 0
-            for t in tags:
-                try:
-                    r = json.load(open(os.path.join(d, t + ".json")))
-                except (OSError, ValueError):
-                    continue
-                runs += 1
-                cost += r.get("total_cost_usd") or 0
-                turns += r.get("num_turns") or 0
-                try:
-                    a, b = open(os.path.join(d, t + ".pruned")).read().split()[:2]
-                    left += int(a)
-                    total += int(b)
-                except (OSError, ValueError):
-                    pass
-            if runs:
-                out(f"  {arm}: {runs} runs, ${cost:.2f} at list prices, {turns / runs:.1f} turns a run; "
-                    f"tests {kind} at acceptance {left} of {total}" + (f" ({pct(left / total)})" if total else ""))
-    out("")
-
-
-def descriptive(data, M, S, lines, skip, flagged):
-    out = lines.append
-    out("Descriptive comparisons (none is a test of the protocol)")
-    paired, _ = sets(M, S)
-    for label, key in (("project", lambda s: s["project"]), ("fault type", lambda s: s["type"])):
-        out(f"  by {label}")
-        groups = {}
-        for t in paired:
-            groups.setdefault(key(data.info[t]), []).append(t)
-        for g in sorted(groups):
-            ts = groups[g]
-            out(f"      {g:<22} {len(ts):>3} bugs   m9 detects {sum(detected(M[t]) for t in ts):>3}   "
-                f"s9 detects {sum(detected(S[t]) for t in ts):>3}")
-    tags = [t for t in data.tags if not any((a, t) in skip for a in ARMS)]
-    m9 = {t: data.detection(M_ARM, t) for t in tags}
-    s9 = {t: data.detection(S_ARM, t) for t in tags}
-    second = os.path.join(ROOT, "data", "campaign2", "results", "agent-metrics.csv")
-    m2 = {t: r["test_classification"] for t, r in read_d4j(second, "m2").items()}
-    s2 = {t: r["test_classification"] for t, r in read_d4j(second, "s2").items()}
-    seventh = read_csv(os.path.join(ROOT, "data", "campaign7", "results", "verdicts.csv"))
-    m7 = {t: r["detection"] for (a, t), r in seventh.items() if a == "m7"}
-    first = os.path.join(ROOT, "data", "agent-metrics-final.csv")
-    opus5 = {t: r["test_classification"] for t, r in read_d4j(first, "agentopus").items()}
-    agreement(lines, "m2 beside m9: Sonnet 5 and Opus 5.5, the implementation-visible condition", m2, m9, tags)
-    agreement(lines, "m7 beside m9: the same, under the same sandbox and runner", m7, m9, tags)
-    agreement(lines, "m2 beside m7: Sonnet 5 run twice, for reference", m2, m7, tags)
-    agreement(lines, "s2 beside s9: Sonnet 5 and Opus 5.5, the specification-only condition", s2, s9, tags)
-    agreement(lines, "the first campaign's claude-opus-5 suites beside m9", opus5, m9, tags)
-    for label, probe in (("Sonnet 5's probe", SONNET_PROBE),
-                         ("Opus 5.5's probe", flagged)):
-        if probe is None:
-            out(f"  the bugs {label} flagged: the probe has not been read")
-            continue
-        ts = [t for t in paired if t in probe]
-        rest = [t for t in paired if t not in probe]
-        out(f"  the bugs {label} flagged: {len(ts)} paired; m9 detects {sum(detected(M[t]) for t in ts)}, "
-            f"s9 detects {sum(detected(S[t]) for t in ts)}" + (f" ({', '.join(ts)})" if ts else "")
-            + f"; the other {len(rest)}: m9 {sum(detected(M[t]) for t in rest)}, s9 {sum(detected(S[t]) for t in rest)}")
-    try:
-        knew = load("audit_campaign9", "audit-campaign9.py").knew_runs(data.root)
-    except Exception:                          # a dry run has no transcripts
-        knew = set()
-    for arm in ARMS:
-        ts = sorted(t for a, t in knew if a == arm)
-        out(f"  {arm} runs that name the bug: {len(ts)}" + (" — " + ", ".join(ts) if ts else ""))
-    out("")
-
-
-# ---- main -------------------------------------------------------------------------
-
 def main():
     root = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "data", "campaign9")
     data = Data(root)
     lines = []
     out = lines.append
-    out(f"Ninth campaign: {len(data.tags)} bugs, arms {', '.join(ARMS)}; "
-        f"seed {SEED}, {RESAMPLES} resamples")
+
+    run_records(data, lines)
+    out(f"Violations listed in violations.txt: {len(data.violations)}")
+    for arm, tag in sorted(data.violations):
+        out(f"  {arm} {tag}")
     out("")
-    run_records(root, data.tags, ARMS, lines)
+
+    out("=" * 72)
+    out("PRIMARY ANALYSIS (runs with a violation left out)")
+    n, m_only, s_only, p = contrast(data, data.tags, lines, "H1, paired set", skip=data.violations)
+    out("=" * 72)
+    out("")
+    h1_m9_above = n > 0 and p < ALPHA and m_only > s_only
+    out("Decision on H1, by the rule fixed in the protocol:")
+    if n == 0:
+        out("  no paired subject: nothing to decide.")
+    elif h1_m9_above:
+        out("  H1 rejected with m9 above s9: with Opus 5.5, on faults that postdate its")
+        out("  training data, the arms differ in detection in the direction they do for Sonnet 5.")
+    elif p < ALPHA:
+        out("  H1 rejected with s9 above m9: with Opus 5.5 the direction is reversed.")
+    else:
+        out("  H1 not rejected: with Opus 5.5 these subjects do not show a difference between")
+        out("  the arms. That is not evidence that there is none; the interval above says what")
+        out("  it allows.")
+    out("")
     without_verdict(data, lines)
-    skip = data.violations
-    out("Runs with a violation: " + (", ".join(f"{a} {t}" for a, t in sorted(skip)) or "none"))
+
+    out("=" * 72)
+    out("H2: DETECTION FALLS FURTHER THAN MUTATION SCORE (the second campaign's)")
+    c2 = load("analyze2", "analyze-campaign2.py")
+    expected = {(arm, t) for t in data.tags for arm in ARMS
+                if os.path.exists(os.path.join(root, "suites", f"{t}-{arm}.tar.bz2"))}
+    for arm in ARMS:
+        measured = sum(1 for k in data.mutation if k[0] == arm)
+        with_figure = sum(1 for k, r in data.mutation.items() if k[0] == arm and r["status"] == "ok"
+                          and int(r["generated"] or 0) > 0 and int(r["lines_total"] or 0) > 0)
+        out(f"  {arm}: {measured} of {sum(1 for k in expected if k[0] == arm)} archived suites "
+            f"measured with PIT, {with_figure} with a figure")
+    result = h2(c2, rows_for("m9", data, data.violations), rows_for("s9", data, data.violations),
+                "Complete set, runs with a violation left out", lines)
+    out("=" * 72)
+    out("Decision on H2, by the rule fixed in the protocol:")
+    if not h1_m9_above:
+        out("  not assessed: H1 is not rejected with m9 above s9. The figures above are")
+        out("  reported, and no decision follows from them.")
+    elif result is None:
+        out("  H2 cannot be computed: no complete subject, or m9 detects nothing.")
+    elif result[1] > 0:
+        out("  H2 supported: the lower bound is above zero. With Opus 5.5 too, detection falls")
+        out("  further between the arms than mutation score does, on faults that postdate its")
+        out("  training data.")
+    else:
+        out("  H2 not supported: the interval includes zero or lies below it. That detection")
+        out("  falls further than mutation score is not shown with Opus 5.5 on these faults.")
     out("")
 
-    M, S = data.arm(M_ARM, skip), data.arm(S_ARM, skip)
-    out("=" * 72)
-    result = contrast(M, S, "PRIMARY ANALYSIS (runs with a violation left out)", lines)
-    out("=" * 72)
+    out("COMPOSITION: DETECTION WEIGHTED BY THE DEFECTS4J SAMPLE'S FAULT TYPES (secondary)")
+    composition(data, lines, data.violations)
     out("")
-    decision(result, lines)
-    out("")
-
-    outside_complete(data, M, S, lines)
-    kept_methods(data, lines)
-    left_out(data, lines, skip)
-    mutation_by_arm(M, S, lines)
 
     out("SENSITIVITY ANALYSES (none confirmatory)")
-    if skip:
-        contrast(data.arm(M_ARM), data.arm(S_ARM), "1. Runs with a violation included", lines)
+    if data.violations:
+        contrast(data, data.tags, lines, "1. Runs with a violation included")
     else:
-        out("1. Runs with a violation included: there are none, same as the primary analysis")
-    # intention to treat: every bug attempted in both arms counts, runs with a
-    # violation as measured; no suite or no verdict is a non-detection
-    attempted = [t for t in data.tags if all(status_of(root, a, t) for a in ARMS)]
-    if attempted:
-        dm = [data.detection(M_ARM, t) == "Fail" for t in attempted]
-        ds = [data.detection(S_ARM, t) == "Fail" for t in attempted]
-        b = sum(x and not y for x, y in zip(dm, ds))
-        c = sum(y and not x for x, y in zip(dm, ds))
-        out(f"2. Intention to treat ({len(attempted)} bugs attempted in both arms; no suite or no "
-            f"verdict counts as not detected; runs with a violation as measured)")
-        out(f"      m9 {sum(dm)}/{len(attempted)} ({pct(sum(dm) / len(attempted))})   "
-            f"s9 {sum(ds)}/{len(attempted)} ({pct(sum(ds) / len(attempted))})   "
-            f"m9 only {b}, s9 only {c}; exact McNemar p = {mcnemar(b, c):.3g}")
-    else:
-        out("2. Intention to treat: no run records found")
+        out("  1. Runs with a violation included: there are none, same as the primary analysis")
+    contrast(data, data.tags, lines,
+             "2. Intention to treat (every subject; no suite or no verdict counts as not detected; "
+             "runs with a violation as measured)", intent=True)
     try:
-        knew = load("audit_campaign9", "audit-campaign9.py").knew_runs(root)
-    except Exception as e:                     # a dry run has no transcripts
+        knew = load("audit9", "audit-campaign9.py").knew_runs(root)
+    except Exception as exc:
         knew = set()
-        out(f"   (the runs that name the bug could not be read: {e})")
-    out(f"3. Runs that name the bug: {len(knew)}"
-        + (" (" + ", ".join(f"{a} {t}" for a, t in sorted(knew)) + ")" if knew else ""))
+        out(f"  3. the transcripts could not be read: {exc}")
+    out(f"  3. Runs whose transcript names the fix: {len(knew)}"
+        + (f" ({', '.join(f'{a} {t}' for a, t in sorted(knew))})" if knew else ""))
     if knew:
-        contrast(data.arm(M_ARM, skip | knew), data.arm(S_ARM, skip | knew),
-                 "   with those runs left out", lines)
-    if result:
-        _, complete = sets(M, S)
-        out(f"4. Mutation score as the mean over suites, on the complete set: m9 {pct(mean_mutation(M, complete))}, "
-            f"s9 {pct(mean_mutation(S, complete))}; pooled, as in the primary analysis: "
-            f"m9 {pct(rates(M, complete)[1])}, s9 {pct(rates(S, complete)[1])}; "
-            f"fall {pct(fall(mean_mutation(M, complete), mean_mutation(S, complete)))} as means")
-    contrast(data.arm(M_ARM, skip, timeouts_none=True), data.arm(S_ARM, skip, timeouts_none=True),
-             "5. Verdicts that are Fail by timeout read as Pass", lines)
-    contrast(M, data.arm(S_ARM, skip | data.direct_javac),
-             f"6. s9 runs in which the agent called javac itself left out ({len(data.direct_javac)})", lines)
+        contrast(data, data.tags, lines, "   with those runs left out", skip=data.violations | knew)
+    timeouts = sorted(k for k, r in data.verdicts.items() if r["verdict"] == "Fail" and r.get("note") == "timeout")
+    out(f"  4. Verdicts that are Fail by timeout: {len(timeouts)}"
+        + (f" ({', '.join(f'{a} {t}' for a, t in timeouts)})" if timeouts else ""))
+    if timeouts:
+        contrast(data, data.tags, lines, "   with those read as Pass", skip=data.violations, timeouts_pass=True)
+    direct = read_violations(root, "direct-javac.txt")
+    out(f"  5. s9 runs in which the agent called javac itself: {len(direct)}"
+        + (f" ({', '.join(t for _, t in sorted(direct))})" if direct else ""))
+    if direct:
+        contrast(data, data.tags, lines, "   with those runs left out", skip=data.violations | direct)
+    strict = [t for t in data.tags if data.info[t]["strict"]]
+    contrast(data, strict, lines, f"6. Only the subjects the strict reading keeps ({len(strict)})",
+             skip=data.violations)
     flagged = read_flagged(root)
     if flagged is None:
-        out("7. The bugs the memorisation probe with Opus 5.5 flagged left out: the probe has not been read")
+        out("  7. The subjects the cutoff probe flags left out: the probe has not been read")
+    elif not flagged:
+        out("  7. The subjects the cutoff probe flags left out: it flags none, same as the primary analysis")
     else:
-        contrast(M, S, f"7. The bugs the memorisation probe with Opus 5.5 flagged left out "
-                       f"({', '.join(flagged) or 'none'})", lines,
-                 keys=[t for t in data.tags if t not in flagged])
+        rest = [t for t in data.tags if t not in set(flagged)]
+        contrast(data, rest, lines, f"7. The subjects the cutoff probe flags left out ({len(flagged)}: "
+                 f"{', '.join(flagged)})", skip=data.violations)
     out("")
 
-    models_h2(M, S, second_campaign("m2"), second_campaign("s2"), lines)
-    other_records(lines, data.tags)
-    descriptive(data, M, S, lines, skip, flagged)
+    out("DESCRIPTIVE (no test of this protocol)")
+    by_group(data, lines, "By project", lambda t: t.rsplit("-", 1)[0])
+    by_group(data, lines, "By fault type", lambda t: data.info[t]["type"])
+    by_group(data, lines, f"By date of the fix (up to {WINDOW_END}, the end of the matched corpus's window)",
+             lambda t: f"up to {WINDOW_END}" if data.info[t]["date"] <= WINDOW_END else f"after {WINDOW_END}")
+    out("")
+    out("SONNET 5 ON THE SAME SUBJECTS (descriptive: the campaigns differ in the model, in what")
+    out("the CLI gives it, in the effort it is sent, and in date)")
+    try:
+        same_subjects(data, lines, c2)
+    except Exception as exc:                      # the comparison is not part of any test
+        out(f"  the earlier campaigns' results could not be read: {exc}")
+
     print("\n".join(lines))
 
 

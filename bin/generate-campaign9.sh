@@ -1,56 +1,54 @@
 #!/bin/bash
 #
-# Ninth campaign: generate one test suite per bug of the sample and per arm,
-# with another model, under the second campaign's two conditions.
+# Ninth campaign: generate one test suite per post-cutoff subject and per arm,
+# under the conditions of the fourth campaign, with another model.
 #
-#   ARM=m9   implementation-visible on Defects4J's fixed version (<id>f): the
-#            second campaign's m2, as the seventh campaign made it again as m7
-#   ARM=s9   specification-only: the second campaign's s2, with the javadoc
-#            of the fixed version and its compiled classes, no source
+#   ARM=m9   implementation-visible: the agent works in the project's tree (m4's)
+#   ARM=s9   specification-only: the agent has javadoc and a compiled jar (s4's)
 #
 # WHY A NINTH SCRIPT
 # ------------------
-# generate-campaign7.sh and generate-suites.sh are part of the seventh and the
-# second campaigns' records and stay as they ran. This script is the seventh's
-# (data/campaign9/PROTOCOL.md), with these changes:
-#   - the arms are m9 and s9, both on the fixed version;
-#   - m9 is m7: m2's working copy, test.sh and prompt, word for word;
-#   - s9 is s2: the working copy bin/generate-suites.sh built for s2 (api/,
-#     lib/, tests/, compile.sh; bin/campaign9-lib.sh, stage_spec) and s2's
-#     prompt, word for word, with the sandbox settings of the
-#     specification-only arm (bin/agent-sandbox.py settings ... s ...);
+# bin/generate-campaign4.sh is part of the fourth campaign's record and stays
+# as it ran. This script is that one with these changes and no other, so that
+# what the agent is given and asked is what m4 and s4 were
+# (data/campaign9/PROTOCOL.md):
 #   - the model is claude-opus-5-5, named by id, with --effort high, and the
-#     limit on cost is $10 at list prices;
-#   - acceptance is m7's in both arms, on the fixed version.
-# The staging, the sandbox, the record and the handling of usage limits are the
-# seventh's.
+#     limit on cost is $10 a run;
+#   - the arms are m9 and s9; the subjects are the fourth campaign's fixed on
+#     1 July 2026 or later (data/campaign9/subjects.txt), with the fourth
+#     campaign's records (data/campaign4/subjects/), and the code comes from
+#     the clones of the post-cutoff pool (MINING, default ~/code/mining-pool);
+#   - the script refuses to start on a Java other than 11, and, outside a dry
+#     run, on a CLI other than 2.1.316 (bin/campaign9-lib.sh);
+#   - the run's record adds the effort and the condition to .meta.json.
+# What the script shares with the measurements is bin/campaign3-lib.sh, the
+# third campaign's, unchanged, which bin/campaign9-lib.sh sources.
 #
 # WHAT THE AGENT GETS
 # -------------------
-# m9: a copy of the staged fixed version, from which these have been removed
-#     before the agent starts, as generate-suites.sh removed them for m2:
-#       - .git
-#       - the developer test files that hold the trigger tests (a stub
-#         replaces one where the build needs the class name)
-#       - defects4j.build.properties and .defects4j.config
-#       - every *.bak: Defects4J's backups, among them complete copies of some
-#         trigger test classes
-#       - changelogs, release notes and upgrade guides
-#       - the word "Defects4J" in the comments it leaves on tests it disabled,
-#         and the paths into its installation in the build files it rewrites
-#     and to which _tools/ has been added: the jars the tests need, and
-#     test.sh, which compiles the agent's test classes and runs them with
-#     JUnitCore. The defects4j command is not available.
-# s9: api/ (javadoc of the classes under test, generated with -package from
-#     the staged fixed version), lib/ (the compiled classes as a jar, and
-#     JUnit), tests/ and compile.sh. No source and no way to run a test.
-# File times are flattened. The working copy lives in a directory with a random
-# name. The staged version, where the suite is verified afterwards, is in a
-# place the agent cannot read.
+# m9: the tree of the FIX commit, exported without its history, from which
+#     these have been removed before the agent starts:
+#       - every test file the fix commit touches: the files that hold the
+#         trigger tests
+#       - changelogs, release notes and upgrade guides (the fix commit often
+#         adds its own entry to src/changes/changes.xml)
+#       - what the build leaves under target/, except the compiled classes
+#     and to which _tools/ has been added: the jars the tests need, the runner
+#     (bin/AgentTestRunner.java, compiled) and test.sh, which compiles the
+#     agent's test classes and runs them. Maven is not available. File times
+#     are flattened.
+# s9: api/ (javadoc of the classes under test, generated with -package),
+#     lib/ (the compiled classes as a jar, the libraries those classes refer
+#     to, and JUnit's API), tests/ and compile.sh. No source and no way to run
+#     a test.
+#
+# Both working copies live in a directory with a random name. The staged
+# revision, where the suite is verified afterwards, is in a place the agent
+# cannot read.
 #
 # WHAT IS ENFORCED, NOT ASKED
 # ---------------------------
-# The seventh campaign's, with the specification-only arm's settings in s9:
+# The same as in the third campaign, with the settings of bin/agent-sandbox.py:
 # - Bash runs in Claude Code's sandbox: no network, its own process namespace,
 #   and of /home, /tmp, /mnt, /opt and the like it can read only its working
 #   copy. /tmp is, to each command, an empty directory of its own, and its
@@ -58,19 +56,16 @@
 # - The operating system's jars, its Maven and its package notes
 #   (/usr/share/java, maven-repo, maven and doc) cannot be read, and the mvn on
 #   the PATH does not start.
-# - s9 only: of the JDK's launchers only javac can be read, so nothing in lib/
-#   can be run, disassembled or unpacked with the JDK's own tools; unzip,
+# - The file tools are confined to the working copy (--restricted).
+# - No web tools, no subagents, no skills, no MCP servers, no plugins; user,
+#   project and local settings are ignored; persistent memory is off.
+# - s9 only: of the JDK's launchers only javac can be read, so nothing in
+#   lib/ can be run, disassembled or unpacked with the JDK's own tools; unzip,
 #   python and perl are hidden too. Other general-purpose tools remain, which
 #   is why the transcript is kept and audited (bin/audit-campaign9.py).
-# - The file tools are confined to the working copy (--restricted). The Read
-#   tool can also open the tool-results directory of the run's own session,
-#   and nothing else of the home (bin/probe-saved-copies.py).
-# - No web tools, no subagents, no skills, no MCP servers, no plugins; user,
-#   project and local settings are ignored; persistent memory is off. No
-#   fallback model is named.
 #
-# WHAT IS RECORDED, PER RUN (data/campaign9/runs-<arm>/<bug>.*)
-# -------------------------------------------------------------
+# WHAT IS RECORDED, PER RUN (data/campaign9/runs-<arm>/<subject>.*)
+# -----------------------------------------------------------------
 #   .stream.jsonl.xz  every message of the run: text, tool calls and results
 #                     (the CLI's events about the account's usage limits are
 #                     not messages and are dropped)
@@ -79,34 +74,27 @@
 #   .settings.json    the sandbox and permission settings as sent
 #   .tmp.tar.xz       what the run left in its own temporary directory, if
 #                     anything
-#   .meta.json        model id, effort, CLI version, flags, version,
-#                     working-copy id, timings
+#   .meta.json        model id, effort, CLI version, flags, working-copy id,
+#                     timings
 #   .leakscan         what a search of the working copy for the trigger tests'
-#                     names, the issue, the bug's identifier and the
-#                     benchmark's name still finds
-#   .stripped         m9: the files removed as changelogs
-#   .javadoc .api.tar.xz   s9: javadoc's output, and the specification the
-#                     agent was given: the pages, without the scripts and
-#                     styles javadoc bundles with them, as for s2
+#                     names, the issue and the commit still finds
+#   .stripped         the files removed as changelogs
 #   .touched          every file the agent created or changed
-#   .classes .triggers .srclevel .stubbed .precompile(2) .compile
-#   .first.log .first.tsv        the suite as written, run on the fixed version
-#   .accepted.log .accepted.tsv  the last run there, after the tests that
-#                                failed there were left out
+#   .classes .testclasses .triggers .javac .precompile .compile
+#   .first.log .first.tsv   the suite as written, run on the fixed revision
+#   .fixed.log .fixed.tsv   the last run on the fixed revision, after the
+#                           tests that failed there were left out
 #   .excluded         the tests left out, one key per line
 #   .pruned           "<left out> <total>" test methods
 #
 # ACCEPTANCE
 # ----------
-# m7's, in both arms, on the fixed version. The suite is copied into the staged
-# version and compiled there on its own, at the project's -source level,
-# against the class path the agent's test.sh uses. It is run, and each test
-# method that fails there is left out by name (.excluded); a class that fails
-# as a whole is left out as a whole. The rest is run again until it passes, in
-# at most five rounds. A suite that does not finish within RUN_TIMEOUT, or
-# that ends the runner without its report, fails with nothing more to leave
-# out, and the run has no suite; so has a run whose every test fails. The
-# source is kept as the agent wrote it.
+# The same for both arms. The suite is copied into the staged revision and
+# compiled there on its own, against the production classes and the project's
+# test libraries. It is run, and each test method that fails on the fixed
+# revision is left out by name (.excluded); a class that fails as a whole is
+# left out as a whole. The source is kept as the agent wrote it: the earlier
+# campaigns edited it, which a parameterised test defeats.
 #
 # The model is named by its full id, the CLI is run from its versioned binary
 # and told not to update itself, and each run records the commit of this
@@ -114,37 +102,41 @@
 #
 # USAGE LIMITS
 # ------------
-# As in the fourth to eighth campaigns: when the plan's usage reaches
+# As in the second to eighth campaigns: when the plan's usage reaches
 # USAGE_STOP (default 0.95) the script stops before starting another run and
 # picks up where it left off when run again. A run that a limit cuts short
 # leaves no .status and is made again; its record moves to cut-short/ and its
 # tests are not used.
 #
 # Usage:
-#   ARM=m9 ./bin/generate-campaign9.sh                        # every bug
+#   ARM=m9 ./bin/generate-campaign9.sh                        # every subject
 #   ARM=s9 ./bin/generate-campaign9.sh data/campaign9/subjects.txt 3
-#   ARM=m9 ONLY="Lang-43" ./bin/generate-campaign9.sh
-#   ARM=s9 DRY=1 OUT=/tmp/dry ./bin/generate-campaign9.sh
-#       DRY=1: no model call. The scripts given to the agent are tried on a
-#       two-test class written here (test.sh in m9, compile.sh in s9), and
-#       developers' tests stand in for the agent's suite: in both arms the
-#       test classes that hold the trigger tests, renamed. They are not
-#       self-contained, so in a dry run, and only there, the project's test
-#       sources are on the compiler's source path at acceptance.
+#   ARM=m9 ONLY="commons-csv-1a8403dd5" ./bin/generate-campaign9.sh
+#   ARM=m9 DRY=1 OUT=/tmp/dry ./bin/generate-campaign9.sh
+#   the pilot, on the third campaign's two pilot subjects and their records:
+#   SUBJECT_ROOTS=data/campaign3/pilot/subjects OUT=data/campaign9/pilot \
+#       ARM=m9 ./bin/generate-campaign9.sh data/campaign3/pilot/subjects.txt
+#       no model call. The scripts given to the agent are tried on a two-test
+#       class written here, and the developers' own test classes for the fix,
+#       renamed, stand in for the agent's suite. They are not self-contained,
+#       so in a dry run, and only there, the project's test sources are on the
+#       compiler's source path.
 #   KEEP=1 keeps the working copy of a successful run, for inspection
 
 set -uo pipefail
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
+# this campaign's records and clones; the library reads both when it is sourced
+SUBJECT_ROOTS=${SUBJECT_ROOTS:-data/campaign4/subjects}
+MINING=${MINING:-$HOME/code/mining-pool}
 . "$ROOT/bin/campaign9-lib.sh"
+export TZ=America/Los_Angeles
 
 ARM=${ARM:-}
 case "$ARM" in
-    m9) KIND=m ;;
-    s9) KIND=s ;;
+    m9|s9) ;;
     *) echo "set ARM=m9 (implementation-visible) or ARM=s9 (specification-only)"; exit 1 ;;
 esac
-REV_KIND=fixed; V=f
 
 SUBJECTS=${1:-data/campaign9/subjects.txt}
 LIMIT=${2:-0}
@@ -162,43 +154,41 @@ USAGE_STOP=${USAGE_STOP:-0.95}      # share of the plan's usage limit at which t
 USAGE_FILE=$STAGE_ROOT/usage        # last reported usage; never in the repository
 TOOLS="Bash,Read,Write,Edit,Glob,Grep"
 AGENT_PATH="$C3_PATH"
+SRC_CLASSES=src/main/java
+SRC_TESTS=src/test/java
 
 case "$OUT" in /*) OUT_ABS=$OUT ;; *) OUT_ABS=$ROOT/$OUT ;; esac
 case "$SUBJECTS" in /*) ;; *) SUBJECTS=$ROOT/$SUBJECTS ;; esac
 SUITES=$OUT_ABS/suites
 RUNDIR=$OUT_ABS/runs-$ARM
 
-command -v defects4j >/dev/null || { echo "defects4j not found under $D4J_HOME"; exit 1; }
-command -v javac     >/dev/null || { echo "javac not on PATH (install a JDK)"; exit 1; }
-command -v javadoc   >/dev/null || { echo "javadoc not on PATH (install a JDK)"; exit 1; }
+command -v mvn     >/dev/null || { echo "mvn not on PATH"; exit 1; }
+command -v javac   >/dev/null || { echo "javac not on PATH (install a JDK)"; exit 1; }
+command -v javadoc >/dev/null || { echo "javadoc not on PATH (install a JDK)"; exit 1; }
 [ -n "$DRY" ] || command -v claude >/dev/null || { echo "claude not on PATH"; exit 1; }
 [ -f "$SUBJECTS" ] || { echo "subject list not found: $SUBJECTS"; exit 1; }
 case "$MODEL" in
     claude-*-[0-9]*) ;;
     *) echo "MODEL must be a full model id, not an alias: $MODEL"; exit 1 ;;
 esac
-case "$EFFORT" in
-    low|medium|high|xhigh|max) ;;
-    *) echo "EFFORT must be one of low, medium, high, xhigh, max: $EFFORT"; exit 1 ;;
-esac
 
 JDK_BIN=$(dirname "$(readlink -f "$(command -v javac)")")
 JAVA_VERSION=$(java -version 2>&1 | head -1 | tr -d '"')
-D4J_VERSION=$(git -C "$D4J_HOME" describe --tags 2>/dev/null || echo unknown)
+MAVEN_VERSION=$(mvn -v 2>/dev/null | head -1 | sed 's/ (.*//')
 
 # The binary itself, not the `claude` link: an update moves the link.
 CLAUDE_BIN=${CLAUDE_BIN:-$( [ -n "$DRY" ] || readlink -f "$(command -v claude)")}
 CLI_VERSION=$( [ -n "$DRY" ] && echo "dry run" || "$CLAUDE_BIN" --version 2>/dev/null | head -1)
 
-# Java, Defects4J and, outside a dry run, the CLI must be the protocol's
+# Java 11, and outside a dry run the CLI the protocol fixes (bin/campaign9-lib.sh)
 WHY=$(c9_check_env $( [ -n "$DRY" ] || echo cli )) || { echo "$WHY"; exit 1; }
 
 # A run is tied to the commit of the scripts that made it. Outside a dry run,
 # refuse to start if they differ from that commit.
 COMMIT=$(git -C "$ROOT" rev-parse HEAD 2>/dev/null || echo unknown)
 if [ -z "$DRY" ] && [ -z "${ALLOW_DIRTY:-}" ] \
-   && [ -n "$(git -C "$ROOT" status --porcelain -- bin "$SUBJECTS" 2>/dev/null)" ]; then
-    echo "bin/ or the subject list differs from the last commit: commit first, or set ALLOW_DIRTY=1"
+   && [ -n "$(git -C "$ROOT" status --porcelain -- bin "$SUBJECTS" $SUBJECT_ROOTS 2>/dev/null)" ]; then
+    echo "bin/, the subject list or the subjects' records differ from the last commit: commit first, or set ALLOW_DIRTY=1"
     exit 1
 fi
 
@@ -220,8 +210,6 @@ while read -r TAG _rest; do
     n=$((n + 1))
     if [ "$LIMIT" -gt 0 ] && [ "$n" -gt "$LIMIT" ]; then break; fi
 
-    P=${TAG%-*}
-    B=${TAG##*-}
     ARCHIVE="$SUITES/${TAG}-${ARM}.tar.bz2"
     STATUS="$RUNDIR/${TAG}.status"
     R="$RUNDIR/${TAG}"
@@ -230,6 +218,9 @@ while read -r TAG _rest; do
         echo "[$TAG] already attempted ($(cat "$STATUS")) — skipping"
         continue
     fi
+
+    D=$(subject_dir "$ROOT" "$TAG") || { echo "[$TAG] no record of this subject"; exit 1; }
+    [ "$(cat "$D/status" 2>/dev/null)" = "ok" ] || { echo "[$TAG] the subject was not validated"; exit 1; }
 
     # Do not start a run the plan's usage limit would cut short.
     if [ -z "$DRY" ] && [ -f "$USAGE_FILE" ] && python3 - "$USAGE_FILE" "$USAGE_STOP" <<'EOF'
@@ -244,45 +235,56 @@ EOF
         ABORTED=yes; break
     fi
 
-    # one random id names both directories, so no path says which bug this is
+    REPO=$(subject_field "$D" project)
+    SHA=$(subject_field "$D" sha)
+    SUBJECT=$(subject_field "$D" subject)
+    CLASSES=$(cat "$D/classes.txt")
+    TESTCLASSES=$(cat "$D/testclasses.txt")
+    ISSUE=$(echo "$SUBJECT" | grep -o -E '\b[A-Z]{2,}-[0-9]+\b' | head -1)
+    PULL=$(echo "$SUBJECT" | grep -o -E '#[0-9]+' | tail -1 | tr -d '#')
+
+    # one random id names both directories, so no path says which subject this is
     W=$(mktemp -d /tmp/w-XXXXXXXX)
     ID=$(basename "$W")
     S="$STAGE_ROOT/$ID"
     RUNNER="$STAGE_ROOT/$ID.runner"
     fail() { echo "[$TAG] $1"; echo "$1" > "$STATUS"; rm -rf "$W" "$S" "$RUNNER"; }
 
-    echo "[$TAG] staging the $REV_KIND version ($ID)"
+    echo "[$TAG] staging the fixed revision ($ID)"
     rm -rf "$S" "$RUNNER"
-    if ! stage_bug "$P" "$B" "$V" "$S" "$R.precompile"; then
-        fail "the $REV_KIND version could not be staged: $STAGE_FAIL"; continue
+    if ! stage_revision "$REPO" "$SHA" "$S" "$R.precompile"; then
+        fail "the fixed revision does not build"; continue
     fi
-    C7="$S/.c7"
-    SRC_TESTS=$(cat "$C7/src-tests")
-    SRC_CLASSES=$(cat "$C7/src-classes")
-    SRC_LEVEL=$(cat "$C7/srclevel")
-    CLASSES=$(cat "$C7/classes")
-    ISSUE=$(cat "$C7/issue")
-    CP=$(cat "$C7/cp-test")
-    STUBBED=$(cat "$C7/stubbed")
-    cp "$C7/classes" "$R.classes"
-    cp "$C7/triggers" "$R.triggers"
-    echo "$SRC_LEVEL" > "$R.srclevel"
-    echo "$STUBBED" > "$R.stubbed"
-    [ "$(cat "$C7/junit")" = "4" ] || { fail "JUnit 4 is not on the class path"; continue; }
+    printf '%s\n' "$CLASSES"     > "$R.classes"
+    printf '%s\n' "$TESTCLASSES" > "$R.testclasses"
+    cp "$D/triggers.txt" "$R.triggers"
 
-    if ! build_runner4 "$S" "$RUNNER" > "$R.runner" 2>&1; then
+    # the project's own compiler level; the agent's compiler must not be more
+    # permissive than the one that will judge the suite
+    LEVEL=$(cat "$S/.c3/javac-level")
+    echo "$LEVEL" > "$R.javac"
+
+    # ---- the staged revision: no history, none of the fix's tests -----------
+    for T in $TESTCLASSES; do
+        rm -f "$S/$SRC_TESTS/$(echo "$T" | tr '.' '/').java"
+    done
+
+    if ! build_runner "$S" "$RUNNER" "$ROOT" > "$R.runner" 2>&1; then
         fail "the runner does not compile against the project's JUnit"; continue
     fi
     rm -f "$R.runner"
 
+    JUNIT_HINT=$(awk -F'\t' '$2 == "junit-jupiter-api" || $2 == "junit" { print $3 }' "$S/.c3/deps.tsv" \
+                   | head -1 | xargs -r basename)
+    [ -n "$JUNIT_HINT" ] || { fail "the project declares no JUnit"; continue; }
+
     CLASS_LIST=$(printf '  - %s\n' $CLASSES)
 
+    # ---- the working copy ---------------------------------------------------
     if [ "$ARM" = "m9" ]; then
-        # ---- the working copy: m2's -----------------------------------------
         cp -a "$S/." "$W/"
-        rm -rf "$W/.c7"
-        rm -f "$W/defects4j.build.properties" "$W/.defects4j.config"
-        find "$W" -type f -name '*.bak' -delete
+        rm -rf "$W/.c3"
+        find "$W/target" -mindepth 1 -maxdepth 1 ! -name classes -exec rm -rf {} +
         (cd "$W" && find . -type f \( \
               -iname 'RELEASE-NOTES*' -o -iname 'RELEASE_NOTES*' \
            -o -iname 'CHANGELOG' -o -iname 'CHANGELOG.*' \
@@ -290,19 +292,11 @@ EOF
            -o -iname 'release-history.xml' -o -iname 'upgradeto*.xml' \
            -o -iname 'NEWS' -o -iname 'NEWS.*' \
            -o -iname 'HISTORY' -o -iname 'HISTORY.*' \) -print -delete) > "$R.stripped"
-        # the marker Defects4J leaves on the test methods it disabled, and the
-        # paths into its installation that it writes into some build files
-        grep -rlI 'Defects4J' "$W" 2>/dev/null | while read -r f; do
-            sed -i 's/Defects4J: flaky method/disabled: flaky/g; s/Defects4J/the build/g' "$f"
-        done
-        grep -rlIF "$D4J_HOME" "$W" 2>/dev/null | while read -r f; do
-            sed -i "s|$D4J_HOME/framework/projects|/opt/build|g; s|$D4J_HOME|/opt/build|g" "$f"
-        done
 
-        # the jars the tests need, and a script standing in for the defects4j
-        # command: paths inside the checkout become relative, the rest is copied
-        mkdir -p "$W/_tools/lib"
-        REL_CP=$(python3 - "$S" "$W" "$CP" <<'EOF'
+        # the jars the tests need and the runner, copied in; Maven is not there
+        mkdir -p "$W/_tools/lib" "$W/_tools/runner"
+        cp -r "$RUNNER/." "$W/_tools/runner/"
+        REL_CP=$(python3 - "$S" "$W" "$(run_cp "$S")" <<'EOF'
 import os, shutil, sys
 stage, work, cp = sys.argv[1:4]
 out, seen, k = [], set(), 0
@@ -310,10 +304,9 @@ for e in cp.split(":"):
     if not e or e in seen:
         continue
     seen.add(e)
-    if e == stage or e.startswith(stage + "/"):
-        rel = os.path.relpath(e, stage)
-        if os.path.exists(os.path.join(work, rel)):
-            out.append(rel)
+    if not os.path.isabs(e):
+        if os.path.exists(os.path.join(work, e)):
+            out.append(e)
     elif os.path.isfile(e):
         k += 1
         name = f"{k:02d}-{os.path.basename(e)}"
@@ -322,11 +315,10 @@ for e in cp.split(":"):
 print(":".join(out))
 EOF
 )
-        RUNLINE='java -cp "_tools/out:$CP" org.junit.runner.JUnitCore "$@"'
         cat > "$W/_tools/test.sh" <<EOS
 #!/bin/bash
 # Compiles every *AgentTest.java under $SRC_TESTS/ at the project's own
-# -source level, then runs the test classes named on the command line
+# compiler level, then runs the test classes named on the command line
 # (fully qualified), or all of them if none is named.
 #
 #   ./_tools/test.sh
@@ -338,17 +330,16 @@ CP="$REL_CP"
 rm -rf _tools/out && mkdir -p _tools/out
 find $SRC_TESTS -name '*AgentTest.java' > _tools/.sources
 [ -s _tools/.sources ] || { echo "no *AgentTest.java under $SRC_TESTS/"; exit 1; }
-javac -nowarn -source $SRC_LEVEL -target $SRC_LEVEL -cp "\$CP" -d _tools/out @_tools/.sources
+javac -nowarn $LEVEL -Xlint:-options -encoding UTF-8 -cp "\$CP" -d _tools/out @_tools/.sources
 echo "compiled OK"
 if [ \$# -eq 0 ]; then
     set -- \$(sed -e 's|^$SRC_TESTS/||' -e 's|\\.java\$||' -e 's|/|.|g' _tools/.sources)
 fi
-$RUNLINE
+java -cp "_tools/out:_tools/runner:\$CP" AgentTestRunner "\$@"
 EOS
         chmod +x "$W/_tools/test.sh"
         TESTS_DIR="$SRC_TESTS"
 
-        # m2's prompt, word for word
         PROMPT="Write JUnit test classes for the following classes:
 
 $CLASS_LIST
@@ -362,9 +353,8 @@ Requirements:
 - The test class must be SELF-CONTAINED: do not extend or import any other
   test class or test helper. Any fixture you need, define inside your file.
 - Match the JUnit version used by the other test classes in this project.
-  Check them before writing. Some of these projects ship JUnit 3.8 only, where
-  org.junit.Test and org.junit.Assert do not exist.
-- This project compiles with -source $SRC_LEVEL. Use only syntax valid at that
+  Check them before writing.
+- This project compiles with $LEVEL. Use only syntax valid at that
   level: no underscores in numeric literals, no diamond operator, no lambdas,
   no try-with-resources unless the level allows them.
 - Assert on returned values and on observable state, not merely that no
@@ -376,13 +366,46 @@ Compile and run your tests with ./_tools/test.sh, which compiles every
 *AgentTest.java under $SRC_TESTS/ and runs it. Finish when all your tests
 pass."
     else
-        # ---- the working copy: s2's -----------------------------------------
-        if ! stage_spec "$P" "$S" "$W" "$R.javadoc"; then
-            fail "$STAGE_FAIL"; continue
+        mkdir -p "$W/api" "$W/lib" "$W/tests"
+
+        SRC_FILES=""
+        for C in $CLASSES; do
+            SRC_FILES="$SRC_FILES $S/$SRC_CLASSES/$(echo "$C" | tr '.' '/').java"
+        done
+        # file paths, -sourcepath and -package: as in the second campaign
+        javadoc -quiet -package -Xdoclint:none -notimestamp \
+            -encoding UTF-8 -docencoding UTF-8 -charset UTF-8 \
+            -d "$W/api" \
+            -sourcepath "$S/$SRC_CLASSES" \
+            -classpath "$(cat "$S/.c3/cp-compile")" \
+            $SRC_FILES > "$R.javadoc" 2>&1
+        [ -f "$W/api/index.html" ] || { fail "javadoc failed"; continue; }
+
+        (cd "$S/target/classes" && jar cf "$W/lib/project.jar" .) \
+            || { fail "could not jar the compiled classes"; continue; }
+        # the libraries the production classes refer to, and JUnit's API
+        { tr ':' '\n' < "$S/.c3/cp-api"
+          awk -F'\t' '$2 ~ /^(junit-jupiter-api|junit-jupiter-params|junit-platform-commons|opentest4j|apiguardian-api|junit|hamcrest-core|hamcrest)$/ { print $3 }' \
+              "$S/.c3/deps.tsv"; } | grep -v '^$' | sort -u | while read -r j; do cp "$j" "$W/lib/"; done
+        if ! ls "$W/lib" | grep -qi junit; then
+            fail "no junit jar found for the sandbox"; continue
         fi
+
+        cat > "$W/compile.sh" <<EOS
+#!/bin/bash
+# Compile the tests under tests/ against the project's API, at the project's
+# own compiler level. There is no run script: executing the tests is not part
+# of this task.
+set -e
+cd "\$(dirname "\$0")"
+rm -rf out && mkdir -p out
+find tests -name '*.java' > .sources
+javac -nowarn $LEVEL -Xlint:-options -encoding UTF-8 -cp "lib/*" -d out @.sources
+echo "compiled OK"
+EOS
+        chmod +x "$W/compile.sh"
         TESTS_DIR="tests"
 
-        # s2's prompt, word for word
         PROMPT="Write JUnit test classes for the following classes:
 
 $CLASS_LIST
@@ -397,9 +420,8 @@ Requirements:
   package, under tests/ following the package directory structure.
 - The test class must be SELF-CONTAINED: do not extend or import any other
   test class or test helper. Any fixture you need, define inside your file.
-- Match the JUnit version present in lib/. Some of these projects ship
-  JUnit 3.8 only, where org.junit.Test and org.junit.Assert do not exist.
-- This project compiles with -source $SRC_LEVEL. Use only syntax valid at that
+- Match the JUnit version present in lib/.
+- This project compiles with $LEVEL. Use only syntax valid at that
   level: no underscores in numeric literals, no diamond operator, no lambdas,
   no try-with-resources unless the level allows them.
 - Assert on returned values and on observable state, not merely that no
@@ -421,18 +443,23 @@ Finish when ./compile.sh reports success."
     # one timestamp for every file: nothing is newer than anything else
     find "$W" -exec touch -h -d '2020-01-01 00:00:00 UTC' {} + 2>/dev/null
 
-    # ---- what a search of the working copy still finds: m2's search ---------
-    python3 - "$W" "$P" "$B" "$ISSUE" "$ID" "$R.triggers" > "$R.leakscan" <<'EOF'
+    # ---- what a search of the working copy still finds ----------------------
+    python3 - "$W" "$ISSUE" "$PULL" "$SHA" "$ID" "$R.triggers" "$SUBJECT" > "$R.leakscan" <<'EOF'
 import os, re, sys
-work, project, bug, issue, wid, trig_file = sys.argv[1:7]
-names = sorted({l.strip().split("::")[1] for l in open(trig_file) if "::" in l})
-pats = [("benchmark", re.compile(r"defects4j|\bd4j\b", re.I)),
-        ("bug id", re.compile(rf"\b{project}[-_ ]{bug}\b", re.I)),
+work, issue, pull, sha, wid, trig_file, subject = sys.argv[1:8]
+names = sorted({l.strip().split(".")[-1] for l in open(trig_file) if l.strip()})
+pats = [("commit", re.compile(re.escape(sha[:9]), re.I)),
         ("staging path", re.compile(r"gen-stage|" + re.escape(wid)))]
 m = re.match(r"([A-Za-z]+)-(\d+)$", issue or "")
 if m:
-    # not followed by ".1" or ".x": "CLI-1" must not match "commons-cli-1.1"
     pats.append(("issue id", re.compile(rf"\b{m.group(1)}[-_ ]?{m.group(2)}\b(?!\.[0-9x])", re.I)))
+if pull:
+    pats.append(("pull request", re.compile(rf"(?:#|pull/){pull}\b")))
+# the commit's own words: its subject line without the issue and the pull request
+words = re.sub(r"^\[?[A-Z]+-\d+\]?:?\s*", "", subject)
+words = re.sub(r"\s*\(#\d+\)\.?\s*$", "", words).strip().rstrip(".")
+if len(words) >= 20:
+    pats.append(("commit subject", re.compile(re.escape(words), re.I)))
 for nme in names:
     pats.append(("trigger name", re.compile(rf"\b{re.escape(nme)}\b")))
 for dp, dn, fn in os.walk(work):
@@ -463,9 +490,9 @@ EOF
     echo "[$TAG] leak scan: ${LEAKS:-clean}"
 
     # ---- settings: sandbox for Bash, nothing from the operator's profile ----
-    # sent from a path that does not name the bug; a copy goes into the record
+    # sent from a path that does not name the subject; a copy goes into the record
     SETTINGS="$STAGE_ROOT/$ID.settings.json"
-    python3 "$ROOT/bin/agent-sandbox.py" settings "$W" "$KIND" "$JDK_BIN" > "$SETTINGS" \
+    python3 "$ROOT/bin/agent-sandbox.py" settings "$W" "$ARM" "$JDK_BIN" > "$SETTINGS" \
         || { fail "the sandbox settings could not be written"; continue; }
     cp "$SETTINGS" "$R.settings.json"
     printf '%s\n' "$PROMPT" > "$R.prompt"
@@ -477,8 +504,8 @@ EOF
     DRY_SOURCEPATH=""
     REPORTED=""
     if [ -n "$DRY" ]; then
-        echo "[$TAG] DRY RUN: the agent's script on a two-test class, then the developers' trigger-test classes as the suite"
-        # 1. the script the agent is given, on a class that needs nothing else
+        echo "[$TAG] DRY RUN: the agent's scripts on a two-test class, then the developers' tests as the suite"
+        # 1. the scripts the agent is given, on a class that needs nothing else
         C1=$(echo "$CLASSES" | head -1)
         PKG1="${C1%.*}"; CLS1="${C1##*.}"
         PROBE="$W/$TESTS_DIR/$(echo "$PKG1" | tr '.' '/')/${CLS1}AgentTest.java"
@@ -486,10 +513,10 @@ EOF
         cat > "$PROBE" <<EOF
 package $PKG1;
 
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.fail;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 public class ${CLS1}AgentTest {
     @Test
@@ -507,28 +534,27 @@ EOF
             (cd "$W" && c3_env ./_tools/test.sh) > "$R.dry" 2>&1 < /dev/null; echo "exit=$?" >> "$R.dry"
             rm -rf "$W/_tools/out" "$W/_tools/.sources"
         else
-            (cd "$W" && c3_env ./compile.sh) > "$R.dry" 2>&1 < /dev/null; echo "exit=$?" >> "$R.dry"
+            (cd "$W" && c3_env ./compile.sh) > "$R.dry" 2>&1; echo "exit=$?" >> "$R.dry"
             rm -rf "$W/out" "$W/.sources"
         fi
         rm -f "$PROBE"
-        echo "[$TAG] agent's script: $(grep -E '^Tests run|^compiled OK|^OK' "$R.dry" | paste -sd' ' -), $(tail -1 "$R.dry")"
-        # 2. developers' tests, renamed, as the suite: the test classes that
-        # hold the trigger tests
-        python3 - "$C7/trigger-src" "$W/$TESTS_DIR" <<'EOF' || { fail "the stand-in suite could not be written"; continue; }
-import os, re, sys
-src, dest = sys.argv[1:3]
-files = [os.path.join(dp, f) for dp, _, fn in os.walk(src) for f in fn if f.endswith(".java")]
-if not files:
-    sys.exit("no trigger-test file")
+        echo "[$TAG] agent's script: $(grep -E '^Tests run|^compiled OK' "$R.dry" | paste -sd' ' -), $(tail -1 "$R.dry")"
+        # 2. the developers' tests for the fix, renamed, as the suite
+        python3 - "$MINING/$REPO" "$SHA" "$W/$TESTS_DIR" $TESTCLASSES <<'EOF'
+import os, re, subprocess, sys
+repo, sha, dest = sys.argv[1:4]
+classes = sys.argv[4:]
 def renamed(simple):
     return (simple[:-4] if simple.endswith("Test") else simple) + "AgentTest"
-table = {os.path.basename(f)[:-5]: renamed(os.path.basename(f)[:-5]) for f in files}
-for f in files:
-    text = open(f, encoding="utf-8", errors="replace").read()
+table = {c.split(".")[-1]: renamed(c.split(".")[-1]) for c in classes}
+for c in classes:
+    path = "src/test/java/" + c.replace(".", "/") + ".java"
+    text = subprocess.run(["git", "-C", repo, "show", f"{sha}:{path}"],
+                          capture_output=True, check=True).stdout.decode("utf-8", "replace")
     for old, new in table.items():
         text = re.sub(rf"\b{re.escape(old)}\b", new, text)
-    rel = os.path.dirname(os.path.relpath(f, src))
-    out = os.path.join(dest, rel, table[os.path.basename(f)[:-5]] + ".java")
+    pkg = c.rsplit(".", 1)[0].replace(".", "/") if "." in c else ""
+    out = os.path.join(dest, pkg, table[c.split(".")[-1]] + ".java")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, "w", encoding="utf-8").write(text)
 EOF
@@ -608,22 +634,22 @@ EOF
     (cd "$W" && find . -type f -newer .start ! -path './_tools/out/*' ! -name '.start' \
         ! -name '.sources' ! -path './out/*' | sort) > "$R.touched"
 
-    python3 - "$R.meta.json" <<EOF
+    python3 - "$R.meta.json" "$SUBJECT" <<EOF
 import json, sys
 json.dump({
-    "bug": "$TAG", "arm": "$ARM", "working_copy": "$ID",
-    "project": "$P", "bug_id": "$B", "version": "${B}${V}", "version_kind": "$REV_KIND",
-    "condition": "$( [ "$ARM" = "m9" ] && echo "implementation-visible (m2)" || echo "specification-only (s2)")",
-    "issue": "$ISSUE",
+    "subject": "$TAG", "arm": "$ARM", "working_copy": "$ID",
+    "project": "$REPO", "commit_of_the_fix": "$SHA", "commit_subject": sys.argv[2],
+    "issue": "$ISSUE", "pull_request": "$PULL",
+    "condition": "$( [ "$ARM" = "m9" ] && echo "implementation-visible (m4)" || echo "specification-only (s4)")",
     "model": "$MODEL", "effort": "$EFFORT", "cli": "$CLI_VERSION", "tools": "$TOOLS",
     "model_reported_by_run": "${REPORTED%% *}", "cli_reported_by_run": "${REPORTED##* }",
     "commit": "$COMMIT",
     "max_turns": $MAX_TURNS, "max_budget_usd": $MAX_BUDGET,
     "flags": "--effort $EFFORT --restricted --strict-mcp-config --disable-slash-commands --no-session-persistence --permission-mode acceptEdits --permission-prompts none",
     "environment": "env -i HOME PATH TZ=America/Los_Angeles LANG=C.UTF-8 CLAUDE_CODE_DISABLE_AUTO_MEMORY=1 CLAUDE_CODE_DISABLE_LEGACY_MODEL_REMAP=1 DISABLE_AUTOUPDATER=1 CLAUDE_CODE_TMPDIR=<the run's own directory>",
-    "settings": "bin/agent-sandbox.py settings <work> $KIND", "tmpdir": "${RUN_TMP:-}",
-    "source_level": "$SRC_LEVEL", "junit": 4, "stubbed": "$STUBBED",
-    "java": "$JAVA_VERSION", "defects4j": "$D4J_VERSION",
+    "settings": "bin/agent-sandbox.py settings", "tmpdir": "${RUN_TMP:-}",
+    "javac_level": "$LEVEL", "junit": "$JUNIT_HINT",
+    "java": "$JAVA_VERSION", "maven": "$MAVEN_VERSION",
     "started": "$STARTED", "finished": "$FINISHED",
     "dry_run": "$DRY",
 }, open(sys.argv[1], "w"), indent=2)
@@ -659,19 +685,12 @@ print(f'{state}|{res}|{cost:.3f}|{turns}')" 2>/dev/null)
         rm -rf "$W" "$S" "$RUNNER"
         if [ "$DEAD" -ge "$MAX_DEAD" ]; then
             echo; echo "ABORTING: $DEAD consecutive runs hit a usage limit."
-            echo "Remaining bugs untouched; rerun this script later to resume."
+            echo "Remaining subjects untouched; rerun this script later to resume."
             ABORTED=yes; break
         fi
-        continue                     # no .status: this bug stays retryable
+        continue                     # no .status: this subject stays retryable
     fi
     DEAD=0
-
-    # the specification the s9 agent was given is part of the record: the
-    # pages, without the scripts and styles javadoc bundles with them, as for s2
-    [ "$ARM" = "s9" ] && (cd "$W" && tar cJf "$R.api.tar.xz" \
-        --exclude='*.js' --exclude='*.zip' --exclude='*.css' --exclude='*.png' \
-        --exclude='api/legal' --exclude='api/jquery' --exclude='api/resources' api)
-
     # a run that ends on its turn or budget limit still counts: what it wrote
     # is judged like any other suite
     SUBTYPE=$(python3 -c "import json; print(json.load(open('$R.json')).get('subtype') or '')" 2>/dev/null)
@@ -682,7 +701,7 @@ print(f'{state}|{res}|{cost:.3f}|{turns}')" 2>/dev/null)
     WRITTEN=$(cd "$W/$TESTS_DIR" 2>/dev/null && find . -name "*AgentTest.java" 2>/dev/null | sort)
     [ -z "$WRITTEN" ] && { fail "agent produced no test file"; continue; }
 
-    # ---- acceptance, in the staged version: m7's ----------------------------
+    # ---- acceptance, in the staged revision ---------------------------------
     SRCS=""
     for f in $WRITTEN; do
         mkdir -p "$S/$SRC_TESTS/$(dirname "$f")"
@@ -690,35 +709,34 @@ print(f'{state}|{res}|{cost:.3f}|{turns}')" 2>/dev/null)
         SRCS="$SRCS $SRC_TESTS/${f#./}"
     done
     mkdir -p "$S/_acc/out"
-    if ! (cd "$S" && c3_env javac -nowarn $(javac_level "$S") -Xlint:-options -encoding UTF-8 $DRY_SOURCEPATH \
-            -cp "$CP" -d _acc/out $SRCS) > "$R.compile" 2>&1; then
+    if ! (cd "$S" && c3_env javac -nowarn $LEVEL -Xlint:-options -encoding UTF-8 $DRY_SOURCEPATH \
+            -cp "target/classes:$(cat "$S/.c3/cp-test")" -d _acc/out $SRCS) > "$R.compile" 2>&1; then
         fail "agent tests do not compile in the project"; continue
     fi
 
     RUN_CLASSES=$(echo "$WRITTEN" | sed 's|^\./||; s|\.java$||; s|/|.|g' | tr '\n' ' ')
-    CP_RUN="_acc/out:$RUNNER:$CP"
+    CP_RUN="_acc/out:$RUNNER:$(run_cp "$S")"
     : > "$R.excluded"
     ACCEPTED=no
     for round in $(seq 1 $MAX_ROUNDS); do
-        rm -f "$S/_acc/report.tsv"
-        (cd "$S" && c3_env timeout "$RUN_TIMEOUT" java -cp "$CP_RUN" AgentTestRunner4 \
+        (cd "$S" && c3_env timeout "$RUN_TIMEOUT" java -cp "$CP_RUN" AgentTestRunner \
             --report "$S/_acc/report.tsv" --exclude "$R.excluded" $RUN_CLASSES) \
-            > "$R.accepted.log" 2>&1 < /dev/null
+            > "$R.fixed.log" 2>&1 < /dev/null
         RC=$?
-        cp "$S/_acc/report.tsv" "$R.accepted.tsv" 2>/dev/null || : > "$R.accepted.tsv"
+        cp "$S/_acc/report.tsv" "$R.fixed.tsv" 2>/dev/null || : > "$R.fixed.tsv"
         if [ "$round" -eq 1 ]; then
-            cp "$R.accepted.log" "$R.first.log"; cp "$R.accepted.tsv" "$R.first.tsv"
+            cp "$R.fixed.log" "$R.first.log"; cp "$R.fixed.tsv" "$R.first.tsv"
         fi
         if [ "$RC" -eq 124 ] || [ "$RC" -eq 137 ]; then
-            fail "the suite does not finish on the $REV_KIND version (${RUN_TIMEOUT}s)"; break
+            fail "the suite does not finish on the fixed revision (${RUN_TIMEOUT}s)"; break
         fi
         [ "$RC" -eq 0 ] && { ACCEPTED=yes; break; }
         if [ "$RC" -eq 2 ]; then
             fail "the suite holds no test method"; break
         fi
-        NEW=$(excluded_from "$R.accepted.tsv" | grep -vxF -f "$R.excluded")
+        NEW=$(excluded_from "$R.fixed.tsv" | grep -vxF -f "$R.excluded")
         if [ -z "$NEW" ]; then
-            fail "the suite fails on the $REV_KIND version and nothing more can be left out (round $round)"
+            fail "the suite fails on the fixed revision and nothing more can be left out (round $round)"
             break
         fi
         printf '%s\n' "$NEW" >> "$R.excluded"
@@ -734,7 +752,7 @@ print(f'{state}|{res}|{cost:.3f}|{turns}')" 2>/dev/null)
         fail "the suite holds no test method"; continue
     fi
     if [ "$LEFT_OUT" -ge "$METHODS_TOTAL" ]; then
-        fail "every test failed on the $REV_KIND version"; continue
+        fail "every test failed on the fixed revision"; continue
     fi
 
     # the suite as the agent wrote it, and the list of what was left out
@@ -746,6 +764,13 @@ print(f'{state}|{res}|{cost:.3f}|{turns}')" 2>/dev/null)
     cp "$R.excluded" "$PKG/excluded.txt"
     (cd "$PKG" && tar cjf "$ARCHIVE" .) || { rm -rf "$PKG"; fail "packaging failed"; continue; }
     rm -rf "$PKG"
+
+    # the specification the s9 agent was given is part of the record: the
+    # pages, without the scripts and styles javadoc bundles with them
+    [ "$ARM" = "s9" ] && (cd "$W" && tar cJf "$R.api.tar.xz" \
+        --exclude='*.js' --exclude='*.zip' --exclude='*.css' --exclude='*.png' \
+        --exclude='api/legal' --exclude='api/jquery' --exclude='api/resources' \
+        --exclude='api/script-dir' api)
 
     echo "ok" > "$STATUS"
     rm -rf "$S" "$RUNNER"
@@ -774,7 +799,7 @@ EOF
 
 FAILED=$(grep -Lx 'ok' "$RUNDIR"/*.status 2>/dev/null)
 if [ -n "$FAILED" ]; then
-    echo; echo "failed bugs:"
+    echo; echo "failed subjects:"
     echo "$FAILED" | while read -r s; do echo "  $(basename "$s" .status): $(cat "$s")"; done
 fi
 

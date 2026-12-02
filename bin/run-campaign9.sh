@@ -1,22 +1,22 @@
 #!/bin/bash
 #
-# Ninth campaign, generation: every bug of the list in both arms, in the
-# order the protocol fixes (data/campaign9/PROTOCOL.md). The seventh
-# campaign's bin/run-campaign7.sh, with the arms, the paths, the generator,
-# the model and the effort changed.
+# Ninth campaign, generation: every subject of the list in both arms, in the
+# order the protocol fixes (data/campaign9/PROTOCOL.md). The fourth campaign's
+# bin/run-campaign4.sh, with the arms, the paths, the generator, the model,
+# the effort and the limit on cost changed.
 #
-#   - bugs in the order of data/campaign9/subjects.txt
-#   - both arms of a bug before the next bug, so that a campaign cut short has
-#     both arms of what it covered
-#   - which arm goes first alternates: m9 first for the 1st, 3rd, 5th ... bug,
-#     s9 first for the 2nd, 4th, 6th ...
+#   - subjects in the order of data/campaign9/subjects.txt
+#   - both arms of a subject before the next subject, so that a campaign cut
+#     short has both arms of what it covered
+#   - which arm goes first alternates: m9 first for the 1st, 3rd, 5th ...
+#     subject, s9 first for the 2nd, 4th, 6th ...
 #   - one agent at a time
 #
 # It can be run again at any point: a run that has a .status is not repeated.
-# It stops, without touching the remaining bugs, when a run ends without one.
-# That happens in two cases, both about the plan's usage limits: the generator
-# refused to start a run because usage had reached its threshold, or a limit
-# cut the run short. Run it again after the limit resets.
+# It stops, without touching the remaining subjects, when a run ends without
+# one. That happens in two cases, both about the plan's usage limits: the
+# generator refused to start a run because usage had reached its threshold, or
+# a limit cut the run short. Run it again after the limit resets.
 #
 # Everything a run needs is fixed here once and handed to the generator: the
 # CLI's versioned binary, so an update during the campaign changes nothing, the
@@ -24,12 +24,13 @@
 # scripts that differ from the last commit.
 #
 # Usage:
-#   ./bin/run-campaign9.sh                 # the bugs, into data/campaign9
+#   ./bin/run-campaign9.sh                 # the subjects, into data/campaign9
 #   DRY=1 OUT=/tmp/x ./bin/run-campaign9.sh data/campaign9/subjects.txt 3
-#       no model call: the developers' trigger-test classes stand in for the
-#       agent's suite; the optional number limits the run to the first bugs
-#   OUT=data/campaign9/pilot ./bin/run-campaign9.sh data/campaign9/pilot/subjects.txt
-#       the pilot: the second campaign's three pilot bugs, outside the sample
+#       no model call: the developers' tests stand in for the agent's; the
+#       optional number limits the run to the first subjects
+#   SUBJECT_ROOTS=data/campaign3/pilot/subjects OUT=data/campaign9/pilot \
+#       ./bin/run-campaign9.sh data/campaign3/pilot/subjects.txt
+#       the pilot: the third campaign's two pilot subjects, with their records
 
 set -uo pipefail
 
@@ -44,11 +45,9 @@ export TZ=America/Los_Angeles
 export MODEL=${MODEL:-claude-opus-5-5}
 export EFFORT=${EFFORT:-high}
 export MAX_BUDGET=${MAX_BUDGET:-10}
-D4J_HOME=${D4J_HOME:-$HOME/defects4j}
-export PATH="$D4J_HOME/framework/bin:$PATH"
 
 [ -f "$SUBJECTS" ] || { echo "subject list not found: $SUBJECTS"; exit 1; }
-command -v defects4j >/dev/null || { echo "defects4j not found under $D4J_HOME"; exit 1; }
+command -v mvn >/dev/null || { echo "mvn not on PATH"; exit 1; }
 if [ -z "$DRY" ]; then
     command -v claude >/dev/null || { echo "claude not on PATH"; exit 1; }
     CLAUDE_BIN=$(readlink -f "$(command -v claude)")
@@ -81,7 +80,7 @@ while read -r TAG _rest <&3; do
         ARM=$ARM ONLY=$TAG OUT=$OUT DRY=$DRY ./bin/generate-campaign9.sh "$SUBJECTS" >> "$LOG" 2>&1 < /dev/null
         RC=$?
         if [ -f "$OUT_ABS/runs-$ARM/$TAG.status" ]; then
-            printf '%2d  %-10s %s  %s\n' "$i" "$TAG" "$ARM" "$(cat "$OUT_ABS/runs-$ARM/$TAG.status")"
+            printf '%2d  %-26s %s  %s\n' "$i" "$TAG" "$ARM" "$(cat "$OUT_ABS/runs-$ARM/$TAG.status")"
         else
             echo
             echo "STOPPED at $TAG ($ARM): the run did not complete (generator exit $RC)."

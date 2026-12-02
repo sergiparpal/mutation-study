@@ -1,159 +1,236 @@
 #!/bin/bash
 #
-# Ninth campaign: mutation score and line coverage of the accepted suites,
-# with Major and Cobertura through Defects4J, as in the second and seventh
-# campaigns (data/campaign9/PROTOCOL.md). The seventh campaign's
-# bin/mutation-campaign7.sh, with the arms and the paths changed: both arms
-# were accepted on the fixed version, and are measured there, as m7 was.
+# Ninth campaign: mutation score and line coverage of the archived suites,
+# measured with PIT on the fix commit (data/campaign9/PROTOCOL.md, step 4).
 #
-# For every bug of the list and every arm with a suite in <OUT>/suites:
-#   - the suite as accepted is written out: the test classes as the agent
-#     wrote them, with the tests left out at acceptance (excluded.txt)
-#     disabled in the source, as the second campaign disabled the tests that
-#     failed at its acceptance. bin/disable-tests-campaign7.py does it, finding
-#     each by its key: its @Test is put in a comment and a JUnit 3 test is
-#     renamed, as bin/prune-failing-tests.py does, but in the declaration the
-#     key names, in its own class, wherever its @Test is written (that script
-#     looks by the method's name alone, and for @Test on the lines above it).
-#     A class left out as a whole, or every test of which was left out, is left
-#     out of the archive, since JUnit fails a class with no test left; a nested
-#     class in that case is marked @Ignore. (A suite whose every test was left
-#     out has none at all: the generator gives such a run no suite.)
-#   - the developers' test classes it uses are added to it. Defects4J compiles
-#     an archive on its own, without the developers' tests, while the suite was
-#     compiled at acceptance in the staged version, with the developers' tests
-#     that stay in the working copy. So the version is staged again, the suite
-#     is compiled there with those tests' sources on javac's source path and
-#     not their classes on its class path, and every source file javac reads
-#     from that path is added to the archive: the classes the suite uses, and
-#     those they use in turn. None of them is named *AgentTest, and Defects4J
-#     runs only the classes that are (-f '*AgentTest.java'), so the suite's
-#     own classes are what is run, as they were at acceptance.
-#   - the archive is checked before Defects4J runs it: what javac compiled
-#     there is run with bin/AgentTestRunner4.java in the staged version, on
-#     the class path Defects4J gives it (no compiled developers' tests), and
-#     the test methods it runs must be those acceptance kept, by key. If they
-#     are not, or the archive does not compile, the suite has no figure, and
-#     the note says why. Kept tests that fail in this run are noted.
-#   - it is packaged as Defects4J's scripts read a suite, named for the
-#     version it was accepted on: <P>-<id>f-m9.1.tar.bz2 in m9 and
-#     <P>-<id>f-s9.1.tar.bz2 in s9, the package directories from the root.
-#   - run_coverage.pl and then run_mutation.pl measure it, each on its own
-#     checkout of that version, on the classes the fix modifies (Defects4J's
-#     classes.modified). Gson-14 and Gson-16 are kept out of the mutation step,
-#     as in the second campaign: Major's compiler rejects the class both modify
-#     (com.google.gson.internal.$Gson$Types). Each step is stopped after
-#     STEP_LIMIT seconds (default two hours), and the suite then has no figure
-#     for it.
-#   - a suite run_coverage.pl calls broken, because a kept test fails in
-#     Defects4J's build, has no figure from either step, and the note gives
-#     the failure: Major would run it anyway and count what the failing tests
-#     do not cover. One case is fixed in advance, as in the second campaign: on
-#     Cli, a suite that does not load for want of Hamcrest
-#     (NoClassDefFoundError: org/hamcrest/SelfDescribing) is measured through
-#     bin/remeasure-cli-evosuite.sh's one-line correction of Cli.build.xml, and
-#     the note says so.
-#   - bin/merge-agent-metrics.py merges the two tables, counting the mutants
-#     detected from Major's kill.csv: FAIL, TIME and EXC.
+# The fourth campaign's bin/mutation-campaign4.sh with the arms, the paths and
+# the subject list changed, and the check of the environment added; the
+# subjects' records and the clones are the fourth campaign's. As there, it is
+# a step of the protocol, run after the measurement of detection and before
+# the analysis:
 #
-# Output in <OUT>/mutation/:
-#   mutation.csv                 one row per bug and arm (below)
-#   <bug>.<arm>.archive.log      what was disabled in, left out of or added to
-#                                the archive, and what the check run found
-#   <bug>.<arm>.check.tsv        the check run's report
-#   <bug>.<arm>.failing.log      Defects4J's log of the tests that failed, for a
-#                                suite it calls broken (and -stock, with the
-#                                coverage log, before the Cli correction)
-#   <bug>.<arm>.coverage.log     run_coverage.pl, as it ran
-#   <bug>.<arm>.mutation.log     run_mutation.pl, as it ran
-#   <bug>.<arm>.kill.csv         Major's verdict on every mutant
-#   <bug>.<arm>.row              the row of mutation.csv
+#     with PIT and its default mutators, on the classes the fix modifies,
+#     with the suite as accepted
 #
-# Columns of mutation.csv: bug, arm, version, status (ok, none, failed), note,
-# mut_generated, mut_covered, mut_killed, mut_killed_d4j, lines_total,
-# lines_covered, branches_total, branches_covered, methods_kept,
-# methods_left_out, keys_excluded, files_left_out, files_added, seconds.
-# files_added counts the developers' test files added to the archive.
+# For every subject of the list and every arm with a suite in <OUT>/suites:
+#
+#   - the fix commit is exported and built offline, as bin/measure-campaign9.sh
+#     does it (stage_revision, bin/campaign3-lib.sh)
+#   - the suite, as the agent wrote it, is compiled on its own against the
+#     production classes and the project's test libraries, as there
+#   - PIT mutates the classes the fix modifies (the subject's classes.txt),
+#     with the classes nested in them, which are in the same source file, and
+#     runs the suite against each mutant
+#   - the test methods that failed at acceptance (the suite's excluded.txt)
+#     are left out, as in the measurement, by bin/ExcludedTestsFilter.java,
+#     which applies bin/AgentTestRunner.java's rule on the JUnit Platform that
+#     PIT drives
+#
+# PIT 1.30.2 with pitest-junit5-plugin 1.2.3, on the JDK of the measurement and
+# in its environment (c3_env: fixed time zone and locale). PIT's options are
+# its defaults but for these:
+#   --threads 8                  mutants are run eight at a time, as in the
+#                                third campaign. A test that writes a file of
+#                                a fixed name could be disturbed by another
+#                                process; the third campaign's 56 suites had
+#                                none.
+#   --jvmArgs -Xmx1g             a ceiling on the heap of each process that runs
+#                                tests, so that eight fit in the machine
+#   --includeLaunchClasspath=false
+#                                PIT's command line otherwise puts its own class
+#                                path on the tests', and PIT's dependencies
+#                                include a released Commons Lang (3.18.0). The
+#                                tests' class path is the measurement's.
+#   --failWhenNoMutations=false  a class with no mutant is recorded, not an error
+#   --outputFormats XML, --timestampedReports=false, --verbosity NO_SPINNER
+# PIT's own additions to its test processes are kept, -ea among them. It turns
+# on Java's assert statements, which the measurement's runs leave off.
+#
+# WHAT IS RECORDED
+#   Mutation score = detected / generated. Generated is every mutant PIT makes
+#   in those classes, those no test reaches included. Detected is what PIT
+#   counts as detected, and what its own score counts: KILLED, TIMED_OUT,
+#   MEMORY_ERROR, RUN_ERROR, NON_VIABLE, and EQUIVALENT, which PIT does not
+#   report without its commercial extensions. Each status is counted too.
+#   Line coverage is what PIT reports for the same classes: lines of the
+#   mutated classes that the suite executes, over those that hold code.
+#
+#   A suite has no figure (status `none`, with the reason) when it does not
+#   compile against the fixed revision, when PIT stops (it does so when a test
+#   fails on the unmutated code; it is not allowed to skip such a test, since
+#   the suite measured would then not be the suite as accepted), or when PIT
+#   does not finish within PIT_TIMEOUT seconds.
+#
+#   The filter records each test method the platform asks it about, kept or
+#   left out. bin/analyze-campaign9.py does not compare the methods kept with
+#   the methods the measurement ran on the fixed revision; that comparison was
+#   made separately (data/README.md). Corrected on 21 November 2026, after the
+#   run; the copy that ran is in the protocol's merge commit, 18929a3.
+#
+# Per suite, in <OUT>/mutation/:
+#   <subject>.<arm>.pit.log            what PIT printed
+#   <subject>.<arm>.mutations.xml.xz   PIT's record of each mutant
+#   <subject>.<arm>.tests              the filter's record, sorted, once per key
+#   <subject>.<arm>.compile.log        javac
+#   <subject>.<arm>.row                the row of mutation.csv
+# and <OUT>/mutation/mutation.csv, one row per subject and arm.
 #
 # A suite that has a .row is not measured again (FORCE=1 to redo).
 #
+# PIT's jars are fetched once from Maven Central, by Maven, into PIT_DIR, and
+# each is checked against the SHA-256 below before every run. Nothing else
+# uses the network.
+#
 # Usage:
 #   ./bin/mutation-campaign9.sh                      # data/campaign9
-#   ONLY="Lang-43" ./bin/mutation-campaign9.sh
-#   OUT=/tmp/dry ./bin/mutation-campaign9.sh /tmp/dry/subjects.txt
+#   ONLY="commons-csv-1a8403dd5" ./bin/mutation-campaign9.sh
+#   DRY=1 OUT=/tmp/dry ARMS=m9 ./bin/mutation-campaign9.sh /tmp/subjects.txt
+#       the suites of a dry run of the generator: the developers' own tests,
+#       which are not self-contained, so the revision's test sources are on
+#       the compiler's source path, as in the measurement's dry run
 
 set -uo pipefail
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
+# this campaign's records and clones; the library reads both when it is sourced
+SUBJECT_ROOTS=${SUBJECT_ROOTS:-data/campaign4/subjects}
+MINING=${MINING:-$HOME/code/mining-pool}
 . "$ROOT/bin/campaign9-lib.sh"
+export TZ=America/Los_Angeles
+# Java 11 (bin/campaign9-lib.sh)
+WHY=$(c9_check_env) || { echo "$WHY"; exit 1; }
 
 OUT=${OUT:-data/campaign9}
 SUBJECTS=${1:-data/campaign9/subjects.txt}
 ONLY=${ONLY:-}
 FORCE=${FORCE:-}
+DRY=${DRY:-}
 ARMS=${ARMS:-"m9 s9"}
-NO_MUTATION=${NO_MUTATION:-"Gson-14 Gson-16"}
-STEP_LIMIT=${STEP_LIMIT:-7200}
 STAGE_ROOT=${STAGE_ROOT:-$HOME/.cache/gen-stage}
-D4J_BIN=$D4J_HOME/framework/bin
+PIT_VERSION=1.30.2
+PIT_JUNIT5_VERSION=1.2.3
+PIT_DIR=${PIT_DIR:-$HOME/.cache/pit-$PIT_VERSION}
+PIT_THREADS=8
+PIT_TIMEOUT=${PIT_TIMEOUT:-7200}
 
 case "$OUT" in /*) OUT_ABS=$OUT ;; *) OUT_ABS=$ROOT/$OUT ;; esac
 case "$SUBJECTS" in /*) ;; *) SUBJECTS=$ROOT/$SUBJECTS ;; esac
 SUITES=$OUT_ABS/suites
 MUT=$OUT_ABS/mutation
 
-[ -x "$D4J_BIN/run_mutation.pl" ] || { echo "no Defects4J scripts under $D4J_BIN"; exit 1; }
+# What Maven resolves for pitest-command-line 1.30.2 and pitest-junit5-plugin
+# 1.2.3 at runtime scope, and nothing else.
+PIT_JARS="88fbda4b912596b9f56e8e12e580cc954bacfb51776ecfddd3e18fc1cf56dc4c  antlr-2.7.7.jar
+5fe3b469b8646e5bc53a897840952d63b712d4923d2a7a26aebc585f1fec7676  asm-9.11.jar
+a1421c20978ca0a330f241b17923a751a23fb1c9423fda1aba7591bb086b01d8  asm-analysis-9.11.jar
+fcff37e6a0227a9f5ee81a7c07f51249307fa15889b56a359ae6f773c164c22b  asm-commons-9.11.jar
+da8ad24d0bf7efb0674a906f59a7d441692b641718371f3bce6762b191a169fd  asm-tree-9.11.jar
+d5a23a677f31b8a7d2419895906e1fcbd9ac995beffb20944c8610c1bc377609  asm-util-9.11.jar
+4eeeae8d20c078abb64b015ec158add383ac581571cddc45c68f0c9ae0230720  commons-lang3-3.18.0.jar
+121fce2282910c8f0c3ba793a5436b31beb710423cbe2d574a3fb7a73c508e92  commons-text-1.14.0.jar
+26c5856e954b5f864db76f13b86919b59c6eecf9fd930b96baa8884626baf2f5  jopt-simple-4.9.jar
+8f142c43e6f5f2d26baae4f317fc6c37a4b4b765b30481f21db721b89f15ee81  pitest-1.30.2.jar
+e2bbe643656f87893c1568809f1cb343a3816bfe3c367bd83bc181de9532ccbc  pitest-command-line-1.30.2.jar
+775ccf7d2d99f5fa99baecd3fa9fd84fecf14132d63cfef22ff81e409d73a34c  pitest-entry-1.30.2.jar
+434bd857d2a926b6bf1742d8d86a40391b2094af72ea6ece5de4b85dae1f962d  pitest-html-report-1.30.2.jar
+d3e2fcc8db5fd52c0c4ac2fe0d937e64da3df39b657093a1581b5fd463f9be64  pitest-junit5-plugin-1.2.3.jar
+f66ce72e965e5301cb0f020e54d2ba6ad76feb91b3cbfc30dbbf00c06a6df6d7  stringtemplate-3.2.1.jar"
+
+command -v mvn   >/dev/null || { echo "mvn not on PATH"; exit 1; }
+command -v javac >/dev/null || { echo "javac not on PATH (install a JDK)"; exit 1; }
+command -v xz    >/dev/null || { echo "xz not on PATH"; exit 1; }
 [ -f "$SUBJECTS" ] || { echo "subject list not found: $SUBJECTS"; exit 1; }
 [ -d "$SUITES" ] || { echo "no suites under $SUITES"; exit 1; }
-WHY=$(c9_check_env) || { echo "$WHY"; exit 1; }
 mkdir -p "$MUT" "$STAGE_ROOT"
 
-# cli_overlay                    sets CLI_OVERLAY, built the first time it is needed
-#
-# The second campaign's contingency (bin/remeasure-cli-evosuite.sh): Defects4J
-# v3.0.1's Cli.build.xml names framework/projects/lib/junit-4.12.jar, which the
-# framework does not ship, so a JUnit 4 test that uses Hamcrest does not load
-# on the older Cli versions. Nothing in the installation is changed: Defects4J
-# reads its projects from $PROJECTS_DIR, so a directory of links to its own
-# projects is made, in which Cli.build.xml alone is a copy, with that one path
-# corrected to the junit-4.12-hamcrest-1.3.jar the framework ships.
-CLI_OVERLAY=""
-cli_overlay() {
-    [ -n "$CLI_OVERLAY" ] && return 0
-    local real="$D4J_HOME/framework/projects" ov e n
-    ov=$(mktemp -d "$STAGE_ROOT/cli-overlay-XXXXXXXX")
-    mkdir -p "$ov/Cli"
-    for e in "$real"/*; do n=$(basename "$e"); [ "$n" = Cli ] || ln -s "$e" "$ov/$n"; done
-    for e in "$real"/Cli/*; do n=$(basename "$e"); [ "$n" = Cli.build.xml ] || ln -s "$e" "$ov/Cli/$n"; done
-    sed 's|framework/projects/lib/junit-4.12.jar"|framework/projects/lib/junit-4.12-hamcrest-1.3.jar"|' \
-        "$real/Cli/Cli.build.xml" > "$ov/Cli/Cli.build.xml"
-    if [ "$(diff "$real/Cli/Cli.build.xml" "$ov/Cli/Cli.build.xml" | grep -c '^[<>]')" != 2 ]; then
-        echo "the correction of Cli.build.xml does not change exactly one line" >&2; rm -rf "$ov"; return 1
+fetch_pit() {
+    local t
+    t=$(mktemp -d "$STAGE_ROOT/pit-fetch-XXXXXXXX") || return 1
+    cat > "$t/pom.xml" <<EOF
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>local.study</groupId>
+  <artifactId>pit-fetch</artifactId>
+  <version>1</version>
+  <packaging>pom</packaging>
+  <dependencies>
+    <dependency><groupId>org.pitest</groupId><artifactId>pitest-command-line</artifactId><version>$PIT_VERSION</version></dependency>
+    <dependency><groupId>org.pitest</groupId><artifactId>pitest-junit5-plugin</artifactId><version>$PIT_JUNIT5_VERSION</version></dependency>
+  </dependencies>
+</project>
+EOF
+    (cd "$t" && mvn -B -q dependency:copy-dependencies -DoutputDirectory="$PIT_DIR" -DincludeScope=runtime)
+    local rc=$?
+    rm -rf "$t"
+    return $rc
+}
+
+# every jar listed, with its hash, and no other
+check_pit() {
+    [ -d "$PIT_DIR" ] || return 1
+    (cd "$PIT_DIR" && echo "$PIT_JARS" | sha256sum --check --quiet --strict -) || return 1
+    [ "$(find "$PIT_DIR" -maxdepth 1 -name '*.jar' | wc -l)" -eq "$(echo "$PIT_JARS" | wc -l)" ]
+}
+
+if ! check_pit; then
+    if [ -d "$PIT_DIR" ] && [ -n "$(ls -A "$PIT_DIR")" ]; then
+        echo "$PIT_DIR holds something other than the jars listed in this script"; exit 1
     fi
-    CLI_OVERLAY=$ov
-    trap 'rm -rf "$CLI_OVERLAY"' EXIT
+    echo "fetching PIT $PIT_VERSION into $PIT_DIR"
+    fetch_pit || { echo "could not fetch PIT"; exit 1; }
+    check_pit || { echo "the jars fetched are not the ones listed in this script"; exit 1; }
+fi
+PIT_CP=$(echo "$PIT_JARS" | awk -v d="$PIT_DIR" '{ print d "/" $2 }' | paste -sd: -)
+
+# row <file> <subject> <arm> <status> <note> <pit dir> <pit log> <tests file> <excluded file> <seconds>
+row() {
+    python3 - "$@" <<'EOF'
+import csv, os, re, sys
+import xml.etree.ElementTree as ET
+out, tag, arm, status, note, pit, log, tests, excluded, seconds = sys.argv[1:11]
+STATUSES = ("KILLED", "TIMED_OUT", "MEMORY_ERROR", "RUN_ERROR", "NON_VIABLE", "EQUIVALENT",
+            "SURVIVED", "NO_COVERAGE", "NOT_STARTED", "STARTED")
+counts = dict.fromkeys(STATUSES, 0)
+generated = detected = 0
+covered = total = ""
+xml = os.path.join(pit, "mutations.xml")
+if status == "ok":
+    for m in ET.parse(xml).getroot().iter("mutation"):
+        generated += 1
+        counts[m.get("status")] = counts.get(m.get("status"), 0) + 1
+        detected += m.get("detected") == "true"
+    text = open(log, errors="replace").read()
+    lc = re.search(r"Line Coverage \(for mutated classes only\): (\d+)/(\d+)", text)
+    if lc:
+        covered, total = lc.group(1), lc.group(2)
+    elif generated == 0:
+        covered, total = "0", "0"
+    else:
+        status, note = "none", "PIT printed no line coverage"
+    g = re.search(r">> Generated (\d+) mutations Killed (\d+) ", text)
+    if generated and not (g and int(g.group(1)) == generated and int(g.group(2)) == detected):
+        status, note = "none", "PIT's statistics do not match its XML report"
+    if counts["NOT_STARTED"] or counts["STARTED"]:
+        status, note = "none", "mutants left unfinished"
+kept, left = set(), set()
+if os.path.exists(tests):
+    for line in open(tests, errors="replace"):
+        s, _, key = line.rstrip("\n").partition("\t")
+        if "#" in key:
+            (kept if s == "kept" else left).add(key)
+want = {l.strip() for l in open(excluded) if l.strip()}
+missing = want - left
+if status == "ok" and missing:
+    status, note = "none", f"{len(missing)} key(s) of excluded.txt never met by the filter"
+with open(out, "w", newline="") as fh:
+    csv.writer(fh, lineterminator="\n").writerow(
+        [tag, arm, status, note, generated, detected]
+        + [counts[s] for s in STATUSES[:8]]
+        + [covered, total, len(kept), len(left), len(want), seconds])
+EOF
 }
 
-csv() { python3 -c 'import csv, sys; csv.writer(sys.stdout, lineterminator="").writerow(sys.argv[1:])' "$@"; }
-
-# run_limited <seconds> <log> <command...>
-# Runs the command in a process group of its own, and ends the whole group if
-# it lasts longer than <seconds>. Returns the command's status, or 124.
-run_limited() {
-    local secs=$1 log=$2 pid waited=0
-    shift 2
-    setsid "$@" > "$log" 2>&1 < /dev/null &
-    pid=$!
-    while kill -0 "$pid" 2>/dev/null; do
-        if [ "$waited" -ge "$secs" ]; then
-            kill -TERM -- "-$pid" 2>/dev/null; sleep 20; kill -KILL -- "-$pid" 2>/dev/null
-            wait "$pid" 2>/dev/null
-            return 124
-        fi
-        sleep 5; waited=$((waited + 5))
-    done
-    wait "$pid"
-}
+HEADER="subject,arm,status,note,generated,detected,killed,timed_out,memory_error,run_error,non_viable,equivalent,survived,no_coverage,lines_covered,lines_total,methods_kept,methods_left_out,keys_excluded,seconds"
 
 while read -r TAG _rest; do
     TAG=$(echo "${TAG:-}" | tr -d '[:space:]')
@@ -162,277 +239,108 @@ while read -r TAG _rest; do
     if [ -n "$ONLY" ]; then
         case " $ONLY " in *" $TAG "*) ;; *) continue ;; esac
     fi
-    P=${TAG%-*}; B=${TAG##*-}
 
+    TODO=""
     for ARM in $ARMS; do
         [ -f "$SUITES/${TAG}-${ARM}.tar.bz2" ] || continue
-        Q="$MUT/$TAG.$ARM"
-        if [ -f "$Q.row" ] && [ -z "$FORCE" ]; then continue; fi
-        rm -f "$Q.row" "$Q.archive.log" "$Q.check.tsv" "$Q.coverage.log" "$Q.coverage-stock.log" "$Q.failing.log" \
-            "$Q.failing-stock.log" "$Q.mutation.log" "$Q.kill.csv"
-        V=f
-        FIRST="$OUT_ABS/runs-$ARM/$TAG.first.tsv"
-        A=$(mktemp -d "$STAGE_ROOT/mutation-XXXXXXXX")
-        mkdir -p "$A/suite" "$A/pkg" "$A/out"
-        tar -xjf "$SUITES/${TAG}-${ARM}.tar.bz2" -C "$A/suite"
-        [ -f "$A/suite/excluded.txt" ] || : > "$A/suite/excluded.txt"
-        STATUS=ok; NOTE=""; SECONDS=0
-
-        # ---- the suite as accepted ----
-        # the counts go to standard error, which is what is captured here; the
-        # keys kept go to kept.txt, the classes to run to run.txt
-        COUNTS=$(python3 - "$A/suite" "$A/pkg" "$FIRST" "$ROOT/bin/disable-tests-campaign7.py" "$A" 2>&1 > "$Q.archive.log" <<'EOF'
-import os, shutil, subprocess, sys
-suite, pkg, first, disable, work = sys.argv[1:6]
-excluded = {l.strip() for l in open(os.path.join(suite, "excluded.txt")) if l.strip()}
-methods = []
-if os.path.isfile(first):
-    for line in open(first, errors="replace"):
-        cols = line.rstrip("\n").split("\t")
-        if len(cols) > 2 and cols[1] == "method":
-            methods.append(cols[2])
-
-def within(cls, outer):
-    """cls is outer or a class nested in it; a class's own name may hold a $
-    (Gson's $Gson$Types), so the chain is not read by cutting at each $"""
-    return cls == outer or cls.startswith(outer + "$")
-
-def left_out(key):
-    cls = key.split("#")[0]
-    return key in excluded or any(within(cls, e) for e in excluded if "#" not in e)
-
-kept = [m for m in methods if not left_out(m)]
-files = sorted(os.path.relpath(os.path.join(dp, f), suite)
-               for dp, _, fn in os.walk(suite) for f in fn if f.endswith(".java"))
-tops = [rel[:-5].replace(os.sep, ".") for rel in files]
-
-def owner(cls):
-    """the top-level class of the suite a class is, or is nested in: the longest
-    that holds it"""
-    hold = [t for t in tops if within(cls, t)]
-    return max(hold, key=len) if hold else None
-
-dropped, expect, run = 0, [], []
-for rel in files:
-    top = rel[:-5].replace(os.sep, ".")
-    mine = [m for m in methods if owner(m.split("#")[0]) == top]
-    if top in excluded or (mine and all(left_out(m) for m in mine)):
-        print(f"left out of the archive: {rel} ({'the class' if top in excluded else 'every test'} was left out)")
-        dropped += 1
-        continue
-    dest = os.path.join(pkg, rel)
-    os.makedirs(os.path.dirname(dest), exist_ok=True)
-    shutil.copy(os.path.join(suite, rel), dest)
-    run.append(top)
-    expect += [m for m in mine if not left_out(m)]
-    keys = sorted(m for m in mine if left_out(m))
-    keys += sorted(c for c in excluded if "#" not in c and c != top and owner(c) == top)
-    if keys:
-        out = subprocess.run([disable, dest, top] + keys, capture_output=True, text=True)
-        lines = out.stdout.splitlines()
-        for line in lines[:-1]:
-            print(f"{rel}: {line}")
-        counts = lines[-1].split() if lines else []
-        done_of = f"{counts[0]} of {counts[1]}" if len(counts) == 2 else "?"
-        print(f"disabled in {rel}: {done_of} keys" + (f" ({out.stderr.strip()})" if out.stderr.strip() else ""))
-open(os.path.join(work, "kept.txt"), "w").write("".join(k + "\n" for k in sorted(set(expect))))
-open(os.path.join(work, "run.txt"), "w").write("".join(c + "\n" for c in run))
-print(f"{len(kept)} {len(methods) - len(kept)} {len(excluded)} {dropped}", file=sys.stderr)
-EOF
-        ) || { STATUS=failed; NOTE="the archive could not be written: $COUNTS"; COUNTS="0 0 0 0"; }
-        read -r KEPT LEFT KEYS DROPPED <<< "$(echo "$COUNTS" | tail -1)"
-        GEN=""; COV=""; KILL=""; KD4J=""; LT=""; LC=""; BT=""; BC=""; ADDED=0
-        if [ "$STATUS" = ok ] && [ -z "$(find "$A/pkg" -name '*.java' -print -quit)" ]; then
-            STATUS=none; NOTE="every test was left out at acceptance"
-        fi
-
-        # ---- the developers' test classes the suite uses ----
-        if [ "$STATUS" = ok ]; then
-            S="$A/stage"
-            if ! stage_bug "$P" "$B" "$V" "$S" "$A/stage.log"; then
-                STATUS=failed; NOTE="the version could not be staged: $STAGE_FAIL"
-            fi
-        fi
-        if [ "$STATUS" = ok ]; then
-            SRC_TESTS=$(cat "$S/.c7/src-tests")
-            CPN=$(python3 -c 'import os, sys
-cp, drop = sys.argv[1], os.path.normpath(sys.argv[2])
-print(":".join(e for e in cp.split(":") if e and os.path.normpath(e) != drop))' \
-                  "$(cat "$S/.c7/cp-test")" "$S/$(cat "$S/.c7/bin-tests")")
-            mkdir -p "$A/closure"
-            if ! (cd "$S" && c3_env javac -verbose -nowarn $(javac_level "$S") -Xlint:-options -encoding UTF-8 \
-                    -proc:none -implicit:class -sourcepath "$SRC_TESTS" -cp "$CPN" -d "$A/closure" \
-                    $(find "$A/pkg" -name '*.java')) > "$A/closure.log" 2>&1; then
-                WHY=$(grep -m1 "error:" "$A/closure.log" | sed -E 's|^.*/([^/]+\.java)|\1|')
-                grep -m3 "error:" "$A/closure.log" | sed 's/^/javac, with the developers'"'"' tests: /' >> "$Q.archive.log"
-                STATUS=failed; NOTE="the archive does not compile on its own in the staged version: $WHY"
-            fi
-        fi
-        if [ "$STATUS" = ok ]; then
-            while read -r REL; do
-                [ -z "$REL" ] && continue
-                [ -e "$A/pkg/$REL" ] && continue
-                mkdir -p "$A/pkg/$(dirname "$REL")"
-                cp "$S/$SRC_TESTS/$REL" "$A/pkg/$REL"
-                echo "added from the developers' tests: $REL" >> "$Q.archive.log"
-                ADDED=$((ADDED + 1))
-            done <<< "$(python3 - "$A/closure.log" "$SRC_TESTS" <<'EOF'
-import re, sys
-log, src = sys.argv[1], sys.argv[2].rstrip("/")
-seen = []
-for line in open(log, errors="replace"):
-    m = re.match(r"\[parsing started DirectoryFileObject\[([^:\]]*):([^\]]+\.java)\]\]$", line.strip())
-    if m and m.group(1).rstrip("/") == src and m.group(2) not in seen:
-        seen.append(m.group(2))
-print("\n".join(seen))
-EOF
-)"
-        fi
-
-        # ---- the check run: does the archive run the tests acceptance kept? ----
-        if [ "$STATUS" = ok ]; then
-            build_runner4 "$S" "$A/runner" > "$A/runner.log" 2>&1
-            (cd "$S" && c3_env timeout "$RUN_TIMEOUT" java -cp "$A/closure:$A/runner:$CPN" \
-                AgentTestRunner4 --report "$Q.check.tsv" $(cat "$A/run.txt")) > "$A/check.log" 2>&1
-            CHECK=$(python3 - "$Q.check.tsv" "$A/kept.txt" <<'EOF'
-import sys
-report, kept = sys.argv[1:3]
-want = {l.strip() for l in open(kept) if l.strip()}
-got, failed, classes = set(), [], []
-try:
-    for line in open(report, errors="replace"):
-        cols = line.rstrip("\n").split("\t")
-        if len(cols) < 3:
-            continue
-        if cols[1] == "method":
-            got.add(cols[2])
-            if cols[0] == "FAILED":
-                failed.append(cols[2])
-        elif cols[1] == "class" and cols[0] == "FAILED":
-            classes.append(cols[2])
-except OSError:
-    print("differs|the check run gave no report")
-    sys.exit()
-extra, missing = sorted(got - want), sorted(want - got)
-if extra or missing or classes:
-    why = []
-    if extra:
-        why.append(f"{len(extra)} test(s) run that acceptance left out, e.g. {extra[0]}")
-    if missing:
-        why.append(f"{len(missing)} kept test(s) not run, e.g. {missing[0]}")
-    if classes:
-        why.append(f"{len(classes)} class(es) failing as a whole, e.g. {classes[0]}")
-    print("differs|" + "; ".join(why))
-else:
-    print(f"same|{len(got)} {len(failed)}" + (f"|{failed[0]}" if failed else ""))
-EOF
-)
-            case "$CHECK" in
-                same\|*)
-                    read -r NRUN NFAIL <<< "$(echo "$CHECK" | cut -d'|' -f2)"
-                    echo "check run: the archive runs the $NRUN tests acceptance kept; $NFAIL of them fail there" >> "$Q.archive.log"
-                    [ "$NFAIL" -gt 0 ] && NOTE="${NOTE:+$NOTE; }$NFAIL kept test(s) fail in the check run, e.g. $(echo "$CHECK" | cut -d'|' -f3)"
-                    ;;
-                *)
-                    echo "check run: ${CHECK#differs|}" >> "$Q.archive.log"
-                    STATUS=failed; NOTE="the archive does not run the tests acceptance kept: ${CHECK#differs|}"
-                    ;;
-            esac
-        fi
-
-        if [ "$STATUS" = ok ]; then
-            (cd "$A/pkg" && tar cjf "$A/${P}-${B}${V}-${ARM}.1.tar.bz2" .)
-            mkdir -p "$A/d"; mv "$A/${P}-${B}${V}-${ARM}.1.tar.bz2" "$A/d/"
-            HARNESS=()
-            run_limited "$STEP_LIMIT" "$Q.coverage.log" "$D4J_BIN/run_coverage.pl" -p "$P" -d "$A/d" -o "$A/out" -t "$A" \
-                -f '*AgentTest.java'
-            [ $? -eq 124 ] && NOTE="${NOTE:+$NOTE; }coverage stopped after ${STEP_LIMIT}s"
-            # ---- a test that fails in Defects4J's build ----
-            # run_coverage.pl calls the suite broken; Major would run it and count
-            # what it does not cover, so the figure would be another suite's
-            if grep -q "Broken test suite" "$Q.coverage.log"; then
-                FL=$(find "$A/out/coverage_log" -name '*.failing.log' 2>/dev/null | head -1)
-                [ -n "$FL" ] && cp "$FL" "$Q.failing.log"
-                if [ "$P" = Cli ] && grep -q "org/hamcrest/SelfDescribing" "$Q.failing.log" 2>/dev/null \
-                        && cli_overlay; then
-                    # the contingency the protocol fixes, as in the second campaign:
-                    # the one-line correction of Cli.build.xml
-                    HARNESS=(env "PROJECTS_DIR=$CLI_OVERLAY")
-                    NOTE="${NOTE:+$NOTE; }measured through bin/remeasure-cli-evosuite.sh's one-line correction of Cli.build.xml: on Defects4J's own the suite does not load (NoClassDefFoundError: org/hamcrest/SelfDescribing)"
-                    mv "$Q.coverage.log" "$Q.coverage-stock.log"; mv "$Q.failing.log" "$Q.failing-stock.log"
-                    rm -rf "$A/out"; mkdir -p "$A/out"
-                    run_limited "$STEP_LIMIT" "$Q.coverage.log" "${HARNESS[@]}" "$D4J_BIN/run_coverage.pl" -p "$P" -d "$A/d" \
-                        -o "$A/out" -t "$A" -f '*AgentTest.java'
-                    FL=$(find "$A/out/coverage_log" -name '*.failing.log' 2>/dev/null | head -1)
-                    [ -n "$FL" ] && cp "$FL" "$Q.failing.log"
-                fi
-                if grep -q "Broken test suite" "$Q.coverage.log"; then
-                    WHY=$(grep -m1 -v -E '^---|^[[:space:]]+at |^[[:space:]]*$' "$Q.failing.log" 2>/dev/null | cut -c1-200)
-                    STATUS=failed
-                    NOTE="${NOTE:+$NOTE; }a kept test fails in Defects4J's build, so neither step is counted: ${WHY:-see the failing log}"
-                fi
-            fi
-            if [ "$STATUS" = ok ]; then
-                case " $NO_MUTATION " in
-                    *" $TAG "*) NOTE="${NOTE:+$NOTE; }kept out of the mutation step, as in the second campaign" ;;
-                    *)
-                        run_limited "$STEP_LIMIT" "$Q.mutation.log" "${HARNESS[@]}" "$D4J_BIN/run_mutation.pl" -p "$P" -d "$A/d" \
-                            -o "$A/out" -t "$A" -f '*AgentTest.java'
-                        [ $? -eq 124 ] && NOTE="${NOTE:+$NOTE; }mutation stopped after ${STEP_LIMIT}s"
-                        KC=$(find "$A/out/mutation_log" -name '*.kill.csv' 2>/dev/null | head -1)
-                        [ -n "$KC" ] && cp "$KC" "$Q.kill.csv"
-                        ;;
-                esac
-                python3 "$ROOT/bin/merge-agent-metrics.py" "$A/out" -o "$A/out/agent-metrics.csv" > "$A/merge.log" 2>&1
-                IFS=, read -r GEN COV KILL KD4J LT LC BT BC <<< "$(python3 - "$A/out/agent-metrics.csv" <<'EOF'
-import csv, sys
-rows = list(csv.DictReader(open(sys.argv[1])))
-r = rows[0] if rows else {}
-print(",".join(r.get(k, "") or "" for k in ("mut_generated", "mut_covered", "mut_killed", "mut_killed_d4j",
-                                             "lines_total", "lines_covered", "branches_total", "branches_covered")))
-EOF
-)"
-                grep -h "WARNING" "$A/merge.log" >> "$Q.archive.log"
-                if [ -z "$LT" ] && [ -z "$KILL" ]; then
-                    STATUS=failed; NOTE="${NOTE:+$NOTE; }neither coverage nor mutation gave a figure"
-                    # the first thing the compiler said, when the archive did not compile
-                    WHY=$(cat "$Q.coverage.log" "$Q.mutation.log" 2>/dev/null | grep -m1 "\[javac\].*error:" \
-                          | sed -E 's/^.*\[javac\] *//; s|^.*/([^/]+\.java)|\1|')
-                    [ -n "$WHY" ] && NOTE="$NOTE; the archive does not compile in Defects4J: $WHY"
-                fi
-            fi
-        fi
-        csv "$TAG" "$ARM" "${B}${V}" "$STATUS" "$NOTE" "$GEN" "$COV" "$KILL" "$KD4J" "$LT" "$LC" "$BT" "$BC" \
-            "${KEPT:-}" "${LEFT:-}" "${KEYS:-}" "${DROPPED:-}" "$ADDED" "$SECONDS" > "$Q.row"
-        echo >> "$Q.row"
-        printf '[%s] %s  %s  mutants %s/%s  lines %s/%s  developers'"'"' files added %s  %s\n' "$TAG" "$ARM" "$STATUS" \
-            "${KILL:--}" "${GEN:--}" "${LC:--}" "${LT:--}" "$ADDED" "${NOTE}"
-        rm -rf "$A"
+        if [ -f "$MUT/$TAG.$ARM.row" ] && [ -z "$FORCE" ]; then continue; fi
+        TODO="$TODO $ARM"
     done
+    [ -z "$TODO" ] && continue
+
+    D=$(subject_dir "$ROOT" "$TAG") || { echo "[$TAG] no record of this subject"; exit 1; }
+    REPO=$(subject_field "$D" project)
+    SHA=$(subject_field "$D" sha)
+    # each class the fix modifies, and the classes nested in it
+    TARGETS=$(grep . "$D/classes.txt" | sed 's/.*/&,&$*/' | paste -sd, -)
+    [ -n "$TARGETS" ] || { echo "[$TAG] classes.txt is empty"; exit 1; }
+
+    T=$(mktemp -d "$STAGE_ROOT/mutation-XXXXXXXX")
+    F="$T/fixed"
+    echo "[$TAG] staging the fixed revision"
+    if ! stage_revision "$REPO" "$SHA" "$F" "$T/fixed.build.log"; then
+        echo "[$TAG] the fixed revision does not build"; cp "$T/fixed.build.log" "$MUT/$TAG.fixed.build.log"
+        rm -rf "$T"; exit 1
+    fi
+    LJ=$(launcher_jar "$F") || { echo "[$TAG] no junit-platform-launcher"; rm -rf "$T"; exit 1; }
+    LJ_PATH=${LJ%%$'\n'*}
+    LJ_KIND=${LJ##*$'\n'}
+    mkdir -p "$T/filter/META-INF/services"
+    if ! javac -nowarn --release 8 -Xlint:-options -encoding UTF-8 \
+            -cp "$(cat "$F/.c3/cp-test"):$LJ_PATH" -d "$T/filter" "$ROOT/bin/ExcludedTestsFilter.java" > "$T/filter.log" 2>&1; then
+        echo "[$TAG] the filter does not compile"; cat "$T/filter.log"; rm -rf "$T"; exit 1
+    fi
+    echo ExcludedTestsFilter > "$T/filter/META-INF/services/org.junit.platform.launcher.PostDiscoveryFilter"
+
+    for ARM in $TODO; do
+        P="$MUT/$TAG.$ARM"
+        rm -f "$P.pit.log" "$P.mutations.xml.xz" "$P.tests" "$P.compile.log" "$P.row"
+        SUITE="$T/suite-$ARM"
+        mkdir -p "$SUITE"
+        tar -xjf "$SUITES/${TAG}-${ARM}.tar.bz2" -C "$SUITE"
+        [ -f "$SUITE/excluded.txt" ] || : > "$SUITE/excluded.txt"
+        WRITTEN=$(cd "$SUITE" && find . -name '*AgentTest.java' | sort)
+        TESTS=$(echo "$WRITTEN" | sed 's|^\./||; s|\.java$||; s|/|.|g; s/.*/&,&$*/' | paste -sd, -)
+        SRCS=""
+        for f in $WRITTEN; do SRCS="$SRCS $SUITE/${f#./}"; done
+
+        STATUS=ok; NOTE=""; SECS=0
+        mkdir -p "$F/_m-$ARM" "$T/pit-$ARM"
+        if ! (cd "$F" && c3_env javac -nowarn $(cat "$F/.c3/javac-level") -Xlint:-options -encoding UTF-8 \
+                ${DRY:+-sourcepath src/test/java} \
+                -cp "target/classes:$(cat "$F/.c3/cp-test")" -d "_m-$ARM" $SRCS) > "$P.compile.log" 2>&1; then
+            STATUS=none; NOTE="does not compile against the fixed revision"
+        fi
+        if [ "$STATUS" = ok ]; then
+            CPL="$F/_m-$ARM,$F/target/classes"
+            [ -d "$F/src/test/resources" ] && CPL="$CPL,$F/src/test/resources"
+            CPL="$CPL,$(tr ':' ',' < "$F/.c3/cp-test" | tr -d '\n')"
+            [ "$LJ_KIND" = "extra" ] && CPL="$CPL,$LJ_PATH"
+            CPL="$CPL,$T/filter"
+            : > "$T/tests-$ARM"
+            SECONDS=0
+            (cd "$F" && c3_env timeout "$PIT_TIMEOUT" java -cp "$PIT_CP" \
+                org.pitest.mutationtest.commandline.MutationCoverageReport \
+                --reportDir "$T/pit-$ARM" --targetClasses "$TARGETS" --targetTests "$TESTS" \
+                --sourceDirs src/main/java --classPath "$CPL" --includeLaunchClasspath=false \
+                --mutators DEFAULTS --threads "$PIT_THREADS" \
+                --jvmArgs "-Xmx1g,-Dc3.exclude=$SUITE/excluded.txt,-Dc3.report=$T/tests-$ARM" \
+                --outputFormats XML --timestampedReports=false --failWhenNoMutations=false \
+                --verbosity NO_SPINNER) > "$P.pit.log" 2>&1 < /dev/null
+            RC=$?; SECS=$SECONDS
+            case "$RC" in
+                0) [ -f "$T/pit-$ARM/mutations.xml" ] || { STATUS=none; NOTE="PIT wrote no report"; } ;;
+                124|137) STATUS=none; NOTE="PIT did not finish within $PIT_TIMEOUT seconds" ;;
+                *) STATUS=none
+                   NOTE=$(grep -m1 -E 'did not pass without mutation|Exception|ERROR' "$P.pit.log" | cut -c1-200)
+                   NOTE="PIT stopped (status $RC)${NOTE:+: $NOTE}" ;;
+            esac
+            sort -u "$T/tests-$ARM" > "$P.tests"
+            [ -f "$T/pit-$ARM/mutations.xml" ] && xz -9 -c "$T/pit-$ARM/mutations.xml" > "$P.mutations.xml.xz"
+        fi
+        row "$P.row" "$TAG" "$ARM" "$STATUS" "$NOTE" "$T/pit-$ARM" "$P.pit.log" "$P.tests" "$SUITE/excluded.txt" "$SECS"
+        python3 - "$P.row" <<'EOF'
+import csv, sys
+r = next(csv.reader(open(sys.argv[1])))
+tag, arm, status, note, gen, det = r[:6]
+cov, tot = r[14], r[15]
+score = f"{100 * int(det) / int(gen):.1f}%" if status == "ok" and int(gen) else "-"
+lines = f"{100 * int(cov) / int(tot):.1f}%" if status == "ok" and tot not in ("", "0") else "-"
+print(f"[{tag}] {arm}  {status:4}  mutants {gen:>5}  detected {det:>5}  score {score:>6}  lines {lines:>6}"
+      f"  {r[19]}s{'  (' + note + ')' if note else ''}")
+EOF
+    done
+    rm -rf "$T"
 done < "$SUBJECTS"
 
 {
-    echo "bug,arm,version,status,note,mut_generated,mut_covered,mut_killed,mut_killed_d4j,lines_total,lines_covered,branches_total,branches_covered,methods_kept,methods_left_out,keys_excluded,files_left_out,files_added,seconds"
+    echo "$HEADER"
     while read -r TAG _rest; do
         TAG=$(echo "${TAG:-}" | tr -d '[:space:]')
         [ -z "$TAG" ] && continue
         case "$TAG" in \#*) continue ;; esac
         for ARM in m9 s9; do
-            [ -f "$MUT/$TAG.$ARM.row" ] && cat "$MUT/$TAG.$ARM.row"
+            if [ -f "$MUT/$TAG.$ARM.row" ]; then cat "$MUT/$TAG.$ARM.row"; fi
         done
     done < "$SUBJECTS"
 } > "$MUT/mutation.csv"
-
-python3 - "$MUT/mutation.csv" <<'EOF'
-import csv, sys
-rows = list(csv.DictReader(open(sys.argv[1])))
-for arm in ("m9", "s9"):
-    r = [x for x in rows if x["arm"] == arm]
-    ok = [x for x in r if x["mut_generated"].isdigit() and x["mut_killed"].isdigit() and int(x["mut_generated"]) > 0]
-    g = sum(int(x["mut_generated"]) for x in ok); k = sum(int(x["mut_killed"]) for x in ok)
-    lt = sum(int(x["lines_total"]) for x in r if x["lines_total"].isdigit())
-    lc = sum(int(x["lines_covered"]) for x in r if x["lines_covered"].isdigit())
-    print(f"{arm}: {len(r)} suites, {len(ok)} with a mutation figure; pooled mutation score "
-          f"{100 * k / g:.1f}%" if g else f"{arm}: {len(r)} suites, no mutation figure", end="")
-    print(f"; pooled line coverage {100 * lc / lt:.1f}%" if lt else "")
-EOF
