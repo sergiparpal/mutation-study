@@ -1,0 +1,13 @@
+declaringClass=class org.apache.commons.lang3.reflect.DebugScratchAgentTest$Sub
+declaringClass modifiers=public static final
+method modifiers=public volatile
+isAccessible before=false
+isPublic(member)=true
+isPackage(declClassModifiers)=false
+1) org.apache.commons.lang3.reflect.MemberUtilsAgentTest#testSetAccessibleWorkaroundMakesPublicMethodOfPackagePrivateSuperclassAccessible()
+org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
+    at org.apache.commons.lang3.reflect.MemberUtilsAgentTest.testSetAccessibleWorkaroundMakesPublicMethodOfPackagePrivateSuperclassAccessible(MemberUtilsAgentTest.java:175)
+
+Tests run: 48, Failures: 1, Aborted: 0, Skipped: 0
+Test methods: 48, failed: 1
+FAILURES!!!

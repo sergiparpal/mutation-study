@@ -1,0 +1,11 @@
+1) org.apache.commons.lang3.time.InstantsAgentTest#testToMillisSinceInstantMaxOverflowReturnsMinValue()
+org.opentest4j.AssertionFailedError: expected: <-9223372036854775808> but was: <9223372036854775807>
+    at org.apache.commons.lang3.time.InstantsAgentTest.testToMillisSinceInstantMaxOverflowReturnsMinValue(InstantsAgentTest.java:124)
+
+2) org.apache.commons.lang3.time.InstantsAgentTest#testToMillisSinceInstantMinOverflowReturnsMaxValue()
+org.opentest4j.AssertionFailedError: expected: <9223372036854775807> but was: <-9223372036854775808>
+    at org.apache.commons.lang3.time.InstantsAgentTest.testToMillisSinceInstantMinOverflowReturnsMaxValue(InstantsAgentTest.java:112)
+
+Tests run: 59, Failures: 2, Aborted: 0, Skipped: 0
+Test methods: 59, failed: 2
+FAILURES!!!

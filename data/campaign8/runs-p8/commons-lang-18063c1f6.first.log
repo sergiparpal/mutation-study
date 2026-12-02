@@ -1,0 +1,19 @@
+1) org.apache.commons.lang3.RandomStringUtilsAgentTest#testNextGraphCanProduceDocumentedUpperBoundTilde()
+org.opentest4j.AssertionFailedError: expected '~' (126) to be reachable per the documented inclusive range [33,126] ==> expected: <true> but was: <false>
+    at org.apache.commons.lang3.RandomStringUtilsAgentTest.testNextGraphCanProduceDocumentedUpperBoundTilde(RandomStringUtilsAgentTest.java:171)
+
+2) org.apache.commons.lang3.RandomStringUtilsAgentTest#testRandomNegativeCountThrows()
+org.opentest4j.AssertionFailedError: message should mention the offending count (-1): Requested random string length 0 is less than 0. ==> expected: <true> but was: <false>
+    at org.apache.commons.lang3.RandomStringUtilsAgentTest.testRandomNegativeCountThrows(RandomStringUtilsAgentTest.java:48)
+
+3) org.apache.commons.lang3.RandomStringUtilsAgentTest#testRandomNegativeCountMessageReportsCountNotEnd()
+org.opentest4j.AssertionFailedError: message should mention count -7, got: Requested random string length 50 is less than 0. ==> expected: <true> but was: <false>
+    at org.apache.commons.lang3.RandomStringUtilsAgentTest.testRandomNegativeCountMessageReportsCountNotEnd(RandomStringUtilsAgentTest.java:61)
+
+4) org.apache.commons.lang3.RandomStringUtilsAgentTest#testNextPrintCanProduceDocumentedUpperBoundTilde()
+org.opentest4j.AssertionFailedError: expected '~' (126) to be reachable per the documented inclusive range [32,126] ==> expected: <true> but was: <false>
+    at org.apache.commons.lang3.RandomStringUtilsAgentTest.testNextPrintCanProduceDocumentedUpperBoundTilde(RandomStringUtilsAgentTest.java:187)
+
+Tests run: 44, Failures: 4, Aborted: 0, Skipped: 0
+Test methods: 44, failed: 4
+FAILURES!!!

@@ -1,0 +1,11 @@
+1) org.apache.commons.csv.ExtendedBufferedReaderAgentTest#testRepeatedReadPastEofDoesNotAdvancePosition()
+org.opentest4j.AssertionFailedError: expected: <0> but was: <1>
+    at org.apache.commons.csv.ExtendedBufferedReaderAgentTest.testRepeatedReadPastEofDoesNotAdvancePosition(ExtendedBufferedReaderAgentTest.java:191)
+
+2) org.apache.commons.csv.ExtendedBufferedReaderAgentTest#testReadArrayAtEndOfStreamReturnsEofAndSetsLastChar()
+org.opentest4j.AssertionFailedError: expected: <0> but was: <-1>
+    at org.apache.commons.csv.ExtendedBufferedReaderAgentTest.testReadArrayAtEndOfStreamReturnsEofAndSetsLastChar(ExtendedBufferedReaderAgentTest.java:180)
+
+Tests run: 51, Failures: 2, Aborted: 0, Skipped: 0
+Test methods: 51, failed: 2
+FAILURES!!!

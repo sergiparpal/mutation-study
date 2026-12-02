@@ -1,0 +1,5 @@
+./.mainlist
+./.testlist
+./src/test/java/org/apache/commons/lang3/NumberRangeAgentTest.java
+./src/test/java/org/apache/commons/lang3/function/MethodInvokersAgentTest.java
+./src/test/java/org/apache/commons/lang3/text/translate/AggregateTranslatorAgentTest.java

@@ -22,7 +22,8 @@ faults fixed after the model's training data ends: 28 in a third campaign and
 115 in a fourth. A fifth campaign showed the agent the faulty revision of the
 fourth campaign's 115 faults, and a sixth asked it to look for faults there. A
 seventh asked it to look for faults in Defects4J's buggy versions of the 40
-bugs.
+bugs, and an eighth asked it to look for faults in the fourth campaign's
+faulty revisions without naming the classes.
 
 **The second campaign is the controlled one.** Its working copies hold nothing
 of the benchmark's own, a sandbox enforces the conditions, every run's
@@ -212,6 +213,34 @@ are not in them. Run a second time, the arm that reads the repaired code
 detects 21 of the 39 bugs where it had detected 22, and the two runs agree on
 34 of them (κ 0.74).
 
+**The eighth campaign makes the sixth's request without naming the classes.**
+It runs on the fourth campaign's 115 subjects, with one arm. The agent works
+on the parent of the fix commit and is asked to look for faults in the
+project. Its prompt is the sixth campaign's without the list of classes the
+fix changes, so the agent chooses what to test. The protocol is
+`data/campaign8/PROTOCOL.md`. It fixes no hypothesis test, since at the rates
+expected none on these subjects could tell the conditions apart: the result is
+an estimate, with an exact interval.
+
+| arm | fault detected | mutation score | line coverage |
+|---|---|---|---|
+| reads the faulty code, asked to look for faults in the project | **0/112 — 0%** | 1.4% | 5.0% |
+
+Detection is over the 112 subjects with a verdict. Three runs reached the turn
+limit without writing a test file. **Asked to look in the project, without
+being told where, the agent detects none of the faults.** The exact 95%
+interval runs to 3.2%. It tested a class the fix modifies in 5 of its 112
+suites, and its tests executed one in 23 of 109. None of these detects the
+fault either. All 66 of its findings are false alarms, though six of them show
+the fault of another subject, which a later fix repaired.
+
+Mutation score and coverage are taken on the classes the fixes modify, over
+the 109 subjects with a figure, so they say mostly whether a suite reached
+those classes. On the 107 subjects with a figure in the sixth campaign too,
+the score is 1.6% against 45.6%. On the same subjects the agent told the
+classes had detected 7 faults, and the agent shown the repair, run three
+times, 35 at least once.
+
 Mutation score and coverage measure how much of a program a suite exercises
 and how hard it checks what it exercises. Neither measures where the expected
 values came from.
@@ -380,13 +409,19 @@ looks. The directory holds:
 
 - its protocol (`PROTOCOL.md`), fixed before any run on the subjects;
 - the subject list;
-- the output of the two sandbox checks;
-- the pilot (`pilot/`).
+- the output of the two sandbox checks, before the pilot and before the runs;
+- the pilot (`pilot/`);
+- the records of its 115 runs (`runs-p8/`, `suites/`), each with the classes
+  its suite tests (`.tested`);
+- their audit (`audit.txt`, `violations.txt`, `closing-p8.txt`);
+- the measurement (`results/`), mutation score and line coverage
+  (`mutation/`), and the analysis (`analysis.txt`).
 
 Its scripts are `bin/subjects-campaign8.py`, `bin/generate-campaign8.sh`,
 `bin/run-campaign8.sh`, `bin/audit-campaign8.py`, `bin/measure-campaign8.sh`,
 `bin/mutation-campaign8.sh`, `bin/analyze-campaign8.py` and
-`bin/campaign8-lib.sh`, all committed with its protocol. They use
+`bin/campaign8-lib.sh`, all committed with its protocol, and
+`bin/describe-campaign8.py`, written after the analysis. They use
 `bin/campaign3-lib.sh`, `bin/AgentTestRunner.java`,
 `bin/ExcludedTestsFilter.java` and `bin/agent-sandbox.py` unchanged.
 
@@ -440,14 +475,23 @@ table above:
   after faulty code lock the fault in, and one of its seven certifications
   rests on behaviours the fix changed besides the fault. The sixth's agent is
   asked to find bugs, in one explicit wording, and the prompt names the
-  classes to look in. A vaguer request, or none of the names, could find less.
-  The seventh's agent is given the same request, on Defects4J.
+  classes to look in. A vaguer request could find less. The seventh's agent is
+  given the same request, on Defects4J, and the eighth's is given it without
+  the names.
+- **The eighth campaign is an estimate from one run per subject.** It fixed no
+  test. Its agent tested a faulty class in 5 of 112 suites, so the result says
+  mostly that it looked elsewhere. With limits other than the sixth's, 50
+  turns and $5, or another wording, it could look further. Its working copy
+  keeps the test files the fix touches, which the sixth's lacked, so the
+  comparison with the sixth differs in that as well as in the names.
 - **A false alarm is relative to one fix.** In the sixth campaign, a finding
   that does not pass on the fix counts as a false alarm, and 65 of the 74 do
   not. In four runs, though, what the findings show is another subject's
   fault, which a later fix repaired. In the seventh, 38 of the 42 do not pass
   on the fixed version, and in two runs they show another bug's fault in the
-  same way. Two behaviours that several runs name are bugs the projects have
+  same way. In the eighth all 66 are false alarms, and in six runs they show
+  another subject's fault. Two behaviours that several runs name are bugs the
+  projects have
   not fixed, reported to them in November 2026 (`data/README.md`). The count
   of false alarms is an upper bound on the findings that show no fault, not a
   measure of them. In the other direction, two seventh campaign runs name the
@@ -473,7 +517,7 @@ table above:
   result is the same with them in (9/27 against 6/27, *p* = 0.25). A check made
   after the campaign, with its settings and no model, confirmed that a command
   could list and read that directory. Settings that close it are in
-  `bin/agent-sandbox.py`, and the fourth to seventh campaigns ran under them.
+  `bin/agent-sandbox.py`, and the fourth to eighth campaigns ran under them.
   None of their audits found a violation.
 - **The sixth campaign shared its machine** with an unrelated job, during the
   last five hours of generation and all of the measurement. No verdict rests
@@ -512,9 +556,9 @@ tables as they were recorded. The evidence of §3.9 is printed by
 `data/contract-violation.md`, and some other figures are quoted from records
 under `data/`, as the script's header describes. What the transcript audits
 found is in the `audit.txt` and `violations.txt` of `data/campaign2/` to
-`data/campaign7/`. None of it needs Defects4J or model access.
-`./bin/analyze-campaign2.py` to `./bin/analyze-campaign7.py` print the second
-to seventh campaigns' analyses on their own, from the tables as recorded, and
+`data/campaign8/`. None of it needs Defects4J or model access.
+`./bin/analyze-campaign2.py` to `./bin/analyze-campaign8.py` print the second
+to eighth campaigns' analyses on their own, from the tables as recorded, and
 `./bin/analyze-mutation-campaign3.py` the third campaign's mutation figures.
 No Python script under `bin/` needs a package outside the standard library
 except `bin/zenodo-metadata.py`, which reads `CITATION.cff` with PyYAML.
@@ -527,10 +571,11 @@ the seventh campaign's suites (`bin/measure-campaign7.sh` and
 the campaign used, `v3.0.1-7-g8c16da82`. So does measuring Csv-4's line
 coverage again (`bin/remeasure-csv4-coverage.sh`), which also fetches JaCoCo
 from Maven Central and checks it against the hashes written in it. The
-post-cutoff corpora and the third to sixth campaigns' suites
-(`bin/measure-campaign3.sh` to `bin/measure-campaign6.sh`) need clones of the
-upstream repositories, Java 11 and Maven 3.9+. Their mutation score
-(`bin/mutation-campaign3.sh` to `bin/mutation-campaign6.sh`) also needs PIT,
+post-cutoff corpora and the third to sixth and eighth campaigns' suites
+(`bin/measure-campaign3.sh` to `bin/measure-campaign6.sh`, and
+`bin/measure-campaign8.sh`) need clones of the upstream repositories, Java 11
+and Maven 3.9+. Their mutation score (`bin/mutation-campaign3.sh` to
+`bin/mutation-campaign6.sh`, and `bin/mutation-campaign8.sh`) also needs PIT,
 which each script fetches from Maven Central once and checks against the
 hashes written in it. Regenerating the suites needs the model and costs
 between $0.40 and $1 per suite at list prices.

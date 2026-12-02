@@ -1,0 +1,4 @@
+./src/test/java/org/apache/commons/lang3/BooleanUtilsAgentTest.java
+./src/test/java/org/apache/commons/lang3/CharRangeAgentTest.java
+./src/test/java/org/apache/commons/lang3/CharSetAgentTest.java
+./src/test/java/org/apache/commons/lang3/RangeAgentTest.java

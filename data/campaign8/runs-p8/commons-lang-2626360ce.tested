@@ -1,0 +1,3 @@
+org.apache.commons.lang3.BitField
+org.apache.commons.lang3.compare.ComparableUtils
+org.apache.commons.lang3.concurrent.EventCountCircuitBreaker

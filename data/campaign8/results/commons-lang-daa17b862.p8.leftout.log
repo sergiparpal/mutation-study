@@ -1,0 +1,12 @@
+---- org.apache.commons.lang3.BitFieldAgentTest ----
+1) org.apache.commons.lang3.BitFieldAgentTest#testSingleBitField_highestBitOfInt()
+org.opentest4j.AssertionFailedError: expected: <1> but was: <-1>
+    at org.apache.commons.lang3.BitFieldAgentTest.testSingleBitField_highestBitOfInt(BitFieldAgentTest.java:118)
+
+2) org.apache.commons.lang3.BitFieldAgentTest#testHighBitLongMask()
+org.opentest4j.AssertionFailedError: expected: <1> but was: <-1>
+    at org.apache.commons.lang3.BitFieldAgentTest.testHighBitLongMask(BitFieldAgentTest.java:154)
+
+Tests run: 2, Failures: 2, Aborted: 0, Skipped: 0
+Test methods: 2, failed: 2, left out beforehand: 64
+FAILURES!!!

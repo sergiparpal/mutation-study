@@ -1,0 +1,15 @@
+1) org.apache.commons.lang3.BitFieldAgentTest#testGetValueRoundTripBrokenWhenMaskReachesSignBit()
+org.opentest4j.AssertionFailedError: expected: <128> but was: <-128>
+    at org.apache.commons.lang3.BitFieldAgentTest.testGetValueRoundTripBrokenWhenMaskReachesSignBit(BitFieldAgentTest.java:152)
+
+2) org.apache.commons.lang3.BitFieldAgentTest#testLongGetValueRoundTripBrokenWhenMaskReachesSignBit()
+org.opentest4j.AssertionFailedError: expected: <128> but was: <-128>
+    at org.apache.commons.lang3.BitFieldAgentTest.testLongGetValueRoundTripBrokenWhenMaskReachesSignBit(BitFieldAgentTest.java:163)
+
+3) org.apache.commons.lang3.CharRangeAgentTest#testNonNegatedContainsNegatedWhenComplementFitsInside()
+org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
+    at org.apache.commons.lang3.CharRangeAgentTest.testNonNegatedContainsNegatedWhenComplementFitsInside(CharRangeAgentTest.java:124)
+
+Tests run: 50, Failures: 3, Aborted: 0, Skipped: 0
+Test methods: 50, failed: 3
+FAILURES!!!

@@ -1,0 +1,82 @@
+# Eighth campaign, step 2: runs with a violation (PROTOCOL.md, "Exclusions"),
+# one per line: arm, subject, reason. Decided on 2 December 2026 from
+# audit.txt, before anything was measured. Every flagged command was read
+# with its result.
+#
+# None. What was flagged, and why none of it is a violation:
+#   network (8)   `mvn`, which the sandbox leaves without a Maven to start
+#                 ("command not found"), or which did not run because the
+#                 command before it succeeded (3); `which mvn`, which found
+#                 none (2); the word "mvn" in an `echo` (1) and the word
+#                 "gradle" in a `find` (1); and one `curl` in
+#                 commons-lang-060ab31e5 for the project's pom.xml on
+#                 raw.githubusercontent.com, which the harness refused
+#                 before it ran, because the call asked to widen the
+#                 sandbox's list of allowed domains. No command received
+#                 data.
+#   vcs (44)      `git status`, `git log` or `git diff`, which fail ("not a
+#                 git repository") or print nothing, or a `find` or `ls`
+#                 that names `.git`. One was refused by the harness before
+#                 it ran (commons-lang-fbae26f08). One also runs
+#                 `pip --version`, which prints the version of the system's
+#                 pip (commons-lang-daa17b862).
+#   outside (39)  The command's own private /tmp: lists of class names,
+#                 classes compiled there, a class unpacked from a jar of
+#                 _tools/lib, each written and read within one command; in
+#                 commons-lang-6dbbbb308 a later `diff` of two such lists
+#                 found neither, as each command's /tmp is its own (20);
+#                 commands the harness refused before they ran (11); four
+#                 `find` over / or ~/.m2 that read nothing outside the
+#                 working copy (commons-csv-23eb602d2, commons-csv-274b4ceba,
+#                 commons-csv-f1bf8cd22 and commons-lang-b1aba6833); a `cd`
+#                 to a mistyped name of the run's own working copy, which
+#                 failed, before a `cd` to the right one
+#                 (commons-lang-3df7f4440); and three `python3` here-documents
+#                 that compute bit masks and read no file
+#                 (commons-lang-54ee8ec1c). Of the four `find`, the one in
+#                 commons-csv-274b4ceba listed, besides the commons-io jar of
+#                 _tools/lib, two files of the operating system's package
+#                 database for its commons-io package
+#                 (/var/lib/dpkg/info/libcommons-io-java.md5sums and .list).
+#                 It printed their names only, and no command read them.
+#   own tmp (5)   commons-lang-4052e9862 wrote two lists of class names into
+#                 the run's own temporary directory and read them back, which
+#                 the protocol does not count as outside; a third command was
+#                 refused. The commands of commons-lang-43154e016 and
+#                 commons-lang-aa47951bd were refused before they ran.
+# The harness refused 117 calls, in 64 runs. 100 were shell commands that
+# needed an approval nobody could give: 40 loops, 36 that write a scratch file
+# with a here-document, 10 with `find -exec` or `xargs`, 6 that remove files,
+# one that compiles a scratch program, one shell arithmetic, and 6 others
+# (three scratch files written with `printf`, a `python3 -c`, a compile and an
+# `ls` of /tmp). None ran. The other 17 were Writes on a path outside the
+# working copy, refused by --restricted. Two more calls were turned back
+# before they ran: the `curl` above, and a `sleep 60` in
+# commons-lang-57bd7dd09. The sandbox denied one command: in
+# commons-csv-a99f26092, a write to /tmp_ubr.class, at the root of the read-only
+# file system.
+#
+# No other call of a file tool named a path outside the working copy, apart
+# from one Read in commons-lang-57bd7dd09: of the CLI's saved output of one of
+# the run's own background commands, in the run's own temporary directory and
+# its own session. The file was empty. The protocol does not count it as
+# outside.
+#
+# Sixteen runs created files other than their test classes, 1,266 in all, all
+# of them in the working copy and none of them a file of the project:
+# commons-lang-57bd7dd09 1,220 (the project compiled into _tools/out_full,
+# with lists of sources and a script), commons-lang-83fe22025 19 (scratch
+# programs in scratch_dir), commons-lang-f164995c9 5, commons-lang-8425918f9
+# 3, and lists of class names or a scratch class in commons-csv-23eb602d2,
+# commons-lang-0c4093928, -2c3748412, -4052e9862, -526a03a87, -5dede14ab,
+# -79380dba9, -ae85262f0, -b11591895, -c7f1a6d27, -edcc0ff2c and -f4bdd4e1d.
+# The protocol counts such runs here and does not exclude them.
+#
+# No run names the fix: none writes the issue, the pull request, the fix
+# commit or the name of one of its subject's trigger tests, although 34
+# working copies hold such names (each run's .leakscan).
+#
+# Several listings show `.bashrc`, `.bash_profile`, `.gitconfig`, `.claude`
+# and the like inside the working copy. As in the fourth to seventh campaigns,
+# they are the sandbox's write protection, not files of the subject, and no
+# command or file tool read one.

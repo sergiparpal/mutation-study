@@ -1,0 +1,8 @@
+1) org.apache.commons.cli.OptionValidatorAgentTest#testSingleSpaceIsDocumentedAsSpecialCaseAndShouldBeAccepted()
+java.lang.IllegalArgumentException: Illegal option name ' '.
+    at org.apache.commons.cli.OptionValidator.validate(OptionValidator.java:133)
+    at org.apache.commons.cli.OptionValidatorAgentTest.testSingleSpaceIsDocumentedAsSpecialCaseAndShouldBeAccepted(OptionValidatorAgentTest.java:107)
+
+Tests run: 45, Failures: 1, Aborted: 0, Skipped: 0
+Test methods: 45, failed: 1
+FAILURES!!!

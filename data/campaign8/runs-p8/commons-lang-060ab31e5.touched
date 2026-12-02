@@ -1,0 +1,7 @@
+./src/test/java/org/apache/commons/lang3/BitFieldAgentTest.java
+./src/test/java/org/apache/commons/lang3/CachedRandomBitsAgentTest.java
+./src/test/java/org/apache/commons/lang3/CharRangeAgentTest.java
+./src/test/java/org/apache/commons/lang3/CharSequenceUtilsAgentTest.java
+./src/test/java/org/apache/commons/lang3/math/FractionAgentTest.java
+./src/test/java/org/apache/commons/lang3/text/WordUtilsAgentTest.java
+./src/test/java/org/apache/commons/lang3/util/FluentBitSetAgentTest.java

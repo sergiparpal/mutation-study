@@ -1,0 +1,8 @@
+---- org.apache.commons.cli.OptionAgentTest ----
+1) org.apache.commons.cli.OptionAgentTest#testDeprecatedStringIncludesBothShortAndLongNameDistinctly()
+org.opentest4j.AssertionFailedError: message should not contain a glued '' artifact: Option 'd''longD': Deprecated ==> expected: <false> but was: <true>
+    at org.apache.commons.cli.OptionAgentTest.testDeprecatedStringIncludesBothShortAndLongNameDistinctly(OptionAgentTest.java:206)
+
+Tests run: 1, Failures: 1, Aborted: 0, Skipped: 0
+Test methods: 1, failed: 1, left out beforehand: 86
+FAILURES!!!

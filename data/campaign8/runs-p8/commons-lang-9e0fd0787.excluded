@@ -1,0 +1,2 @@
+org.apache.commons.lang3.RandomStringUtilsAgentTest#testRandom_negativeCount_messageReportsCount()
+org.apache.commons.lang3.RandomStringUtilsAgentTest#testRandom_negativeCountWithRange_messageReportsCount()

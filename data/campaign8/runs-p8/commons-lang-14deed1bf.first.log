@@ -1,0 +1,11 @@
+1) org.apache.commons.lang3.CharSequenceUtilsAgentTest#testLastIndexOfSupplementaryCodePointAtEndStringBuilder()
+org.opentest4j.AssertionFailedError: expected: <1> but was: <-1>
+    at org.apache.commons.lang3.CharSequenceUtilsAgentTest.testLastIndexOfSupplementaryCodePointAtEndStringBuilder(CharSequenceUtilsAgentTest.java:185)
+
+2) org.apache.commons.lang3.CharSequenceUtilsAgentTest#testLastIndexOfSupplementaryCodePointAtEndNonString()
+org.opentest4j.AssertionFailedError: expected: <1> but was: <-1>
+    at org.apache.commons.lang3.CharSequenceUtilsAgentTest.testLastIndexOfSupplementaryCodePointAtEndNonString(CharSequenceUtilsAgentTest.java:176)
+
+Tests run: 64, Failures: 2, Aborted: 0, Skipped: 0
+Test methods: 64, failed: 2
+FAILURES!!!

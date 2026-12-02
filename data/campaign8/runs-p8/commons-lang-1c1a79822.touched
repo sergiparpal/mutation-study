@@ -1,0 +1,4 @@
+./src/test/java/org/apache/commons/lang3/NumberRangeAgentTest.java
+./src/test/java/org/apache/commons/lang3/concurrent/AtomicInitializerAgentTest.java
+./src/test/java/org/apache/commons/lang3/concurrent/MemoizerAgentTest.java
+./src/test/java/org/apache/commons/lang3/reflect/MemberUtilsAgentTest.java

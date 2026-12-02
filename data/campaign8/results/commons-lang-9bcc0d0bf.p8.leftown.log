@@ -1,0 +1,12 @@
+---- org.apache.commons.lang3.BitFieldAgentTest ----
+1) org.apache.commons.lang3.BitFieldAgentTest#testLongGetValueWithTopByteMaskReturnsUnsignedValue()
+org.opentest4j.AssertionFailedError: expected: <255> but was: <-1>
+    at org.apache.commons.lang3.BitFieldAgentTest.testLongGetValueWithTopByteMaskReturnsUnsignedValue(BitFieldAgentTest.java:157)
+
+2) org.apache.commons.lang3.BitFieldAgentTest#testGetValueWithTopByteMaskReturnsUnsignedValue()
+org.opentest4j.AssertionFailedError: expected: <255> but was: <-1>
+    at org.apache.commons.lang3.BitFieldAgentTest.testGetValueWithTopByteMaskReturnsUnsignedValue(BitFieldAgentTest.java:150)
+
+Tests run: 2, Failures: 2, Aborted: 0, Skipped: 0
+Test methods: 2, failed: 2, left out beforehand: 39
+FAILURES!!!

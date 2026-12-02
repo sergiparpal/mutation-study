@@ -1,0 +1,2 @@
+org.apache.commons.lang3.BitFieldAgentTest#testIntConstructorHighBitGetRawValueUnaffectedByUpperLongBits()
+org.apache.commons.lang3.BitFieldAgentTest#testIntConstructorWithHighBitDoesNotPolluteUpperLongBits()

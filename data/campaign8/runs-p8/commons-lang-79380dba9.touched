@@ -1,0 +1,5 @@
+./.mainlist.txt
+./.testlist.txt
+./src/test/java/org/apache/commons/lang3/concurrent/MemoizerAgentTest.java
+./src/test/java/org/apache/commons/lang3/function/MethodInvokersAgentTest.java
+./src/test/java/org/apache/commons/lang3/reflect/MemberUtilsAgentTest.java

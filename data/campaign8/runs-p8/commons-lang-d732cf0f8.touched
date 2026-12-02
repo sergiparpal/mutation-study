@@ -1,0 +1,4 @@
+./src/test/java/org/apache/commons/lang3/ArrayFillAgentTest.java
+./src/test/java/org/apache/commons/lang3/BitFieldAgentTest.java
+./src/test/java/org/apache/commons/lang3/CharSequenceUtilsAgentTest.java
+./src/test/java/org/apache/commons/lang3/NumberRangeAgentTest.java

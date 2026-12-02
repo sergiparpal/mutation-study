@@ -1,0 +1,9 @@
+declaringClass=class org.apache.commons.lang3.reflect.DebugScratchAgentTest$Sub
+declaringClass modifiers=public static final
+method modifiers=public volatile
+isAccessible before=false
+isPublic(member)=true
+isPackage(declClassModifiers)=false
+Tests run: 47, Failures: 0, Aborted: 0, Skipped: 0
+Test methods: 47, failed: 0, left out beforehand: 1
+OK

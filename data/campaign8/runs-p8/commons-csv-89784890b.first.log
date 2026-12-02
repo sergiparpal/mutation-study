@@ -1,0 +1,10 @@
+1) org.apache.commons.csv.CSVPrinterAgentTest#testPrintCommentEndingInLineBreakDoesNotAddTrailingEmptyLine()
+org.opentest4j.AssertionFailedError: expected: <# line1
+> but was: <# line1
+# 
+>
+    at org.apache.commons.csv.CSVPrinterAgentTest.testPrintCommentEndingInLineBreakDoesNotAddTrailingEmptyLine(CSVPrinterAgentTest.java:161)
+
+Tests run: 61, Failures: 1, Aborted: 0, Skipped: 0
+Test methods: 61, failed: 1
+FAILURES!!!

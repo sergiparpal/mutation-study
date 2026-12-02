@@ -1,0 +1,6 @@
+./src/test/java/org/apache/commons/cli/AmbiguousOptionExceptionAgentTest.java
+./src/test/java/org/apache/commons/cli/MissingArgumentExceptionAgentTest.java
+./src/test/java/org/apache/commons/cli/OptionAgentTest.java
+./src/test/java/org/apache/commons/cli/OptionValidatorAgentTest.java
+./src/test/java/org/apache/commons/cli/TypeHandlerAgentTest.java
+./src/test/java/org/apache/commons/cli/UtilAgentTest.java

@@ -1,0 +1,2 @@
+FAILED	method	org.apache.commons.lang3.time.InstantsAgentTest#testToMillisSinceDistantFutureClampsToMinValue()	1	1	org.opentest4j.AssertionFailedError: expected: <-9223372036854775808> but was: <9223372036854775807>
+FAILED	method	org.apache.commons.lang3.time.InstantsAgentTest#testToMillisSinceDistantPastClampsToMaxValue()	1	1	org.opentest4j.AssertionFailedError: expected: <9223372036854775807> but was: <-9223372036854775808>

@@ -1,0 +1,2 @@
+trigger name	src/test/java/org/apache/commons/lang3/StringUtilsAbbreviateTest.java:107	void testAbbreviate_StringStringInt() {
+trigger name	src/test/java/org/apache/commons/lang3/StringUtilsAbbreviateTest.java:128	void testAbbreviate_StringStringIntInt() {

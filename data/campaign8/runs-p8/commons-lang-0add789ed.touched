@@ -1,0 +1,4 @@
+./src/test/java/org/apache/commons/lang3/NumberRangeAgentTest.java
+./src/test/java/org/apache/commons/lang3/RangeAgentTest.java
+./src/test/java/org/apache/commons/lang3/compare/ComparableUtilsAgentTest.java
+./src/test/java/org/apache/commons/lang3/math/FractionAgentTest.java

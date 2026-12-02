@@ -1,0 +1,12 @@
+---- org.apache.commons.lang3.BitFieldAgentTest ----
+1) org.apache.commons.lang3.BitFieldAgentTest#testSingleTopBitRoundTrips()
+org.opentest4j.AssertionFailedError: expected: <1> but was: <-1>
+    at org.apache.commons.lang3.BitFieldAgentTest.testSingleTopBitRoundTrips(BitFieldAgentTest.java:148)
+
+2) org.apache.commons.lang3.BitFieldAgentTest#testValueThatFillsTopByteRoundTripsWithoutSignCorruption()
+org.opentest4j.AssertionFailedError: expected: <255> but was: <-1>
+    at org.apache.commons.lang3.BitFieldAgentTest.testValueThatFillsTopByteRoundTripsWithoutSignCorruption(BitFieldAgentTest.java:138)
+
+Tests run: 2, Failures: 2, Aborted: 0, Skipped: 0
+Test methods: 2, failed: 2, left out beforehand: 41
+FAILURES!!!

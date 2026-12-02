@@ -1,0 +1,2 @@
+issue id	src/test/java/org/apache/commons/lang3/StringUtilsStripTest.java:66	// LANG-1655
+trigger name	src/test/java/org/apache/commons/lang3/StringUtilsStripTest.java:65	void testStripAccentsKorean() {
