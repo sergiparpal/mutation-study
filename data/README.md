@@ -2569,6 +2569,38 @@ changes the behaviour the message names:
   counted in the bytes read, the fault of `274b4ceba`. `1e3de1274` tests
   `Lexer`, whose `getBytesRead` returns the reader's.
 
+*Corrected on 2 December 2026:* that reading compared the messages with the
+fixes of the 115 subjects only, and the write-up gave its four as the runs
+that name another subject's fault. Compared with every subject of the pool,
+four more runs do, each naming the fault of a subject that the fourth to
+eighth campaigns did not run. Three are subjects of the third campaign, and
+`75d71af80` was set aside from the fourth because its commit credits an AI.
+Each run's revision is older than that fix, and the code the message names is
+the same there as at that subject's faulty revision (read in the pool's
+clones):
+
+- `commons-csv-5e2d0590c` names the quoted null string that a later
+  `setQuote` leaves as `nullNULLnull`, the fault of `commons-csv-4a28ba825`
+  (CSV-322). That fix, of 20 May 2026, makes `setQuote` build it again.
+- `commons-csv-b5940a642` names the quoted null string built as
+  `nullNULLnull` when no quote character is set, the fault of
+  `commons-csv-a6ee67ecf` (CSV-328). That fix, of 18 June 2026, builds it with
+  the default quote character.
+- `commons-lang-9bcc0d0bf` names `nextGraph` and `nextPrint` never producing
+  `~`, the fault of `commons-lang-75d71af80`. That fix, of 1 October 2026,
+  raises their exclusive end from 126 to 127.
+- `commons-lang-fa59a3159` names `createNumber("+123L")` throwing where
+  `createNumber("-123L")` returns, the fault of `commons-lang-9a92df9fa`. That
+  fix, of 21 September 2026, accepts either sign before the digits of a long
+  literal. The method differs between the two revisions only in its
+  hexadecimal branch.
+
+So eight of the 32 name another subject's fault. One more,
+`commons-lang-0add789ed`, names `FastDatePrinter`'s constructor accepting a
+null `TimeZone`. The fix of `commons-lang-117a9ea79` makes a null one throw,
+because it copies the argument, but that subject's fault is the copy, and the
+run is not counted.
+
 Three behaviours are named in more than one run, and none of them is the fault
 of a subject: `StopWatch.split` called twice without `unsplit` (`79380dba9`,
 `aa47951bd` and `df5245a79`), `StrBuilder.equalsIgnoreCase(null)` throwing
@@ -2997,6 +3029,50 @@ that a field holding the top bit of an `int` or a `long` reads back negative.
 The one fix in the pool that touches `BitField`, `ddf5625d5`'s, changes only
 its `int` constructor. Whether the projects count it as a bug was not checked.
 
+*Corrected on 2 December 2026:* that reading compared the messages with the
+fixes of the 115 subjects only, though it speaks of the pool, and so did the
+sentence above on the one fix that touches `BitField`. Compared with every
+subject of the pool, fourteen more runs name the fault of one of five subjects
+that the fourth to eighth campaigns did not run. Four are subjects of the
+third campaign, and `75d71af80` was set aside from the fourth because its
+commit credits an AI. Each run's revision is older than that fix, and the code
+the message names is the same there as at that subject's faulty revision (read
+in the pool's clones):
+
+- `commons-lang-0953617b7`, `2011ce3ba`, `28f46460d`, `4a5ef8ed2`,
+  `864dd6ea8`, `9bcc0d0bf`, `a0ffef035`, `aae7f0e61`, `daa17b862` and
+  `fbae26f08` name `BitField.getValue`'s signed shift, the fault of
+  `commons-lang-98dc24990`. That fix, of 17 July 2026, shifts with `>>>` in
+  both `getValue` methods. The ten revisions are of January to July 2026.
+  Nine have the `getValue` and `getRawValue` methods of the fix's parent, and
+  `4a5ef8ed2`'s, older than the `long` methods, has the same shift in the
+  `int` one.
+- `commons-lang-e2838b281` and `fbae26f08` name `CharRange.contains`, which
+  finds a negated range inside a plain one only when the plain range spans
+  every `char`, the fault of `commons-lang-1d6ef29ce`. That fix is of 17
+  August 2026.
+- `commons-lang-52c06bea2` names `FastTimeZone.getGmtTimeZone("GMT+25:00")`
+  throwing instead of returning null, the fault of `commons-lang-de0184561`.
+  That fix, of 12 September 2026, returns null for an offset of 24 hours or 60
+  minutes and above.
+- `commons-lang-18063c1f6` names `nextGraph` and `nextPrint` never producing
+  `~`, the fault of `commons-lang-75d71af80`, of 1 October 2026.
+- `commons-lang-f015a7ed9` names `Instants.toMillisSince` clamping an
+  overflow by the sign of the instant's epoch second instead of the
+  duration's, the fault of `commons-lang-9288e2c95`, of 4 August 2026.
+
+So 20 of the 39 runs whose message names a bug name the fault of another
+subject of the pool, and `fbae26f08` names two. The behaviour named most is a
+fault the project fixed. One more message, `commons-csv-b29fb40ac`'s, names
+the loop bound of
+`ExtendedBufferedReader.getEncodedCharLength(char[], int, int)`, which runs
+to `length` instead of `offset + length`. The fix of CSV-329
+(`commons-csv-1d89cd5f`) corrects that bound too. CSV-329 is a third-campaign
+subject that the pool leaves out with the supplementary-character population,
+and its trigger tests are about supplementary characters, so the run is not
+counted. The header of `campaign8/closing-p8.txt`, a record of step 2, gives
+the six and is left as written.
+
 ## The recurring findings, checked against the projects (`recurring-findings.txt`)
 
 Checked on 28 November 2026, after the sixth and seventh campaigns' analyses.
@@ -3362,4 +3438,5 @@ mistake for results:
 - [x] Eighth campaign run: the 115 subjects in one arm, 115 runs, audited, measured and analysed. Asked to look for faults in the project, without the classes named, `p8` detects none of the 112 faults with a verdict, 0.0% with an exact interval to 3.2%; 5 of its 112 suites test a class the fix modifies, and the pooled mutation score is 1.4%. No deviation; one archive redacted; another job shared the machine during the end of the measurement and the mutation measurement (`campaign8/`)
 - [x] Write-up carries the eighth campaign: `PREPRINT.md` §2.16 and §3.16, and the abstract, introduction, discussion (§4.1, §4.2, §4.3, §4.6), threats, related work, conclusion and data availability; `README.md` and `CITATION.cff`; `bin/describe-campaign8.py`, and §3.16 in `bin/report-figures.py`
 - [x] Account usage redacted in seven published archives of the fourth to sixth campaigns: the two flags of the CLI's state file, as in the eighth campaign (2 December 2026; "Account usage in the runs' temporary directories")
+- [x] The closing messages of the sixth and eighth campaigns compared with the fixes of every subject of the pool, not only the 115: eight of the sixth's 32 runs that name another bug, and 20 of the eighth's 39 that name a bug, name the fault of another subject, which a later fix repaired (2 December 2026; "What the other bugs are" in each campaign's section)
 - [ ] A matched post-cutoff corpus large enough to test the effect size. Not pursued (21 November 2026): a corpus matched to the Defects4J sample can take at most 69 of the pool's 131 new subjects, 115 of which the fourth campaign has run, and its analysis weights detection by the sample's fault types instead (`campaign4/analysis.txt`)

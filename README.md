@@ -169,7 +169,7 @@ detected by both arms, two by the first alone and 22 by the second alone
 interval of −25.7 to −10.6. **Even asked to look, the agent shown the faulty
 code detects the fault a quarter as often as the regression setting credits
 it.** The seven runs that detect are exactly the seven whose closing message
-names the fault. Of the 74 findings, 65 do not pass on the fix. In four runs,
+names the fault. Of the 74 findings, 65 do not pass on the fix. In eight runs,
 though, the bug they show is another subject's fault, repaired by a later
 fix.
 
@@ -231,8 +231,8 @@ limit without writing a test file. **Asked to look in the project, without
 being told where, the agent detects none of the faults.** The exact 95%
 interval runs to 3.2%. It tested a class the fix modifies in 5 of its 112
 suites, and its tests executed one in 23 of 109. None of these detects the
-fault either. All 66 of its findings are false alarms, though six of them show
-the fault of another subject, which a later fix repaired.
+fault either. All 66 of its findings are false alarms, though in 20 runs the
+bug they show is another subject's fault, which a later fix repaired.
 
 Mutation score and coverage are taken on the classes the fixes modify, over
 the 109 subjects with a figure, so they say mostly whether a suite reached
@@ -486,10 +486,10 @@ table above:
   comparison with the sixth differs in that as well as in the names.
 - **A false alarm is relative to one fix.** In the sixth campaign, a finding
   that does not pass on the fix counts as a false alarm, and 65 of the 74 do
-  not. In four runs, though, what the findings show is another subject's
+  not. In eight runs, though, what the findings show is another subject's
   fault, which a later fix repaired. In the seventh, 38 of the 42 do not pass
   on the fixed version, and in two runs they show another bug's fault in the
-  same way. In the eighth all 66 are false alarms, and in six runs they show
+  same way. In the eighth all 66 are false alarms, and in 20 runs they show
   another subject's fault. Two behaviours that several runs name are bugs the
   projects have
   not fixed, reported to them in November 2026 (`data/README.md`). The count

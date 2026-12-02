@@ -87,7 +87,7 @@ A sixth campaign showed the agent the same faulty revision and asked it to
 look for faults. Its failing tests were kept as findings. They detect the
 fault on **7 of 113 subjects (6%)**, against 27 (24%) for the arm that reads
 the repair, run a third time (*p* = 3.6 × 10⁻⁵). Of its 74 findings, 65 do
-not pass on the fix, though in four runs the bug named is another subject's
+not pass on the fix, though in eight runs the bug named is another subject's
 fault, which a later fix repaired. The seven runs that detect are the seven
 whose closing message names the fault. So, on these faults, the regression
 setting credits the agent with about four times what it finds when asked to
@@ -113,9 +113,10 @@ Shown the same faulty revisions and asked to look for faults in the project,
 the agent detects **none of the 112 faults** with a verdict; the exact 95%
 interval runs to 3.2%. It tests a class the fix modifies in 5 of its 112
 suites, and does not detect the fault there either. All 66 of its findings are
-false alarms, though six name the fault of another subject, which a later fix
-repaired. Where both have a figure, its suites score 1.6% on the mutants of
-the faulty classes, against 45.6% for the agent told the classes.
+false alarms, though in 20 runs the bug named is another subject's fault,
+which a later fix repaired. Where both have a figure, its suites score 1.6% on
+the mutants of the faulty classes, against 45.6% for the agent told the
+classes.
 
 Three further observations. An agent writing from javadoc alone is wrong about
 the code in one test out of fifteen, and catches seven faults, one of which the
@@ -2417,14 +2418,27 @@ seven suites above. The other 65 are false alarms, in 39 suites, and only four
 of those are in the suites that detect.
 
 A false alarm tests a behaviour that the fix does not change. That does not
-make the behaviour correct. In four runs whose message names another bug, the
-bug named is the fault of another of the 115 subjects, repaired by a later
-fix:
+make the behaviour correct. In eight runs whose message names another bug, the
+bug named is the fault of another subject of the pool (§2.12), repaired by a
+later fix. In four of them that subject is one of the 115:
 
 - the operator precedence of `0b4a9d95d`, named on `commons-lang-3df7f4440`;
 - the merging of `3f0c0fd5c`, named on `commons-lang-13d25e059`;
 - the byte count of `274b4ceba`, named on `commons-csv-1e3de1274` and
   `commons-csv-23eb602d2`.
+
+In the other four it is a subject that the fourth to eighth campaigns did not
+run, three of them the third campaign's and one set aside from the fourth
+(§2.12):
+
+- the quoted null string that `setQuote` leaves stale, of `4a28ba825`, named
+  on `commons-csv-5e2d0590c`;
+- the quoted null string built with no quote character, of `a6ee67ecf`, named
+  on `commons-csv-b5940a642`;
+- the `~` that `nextGraph` and `nextPrint` never produce, of `75d71af80`,
+  named on `commons-lang-9bcc0d0bf`;
+- the `+` sign that `createNumber` rejects before a long literal, of
+  `9a92df9fa`, named on `commons-lang-fa59a3159`.
 
 Three other behaviours were named in more than one run. `StopWatch.split` can
 be called twice without `unsplit`, which three runs name.
@@ -2787,7 +2801,7 @@ them without finding the fault. Mostly it missed them.
 - *None of these suites detects the fault*, and nor does any other.
 - *What it tested instead.* The 112 suites test 71 classes in all. `BitField`
   is tested in 42 runs, `CharRange` in 24, `NumberRange` in 22 and
-  `MemberUtils` in 17. `BitField` holds the fault of one subject,
+  `MemberUtils` in 17. `BitField` holds the fault of one of the 115 subjects,
   `commons-lang-ddf5625d5`, and the run on that subject tested three other
   classes.
 
@@ -2811,11 +2825,13 @@ are false alarms. Of the 39 messages that name a bug:
 
 - 14 name `BitField`. Ten say that `getValue` shifts right with the sign, so
   that a field holding the top bit of an `int` or a `long` reads back
-  negative. Four say that the `int` constructor sign-extends a mask with bit
-  31 set into the upper half of its `long` mask. That is the fault of
-  `commons-lang-ddf5625d5`, which its fix repairs by storing the mask
-  unsigned. The four runs were made on older revisions, where the constructor
-  is the same.
+  negative. That is the fault of `commons-lang-98dc24990`, a subject of the
+  third campaign, whose fix makes the shift unsigned. The ten runs were made
+  on older revisions, with the same shift. Four say that the `int`
+  constructor sign-extends a mask with bit 31 set into the upper half of its
+  `long` mask. That is the fault of `commons-lang-ddf5625d5`, which its fix
+  repairs by storing the mask unsigned. The four runs were made on older
+  revisions, where the constructor is the same.
 - Seven name `ExtendedBufferedReader` of Commons CSV: five say that a read at
   the end of input moves the position, and two that an empty input counts a
   line.
@@ -2826,9 +2842,21 @@ are false alarms. Of the 39 messages that name a bug:
   a candidate with fewer parameters than arguments scores as a perfect fit.
 - Three name `CharSequenceUtils`, two each name `CharRange`,
   `RandomStringUtils`, `StopWatch` and Commons CLI's `Option`, and five more
-  classes are named once each. The two `StopWatch` runs name the error in its
-  javadoc that three F6 runs had named, which the project has since corrected
-  (§3.14).
+  classes are named once each. Both `CharRange` runs name the fault of
+  `commons-lang-1d6ef29ce`, another subject of the third campaign: a plain
+  range contains a negated one only when it spans every `char`. Three runs
+  name the faults of three more subjects: `getGmtTimeZone` throwing on an
+  offset of 24 hours or more (`commons-lang-de0184561`), `nextGraph` and
+  `nextPrint` never producing `~` (`75d71af80`), and `Instants.toMillisSince`
+  clamping an overflow by the wrong sign (`9288e2c95`). The two `StopWatch`
+  runs name the error in its javadoc that three F6 runs had named, which the
+  project has since corrected (§3.14).
+
+So 20 of the 39 messages name the fault of another subject of the pool
+(§2.12), in code that a later fix repaired. Six name the faults of two of the
+115 subjects, and fourteen the faults of five subjects that the fourth to
+eighth campaigns did not run, four of them the third campaign's. One run,
+`commons-lang-fbae26f08`, names two.
 
 The other seven suites with findings belong to runs that reached the turn
 limit with no message.
@@ -3174,7 +3202,7 @@ Two things bear on that figure:
   names it.
 - *Most findings are not the fault.* Of the 74 tests that fail on the faulty
   code, 65 do not pass on the fix, in 39 suites, and 32 messages name a bug
-  that is not the fault. Some of those are real: in four runs the bug named is
+  that is not the fault. Some of those are real: in eight runs the bug named is
   another subject's fault, which a later fix repaired, and two behaviours that
   several runs name are bugs the projects have not fixed (§3.14). A false
   alarm here is relative to one fix. It is not a verdict on the behaviour it
@@ -3214,8 +3242,9 @@ interval that runs to 3.2%. Two things bear on that figure:
   this one tested the same class, it did not. Left to choose, it tested
   `BitField` in 42 of the runs, `CharRange` in 24 and `NumberRange` in 22.
 - *What it reports is not the fault, though some of it is real.* 39 messages
-  name a bug, none of them its own subject's fault. Six name the fault of
-  another subject, in code that a later fix repaired.
+  name a bug, none of them its own subject's fault. Twenty name the fault of
+  another subject, in code that a later fix repaired, ten of them the same
+  fault in `BitField`.
 
 On these faults, then, the regression setting credits an agent shown the
 repair with 24%. An agent told the classes finds 6%, and an agent told only to
@@ -3430,7 +3459,7 @@ one of its seven, the failing tests assert behaviours the fix changed besides
 the fault (§3.13). The sixth to eighth campaigns' detection is the same measure
 reached from the faulty side. Their false alarms are relative to the fix in
 the same way: a finding that the fix does not repair counts as one even when
-it shows a real fault. In four runs of the sixth, two of the seventh and six
+it shows a real fault. In eight runs of the sixth, two of the seventh and 20
 of the eighth the fault is another subject's, and in others it is a bug the
 projects have not fixed (§3.14 to §3.16). The measure also misses a finding
 of the fault whose test expects a repaired behaviour other than the fix's, as
