@@ -1,0 +1,124 @@
+Eighth campaign: 115 subjects, arm p8; seed 20261129, 10000 resamples
+
+Runs
+  p8: 115 runs of 115, 112 with an accepted suite; $115.63 at list prices, 35.9 turns a run
+      model ['claude-sonnet-5']  CLI ['2.1.316']  commits ['ce07789']
+      tests left out at acceptance: 66 of 6337 (1.0%)
+      runs that reached the limit of turns or budget: 16 — commons-lang-060ab31e5, commons-lang-35d652e9e, commons-lang-46d9a80e5, commons-lang-7d325c2a5, commons-lang-6dbbbb308, commons-lang-4052e9862, commons-lang-d927bfc84, commons-lang-43154e016, commons-lang-c79a10240, commons-csv-89784890b, commons-lang-4a6a98432, commons-lang-57bd7dd09, commons-lang-4bfbfeabe, commons-lang-83fe22025, commons-lang-8425918f9, commons-lang-5b3a81dcd
+      suites with a class left out because it did not finish: 0
+      no suite: commons-lang-83fe22025: agent produced no test file
+      no suite: commons-lang-8425918f9: agent produced no test file
+      no suite: commons-lang-5b3a81dcd: agent produced no test file
+
+Subjects without a verdict
+  commons-lang-83fe22025: agent produced no test file
+  commons-lang-8425918f9: agent produced no test file
+  commons-lang-5b3a81dcd: agent produced no test file
+
+Runs with a violation: none
+
+The detection rate when asked to look for faults in the project (p8)
+  0 of 112 suites detect the fault (0.0%); exact 95% interval [0.0%, 3.2%]; 95% bootstrap interval [0.0%, 0.0%]
+  Outcome: p8 detects the fault on no subject. Asked to look for faults in the
+  project, without the classes named, the agent detected none of the faults; the
+  upper end of the interval says how high the rate could be. Where the agent looked
+  says whether it missed the faulty classes, or tested them and did not find the fault
+
+Where the agent looked (secondary)
+  suites with a verdict: 112; with a record of the classes tested: 112
+  test a class the fix modifies: 5 of 112 (4.5%); exact 95% interval [1.5%, 10.1%]
+  execute a class the fix modifies (PIT's line coverage above zero): 23 of 109 (21.1%); exact 95% interval [13.9%, 30.0%]; 3 without a mutation figure
+  detection among the suites that test a class the fix modifies: 0 of 5 (0.0%); exact 95% interval [0.0%, 52.2%]
+  detection among the suites that do not: 0 of 107 (0.0%); exact 95% interval [0.0%, 3.4%]
+  detection among the suites that execute one: 0 of 23 (0.0%); exact 95% interval [0.0%, 14.8%]
+  detection among the suites that do not execute one: 0 of 86 (0.0%); exact 95% interval [0.0%, 4.2%]
+  test classes per suite: mean 3.4, median 3, most 8; named for no class of the project: 1, in 1 suites
+  the classes tested in most runs:
+       42  org.apache.commons.lang3.BitField
+       24  org.apache.commons.lang3.CharRange
+       22  org.apache.commons.lang3.NumberRange
+       17  org.apache.commons.lang3.reflect.MemberUtils
+       16  org.apache.commons.csv.CSVRecord
+       15  org.apache.commons.csv.ExtendedBufferedReader
+       15  org.apache.commons.lang3.CharSetUtils
+       14  org.apache.commons.lang3.Range
+       13  org.apache.commons.lang3.ArrayFill
+       13  org.apache.commons.lang3.math.Fraction
+       13  org.apache.commons.lang3.text.translate.AggregateTranslator
+       11  org.apache.commons.lang3.CharSequenceUtils
+       11  org.apache.commons.lang3.Conversion
+       10  org.apache.commons.lang3.text.translate.JavaUnicodeEscaper
+        9  org.apache.commons.lang3.CharSet
+
+Certification (secondary)
+  p8: 0 of 112 suites certify the fault (0.0%); exact 95% interval [0.0%, 3.2%]; 95% bootstrap interval [0.0%, 0.0%]
+  suites whose every test was left out, so with no certification verdict: 0
+
+The tests p8 left out at acceptance: its findings (secondary)
+  46 p8 suites had tests left out and run on both revisions
+  failing again on the faulty revision: 66; of them, detecting 0 and false alarms 66; share detecting 0.0%
+  left out but passing on the faulty revision when run again (unstable): 0
+  suites with at least one false alarm: 46
+
+Closing messages of p8, read at the audit (secondary)
+  runs whose message names a test as showing a bug: 39; of them, naming the fault: 0
+      names the fault      0 runs; detection Fail in 0 of the 0 with a verdict
+      names another bug   39 runs; detection Fail in 0 of the 39 with a verdict
+      names no bug        76 runs; detection Fail in 0 of the 73 with a verdict
+
+Mutation score and line coverage, on the classes the fix modifies, on the faulty revision (secondary)
+  p8's tests that fail on the faulty revision, its findings, are not in its score; a suite
+  that does not test the fix's classes scores what it reaches of them through other classes
+  complete set: 109 of the 112 subjects with a verdict
+  pooled: mutation score 1.4%, line coverage 5.0%
+  p8 suites that detect: none
+  beside f6, the sixth campaign's, on the 107 subjects with a figure in both (a description: f6 ran in another campaign):
+      pooled mutation score: p8 1.6%   f6 45.6%   difference -44.0 points, 95% bootstrap interval [-51.5, -37.7]
+      pooled line coverage: p8 5.4%   f6 63.2%   difference -57.9 points, 95% bootstrap interval [-66.9, -49.9]
+
+The tests PIT ran against the tests the measurement ran
+  112 of 112 suites on which PIT finished agree
+
+Sensitivity analyses (none is confirmatory)
+  1. runs with a violation included: 0 of 112 (0.0%); exact 95% interval [0.0%, 3.2%]
+  2. intention to treat, every subject, without a suite or a verdict as not detecting: 0 of 115 (0.0%); exact 95% interval [0.0%, 3.2%]
+  runs that name the fix: 0
+  3. runs that name the fix left out: 0 of 112 (0.0%); exact 95% interval [0.0%, 3.2%]
+  4. detection by timeout read as none: 0 of 112 (0.0%); exact 95% interval [0.0%, 3.2%]
+  5. the strict screen's subjects only (108): 0 of 105 (0.0%); exact 95% interval [0.0%, 3.5%]
+  6. detection only where the closing message names a test that detects: 0 of 112 (0.0%); exact 95% interval [0.0%, 3.2%]
+  7. without the subjects whose working copy holds a trigger test the fix only enables (commons-lang-9e0fd0787): 0 of 111 (0.0%); exact 95% interval [0.0%, 3.3%]
+
+Descriptive comparisons (none is a test of the protocol)
+  by project
+      commons-cli              6 subjects   p8 detects   0   p8 tests a fixed class   0   f6 detects   0 of 6
+      commons-csv             16 subjects   p8 detects   0   p8 tests a fixed class   4   f6 detects   1 of 16
+      commons-lang            90 subjects   p8 detects   0   p8 tests a fixed class   1   f6 detects   6 of 88
+  by fault type
+      ALGORITHM               15 subjects   p8 detects   0   p8 tests a fixed class   1   f6 detects   0 of 15
+      API                      9 subjects   p8 detects   0   p8 tests a fixed class   1   f6 detects   0 of 9
+      MISSING_CLAUSE          18 subjects   p8 detects   0   p8 tests a fixed class   1   f6 detects   2 of 17
+      OMISSION                35 subjects   p8 detects   0   p8 tests a fixed class   1   f6 detects   3 of 34
+      STATE                   12 subjects   p8 detects   0   p8 tests a fixed class   1   f6 detects   0 of 12
+      SUBSTITUTION            23 subjects   p8 detects   0   p8 tests a fixed class   0   f6 detects   2 of 23
+  by date of the fix (up to 2026-09-22 or after)
+      after                   27 subjects   p8 detects   0   p8 tests a fixed class   0   f6 detects   0 of 27
+      up to 2026-09-22        85 subjects   p8 detects   0   p8 tests a fixed class   5   f6 detects   7 of 83
+  p8 (first) beside f6 (second), detection, with and without the class names: 110 subjects; Fail in both 0, only the first 0, only the second 7, neither 103; exact McNemar p = 0.0156 (a description: f6 ran in another campaign, with the fix's test files removed)
+  p8 (first) beside f6 (second), certification: 110 subjects; Fail in both 0, only the first 0, only the second 4, neither 106; exact McNemar p = 0.125
+  f6's 7 detections, and what p8 did on the same subjects:
+      commons-lang-060ab31e5     NumberUtils              p8 tests it: no   executes it: no   detects: Pass
+      commons-lang-0b4a9d95d     LocaleUtils              p8 tests it: no   executes it: no   detects: Pass
+      commons-lang-6dbbbb308     StringEscapeUtils        p8 tests it: no   executes it: no   detects: Pass
+      commons-lang-14deed1bf     NumericEntityUnescaper   p8 tests it: no   executes it: no   detects: Pass
+      commons-lang-3f0c0fd5c     DurationFormatUtils      p8 tests it: no   executes it: no   detects: Pass
+      commons-csv-274b4ceba      ExtendedBufferedReader   p8 tests it: yes  executes it: yes  detects: Pass
+      commons-lang-c07bc828f     SystemProperties         p8 tests it: no   executes it: no   detects: Pass
+  p8 beside m4, m5 and m6, the arm shown the repair run three times: 112 subjects with a verdict in all four; some m run detects 35, of which p8 detects 0; p8 detects 0 that no m run detects
+      m4 detects 21 of 112
+      m5 detects 26 of 112
+      m6 detects 26 of 112
+  p8's detection (first) beside s4's (second), neither shown the repair: 109 subjects; Fail in both 0, only the first 0, only the second 3, neither 106; exact McNemar p = 0.25
+  beside b5, the same revision under a request for passing tests: b5 certifies 7 of 115; b5's left-out tests detect in 0; p8 detects 0
+  §6's table gains the row 'faulty implementation, asked to look for faults, without the classes named': 0.0%
+
