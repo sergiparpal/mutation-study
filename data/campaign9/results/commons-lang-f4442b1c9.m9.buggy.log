@@ -1,0 +1,13 @@
+1) org.apache.commons.lang3.time.FastDateParserAgentTest#testRoundTripWithFastDatePrinter()
+java.text.ParseException: Unparseable date: 'Tue, 09 Aug 2022 17:07:03.456 -04:00', parse position = java.text.ParsePosition[index=30,errorIndex=30]
+    at org.apache.commons.lang3.time.FastDateParser.parse(FastDateParser.java:1209)
+    at org.apache.commons.lang3.time.FastDateParserAgentTest.testRoundTripWithFastDatePrinter(FastDateParserAgentTest.java:903)
+
+2) org.apache.commons.lang3.time.FastDateParserAgentTest#testZZZAcceptsBothOffsetForms()
+java.text.ParseException: Unparseable date: '12:00 -03:00', parse position = java.text.ParsePosition[index=6,errorIndex=6]
+    at org.apache.commons.lang3.time.FastDateParser.parse(FastDateParser.java:1209)
+    at org.apache.commons.lang3.time.FastDateParserAgentTest.testZZZAcceptsBothOffsetForms(FastDateParserAgentTest.java:799)
+
+Tests run: 88, Failures: 2, Aborted: 0, Skipped: 0
+Test methods: 88, failed: 2
+FAILURES!!!

@@ -1,0 +1,11 @@
+1) org.apache.commons.lang3.reflect.MemberUtilsAgentTest#testIsMatchingMethodVarArgsMismatch()
+org.opentest4j.AssertionFailedError: expected: <false> but was: <true>
+    at org.apache.commons.lang3.reflect.MemberUtilsAgentTest.testIsMatchingMethodVarArgsMismatch(MemberUtilsAgentTest.java:365)
+
+2) org.apache.commons.lang3.reflect.MemberUtilsAgentTest#testIsMatchingConstructorVarArgs()
+org.opentest4j.AssertionFailedError: expected: <false> but was: <true>
+    at org.apache.commons.lang3.reflect.MemberUtilsAgentTest.testIsMatchingConstructorVarArgs(MemberUtilsAgentTest.java:423)
+
+Tests run: 52, Failures: 2, Aborted: 0, Skipped: 0
+Test methods: 52, failed: 2
+FAILURES!!!

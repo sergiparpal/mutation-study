@@ -1,0 +1,7 @@
+1) org.apache.commons.csv.CSVFormatAgentTest#testFormatMultiCharDelimiterAmbiguousSuffix()
+org.opentest4j.AssertionFailedError: expected: <"x|"> but was: <x|>
+    at org.apache.commons.csv.CSVFormatAgentTest.testFormatMultiCharDelimiterAmbiguousSuffix(CSVFormatAgentTest.java:1048)
+
+Tests run: 96, Failures: 1, Aborted: 0, Skipped: 0
+Test methods: 96, failed: 1
+FAILURES!!!

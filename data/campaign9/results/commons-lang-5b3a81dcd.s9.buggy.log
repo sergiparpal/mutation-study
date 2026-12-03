@@ -1,0 +1,10 @@
+1) org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testUnmatchedQuoteClosedAtEnd()
+java.lang.IllegalArgumentException: Unterminated quoted string at position 3
+    at org.apache.commons.lang3.text.ExtendedMessageFormat.appendQuotedString(ExtendedMessageFormat.java:177)
+    at org.apache.commons.lang3.text.ExtendedMessageFormat.applyPattern(ExtendedMessageFormat.java:203)
+    at org.apache.commons.lang3.text.ExtendedMessageFormat.<init>(ExtendedMessageFormat.java:133)
+    at org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest.testUnmatchedQuoteClosedAtEnd(ExtendedMessageFormatAgentTest.java:372)
+
+Tests run: 51, Failures: 1, Aborted: 0, Skipped: 0
+Test methods: 51, failed: 1
+FAILURES!!!

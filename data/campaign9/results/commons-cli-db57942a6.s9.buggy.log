@@ -1,0 +1,15 @@
+1) org.apache.commons.cli.OptionsAgentTest#getMatchingOptionsEmptyIsEmpty()
+org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
+    at org.apache.commons.cli.OptionsAgentTest.getMatchingOptionsEmptyIsEmpty(OptionsAgentTest.java:363)
+
+2) org.apache.commons.cli.OptionsAgentTest#getMatchingOptionsNullIsEmpty()
+java.lang.NullPointerException
+    at java.base/java.lang.String.startsWith(String.java:1428)
+    at java.base/java.lang.String.startsWith(String.java:1470)
+    at org.apache.commons.cli.Options.lambda$getMatchingOptions$2(Options.java:227)
+    at org.apache.commons.cli.Options.getMatchingOptions(Options.java:226)
+    at org.apache.commons.cli.OptionsAgentTest.getMatchingOptionsNullIsEmpty(OptionsAgentTest.java:353)
+
+Tests run: 41, Failures: 2, Aborted: 0, Skipped: 0
+Test methods: 41, failed: 2
+FAILURES!!!

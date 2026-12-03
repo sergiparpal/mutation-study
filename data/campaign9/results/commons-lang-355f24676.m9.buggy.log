@@ -1,0 +1,9 @@
+1) org.apache.commons.lang3.math.FractionAgentTest#testDivideBy()
+java.lang.ArithmeticException: overflow: can't negate numerator
+    at org.apache.commons.lang3.math.Fraction.invert(Fraction.java:769)
+    at org.apache.commons.lang3.math.Fraction.divideBy(Fraction.java:635)
+    at org.apache.commons.lang3.math.FractionAgentTest.testDivideBy(FractionAgentTest.java:470)
+
+Tests run: 42, Failures: 1, Aborted: 0, Skipped: 0
+Test methods: 42, failed: 1
+FAILURES!!!
