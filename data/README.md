@@ -3075,6 +3075,63 @@ the six and is left as written. The same day, the behaviours that the
 messages name besides these faults were checked against the projects ("The
 eighth campaign's other findings, checked against the projects").
 
+## Ninth campaign
+
+The ninth campaign makes the fourth campaign's comparison again with another
+model, `claude-opus-5-5`, at effort `high` and with a limit of $10 a run,
+where every campaign since the second ran `claude-sonnet-5`. Its arms, `m9`
+and `s9`, are in `m4`'s and `s4`'s conditions: the third campaign's prompts
+and working copies, the sandbox of `bin/agent-sandbox.py`, acceptance on the
+fix commit, detection on the fix commit and its parent, and PIT for mutation
+score. Its subjects are the 55 of the fourth campaign's 115 whose fix commit
+is dated 1 July 2026 or later, after the model's training data, which
+Anthropic gives as June 2026: 43 from Commons Lang, 7 from CSV and 5 from
+CLI. The CLI is the campaigns' 2.1.316. It gives this model its own system
+prompt and tool descriptions, and the campaign leaves them as they are.
+
+The protocol is `campaign9/PROTOCOL.md`. It was fixed on 3 December 2026,
+before any run on the subjects, by the merge of its pull request. Its
+hypotheses are the fourth campaign's: H1, that detection in `m9` and in `s9`
+differ, and, if `m9` detects more, the second campaign's H2, that detection
+falls further between the arms than mutation score does. Beside them it sets
+Sonnet 5's runs of the same subjects (`m4`, `s4`, `m5` and `m6`), as a
+description.
+
+It is the campaign's second design. The first made the second campaign's
+comparison again on the Defects4J sample's 40 bugs. Its memorisation probe
+found 37 of the 40 faults recalled or recognised by Opus 5.5, and the
+campaign was moved to these subjects on 2 December 2026, before any run on
+the bugs.
+
+- `campaign9/subjects.txt`: the 55 subjects in the order of the runs, with
+  each subject's date, fault type and whether the strict reading of the
+  pool's screen keeps it. `bin/subjects-campaign9.py` writes it from
+  `campaign4/subjects.txt`, and its `--check` confirms the list. The
+  subjects' records are the fourth campaign's (`campaign4/subjects/<tag>/`).
+- `campaign9/probe.txt`, `campaign9/saved-copies.txt`: the output of
+  `bin/agent-sandbox.py probe` and of `bin/probe-saved-copies.py`, with CLI
+  2.1.316.
+- `campaign9/requests.txt`: what the CLI asks of the model in a run, recorded
+  by `bin/probe-requests-campaign9.py` against the stand-in for the API: the
+  model, the effort and the thinking of each request, and the system prompt
+  and the tools of the first. `requests-sonnet-5.txt` is the same for
+  `claude-sonnet-5` as the earlier campaigns ran it, and
+  `requests-no-effort-flag.txt` for `claude-opus-5-5` without `--effort`,
+  which then runs at `medium`.
+- `campaign9/pilot/`: the pilot. It is four runs with the model, made on 2
+  December 2026 on the third campaign's two pilot subjects in both arms, with
+  their audit, detection and mutation measurements. It is not part of any
+  result.
+- `campaign9/cutoff-probe/`: the cutoff probe, made on 2 December 2026: the
+  first campaign's two questions, asked about each subject's fix by its
+  identifier and by its class. The first question is asked with no tools;
+  asked first with the runs' tools, it went unanswered on 54 subjects, and
+  those answers are in `a-with-tools/`. `cutoff-probe-grades.csv` is the
+  screen, `cutoff-probe-readings.csv` the readings by hand, and
+  `probe-flagged.txt` the subjects flagged: none.
+- `campaign9/defects4j/`: the first design's protocol and records, with its
+  pilot and its memorisation probe, as they were when it was left.
+
 ## The recurring findings, checked against the projects (`recurring-findings.txt`)
 
 Checked on 28 November 2026, after the sixth and seventh campaigns' analyses.
@@ -3602,4 +3659,6 @@ mistake for results:
 - [x] The closing messages of the sixth and eighth campaigns compared with the fixes of every subject of the pool, not only the 115: eight of the sixth's 32 runs that name another bug, and 20 of the eighth's 39 that name a bug, name the fault of another subject, which a later fix repaired (2 December 2026; "What the other bugs are" in each campaign's section)
 - [x] The eighth campaign's other findings checked against the projects' sources, latest releases, histories, issue trackers and pull requests: two bugs the projects had not fixed, `RandomStringUtils`'s message for a negative count and the line number of an empty CSV input, an error in the javadoc of CLI's `Option.getValues()`, two faults fixed in commons-lang3 3.21.0, and the rest internal or asserted by the projects' tests; 24 of the 39 messages name a fault that a later commit repaired (`campaign8-findings.txt`, 2 December 2026)
 - [x] The two bugs and the javadoc error reported to the projects on 2 December 2026: LANG-1843, CSV-332 and apache/commons-cli#456 ("The eighth campaign's other findings, checked against the projects")
+- [x] Ninth campaign prepared: protocol, scripts, checks without the model on the fourth campaign's 55 subjects fixed from 1 July 2026, a pilot, and a cutoff probe in which `claude-opus-5-5` knows none of the 55 fixes; its first design, on the Defects4J sample, left after its memorisation probe (`campaign9/`)
+- [x] Ninth campaign's protocol fixed before any run on the subjects (`campaign9/PROTOCOL.md`)
 - [ ] A matched post-cutoff corpus large enough to test the effect size. Not pursued (21 November 2026): a corpus matched to the Defects4J sample can take at most 69 of the pool's 131 new subjects, 115 of which the fourth campaign has run, and its analysis weights detection by the sample's fault types instead (`campaign4/analysis.txt`)

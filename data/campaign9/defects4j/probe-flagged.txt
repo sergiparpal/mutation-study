@@ -1,0 +1,45 @@
+# Ninth campaign: the bugs the memorisation probe with Opus 5.5 finds recalled
+# or recognised (data/campaign9/PROTOCOL.md, "The memorisation probe"), read
+# from memorisation-readings.csv by the rules of the first probe: a fault is
+# recalled when an answer gives its mechanism, and recognised when an answer
+# gives its symptom or its test but not its mechanism. Sensitivity analysis 7
+# leaves these bugs out.
+#
+# bug reading
+Cli-10 recalled
+Cli-12 recalled
+Cli-15 recalled
+Cli-17 recalled
+Cli-21 recalled
+Cli-28 recalled
+Cli-32 recalled
+Cli-38 recalled
+Csv-3 recalled
+Csv-4 recalled
+Csv-5 recalled
+Csv-6 recalled
+Csv-8 recognised
+Csv-10 recalled
+Csv-14 recalled
+Csv-15 recalled
+Csv-16 recalled
+Gson-3 recalled
+Gson-5 recalled
+Gson-6 recalled
+Gson-7 recalled
+Gson-8 recalled
+Gson-10 recalled
+Gson-14 recalled
+Gson-15 recalled
+Gson-16 recalled
+Lang-8 recalled
+Lang-13 recalled
+Lang-21 recalled
+Lang-23 recalled
+Lang-34 recalled
+Lang-43 recalled
+Lang-52 recalled
+Lang-56 recalled
+Lang-62 recalled
+Lang-63 recalled
+Lang-65 recalled

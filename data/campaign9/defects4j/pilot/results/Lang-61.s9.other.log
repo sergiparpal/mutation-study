@@ -1,0 +1,9 @@
+1) org.apache.commons.lang.text.StrBuilderAgentTest#testContainsStringIgnoresContentBeyondLength()
+java.lang.AssertionError
+    at org.apache.commons.lang.text.StrBuilderAgentTest.testContainsStringIgnoresContentBeyondLength(StrBuilderAgentTest.java:1636)
+    at AgentTestRunner4.runClass(AgentTestRunner4.java:285)
+    at AgentTestRunner4.main(AgentTestRunner4.java:314)
+
+Tests run: 140, Failures: 1, Aborted: 0, Skipped: 0
+Test methods: 140, failed: 1, left out beforehand: 5
+FAILURES!!!

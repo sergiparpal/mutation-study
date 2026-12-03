@@ -1,0 +1,7 @@
+bug,arm,version,status,note,mut_generated,mut_covered,mut_killed,mut_killed_d4j,lines_total,lines_covered,branches_total,branches_covered,methods_kept,methods_left_out,keys_excluded,files_left_out,files_added,seconds
+Lang-61,m9,61f,ok,,1756,1756,1264,1264,656,656,464,463,83,0,0,0,0,60
+Lang-61,s9,61f,ok,,1756,1716,1088,1128,656,631,464,427,140,5,5,0,0,70
+Csv-11,m9,11f,ok,,84,84,74,74,106,104,62,57,70,0,0,0,0,29
+Csv-11,s9,11f,ok,,84,76,57,65,106,101,62,45,66,0,0,0,0,29
+Cli-5,m9,5f,ok,,25,25,25,25,13,12,10,10,23,0,0,0,0,29
+Cli-5,s9,5f,ok,,25,25,24,24,13,12,10,9,26,0,0,0,0,30

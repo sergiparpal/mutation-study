@@ -1,0 +1,23 @@
+FAILED	method	org.apache.commons.cli.UtilAgentTest#testStripLeadingHyphensNullReturnsNull()	1	1	java.lang.NullPointerException
+SUCCESSFUL	method	org.apache.commons.cli.UtilAgentTest#testStripLeadingHyphensSingleHyphen()	1	0	
+SUCCESSFUL	method	org.apache.commons.cli.UtilAgentTest#testStripLeadingHyphensDoubleHyphen()	1	0	
+SUCCESSFUL	method	org.apache.commons.cli.UtilAgentTest#testStripLeadingHyphensOnlyStripsUpToTwo()	1	0	
+SUCCESSFUL	method	org.apache.commons.cli.UtilAgentTest#testStripLeadingHyphensNoHyphen()	1	0	
+SUCCESSFUL	method	org.apache.commons.cli.UtilAgentTest#testStripLeadingHyphensNoHyphenReturnsSameInstance()	1	0	
+SUCCESSFUL	method	org.apache.commons.cli.UtilAgentTest#testStripLeadingHyphensEmptyString()	1	0	
+SUCCESSFUL	method	org.apache.commons.cli.UtilAgentTest#testStripLeadingHyphensOnlyHyphens()	1	0	
+SUCCESSFUL	method	org.apache.commons.cli.UtilAgentTest#testStripLeadingHyphensTrailingAndInnerHyphensKept()	1	0	
+SUCCESSFUL	method	org.apache.commons.cli.UtilAgentTest#testStripLeadingHyphensLeadingWhitespaceNotStripped()	1	0	
+SUCCESSFUL	method	org.apache.commons.cli.UtilAgentTest#testStripLeadingHyphensKeepsValueAfterEquals()	1	0	
+SUCCESSFUL	method	org.apache.commons.cli.UtilAgentTest#testStripQuotesBothEnds()	1	0	
+SUCCESSFUL	method	org.apache.commons.cli.UtilAgentTest#testStripQuotesLeadingOnly()	1	0	
+SUCCESSFUL	method	org.apache.commons.cli.UtilAgentTest#testStripQuotesTrailingOnly()	1	0	
+SUCCESSFUL	method	org.apache.commons.cli.UtilAgentTest#testStripQuotesNoQuotes()	1	0	
+SUCCESSFUL	method	org.apache.commons.cli.UtilAgentTest#testStripQuotesEmptyString()	1	0	
+SUCCESSFUL	method	org.apache.commons.cli.UtilAgentTest#testStripQuotesSingleQuoteChar()	1	0	
+SUCCESSFUL	method	org.apache.commons.cli.UtilAgentTest#testStripQuotesTwoQuoteChars()	1	0	
+SUCCESSFUL	method	org.apache.commons.cli.UtilAgentTest#testStripQuotesOnlyOneLayerRemoved()	1	0	
+SUCCESSFUL	method	org.apache.commons.cli.UtilAgentTest#testStripQuotesInnerQuotesKept()	1	0	
+SUCCESSFUL	method	org.apache.commons.cli.UtilAgentTest#testStripQuotesSingleQuotesNotStripped()	1	0	
+SUCCESSFUL	method	org.apache.commons.cli.UtilAgentTest#testStripQuotesWhitespacePreserved()	1	0	
+SUCCESSFUL	method	org.apache.commons.cli.UtilAgentTest#testStripQuotesNullThrowsNPE()	1	0	

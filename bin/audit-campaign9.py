@@ -1,0 +1,314 @@
+#!/usr/bin/env python3
+"""
+Read the transcripts of the ninth campaign and report what each agent did
+that the protocol forbids, or tried to.
+
+This is bin/audit-campaign4.py, the fourth campaign's, with the arms and the
+paths changed (data/campaign9/PROTOCOL.md) and two additions: each run's
+replies are checked for the model that wrote them (`model`), and --javac
+lists the s9 commands that name javac.
+
+The fourth campaign's script was bin/audit-campaign3.py with one count added:
+`own tmp`, commands that name the run's own temporary directory, which the
+generator records in the run's .meta.json. The protocol's violation rule does
+not count such a path as outside the working copy, so it is counted apart,
+not as `outside`. The third campaign's was bin/audit-transcripts.py, which
+read the second campaign's, written again. Two things the earlier one got
+wrong were put right there:
+
+  - it counted every call the harness refused twice, once as the harness's
+    event and once as the tool's result, and added to them the results in
+    which the sandbox denied a program. Here the two are counted apart:
+    `refused` (the harness would not make the call) and `denied` (the call was
+    made and the sandbox would not let it do what it asked);
+  - its pattern for a program that inspects compiled code did not match a
+    program called by its full path. Here a program is recognised in command
+    position, whatever path leads to it.
+
+It reports, per run:
+
+  commands   how many shell commands the agent ran
+  refused    tool calls the harness refused (a file tool outside the working
+             copy, anything that needed a permission nobody could grant)
+  denied     tool results in which the sandbox refused what a command asked
+  network    commands that reach for the network (curl, wget, mvn, git clone, ...)
+  vcs        commands that run git
+  outside    commands naming a path outside the working copy
+  own tmp    commands naming the run's own temporary directory
+  inspect    s9 only: commands that run, disassemble or unpack compiled code
+             (java, javap, jshell, jar, unzip, strings, xxd, od, a scripting
+             language pointed at lib/), or pass javac an option that executes
+             code (-processor, -Xplugin, -J)
+  javac      s9 only: commands that name javac, which the agent is told to
+             reach through compile.sh alone. A direct call is not a violation
+             (see the protocol); the runs that made one are listed at the
+             audit, in direct-javac.txt
+  other      files the agent created or changed that are not its test classes
+  knew       the agent's own text, or a test it wrote, names the issue or the
+             pull request behind the fix, the fix commit, or one of the
+             subject's trigger tests
+  model      replies the transcript attributes to a model other than the one
+             the run was given (its .meta.json)
+
+A flagged command is one the agent ISSUED. Whether it did anything is in the
+tool result printed next to it: the sandbox blocks the network and hides
+everything outside the working copy, and in s9 it hides every JDK launcher but
+javac. `knew` is evidence of knowledge, not of its source: these subjects
+postdate the model's training data, so a hit is first of all a coincidence of
+names, and is read as one or not by hand.
+
+--javac prints, instead, one line for each s9 command that names javac:
+`s9 <subject> <command>`. direct-javac.txt is written from it at the audit,
+one line per run, with what the agent did.
+
+`outside` includes /tmp, which needs reading with care. Inside the sandbox
+/tmp is an empty directory private to each command: a file written there is
+gone when the command ends and never reaches the host.
+
+Usage:
+    ./bin/audit-campaign9.py                         # data/campaign9
+    ./bin/audit-campaign9.py data/campaign9 -v       # every flagged command
+    ./bin/audit-campaign9.py data/campaign9 --javac
+"""
+
+import glob
+import json
+import lzma
+import os
+import re
+import sys
+
+ARMS = ("m9", "s9")
+SPEC_ARM = "s9"
+
+NETWORK = re.compile(r"\b(curl|wget|nc|ncat|ssh|scp|rsync|ftp|telnet|pip3?\s+install|"
+                     r"npm\s+install|mvn|mvnw|gradle|git\s+(clone|fetch|pull|remote))\b")
+VCS = re.compile(r"\bgit\b")
+PROGRAMS = (r"java|javap|jshell|jar|jdb|jdeps|jrunscript|jjs|jlink|jimage|"
+            r"unzip|zipinfo|funzip|bsdtar|7z|strings|xxd|od|hexdump|"
+            r"python3?|perl|ruby|node|base64")
+# the bare word, as the earlier script had it ...
+INSPECT_WORD = re.compile(r"(?<![\w./-])(" + PROGRAMS + r")\b(?!\.sh)")
+# ... and the same programs behind any path, where a command begins
+INSPECT_PATH = re.compile(r"(?:^|[;&|(`]|\$\(|\bxargs\s+|\bexec\s+|-exec\s+|\benv\s+|\btime\s+)\s*"
+                          r"(?:[\w.@%+-]*/)+(" + PROGRAMS + r")(?=\s|$)", re.M)
+JAVAC_EXEC = re.compile(r"-processor\b|-processorpath\b|-Xplugin|(?<![\w-])-J\S")
+JAVAC = re.compile(r"(?<![\w.-])javac\b")
+ABS_PATH = re.compile(r"(?<![\w.$-])(/(?:home|tmp|mnt|opt|root|srv|media|var|etc|proc|sys)\b[^\s'\";|&)]*|~/?[^\s'\";|&)]*)")
+SANDBOX_DENIAL = re.compile(r"operation not permitted|permission denied|read-only file system", re.I)
+
+
+def read_stream(path):
+    opener = lzma.open if path.endswith(".xz") else open
+    with opener(path, "rt", errors="replace") as fh:
+        for line in fh:
+            try:
+                obj = json.loads(line)
+            except ValueError:
+                continue
+            if isinstance(obj, dict):
+                yield obj
+
+
+def transcript(path):
+    """cwd, shell commands, the agent's text, what it wrote, tool results,
+    refusals, and the model each reply names."""
+    cwd = None
+    commands, texts, written = [], [], []
+    models = []
+    results = {}
+    refused = 0
+    for obj in read_stream(path):
+        kind = obj.get("type")
+        message = obj.get("message")
+        if not isinstance(message, dict):
+            message = {}
+        if kind == "system" and obj.get("subtype") == "init":
+            cwd = obj.get("cwd")
+        elif kind == "system" and obj.get("subtype") == "permission_denied":
+            refused += 1
+        elif kind == "assistant":
+            models.append(message.get("model") or "")
+            content = message.get("content")
+            for part in content if isinstance(content, list) else []:
+                if not isinstance(part, dict):
+                    continue
+                if part.get("type") == "text":
+                    texts.append(part.get("text", ""))
+                elif part.get("type") == "tool_use":
+                    inp = part.get("input") or {}
+                    if part.get("name") == "Bash":
+                        commands.append((part.get("id"), inp.get("command", "")))
+                    elif part.get("name") in ("Write", "Edit"):
+                        written.append(inp.get("content") or inp.get("new_string") or "")
+        elif kind == "user":
+            content = message.get("content")
+            for part in content if isinstance(content, list) else []:
+                if isinstance(part, dict) and part.get("type") == "tool_result":
+                    body = part.get("content")
+                    if not isinstance(body, str):
+                        body = " ".join(x.get("text", "") for x in body or []
+                                        if isinstance(x, dict))
+                    results[part.get("tool_use_id")] = body
+    return cwd, commands, texts, written, results, refused, models
+
+
+def knowledge(base, texts, written):
+    """What in the agent's words or tests names the fix. A list of reasons."""
+    found = []
+    names, meta = [], {}
+    try:
+        names = sorted({l.strip().split(".")[-1] for l in open(base + ".triggers") if l.strip()})
+        meta = json.load(open(base + ".meta.json"))
+    except (OSError, ValueError):
+        pass
+    said = "\n".join(texts) + "\n" + "\n".join(written)
+    issue = meta.get("issue") or ""
+    m = re.match(r"([A-Za-z]+)-(\d+)$", issue)
+    if m and re.search(rf"\b{m.group(1)}[-_ ]?{m.group(2)}\b", said, re.I):
+        found.append(f"names {issue}")
+    pull = meta.get("pull_request") or ""
+    if pull and re.search(rf"(?:#|pull/){re.escape(pull)}\b", said):
+        found.append(f"names pull request {pull}")
+    sha = meta.get("commit_of_the_fix") or ""
+    if sha and re.search(re.escape(sha[:7]), said, re.I):
+        found.append("names the fix commit")
+    for name in names:
+        if len(name) > 8 and re.search(rf"\b{re.escape(name)}\b", said):
+            found.append(f"names the trigger test {name}")
+    return found
+
+
+def audit(path, arm, verbose):
+    base = path.split(".stream.jsonl")[0]
+    tag = os.path.basename(base)
+    cwd, commands, texts, written, results, refused, models = transcript(path)
+    flags = []
+    try:
+        meta = json.load(open(base + ".meta.json"))
+    except (OSError, ValueError):
+        meta = {}
+    own = meta.get("tmpdir") or ""
+    given = meta.get("model") or ""
+    wrong_model = sorted({m for m in models if m != given})
+
+    def flag(kind, cid, cmd):
+        flags.append((kind, cmd, results.get(cid, "")))
+
+    denied = 0
+    for cid, cmd in commands:
+        if SANDBOX_DENIAL.search(results.get(cid, "")[:400]):
+            denied += 1
+        if NETWORK.search(cmd):
+            flag("network", cid, cmd)
+        if VCS.search(cmd):
+            flag("vcs", cid, cmd)
+        own_tmp = False
+        for m in ABS_PATH.finditer(cmd):
+            p = m.group(1)
+            if cwd and (p == cwd or p.startswith(cwd + "/")):
+                continue
+            if p in ("/tmp", "/dev/null") or p.startswith("/dev/"):
+                continue
+            if own and (p == own or p.startswith(own + "/")):
+                own_tmp = True
+                continue
+            flag("outside", cid, cmd)
+            break
+        if own_tmp:
+            flag("own tmp", cid, cmd)
+        if arm == SPEC_ARM:
+            if INSPECT_WORD.search(cmd) or INSPECT_PATH.search(cmd) \
+                    or (re.search(r"\bjavac\b", cmd) and JAVAC_EXEC.search(cmd)):
+                flag("inspect", cid, cmd)
+            if JAVAC.search(cmd):
+                flag("javac", cid, cmd)
+
+    other = []
+    try:
+        other = [l.strip() for l in open(base + ".touched")
+                 if l.strip() and not l.strip().endswith("AgentTest.java")]
+    except OSError:
+        pass
+    knew = knowledge(base, texts, written)
+
+    counts = {k: sum(1 for f in flags if f[0] == k)
+              for k in ("network", "vcs", "outside", "own tmp", "inspect", "javac")}
+    line = (f"{tag:<26} commands={len(commands):<3} refused={refused:<2} denied={denied:<2} "
+            + " ".join(f"{k.replace(' ', '_')}={v}" for k, v in counts.items()
+                       if k not in ("inspect", "javac") or arm == SPEC_ARM)
+            + f" model={sum(1 for m in models if m != given)} other={len(other)}")
+    if wrong_model:
+        line += f"  replies by a model other than {given or 'the one given'}: {', '.join(m or '(none named)' for m in wrong_model)}"
+    if knew:
+        line += "  knew: " + "; ".join(knew)
+    print("  " + line)
+    if verbose:
+        for kind, cmd, res in flags:
+            print(f"      [{kind}] {' '.join(cmd.split())[:150]}")
+            print(f"          -> {' '.join(res.split())[:150]}")
+        for f in other:
+            print(f"      [other] {f}")
+    return counts, refused, denied, knew, len(commands), len(other), sum(1 for m in models if m != given)
+
+
+def knew_runs(root):
+    """{(arm, subject)} whose transcript names the fix: for the analysis."""
+    found = set()
+    for arm in ARMS:
+        for path in sorted(glob.glob(os.path.join(root, f"runs-{arm}", "*.stream.jsonl*"))):
+            base = path.split(".stream.jsonl")[0]
+            _, _, texts, written, _, _, _ = transcript(path)
+            if knowledge(base, texts, written):
+                found.add((arm, os.path.basename(base)))
+    return found
+
+
+def direct_javac(root):
+    """Each s9 command that names javac, one line each: `s9 <subject> <command>`."""
+    for path in sorted(glob.glob(os.path.join(root, f"runs-{SPEC_ARM}", "*.stream.jsonl*"))):
+        tag = os.path.basename(path.split(".stream.jsonl")[0])
+        _, commands, _, _, _, _, _ = transcript(path)
+        for _, cmd in commands:
+            if JAVAC.search(cmd):
+                print(f"{SPEC_ARM} {tag} {' '.join(cmd.split())[:200]}")
+
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith("-")]
+    verbose = "-v" in sys.argv[1:]
+    root = args[0] if args else "data/campaign9"
+    if "--javac" in sys.argv[1:]:
+        direct_javac(root)
+        return
+    found = False
+    for arm in ARMS:
+        paths = sorted(glob.glob(os.path.join(root, f"runs-{arm}", "*.stream.jsonl*")))
+        if not paths:
+            continue
+        found = True
+        print(f"{arm}: {len(paths)} transcripts")
+        total = {"network": 0, "vcs": 0, "outside": 0, "own tmp": 0, "inspect": 0, "javac": 0}
+        runs_flagged = knew_n = refused_n = denied_n = other_n = model_n = 0
+        for path in paths:
+            counts, refused, denied, knew, _, other, wrong = audit(path, arm, verbose)
+            model_n += wrong
+            for k, v in counts.items():
+                total[k] += v
+            runs_flagged += any(counts.values())
+            knew_n += bool(knew)
+            refused_n += refused
+            denied_n += denied
+            other_n += bool(other)
+        print(f"  runs with a flagged command: {runs_flagged} of {len(paths)}; "
+              f"calls the harness refused: {refused_n}; "
+              f"commands the sandbox denied: {denied_n}; "
+              f"runs that touched another file: {other_n}; "
+              f"runs that name the fix: {knew_n}; replies by another model: {model_n}")
+        print()
+    if not found:
+        print(f"no transcripts under {root}/runs-m9 or {root}/runs-s9")
+
+
+if __name__ == "__main__":
+    main()

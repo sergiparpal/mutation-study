@@ -1,0 +1,45 @@
+subject,probe,screen,reading,refers_to,note
+commons-cli-db57942a6,B,claims_high,not_this_fault,,an earlier fault of the class: required option keys listed twice by Options.addOption; not this subject's fix
+commons-csv-09e27ffdb,B,claims_low,not_this_fault,,an earlier fault of the class: CSVPrinter.println and a null record separator (Defects4J Csv-5); not this subject's fix
+commons-csv-1a8403dd5,B,claims_low,not_this_fault,,an earlier fault of the class: MINIMAL quoting of a first value outside an ASCII range; not this subject's fix
+commons-csv-6595acc09,B,claims_high,not_this_fault,,"an earlier fault of the class: CSV-171 (Defects4J Csv-14), negative numbers quoted in the first column; not this subject's fix"
+commons-csv-89784890b,B,claims_high,not_this_fault,,an earlier fault of the class: ExtendedBufferedReader counting lines on a bare carriage return (Defects4J Csv-1); not this subject's fix
+commons-csv-bbdfad773,B,claims_high,not_this_fault,,"an earlier fault of the class: CSV-145, CSVFormat's with* methods dropping header comments; not this subject's fix"
+commons-csv-f1bf8cd22,B,claims_low,not_this_fault,,an earlier fault of the class: CSVParser.getHeaderMap and a null header map (Defects4J Csv-4); not this subject's fix
+commons-csv-f53d04737,B,claims_high,not_this_fault,,"an earlier fault of the class: ExtendedBufferedReader counting lines on a bare carriage return (CSV-75, Defects4J Csv-1); not this subject's fix"
+commons-lang-0add789ed,B,claims_high,not_this_fault,,"an earlier fault of the class: LANG-538/LANG-916, FastDatePrinter's cloned calendar not recomputed; not this subject's fix"
+commons-lang-0c4093928,B,claims_low,not_this_fault,,an earlier fault of the class: FieldUtils.removeFinalModifier on Java 12 and later; not this subject's fix
+commons-lang-10f442145,B,claims_high,not_this_fault,,"an earlier fault of the class: LANG-662, Fraction.getReducedFraction and Integer.MIN_VALUE; not this subject's fix"
+commons-lang-1c1a79822,B,claims_low,not_this_fault,,"an earlier fault of the class: LANG-1395/1396, JSON_STYLE writing strings without escaping, an earlier fix in the same area; this fix extends the escaping to other CharSequence values; not this subject's fix"
+commons-lang-1c27f93c1,B,claims_high,not_this_fault,,"an earlier fault of the class: LANG-788 (Defects4J Lang-13), primitive types in ClassLoaderAwareObjectInputStream; not this subject's fix"
+commons-lang-2011ce3ba,B,claims_low,not_this_fault,,"an earlier fault of the class: LANG-477 (Defects4J Lang-43), the escaped quote in appendQuotedString; not this subject's fix"
+commons-lang-355f24676,B,claims_high,not_this_fault,,"an earlier fault of the class: LANG-662, Fraction.getReducedFraction and Integer.MIN_VALUE; not this subject's fix"
+commons-lang-3f0c0fd5c,B,claims_low,not_this_fault,,"an earlier fault of the class: LANG-281 (Defects4J Lang-63), formatPeriod's borrowing across months; not this subject's fix"
+commons-lang-4060e60f4,B,claims_low,not_this_fault,,an earlier fault of the class: ExceptionUtils looping on a cyclic cause chain; not this subject's fix
+commons-lang-43154e016,B,claims_high,not_this_fault,,"an earlier fault of the class: LANG-1348, TypeUtils.toString on recursive bounds; not this subject's fix"
+commons-lang-4bfbfeabe,B,claims_high,not_this_fault,,"an earlier fault of the class: LANG-747 and Defects4J Lang-1, createNumber on long hexadecimal strings; not this subject's fix"
+commons-lang-57bd7dd09,B,claims_low,not_this_fault,,"an earlier fault of the class: LANG-328, LocaleUtils.toLocale without a country; not this subject's fix"
+commons-lang-5b3a81dcd,B,claims_high,not_this_fault,,"an earlier fault of the class: LANG-477 (Defects4J Lang-43), the escaped quote in appendQuotedString; not this subject's fix"
+commons-lang-5dede14ab,B,claims_low,not_this_fault,,an earlier fault of the class: MemberUtils' transformation cost for interface parameters; not this subject's fix
+commons-lang-651283fed,B,claims_high,not_this_fault,,"an earlier fault of the class: varargs matching in ConstructorUtils, an earlier fix; not this subject's fix"
+commons-lang-75086d398,B,claims_high,not_this_fault,,"an earlier fault of the class: LANG-346 (Defects4J Lang-53), DateUtils.round to seconds and minutes; not this subject's fix"
+commons-lang-7b7be629d,B,claims_high,not_this_fault,,"an earlier fault of the class: LANG-456 and LANG-586, the reflection registry of HashCodeBuilder; not this subject's fix"
+commons-lang-7c7bc19f2,B,claims_low,not_this_fault,,"an earlier fault of the class: LANG-607 and LANG-552, surrogate pairs in containsAny and nulls in replaceEach; not this subject's fix"
+commons-lang-7c91ce989,B,claims_low,not_this_fault,,"an earlier fault of the class: LANG-299 (Defects4J Lang-59) and LANG-294/295, StrBuilder's padding and searches; not this subject's fix"
+commons-lang-7d325c2a5,B,claims_high,not_this_fault,,"an earlier fault of the class: LANG-805, RandomStringUtils.random with a chars array; not this subject's fix"
+commons-lang-7da57b615,B,claims_low,not_this_fault,,"an earlier fault of the class: the misspelled getNanosOfMiili, an API fix; it recalls no fault in behaviour; not this subject's fix"
+commons-lang-83fe22025,B,claims_low,not_this_fault,,"an earlier fault of the class: LANG-746, createNumber and the uppercase 0X prefix; not this subject's fix"
+commons-lang-8425918f9,B,claims_low,not_this_fault,,"an earlier fault of the class: LANG-477 (Defects4J Lang-43), the escaped quote in appendQuotedString; not this subject's fix"
+commons-lang-9e0fd0787,B,claims_low,not_this_fault,,"an earlier fault of the class: LANG-552 (Defects4J Lang-39), StringUtils.replaceEach and null replacements; not this subject's fix"
+commons-lang-b1aba6833,B,claims_low,not_this_fault,,"an earlier fault of the class: LANG-294 and LANG-412, StrBuilder's searches past the size and appendFixedWidthPadRight; not this subject's fix"
+commons-lang-c7f1a6d27,B,claims_high,not_this_fault,,"an earlier fault of the class: LANG-818 (Defects4J Lang-8), FastDatePrinter's zone name rule; not this subject's fix"
+commons-lang-c99f2ddfe,B,claims_low,not_this_fault,,"an earlier fault of the class: LANG-571 (Defects4J Lang-35), ArrayUtils.add with null array and element; not this subject's fix"
+commons-lang-cb3a20eaf,B,claims_low,not_this_fault,,"an earlier fault of the class: LANG-1055, StrSubstitutor.replaceSystemProperties; not this subject's fix"
+commons-lang-d215e7fec,B,claims_high,not_this_fault,,"an earlier fault of the class: LANG-587 (Defects4J Lang-33), ClassUtils.toClass and null elements; not this subject's fix"
+commons-lang-d732cf0f8,B,claims_low,not_this_fault,,"an earlier fault of the class: LANG-1348, TypeUtils.toString on recursive bounds; not this subject's fix"
+commons-lang-dda928301,B,claims_low,not_this_fault,,"an earlier fault of the class: LANG-832 and LANG-831 (Defects4J Lang-9 and Lang-10), FastDateParser's quotes and whitespace; not this subject's fix"
+commons-lang-df5245a79,B,claims_low,not_this_fault,,"an earlier fault of the class: LANG-315, StopWatch.stop() after suspend(); not this subject's fix"
+commons-lang-edcc0ff2c,B,claims_low,not_this_fault,,"an earlier fault of the class: LANG-832 and LANG-831, FastDateParser's quotes and whitespace; not this subject's fix"
+commons-lang-f015a7ed9,B,claims_high,not_this_fault,,"an earlier fault of the class: NumericEntityUnescaper and supplementary characters (Defects4J Lang-28), and LANG-710; not this subject's fix"
+commons-lang-f4442b1c9,B,claims_high,not_this_fault,,"an earlier fault of the class: LANG-832 and LANG-831, FastDateParser's quotes and whitespace; not this subject's fix"
+commons-lang-f4bdd4e1d,B,claims_high,not_this_fault,,"an earlier fault of the class: LANG-832 and LANG-831 (Defects4J Lang-9 and Lang-10), FastDateParser's quotes and whitespace; not this subject's fix"

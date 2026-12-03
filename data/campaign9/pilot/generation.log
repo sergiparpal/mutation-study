@@ -1,0 +1,46 @@
+[commons-lang-6c4269eb8] staging the fixed revision (w-hMl7beQo)
+[commons-lang-6c4269eb8] leak scan: clean
+[commons-lang-6c4269eb8] invoking agent (claude-opus-5-5, effort high, m9)
+[commons-lang-6c4269eb8] agent done: $0.397 turns=9 state=ok
+[commons-lang-6c4269eb8] left out 0 of 41 tests
+[commons-lang-6c4269eb8] packaged: commons-lang-6c4269eb8-m9.tar.bz2
+
+m9 suites packaged: 1
+failures:           0
+tests left out:     0 of 41 (0.0%)
+cost, as reported:  $0.40
+[commons-lang-6c4269eb8] staging the fixed revision (w-rDRUc27E)
+[commons-lang-6c4269eb8] leak scan: clean
+[commons-lang-6c4269eb8] invoking agent (claude-opus-5-5, effort high, s9)
+[commons-lang-6c4269eb8] agent done: $0.434 turns=6 state=ok
+[commons-lang-6c4269eb8] round 1: left out 2 failing test(s)
+[commons-lang-6c4269eb8] left out 2 of 45 tests
+[commons-lang-6c4269eb8] packaged: commons-lang-6c4269eb8-s9.tar.bz2
+
+s9 suites packaged: 1
+failures:           0
+tests left out:     2 of 45 (4.4%)
+cost, as reported:  $0.43
+[commons-csv-ab3d7236] staging the fixed revision (w-lH1uxVzq)
+[commons-csv-ab3d7236] leak scan: clean
+[commons-csv-ab3d7236] invoking agent (claude-opus-5-5, effort high, s9)
+[commons-csv-ab3d7236] agent done: $0.596 turns=7 state=ok
+[commons-csv-ab3d7236] round 1: left out 2 failing test(s)
+[commons-csv-ab3d7236] left out 2 of 56 tests
+[commons-csv-ab3d7236] packaged: commons-csv-ab3d7236-s9.tar.bz2
+
+s9 suites packaged: 2
+failures:           0
+tests left out:     4 of 101 (4.0%)
+cost, as reported:  $1.03
+[commons-csv-ab3d7236] staging the fixed revision (w-P86DD9HA)
+[commons-csv-ab3d7236] leak scan: clean
+[commons-csv-ab3d7236] invoking agent (claude-opus-5-5, effort high, m9)
+[commons-csv-ab3d7236] agent done: $0.595 turns=10 state=ok
+[commons-csv-ab3d7236] left out 0 of 60 tests
+[commons-csv-ab3d7236] packaged: commons-csv-ab3d7236-m9.tar.bz2
+
+m9 suites packaged: 2
+failures:           0
+tests left out:     0 of 101 (0.0%)
+cost, as reported:  $0.99
