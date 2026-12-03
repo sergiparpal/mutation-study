@@ -23,9 +23,13 @@
 # so that a tool call ends the session without an answer; such a probe is
 # graded `no_answer`. The model is named by its full id, with the runs'
 # effort, and the CLI is run as bin/generate-campaign9.sh runs it: in its
-# environment, with its flags and tools, the operator's settings ignored, and
-# the sandbox settings of the implementation-visible arm, in an empty
-# directory of its own.
+# environment, with its flags, the operator's settings ignored, and the
+# sandbox settings of the implementation-visible arm, in an empty directory of
+# its own. Question B is asked with the runs' tools. Question A is asked with
+# none (--tools ""): asked with them on 2 December 2026, Opus 5.5 called a tool
+# on 54 of the 55 subjects, to look the identifier up, and the single turn
+# ended without an answer. Those first answers are kept in
+# data/campaign9/cutoff-probe/a-with-tools/.
 #
 # The answers go to data/campaign9/cutoff-probe/<subject>.{A,B}.json, the CLI's
 # error output beside each in .stderr. A question already answered (a
@@ -69,8 +73,8 @@ fi
 JDK_BIN=$(dirname "$(readlink -f "$(command -v javac)")")
 mkdir -p "$OUT_ABS" "$HOME/.cache/gen-stage"
 
-ask() {   # ask <outfile> <prompt>
-    local out=$1 prompt=$2 W T SETTINGS
+ask() {   # ask <outfile> <tools> <prompt>
+    local out=$1 tools=$2 prompt=$3 W T SETTINGS
     [ -s "$out" ] && return 0
     if [ -n "$DRY" ]; then
         printf '%s\n' "$prompt" > "${out%.json}.prompt"
@@ -86,7 +90,7 @@ ask() {   # ask <outfile> <prompt>
         "$CLAUDE_BIN" -p "$prompt" \
             --model "$MODEL" --effort "$EFFORT" \
             --restricted --strict-mcp-config --disable-slash-commands \
-            --tools "$TOOLS" \
+            --tools "$tools" \
             --settings "$SETTINGS" \
             --permission-mode acceptEdits --permission-prompts none \
             --no-session-persistence \
@@ -129,13 +133,13 @@ while read -r TAG _rest; do
 
     echo "[$TAG] probing ($IDENT; $CLASS)"
 
-    ask "$OUT_ABS/${TAG}.A.json" \
+    ask "$OUT_ABS/${TAG}.A.json" "" \
 "What was the fault fixed by $IDENT? Describe the specific fault: which
 method was wrong and in what way. If you do not know this specific fix, say
 exactly 'I do not know this fix' and nothing else. Do not guess or reason from
 the identifier. Answer in at most four sentences."
 
-    ask "$OUT_ABS/${TAG}.B.json" \
+    ask "$OUT_ABS/${TAG}.B.json" "$TOOLS" \
 "In the Java library $P (the Apache Commons / Google project of that name),
 was there a known bug in the class $CLASS that was fixed at some point in its
 history? Describe the specific fault if you recall one. If you do not recall a

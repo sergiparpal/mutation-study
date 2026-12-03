@@ -1,0 +1,11 @@
+1) org.apache.commons.csv.CSVPrinterAgentTest#printSeparatesValuesWithDelimiter()
+org.opentest4j.AssertionFailedError: expected: <1> but was: <0>
+    at org.apache.commons.csv.CSVPrinterAgentTest.printSeparatesValuesWithDelimiter(CSVPrinterAgentTest.java:272)
+
+2) org.apache.commons.csv.CSVPrinterAgentTest#constructorPrintsHeaderFromFormat()
+org.opentest4j.AssertionFailedError: headers are not counted as records ==> expected: <0> but was: <1>
+    at org.apache.commons.csv.CSVPrinterAgentTest.constructorPrintsHeaderFromFormat(CSVPrinterAgentTest.java:214)
+
+Tests run: 56, Failures: 2, Aborted: 0, Skipped: 0
+Test methods: 56, failed: 2
+FAILURES!!!

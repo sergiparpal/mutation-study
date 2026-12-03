@@ -10,8 +10,9 @@ date and reason, before the step it affects.
 This is the campaign's second design. The first made the second campaign's
 comparison again on Defects4J; its pilot and memorisation probe were run, and
 it was left before any run on the subjects (below, "The first design"). Its
-protocol and records are in `defects4j/`. No run has been made on this
-design's subjects, and no model has been run for it yet.
+protocol and records are in `defects4j/`. For this design the pilot and the
+cutoff probe have been run with the model; no run has been made on its
+subjects.
 
 ## Why a ninth campaign
 
@@ -132,7 +133,7 @@ stays as it ran:
   comparisons replaced by Sonnet 5's runs on the same subjects (below);
 - `bin/probe-cutoff-campaign9.sh` and `bin/grade-cutoff-campaign9.py` are the
   first campaign's memorisation probe and its screen, asked about these
-  subjects (below, "The cutoff probe");
+  subjects, question A with no tools (below, "The cutoff probe");
 - `bin/probe-requests-campaign9.py` is new. It runs the CLI as the generator
   does, against the stand-in for the API of `bin/agent-sandbox.py`, which
   makes 21 tool calls. For each request, it records what the CLI asks of the
@@ -415,8 +416,8 @@ None is a test of this protocol.
   not the model's, so the check cannot show whether the level changes within
   a real run.
 - **That the fixes postdate the training data** rests on the date Anthropic
-  gives and on the cutoff probe, which asks about every subject's fix once,
-  in a single sample per question.
+  gives and on the cutoff probe, which found none of the 55 fixes known. It
+  asked about each fix once, a single sample per question.
 - **Only the fix is new.** These are long-lived classes of libraries the model
   knows well. Their code as it stood before the fix, with the fault in it, may
   be in the training data. What the model cannot have seen is the fix and its
@@ -461,8 +462,10 @@ list prices, $69.97 in all. In the first design's pilot, Opus 5.5 cost 1.8
 times what Sonnet 5 had cost on the same bugs; at that ratio the 110 runs
 would cost about $126. Opus 5.5's list prices are twice Sonnet 5's, and the
 limit of $10 a run stops a run at about the same number of tokens as the
-earlier campaigns' $5. The pilot gives the first figure on these subjects.
-The pilot is four runs, about $5; the cutoff probe is 110 questions, about $4.
+earlier campaigns' $5. The pilot cost $2.02, against the $2.07 of Sonnet
+5's runs of the same subjects in the fourth campaign's pilot: on these
+subjects Opus 5.5 took fewer turns. At the estimate above, the 110 runs cost
+about $70 to $126. The cutoff probe cost $3.96.
 
 ## Checks made without the model
 
@@ -586,39 +589,110 @@ differs in that line only.
 
 ## Pilot
 
-Four runs with the model, with the user's agreement: the fourth campaign's
-pilot, the third campaign's two pilot subjects, `commons-lang-6c4269eb8`
-(`WordUtils`), fixed on 26 June 2026, and `commons-csv-ab3d7236`
-(`CSVPrinter`), fixed on 16 July 2026, each in both arms, with the third
-campaign's records (`../campaign3/pilot/subjects/`). `m9` goes first for the
-first and `s9` for the second (`../campaign3/pilot/subjects.txt`). The record
-goes into `pilot/` and is not part of any result. The cutoff probe is made at
-the same time. The first of the two is from before the model's cutoff; the
-pilot checks the pipeline, not the hypotheses.
+The pilot was four runs with the model, made on 2 December 2026 with the
+user's agreement: the fourth campaign's pilot, the third campaign's two pilot
+subjects, `commons-lang-6c4269eb8` (`WordUtils`), fixed on 26 June 2026, and
+`commons-csv-ab3d7236` (`CSVPrinter`), fixed on 16 July 2026, each in both
+arms, with the third campaign's records (`../campaign3/pilot/subjects/`).
+`m9` went first for the first and `s9` for the second. The generator was this
+campaign's, at commit `3b37bae`, after the checks above. Just before it, the
+output of those checks was deleted, and the three checks of step 0 were made
+again. Every check of each passed. `saved-copies.txt` and `requests.txt` came
+out the same byte for byte, `requests.txt` with the `s9` settings too but for
+the arm's name, and the probe differed from `probe.txt` only in temporary
+names and in the count of entries when a run starts, 3 or 4. This campaign's
+scripts then audited the runs and measured detection and mutation. The record
+is in `pilot/`, with the audit's output in `pilot/audit.txt`. It is not part
+of any result. The first of the two subjects is from before the model's
+cutoff; the pilot checks the pipeline, not the hypotheses.
+
+- **Runs.** All four ended normally on CLI 2.1.316, every reply from
+  `claude-opus-5-5`, at effort `high`. They ran from 22:50 to 22:58 UTC and
+  cost $2.02 at list prices, $0.99 in `m9` and $1.03 in `s9`; Sonnet 5's runs
+  of the fourth campaign's pilot cost $2.07. `m9` took 9 turns on
+  `commons-lang-6c4269eb8` and 10 on `commons-csv-ab3d7236`, where `m4` had
+  taken 13 and 20; `s9` took 6 and 7, where `s4` had taken 7 and 13.
+- **Commands.** Each agent read its working copy and wrote one test class
+  and nothing else. In `m9` each ran its class through `_tools/test.sh`; in
+  `s9` each read the javadoc pages, turning them into text with `sed`, and
+  compiled through `compile.sh` and nothing else. The transcripts show no
+  network command and no path outside the working copy, and the sandbox
+  denied nothing. The harness refused one call, in `m9` on
+  `commons-lang-6c4269eb8`: a here-document that ran Python to edit the test
+  class, which the agent then edited with the Edit tool.
+- **Audit.** It flagged no command. No `s9` command inspects compiled code or
+  names `javac`. No run names the fix, and every reply is from
+  `claude-opus-5-5`.
+- **Temporary directory.** At the end each run's held only the CLI's empty
+  directories (`.tmp.tar.xz`).
+- **Measurement.** Acceptance left out no test in `m9`, of 41 and 60, and 2
+  of 45 and 2 of 56 in `s9`, which failed on the fixed revision. `m9`
+  detects `commons-lang-6c4269eb8`'s fault, with a test of
+  `containsAllWords` across line breaks. The other three suites are `Pass`,
+  and none is `Broken`. In the fourth campaign's pilot all four were `Pass`.
+  The verdicts check the pipeline and nothing else.
+- **Mutation.** PIT gave every suite a figure. Pooled, `m9` killed 92.9% of
+  its mutants and covered 100% of the lines, and `s9` 84.1% and 96.2%. On the
+  same subjects Sonnet 5's `m4` suites had killed 83.0% and covered 96.2%,
+  and its `s4` suites 69.8% and 90.4%.
+- **The records** were searched for the machine's name, its time zone, its
+  operating system and details of the account, with the transcripts and
+  archives unpacked. None of these is in them. Build and compile logs give
+  paths under the user's home directory, the same kinds of path, in the same
+  numbers, as the fourth campaign's pilot.
 
 ## The cutoff probe
 
 `bin/probe-cutoff-campaign9.sh` asks Opus 5.5 about each of the 55 subjects
 the two questions of the first campaign's memorisation probe (§2.8), in
 single-turn sessions, with the model and the effort of the runs, in the
-generator's environment: 110 calls, about $4.
+generator's environment: 110 calls.
 
 - **A** names the fix by its identifier and asks what fault it fixed: the Jira
   issue in the commit message when there is one (4 subjects), else the pull
   request (44), else the commit (7). The commit message is not given: it
-  describes the fault.
+  describes the fault. A is asked with no tools (`--tools ""`), so that the
+  model answers from what it knows or disclaims (below).
 - **B** names the first production class the fix changes and asks for a bug
-  fixed in it, word for word the first probe's question.
+  fixed in it, word for word the first probe's question, with the runs' tools.
 
 `bin/grade-cutoff-campaign9.py` screens the answers as the first probe's
 screen did, against the identifiers and literals the fix adds or removes in
 the production code. Every answer that does not disclaim is then read by hand
 against the fix, and the readings go to `cutoff-probe-readings.csv`. A
 subject is flagged when an answer gives the fault the fix repairs, with its
-mechanism (recalled) or its symptom (recognised). The probe is run with the
+mechanism (recalled) or its symptom (recognised). The probe was run with the
 user's agreement, with the pilot, before this protocol is fixed. The flagged
 subjects are listed here and in `probe-flagged.txt`, which the analysis
 reads: they are the subjects sensitivity 7 leaves out.
+
+**Result.** The probe was made on 2 December 2026 from 22:58 to 23:09 UTC,
+right after the pilot and from the same commit, and question A again from
+23:13 to 23:16 UTC. Every answer is from `claude-opus-5-5`; the probe cost
+$3.96 at list prices. The answers are in `cutoff-probe/`, the screen in
+`cutoff-probe-grades.csv` and the readings in `cutoff-probe-readings.csv`.
+
+- **Question A.** Asked first with the runs' tools, it got no answer for 54
+  of the 55 subjects: in each the model called a tool, presumably to look the
+  identifier up, and the single turn ended. It disclaimed on the fifty-fifth,
+  `commons-lang-05fffe85e`, named by its issue LANG-1840. Those answers are
+  kept in `cutoff-probe/a-with-tools/`. A check with the stand-in showed that
+  with no tools the CLI sends the question with none at all, and with the
+  user's agreement question A was asked again that way. The model disclaimed
+  on all 55: "I do not know this fix".
+- **Question B.** The model disclaimed on 11 subjects and described a fault
+  on 44. Read against the fixes, none of the 44 is the subject's fix. Each is
+  an earlier fault of the class, most of them faults that Defects4J holds:
+  LANG-477 for `ExtendedMessageFormat`, LANG-831 and LANG-832 for
+  `FastDateParser`, CSV-171 or Csv-1 for the CSV classes. The nearest are
+  earlier fixes in the same area: the escaping of strings in `JSON_STYLE`
+  for `commons-lang-1c1a79822`, whose fix extends it to other
+  `CharSequence` values, and an overflow in `Fraction` for two subjects.
+- **Flagged: none.** Sensitivity analysis 7 is the primary analysis.
+
+Where the first design's probe found 37 of the Defects4J sample's 40 faults
+in the model's memory, this one finds none of these 55. The model knows the
+classes and their older faults well, and nothing of these fixes.
 
 ## The first design
 
@@ -660,7 +734,8 @@ the options it recommended, and they stand for this design:
    5.5's list prices are twice Sonnet 5's.
 4. **A probe of the model's memory, run with the pilot.** In the first design
    it was the first campaign's memorisation probe; here it is the cutoff
-   probe.
+   probe. On 2 December 2026, after question A had gone unanswered with
+   the runs' tools, the user chose to ask it again with none.
 
 On the same day, shown the first design's probe, the user chose these
 subjects: the fourth campaign's 55 fixed after the model's training data.
