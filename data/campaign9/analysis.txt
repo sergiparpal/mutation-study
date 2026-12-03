@@ -1,0 +1,117 @@
+Runs
+  m9: 55 runs of 55, 55 with an accepted suite; $43.95 at list prices, 10.4 turns a run
+      model ['claude-opus-5-5']  effort ['high']  CLI ['2.1.316']  commits ['adf7617']
+      tests left out at acceptance: 0 of 3046 (0.0%)
+  s9: 55 runs of 55, 55 with an accepted suite; $53.90 at list prices, 10.6 turns a run
+      model ['claude-opus-5-5']  effort ['high']  CLI ['2.1.316']  commits ['adf7617']
+      tests left out at acceptance: 54 of 3727 (1.4%)
+
+Violations listed in violations.txt: 0
+
+========================================================================
+PRIMARY ANALYSIS (runs with a violation left out)
+  H1, paired set: 54 subjects
+      detection  m9 34/54 (63.0%)   s9 6/54 (11.1%)
+      both 5, m9 only 29, s9 only 1, neither 19
+      exact McNemar, two-sided: p = 5.77e-08
+      difference +51.9 points, 95% bootstrap interval [+37.0, +66.7]
+========================================================================
+
+Decision on H1, by the rule fixed in the protocol:
+  H1 rejected with m9 above s9: with Opus 5.5, on faults that postdate its
+  training data, the arms differ in detection in the direction they do for Sonnet 5.
+
+Subjects outside the paired set
+  commons-lang-1c27f93c1: m9: Broken (does not compile against the buggy revision)
+
+========================================================================
+H2: DETECTION FALLS FURTHER THAN MUTATION SCORE (the second campaign's)
+  m9: 55 of 55 archived suites measured with PIT, 53 with a figure
+  s9: 55 of 55 archived suites measured with PIT, 53 with a figure
+Complete set, runs with a violation left out
+  paired set 54 subjects, complete set 52 subjects
+      detection       m9 32/52 61.5%  s9 6/52 11.5%  fall 81.2%
+      mutation score  m9 76.5%  s9 70.4%  fall 8.0%   (per-suite means 86.1%, 73.6%)
+      line coverage   m9 92.4%  s9 89.1%  fall 3.6%
+      fall(detection) - fall(mutation score) = +73.2 points, 95% bootstrap interval [+55.7, +89.0]
+      fall(detection) - fall(line coverage) = +77.7 points, 95% bootstrap interval [+60.6, +93.1]
+========================================================================
+Decision on H2, by the rule fixed in the protocol:
+  H2 supported: the lower bound is above zero. With Opus 5.5 too, detection falls
+  further between the arms than mutation score does, on faults that postdate its
+  training data.
+
+COMPOSITION: DETECTION WEIGHTED BY THE DEFECTS4J SAMPLE'S FAULT TYPES (secondary)
+  type              weight   n   m9 detected   s9 detected
+  OMISSION           55.0%  17     13   76.5%      4   23.5%
+  ALGORITHM          15.0%   6      6  100.0%      1   16.7%
+  SUBSTITUTION       12.5%  12      4   33.3%      1    8.3%
+  STATE              10.0%   4      1   25.0%      0    0.0%
+  MISSING_CLAUSE      7.5%   8      6   75.0%      0    0.0%
+  API                 0.0%   7      4   57.1%      0    0.0%
+  weighted detection  m9 69.4%  s9 16.5%
+  weighted difference +52.9 points, 95% bootstrap interval (stratified by type) [+37.3, +68.2]
+
+SENSITIVITY ANALYSES (none confirmatory)
+  1. Runs with a violation included: there are none, same as the primary analysis
+  2. Intention to treat (every subject; no suite or no verdict counts as not detected; runs with a violation as measured): 55 subjects
+      detection  m9 34/55 (61.8%)   s9 6/55 (10.9%)
+      both 5, m9 only 29, s9 only 1, neither 20
+      exact McNemar, two-sided: p = 5.77e-08
+      difference +50.9 points, 95% bootstrap interval [+36.4, +65.5]
+  3. Runs whose transcript names the fix: 7 (m9 commons-cli-7d77ecce8, m9 commons-lang-4060e60f4, m9 commons-lang-4bfbfeabe, m9 commons-lang-54ee8ec1c, m9 commons-lang-7c91ce989, s9 commons-lang-54ee8ec1c, s9 commons-lang-7c91ce989)
+     with those runs left out: 49 subjects
+      detection  m9 31/49 (63.3%)   s9 6/49 (12.2%)
+      both 5, m9 only 26, s9 only 1, neither 17
+      exact McNemar, two-sided: p = 4.17e-07
+      difference +51.0 points, 95% bootstrap interval [+34.7, +65.3]
+  4. Verdicts that are Fail by timeout: 0
+  5. s9 runs in which the agent called javac itself: 0
+  6. Only the subjects the strict reading keeps (53): 52 subjects
+      detection  m9 33/52 (63.5%)   s9 6/52 (11.5%)
+      both 5, m9 only 28, s9 only 1, neither 18
+      exact McNemar, two-sided: p = 1.12e-07
+      difference +51.9 points, 95% bootstrap interval [+36.5, +65.4]
+  7. The subjects the cutoff probe flags left out: it flags none, same as the primary analysis
+
+DESCRIPTIVE (no test of this protocol)
+By project
+  commons-cli            n=  5  m9 detected   5  s9 detected   1
+  commons-csv            n=  7  m9 detected   4  s9 detected   1
+  commons-lang           n= 42  m9 detected  25  s9 detected   4
+By fault type
+  ALGORITHM              n=  6  m9 detected   6  s9 detected   1
+  API                    n=  7  m9 detected   4  s9 detected   0
+  MISSING_CLAUSE         n=  8  m9 detected   6  s9 detected   0
+  OMISSION               n= 17  m9 detected  13  s9 detected   4
+  STATE                  n=  4  m9 detected   1  s9 detected   0
+  SUBSTITUTION           n= 12  m9 detected   4  s9 detected   1
+By date of the fix (up to 2026-09-22, the end of the matched corpus's window)
+  after 2026-09-22       n= 28  m9 detected  17  s9 detected   4
+  up to 2026-09-22       n= 26  m9 detected  17  s9 detected   2
+
+SONNET 5 ON THE SAME SUBJECTS (descriptive: the campaigns differ in the model, in what
+the CLI gives it, in the effort it is sent, and in date)
+  Sonnet 5 (m4, s4), the fourth campaign, on these 55 subjects:
+      paired set 54; detection m4 9/54 (16.7%)   s4 2/54 (3.7%); m4 only 8, s4 only 1; exact McNemar p = 0.0391
+  Subjects paired in both campaigns: 53
+      difference m9 - s9 +52.8 points; m4 - s4 +13.2 points; Opus 5.5 - Sonnet 5 +39.6 points, 95% bootstrap interval [+24.5, +54.7] (subjects resampled with both campaigns' verdicts)
+  H2's figures for each model, on the 51 subjects in both complete sets:
+      Opus 5.5 (m9, s9): fall(D) 81.2%, fall(M) 9.8%, fall(C) 4.3%; fall(D) - fall(M) +71.5 points
+      Sonnet 5 (m4, s4): fall(D) 71.4%, fall(M) 8.6%, fall(C) 7.5%; fall(D) - fall(M) +62.8 points
+      Opus 5.5 - Sonnet 5: +8.7 points, 95% bootstrap interval [-24.2, +67.3]; 12 resamples in which an implementation-visible arm detects nothing left out
+  Besides the model, the CLI gives each model its own system prompt and tool descriptions;
+  the fourth campaign also ran without an effort flag, which gave Sonnet 5 effort high
+  Verdicts subject by subject:
+  m4 beside m9 (Sonnet 5 and Opus 5.5, implementation-visible): 54 subjects; Fail in both 8, only the first 1, only the second 26; agreement 50.0%, Cohen's kappa 0.15
+  m5 beside m9: 54 subjects; Fail in both 10, only the first 2, only the second 24; agreement 51.9%, Cohen's kappa 0.16
+  m6 beside m9: 54 subjects; Fail in both 11, only the first 1, only the second 23; agreement 55.6%, Cohen's kappa 0.22
+  m4 beside m5 (Sonnet 5 run twice, for reference): 55 subjects; Fail in both 6, only the first 3, only the second 6; agreement 83.6%, Cohen's kappa 0.47
+  m4 beside m6 (the same): 55 subjects; Fail in both 6, only the first 3, only the second 6; agreement 83.6%, Cohen's kappa 0.47
+  m5 beside m6 (the same): 55 subjects; Fail in both 7, only the first 5, only the second 5; agreement 81.8%, Cohen's kappa 0.47
+  s4 beside s9 (Sonnet 5 and Opus 5.5, specification-only): 54 subjects; Fail in both 2, only the first 0, only the second 4; agreement 92.6%, Cohen's kappa 0.47
+  Sonnet 5's runs of these subjects, for comparison:
+      m4: 55 runs, $29.42 at list prices, 20.1 turns a run; tests left out at acceptance 2 of 2635 (0.1%)
+      s4: 55 runs, $40.55 at list prices, 16.4 turns a run; tests left out at acceptance 113 of 3214 (3.5%)
+      m5: 55 runs, $29.56 at list prices, 20.5 turns a run; tests left out at acceptance 2 of 2716 (0.1%)
+      m6: 55 runs, $27.90 at list prices, 19.8 turns a run; tests left out at acceptance 0 of 2545 (0.0%)
