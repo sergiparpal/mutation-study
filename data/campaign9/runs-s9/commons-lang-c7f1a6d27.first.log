@@ -1,0 +1,15 @@
+1) org.apache.commons.lang3.time.FastDatePrinterAgentTest#testFormatCalendarUsesPrinterTimeZoneNotCalendarZone()
+org.opentest4j.AssertionFailedError: expected: <2005-03-01 20:00 +0800> but was: <2005-03-01 12:00 +0800>
+    at org.apache.commons.lang3.time.FastDatePrinterAgentTest.testFormatCalendarUsesPrinterTimeZoneNotCalendarZone(FastDatePrinterAgentTest.java:269)
+
+2) org.apache.commons.lang3.time.FastDatePrinterAgentTest#testConstructorNullLocaleThrowsNpe()
+org.opentest4j.AssertionFailedError: Expected java.lang.NullPointerException to be thrown, but nothing was thrown.
+    at org.apache.commons.lang3.time.FastDatePrinterAgentTest.testConstructorNullLocaleThrowsNpe(FastDatePrinterAgentTest.java:134)
+
+3) org.apache.commons.lang3.time.FastDatePrinterAgentTest#testConstructorUnterminatedQuoteThrowsIae()
+org.opentest4j.AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.
+    at org.apache.commons.lang3.time.FastDatePrinterAgentTest.testConstructorUnterminatedQuoteThrowsIae(FastDatePrinterAgentTest.java:144)
+
+Tests run: 53, Failures: 3, Aborted: 0, Skipped: 0
+Test methods: 53, failed: 3
+FAILURES!!!

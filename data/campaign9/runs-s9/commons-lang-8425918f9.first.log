@@ -1,0 +1,19 @@
+1) org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testCloneIsEqual()
+org.opentest4j.AssertionFailedError: expected: org.apache.commons.lang3.text.ExtendedMessageFormat@3911c2a7<org.apache.commons.lang3.text.ExtendedMessageFormat@979fc95> but was: org.apache.commons.lang3.text.ExtendedMessageFormat@4ac3c60d<org.apache.commons.lang3.text.ExtendedMessageFormat@979fc95>
+    at org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest.testCloneIsEqual(ExtendedMessageFormatAgentTest.java:666)
+
+2) org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testEqualsWithEqualRegistryInstances()
+org.opentest4j.AssertionFailedError: expected: org.apache.commons.lang3.text.ExtendedMessageFormat@9597028<org.apache.commons.lang3.text.ExtendedMessageFormat@3cf2c7e1> but was: org.apache.commons.lang3.text.ExtendedMessageFormat@6069db50<org.apache.commons.lang3.text.ExtendedMessageFormat@3cf2c7e1>
+    at org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest.testEqualsWithEqualRegistryInstances(ExtendedMessageFormatAgentTest.java:605)
+
+3) org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testEqualsAndHashCode()
+org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
+    at org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest.testEqualsAndHashCode(ExtendedMessageFormatAgentTest.java:591)
+
+4) org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testToPatternRoundTrip()
+org.opentest4j.AssertionFailedError: expected: org.apache.commons.lang3.text.ExtendedMessageFormat@bd4dc25<org.apache.commons.lang3.text.ExtendedMessageFormat@aa84a6c> but was: org.apache.commons.lang3.text.ExtendedMessageFormat@25084a1e<org.apache.commons.lang3.text.ExtendedMessageFormat@aa84a6c>
+    at org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest.testToPatternRoundTrip(ExtendedMessageFormatAgentTest.java:395)
+
+Tests run: 47, Failures: 4, Aborted: 0, Skipped: 0
+Test methods: 47, failed: 4
+FAILURES!!!

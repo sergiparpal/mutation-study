@@ -1,0 +1,18 @@
+1) org.apache.commons.lang3.StringUtilsAgentTest#testJoinObjectArrayStringRange()
+java.lang.NullPointerException: The delimiter must not be null
+    at java.base/java.util.Objects.requireNonNull(Objects.java:248)
+    at org.apache.commons.lang3.stream.LangCollectors.lambda$joining$0(LangCollectors.java:210)
+    at org.apache.commons.lang3.StringUtils.join(StringUtils.java:4707)
+    at org.apache.commons.lang3.StringUtilsAgentTest.testJoinObjectArrayStringRange(StringUtilsAgentTest.java:2003)
+
+2) org.apache.commons.lang3.StringUtilsAgentTest#testAbbreviateWithMarker()
+org.opentest4j.AssertionFailedError: expected: <abcdefg> but was: <abcd>
+    at org.apache.commons.lang3.StringUtilsAgentTest.testAbbreviateWithMarker(StringUtilsAgentTest.java:140)
+
+3) org.apache.commons.lang3.StringUtilsAgentTest#testAbbreviateWithMarkerAndOffset()
+org.opentest4j.AssertionFailedError: expected: <abcdefghijklmno> but was: <abcd>
+    at org.apache.commons.lang3.StringUtilsAgentTest.testAbbreviateWithMarkerAndOffset(StringUtilsAgentTest.java:168)
+
+Tests run: 190, Failures: 3, Aborted: 0, Skipped: 0
+Test methods: 190, failed: 3
+FAILURES!!!

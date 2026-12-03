@@ -1,0 +1,11 @@
+1) org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testEqualsAndHashCode()
+org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
+    at org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest.testEqualsAndHashCode(ExtendedMessageFormatAgentTest.java:515)
+
+2) org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testCloneIsEqualAndIndependentlyUsable()
+org.opentest4j.AssertionFailedError: expected: org.apache.commons.lang3.text.ExtendedMessageFormat@1623b78d<org.apache.commons.lang3.text.ExtendedMessageFormat@9dad7ecf> but was: org.apache.commons.lang3.text.ExtendedMessageFormat@c8c12ac<org.apache.commons.lang3.text.ExtendedMessageFormat@9dad7ecf>
+    at org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest.testCloneIsEqualAndIndependentlyUsable(ExtendedMessageFormatAgentTest.java:573)
+
+Tests run: 38, Failures: 2, Aborted: 0, Skipped: 0
+Test methods: 38, failed: 2
+FAILURES!!!

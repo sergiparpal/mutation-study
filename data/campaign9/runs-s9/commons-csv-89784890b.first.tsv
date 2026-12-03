@@ -1,0 +1,44 @@
+SUCCESSFUL	method	org.apache.commons.csv.ExtendedBufferedReaderAgentTest#emptyInputReadReturnsEof()	1	0	
+SUCCESSFUL	method	org.apache.commons.csv.ExtendedBufferedReaderAgentTest#closeMarksClosedAndClosesUnderlying()	1	0	
+SUCCESSFUL	method	org.apache.commons.csv.ExtendedBufferedReaderAgentTest#mixedReadsAccumulatePosition()	1	0	
+SUCCESSFUL	method	org.apache.commons.csv.ExtendedBufferedReaderAgentTest#readReturnsFullCharRange()	1	0	
+SUCCESSFUL	method	org.apache.commons.csv.ExtendedBufferedReaderAgentTest#peekArrayFillsCompletelyFromChunkedSource()	1	0	
+SUCCESSFUL	method	org.apache.commons.csv.ExtendedBufferedReaderAgentTest#readAfterCloseThrows()	1	0	
+SUCCESSFUL	method	org.apache.commons.csv.ExtendedBufferedReaderAgentTest#readSingleCharsTracksLastCharAndPosition()	1	0	
+SUCCESSFUL	method	org.apache.commons.csv.ExtendedBufferedReaderAgentTest#readLineCrAtEndOfInput()	1	0	
+SUCCESSFUL	method	org.apache.commons.csv.ExtendedBufferedReaderAgentTest#readArrayFromStringReader()	1	0	
+FAILED	method	org.apache.commons.csv.ExtendedBufferedReaderAgentTest#markResetRestoresStateAndContent()	1	1	org.opentest4j.AssertionFailedError: expected: <1> but was: <2>
+SUCCESSFUL	method	org.apache.commons.csv.ExtendedBufferedReaderAgentTest#peekArrayFillsCompletelyFromChunkedSourceAfterReads()	1	0	
+SUCCESSFUL	method	org.apache.commons.csv.ExtendedBufferedReaderAgentTest#readArrayZeroLengthReturnsZero()	1	0	
+SUCCESSFUL	method	org.apache.commons.csv.ExtendedBufferedReaderAgentTest#bytesNotTrackedWhenDisabled()	1	0	
+FAILED	method	org.apache.commons.csv.ExtendedBufferedReaderAgentTest#lineNumberCountsLf()	1	1	org.opentest4j.AssertionFailedError: expected: <0> but was: <1>
+SUCCESSFUL	method	org.apache.commons.csv.ExtendedBufferedReaderAgentTest#peekArrayAtEofReturnsEof()	1	0	
+SUCCESSFUL	method	org.apache.commons.csv.ExtendedBufferedReaderAgentTest#readArrayCountsLineBreaks()	1	0	
+SUCCESSFUL	method	org.apache.commons.csv.ExtendedBufferedReaderAgentTest#initialState()	1	0	
+SUCCESSFUL	method	org.apache.commons.csv.ExtendedBufferedReaderAgentTest#bytesReadUtf16Be()	1	0	
+SUCCESSFUL	method	org.apache.commons.csv.ExtendedBufferedReaderAgentTest#readArrayAfterSingleCrRead()	1	0	
+SUCCESSFUL	method	org.apache.commons.csv.ExtendedBufferedReaderAgentTest#markAtStartResetRestoresInitialState()	1	0	
+SUCCESSFUL	method	org.apache.commons.csv.ExtendedBufferedReaderAgentTest#bytesNotTrackedWithNullCharset()	1	0	
+SUCCESSFUL	method	org.apache.commons.csv.ExtendedBufferedReaderAgentTest#peekArrayOnEmptyInputReturnsEof()	1	0	
+SUCCESSFUL	method	org.apache.commons.csv.ExtendedBufferedReaderAgentTest#readArrayUpdatesLastCharAndPosition()	1	0	
+SUCCESSFUL	method	org.apache.commons.csv.ExtendedBufferedReaderAgentTest#peekArrayShortAtEndOfStream()	1	0	
+SUCCESSFUL	method	org.apache.commons.csv.ExtendedBufferedReaderAgentTest#readLineEmptyLines()	1	0	
+SUCCESSFUL	method	org.apache.commons.csv.ExtendedBufferedReaderAgentTest#readLineUpdatesPosition()	1	0	
+SUCCESSFUL	method	org.apache.commons.csv.ExtendedBufferedReaderAgentTest#bytesTrackedReaderStillDeliversContent()	1	0	
+SUCCESSFUL	method	org.apache.commons.csv.ExtendedBufferedReaderAgentTest#closeTwiceIsHarmless()	1	0	
+SUCCESSFUL	method	org.apache.commons.csv.ExtendedBufferedReaderAgentTest#readLineOnEmptyReturnsNull()	1	0	
+SUCCESSFUL	method	org.apache.commons.csv.ExtendedBufferedReaderAgentTest#bytesNotTrackedWithDefaultConstructor()	1	0	
+SUCCESSFUL	method	org.apache.commons.csv.ExtendedBufferedReaderAgentTest#lineNumberCountsConsecutiveTerminators()	1	0	
+SUCCESSFUL	method	org.apache.commons.csv.ExtendedBufferedReaderAgentTest#bytesReadIsoLatin1()	1	0	
+FAILED	method	org.apache.commons.csv.ExtendedBufferedReaderAgentTest#readArrayCrLfSplitAcrossReadsCountsOnce()	1	1	org.opentest4j.AssertionFailedError: expected: <1> but was: <2>
+SUCCESSFUL	method	org.apache.commons.csv.ExtendedBufferedReaderAgentTest#bytesReadUtf8()	1	0	
+FAILED	method	org.apache.commons.csv.ExtendedBufferedReaderAgentTest#lineNumberCountsCrLfOnce()	1	1	org.opentest4j.AssertionFailedError: expected: <1> but was: <2>
+SUCCESSFUL	method	org.apache.commons.csv.ExtendedBufferedReaderAgentTest#markResetRestoresBytesRead()	1	0	
+SUCCESSFUL	method	org.apache.commons.csv.ExtendedBufferedReaderAgentTest#readLineAfterPartialRead()	1	0	
+SUCCESSFUL	method	org.apache.commons.csv.ExtendedBufferedReaderAgentTest#markSupported()	1	0	
+SUCCESSFUL	method	org.apache.commons.csv.ExtendedBufferedReaderAgentTest#peekArrayFillsWithoutConsuming()	1	0	
+SUCCESSFUL	method	org.apache.commons.csv.ExtendedBufferedReaderAgentTest#bytesReadSurrogatePairUtf8()	1	0	
+FAILED	method	org.apache.commons.csv.ExtendedBufferedReaderAgentTest#lineNumberCountsLoneCr()	1	1	org.opentest4j.AssertionFailedError: expected: <2> but was: <3>
+SUCCESSFUL	method	org.apache.commons.csv.ExtendedBufferedReaderAgentTest#peekBeforeAnyReadKeepsUndefinedLastChar()	1	0	
+SUCCESSFUL	method	org.apache.commons.csv.ExtendedBufferedReaderAgentTest#readLineVariousTerminators()	1	0	
+SUCCESSFUL	method	org.apache.commons.csv.ExtendedBufferedReaderAgentTest#peekDoesNotConsumeOrChangeLastChar()	1	0	

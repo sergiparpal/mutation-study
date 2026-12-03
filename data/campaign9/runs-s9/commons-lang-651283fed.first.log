@@ -1,0 +1,19 @@
+1) org.apache.commons.lang3.reflect.MemberUtilsAgentTest#testSetAccessibleWorkaroundPublicMemberOfPackageClass()
+org.opentest4j.AssertionFailedError: expected: <org.apache.commons.lang3.reflect.MemberUtilsAgentTest.PackageBase> but was: <org.apache.commons.lang3.reflect.MemberUtilsAgentTest.PublicSub>
+    at org.apache.commons.lang3.reflect.MemberUtilsAgentTest.testSetAccessibleWorkaroundPublicMemberOfPackageClass(MemberUtilsAgentTest.java:325)
+
+2) org.apache.commons.lang3.reflect.MethodUtilsAgentTest#testInvokeMethodForceAccessPublic()
+java.lang.NoSuchMethodException: No method: org.apache.commons.lang3.reflect.MethodUtilsAgentTest$Fixture.join(java.lang.String, java.lang.String)
+    at org.apache.commons.lang3.reflect.MethodUtils.requireNonNull(MethodUtils.java:1064)
+    at org.apache.commons.lang3.reflect.MethodUtils.invokeMethod(MethodUtils.java:876)
+    at org.apache.commons.lang3.reflect.MethodUtils.invokeMethod(MethodUtils.java:835)
+    at org.apache.commons.lang3.reflect.MethodUtilsAgentTest.testInvokeMethodForceAccessPublic(MethodUtilsAgentTest.java:910)
+
+3) org.apache.commons.lang3.reflect.MethodUtilsAgentTest#testInvokeMethodNullMethodName()
+org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.NullPointerException> but was: <java.lang.NoSuchMethodException>
+    at org.apache.commons.lang3.reflect.MethodUtilsAgentTest.testInvokeMethodNullMethodName(MethodUtilsAgentTest.java:881)
+Caused by: java.lang.NoSuchMethodException: No method: org.apache.commons.lang3.reflect.MethodUtilsAgentTest$Fixture.null(java.lang.String)
+
+Tests run: 183, Failures: 3, Aborted: 0, Skipped: 0
+Test methods: 183, failed: 3
+FAILURES!!!

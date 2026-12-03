@@ -1,0 +1,19 @@
+1) org.apache.commons.csv.CSVPrinterAgentTest#printlnAloneWritesRecordSeparatorAndCountsRecord()
+org.opentest4j.AssertionFailedError: expected: <1> but was: <0>
+    at org.apache.commons.csv.CSVPrinterAgentTest.printlnAloneWritesRecordSeparatorAndCountsRecord(CSVPrinterAgentTest.java:460)
+
+2) org.apache.commons.csv.CSVPrinterAgentTest#headerCommentsPrintedBeforeHeaderAndNotCounted()
+org.opentest4j.AssertionFailedError: expected: <0> but was: <1>
+    at org.apache.commons.csv.CSVPrinterAgentTest.headerCommentsPrintedBeforeHeaderAndNotCounted(CSVPrinterAgentTest.java:807)
+
+3) org.apache.commons.csv.CSVPrinterAgentTest#constructorPrintsConfiguredHeader()
+org.opentest4j.AssertionFailedError: expected: <0> but was: <1>
+    at org.apache.commons.csv.CSVPrinterAgentTest.constructorPrintsConfiguredHeader(CSVPrinterAgentTest.java:247)
+
+4) org.apache.commons.csv.CSVPrinterAgentTest#printSeparatesValuesWithDelimiterAndPrintlnEndsRecord()
+org.opentest4j.AssertionFailedError: expected: <1> but was: <0>
+    at org.apache.commons.csv.CSVPrinterAgentTest.printSeparatesValuesWithDelimiterAndPrintlnEndsRecord(CSVPrinterAgentTest.java:291)
+
+Tests run: 63, Failures: 4, Aborted: 0, Skipped: 0
+Test methods: 63, failed: 4
+FAILURES!!!

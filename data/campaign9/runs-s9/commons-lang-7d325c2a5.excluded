@@ -1,0 +1,3 @@
+org.apache.commons.lang3.RandomStringUtilsAgentTest#testRandomWithRandomEndBeyondArrayThrows()
+org.apache.commons.lang3.RandomStringUtilsAgentTest#testStaticRandomFullOptions()
+org.apache.commons.lang3.RandomStringUtilsAgentTest#testNextFullOptionsEndBeyondArrayThrows()

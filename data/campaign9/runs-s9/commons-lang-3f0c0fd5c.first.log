@@ -1,0 +1,11 @@
+1) org.apache.commons.lang3.time.DurationFormatUtilsAgentTest#testFormatPeriodOtherTimeZone()
+org.opentest4j.AssertionFailedError: expected: <1 23> but was: <1 26>
+    at org.apache.commons.lang3.time.DurationFormatUtilsAgentTest.testFormatPeriodOtherTimeZone(DurationFormatUtilsAgentTest.java:428)
+
+2) org.apache.commons.lang3.time.DurationFormatUtilsAgentTest#testFormatPeriodMonthsFirstJavadocExample()
+org.opentest4j.AssertionFailedError: expected: <1 23> but was: <1 26>
+    at org.apache.commons.lang3.time.DurationFormatUtilsAgentTest.testFormatPeriodMonthsFirstJavadocExample(DurationFormatUtilsAgentTest.java:372)
+
+Tests run: 48, Failures: 2, Aborted: 0, Skipped: 0
+Test methods: 48, failed: 2
+FAILURES!!!

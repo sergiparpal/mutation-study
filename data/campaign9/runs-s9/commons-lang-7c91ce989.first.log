@@ -1,0 +1,12 @@
+1) org.apache.commons.lang3.text.StrBuilderAgentTest#testAppendableInterface()
+org.opentest4j.AssertionFailedError: expected: <abcde> but was: <abcdex>
+    at org.apache.commons.lang3.text.StrBuilderAgentTest.testAppendableInterface(StrBuilderAgentTest.java:1635)
+
+2) org.apache.commons.lang3.text.StrBuilderAgentTest#testEqualsIgnoreCase()
+java.lang.NullPointerException
+    at org.apache.commons.lang3.text.StrBuilder.equalsIgnoreCase(StrBuilder.java:1907)
+    at org.apache.commons.lang3.text.StrBuilderAgentTest.testEqualsIgnoreCase(StrBuilderAgentTest.java:1679)
+
+Tests run: 114, Failures: 2, Aborted: 0, Skipped: 0
+Test methods: 114, failed: 2
+FAILURES!!!

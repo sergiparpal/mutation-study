@@ -1,0 +1,2 @@
+org.apache.commons.lang3.builder.HashCodeBuilderAgentTest#builderDefaultsMatchDefaultConstructor()
+org.apache.commons.lang3.builder.HashCodeBuilderAgentTest#appendBooleanAddsOneOrZero()

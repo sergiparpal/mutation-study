@@ -1,0 +1,8 @@
+1) org.apache.commons.lang3.reflect.FieldUtilsAgentTest#testWriteDeclaredStaticFieldErrors()
+org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalArgumentException> but was: <java.lang.NullPointerException>
+    at org.apache.commons.lang3.reflect.FieldUtilsAgentTest.testWriteDeclaredStaticFieldErrors(FieldUtilsAgentTest.java:1324)
+Caused by: java.lang.NullPointerException
+
+Tests run: 65, Failures: 1, Aborted: 0, Skipped: 0
+Test methods: 65, failed: 1
+FAILURES!!!

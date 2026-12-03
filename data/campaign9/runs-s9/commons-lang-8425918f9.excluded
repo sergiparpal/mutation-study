@@ -1,0 +1,4 @@
+org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testCloneIsEqual()
+org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testEqualsWithEqualRegistryInstances()
+org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testEqualsAndHashCode()
+org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testToPatternRoundTrip()

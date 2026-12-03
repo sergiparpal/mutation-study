@@ -1,0 +1,18 @@
+1) org.apache.commons.lang3.RandomStringUtilsAgentTest#testRandomWithRandomEndBeyondArrayThrows()
+org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.ArrayIndexOutOfBoundsException> but was: <java.lang.IllegalArgumentException>
+    at org.apache.commons.lang3.RandomStringUtilsAgentTest.testRandomWithRandomEndBeyondArrayThrows(RandomStringUtilsAgentTest.java:600)
+Caused by: java.lang.IllegalArgumentException: end > chars.length
+
+2) org.apache.commons.lang3.RandomStringUtilsAgentTest#testStaticRandomFullOptions()
+org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.ArrayIndexOutOfBoundsException> but was: <java.lang.IllegalArgumentException>
+    at org.apache.commons.lang3.RandomStringUtilsAgentTest.testStaticRandomFullOptions(RandomStringUtilsAgentTest.java:924)
+Caused by: java.lang.IllegalArgumentException: end > chars.length
+
+3) org.apache.commons.lang3.RandomStringUtilsAgentTest#testNextFullOptionsEndBeyondArrayThrows()
+org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.ArrayIndexOutOfBoundsException> but was: <java.lang.IllegalArgumentException>
+    at org.apache.commons.lang3.RandomStringUtilsAgentTest.testNextFullOptionsEndBeyondArrayThrows(RandomStringUtilsAgentTest.java:513)
+Caused by: java.lang.IllegalArgumentException: end > chars.length
+
+Tests run: 72, Failures: 3, Aborted: 0, Skipped: 0
+Test methods: 72, failed: 3
+FAILURES!!!

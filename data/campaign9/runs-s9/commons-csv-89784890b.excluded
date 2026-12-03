@@ -1,0 +1,5 @@
+org.apache.commons.csv.ExtendedBufferedReaderAgentTest#markResetRestoresStateAndContent()
+org.apache.commons.csv.ExtendedBufferedReaderAgentTest#lineNumberCountsLf()
+org.apache.commons.csv.ExtendedBufferedReaderAgentTest#readArrayCrLfSplitAcrossReadsCountsOnce()
+org.apache.commons.csv.ExtendedBufferedReaderAgentTest#lineNumberCountsCrLfOnce()
+org.apache.commons.csv.ExtendedBufferedReaderAgentTest#lineNumberCountsLoneCr()
