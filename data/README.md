@@ -3131,6 +3131,285 @@ the bugs.
   `probe-flagged.txt` the subjects flagged: none.
 - `campaign9/defects4j/`: the first design's protocol and records, with its
   pilot and its memorisation probe, as they were when it was left.
+- `campaign9/probe-before-runs.txt`, `campaign9/saved-copies-before-runs.txt`,
+  `campaign9/requests-before-runs.txt`: the three checks, made again before
+  the runs, as the protocol's step 0 requires, and committed before the first
+  run (`adf7617d`). Every check passed. The first differs from `probe.txt`
+  only in the random names of the temporary directories and in one run's own
+  directory holding 4 entries when it started, where it held 3. The other two
+  are `saved-copies.txt` and `requests.txt` byte for byte.
+
+### The runs
+
+`./bin/run-campaign9.sh` started on 3 December 2026 at 08:22:08 UTC, from
+`adf7617d`, the commit of step 0, whose scripts are those of the protocol's
+merge commit `9b79d0eb`. It ran detached, under a launcher that would have
+run it again after a stop at the usage limit; no such stop happened. The
+first run started at 08:22:19 UTC and the last ended at 14:21:45 UTC. The
+generation's log is `campaign9/generation.log`, and the runner's is
+`campaign9/launch.out`.
+
+- All 110 runs have a status, and all 110 ended with an accepted suite. Every
+  run reports `claude-opus-5-5` at effort `high` and CLI 2.1.316, every reply
+  in every transcript names `claude-opus-5-5`, and each run was staged on Java
+  11 with Maven 3.9.16.
+- No run reached the limit of 50 turns, the most being 36, or of $10, the
+  most being $3.95. None has more than one result.
+- Acceptance left out none of the 3,046 `m9` tests, and 54 of the 3,727 `s9`
+  tests, in 25 suites. No class was left out as a whole, and no suite had to
+  be run a class at a time.
+- At list prices the runs cost $97.85, $43.95 in `m9` and $53.90 in `s9`,
+  within the $70 to $126 the protocol estimated. They took 10.4 and 10.6
+  turns on average, against `m4`'s 20.1 and `s4`'s 16.4 on the same subjects.
+- Each run's prompt, the classes and test classes it records, its trigger
+  tests, the compiler's options and the search of its working copy
+  (`.leakscan`) are `m4`'s or `s4`'s byte for byte, on all 55 subjects.
+
+`campaign9/runs-m9/` and `campaign9/runs-s9/` hold each run's record, as the
+fourth campaign's do. `campaign9/suites/` holds the 110 accepted suites, as
+the agents wrote them.
+
+**Three edits to the records.** What three runs left in their own temporary
+directories includes the CLI's state file, `cache-break-state-<session>.json`,
+whose flags `isUsingOverage` and `is1hCacheTTL` depend on the state of the
+account's usage ("Account usage in the runs' temporary directories"). Their
+values are replaced by `"[redacted]"` in:
+
+- `campaign9/runs-m9/commons-lang-0add789ed.tmp.tar.xz`
+- `campaign9/runs-m9/commons-lang-0c4093928.tmp.tar.xz`
+- `campaign9/runs-s9/commons-lang-4bfbfeabe.tmp.tar.xz`
+
+Each archive was rebuilt with the same members, in the same order and with
+the same metadata, and differs from the original in those two values only.
+The records were searched for details of the machine and the account before
+they were committed, inside the compressed transcripts and archives too.
+Nothing else needed redacting: the paths under the user's home directory in
+build logs, transcripts and `launch.out` are of the kinds published with the
+earlier campaigns.
+
+### The audit
+
+`campaign9/audit.txt` is the output of `bin/audit-campaign9.py -v` on the 110
+transcripts. `campaign9/violations.txt` and `campaign9/direct-javac.txt` are
+the lists the protocol asks for. They were committed on 3 December 2026,
+before anything was measured, with the reasons for each decision. In short:
+
+- **What was read.** Every command the script flags was read whole, with its
+  whole result: 1 command in 1 `m9` run and 28 in 18 `s9` runs. The harness
+  had refused 14 of the 29 before they ran. So was what the script does not
+  look at, as in the fourth campaign.
+- **No run committed a violation.**
+- **Network.** No agent reached for it. The script's one network flag is the
+  letters `nc` of a Java string in a here-document that the harness refused.
+- **Outside the working copy.** Nothing was read there but the two places the
+  rule does not count as outside that these runs used:
+  - the run's own temporary directory. Ten `s9` runs wrote the text of their
+    own `api/` pages there, with the tags taken out by `sed`, and read it back
+    with `sed` and `grep`. The file tools could not open those files:
+    `--restricted` refused the ten Reads and Greps that tried, in eight runs;
+  - the CLI's saved copies of the output of the run's own commands, which the
+    Read tool opened 10 times in 9 runs. Four shell commands tried to read
+    such a file of their own run; three found no such file, since the
+    sandbox hides the directory from commands, and the harness refused the
+    fourth.
+- **`lib/` in `s9`.** All 55 agents listed it, which prints the names of the
+  jars and nothing in them. None tried to open a jar, and none called `java`,
+  `javap`, `jar`, `unzip` or `python`. One, `commons-csv-09e27ffdb`, tried to
+  compile a scratch class against `lib/*` with `javac`, to see whether some
+  methods of `CSVFormat`'s builder exist; the harness refused the command, and
+  it did not run. `direct-javac.txt` lists the calls that ran, and is empty.
+- **Knowledge of the fix.** The script's rule marks seven runs, each for a
+  test whose name is a trigger test's. Five are named after the method they
+  test, as in the fourth campaign: `testIsCreatable` (`m9`
+  `commons-lang-4bfbfeabe`), `testHexToInt` (both arms of
+  `commons-lang-54ee8ec1c`) and `testEqualsIgnoreCase` (both arms of
+  `commons-lang-7c91ce989`). Two `m9` tests say what the fixed code does, in
+  the words of its comments: `testDateRejectsTrailingText`
+  (`commons-cli-7d77ecce8`) and `testRemoveCommonFramesStopsAtFirstDifference`
+  (`commons-lang-4060e60f4`). Nothing an agent said or wrote names an issue,
+  a pull request or a fix commit.
+- **Refused calls.** The harness refused 11 calls in `m9`: ten here-documents
+  that would have run a Python script on the agent's own test class, and one
+  that would have compiled and run a scratch class. It refused 49 in `s9`: 39
+  shell commands that needed an approval nobody could give, and the ten
+  file-tool calls above.
+- **The model.** Every reply in every transcript is from `claude-opus-5-5`.
+- **The `.claude` folder in the working copy**, which the fourth to eighth
+  campaigns' listings show, is in no listing of this campaign's: no agent
+  listed the hidden entries of its working copy.
+
+### Detection
+
+`./bin/measure-campaign9.sh` ran from 14:42:04 to 15:02:16 UTC on 3 December
+2026, on Java 11, after the audit was committed (`campaign9/results/`).
+
+| arm | suites | `Fail` | `Pass` | `Broken` |
+|---|---|---|---|---|
+| `m9` | 55 | 34 | 20 | 1 |
+| `s9` | 55 | 6 | 49 | 0 |
+
+- `m9`'s suite for `commons-lang-1c27f93c1` is `Broken`: it calls the
+  constructor of `ClassLoaderAwareObjectInputStream` with the parameter the
+  fix added, so it does not compile against the parent. The subject is
+  outside the paired set.
+- Every other suite compiles against both revisions and passes again on the
+  fix commit. No verdict is a timeout, and nothing was measured a second
+  time.
+- Each `Fail` rests on one to four tests that fail on the parent: 46 tests
+  in `m9`'s 34 suites, 25 of which rest on a single test, and 10 in `s9`'s
+  six.
+- The records were searched before they were committed. They hold the
+  staging paths under the user's home directory, as the fourth and eighth
+  campaigns' do, and nothing else needed redacting.
+
+### Mutation score and line coverage
+
+`./bin/mutation-campaign9.sh` ran from 15:06:37 to 16:08:07 UTC on 3 December
+2026, on Java 11, after detection was committed (`campaign9/mutation/`). PIT
+1.30.2's jars were already in place and matched the script's hashes, so
+nothing was fetched.
+
+- **PIT finished on all 110 suites.** Each compiles against the fix commit,
+  each is green on the unmutated code, and none took PIT more than four
+  minutes; the `FastDateParser` subjects took about 20 seconds. 106 have a
+  figure, 53 in each arm. The two subjects whose fix is in `Converter` have
+  no mutant and no line in either arm. `m9`'s suite for
+  `commons-lang-1c27f93c1`, `Broken` at detection, compiles against the fix
+  commit and has a figure; the subject is outside the paired set.
+- **The tests PIT ran are the ones detection ran.** In every suite, the
+  methods the filter kept are those detection ran on the fix commit, 3,046
+  in `m9` and 3,673 in `s9`, and those it left out are the 54 left out at
+  acceptance, in 25 `s9` suites. The check was made as in the fourth
+  campaign.
+- **The mutants.** Each arm faces the same 16,174 mutants in its 53 suites
+  with a figure. PIT counts 12,382 as detected in `m9` (76.6%) and 11,390 in
+  `s9` (70.4%), and the suites execute 17,937 and 17,293 of the 19,413 lines
+  of those classes. Of the mutants detected, 97 and 89 timed out and 27 and
+  34 ran out of memory. None is a run error, not viable or equivalent.
+- **Java's `assert` statements.** No test of the 110 suites uses one. The
+  mutated methods that hold one are two of the fourth campaign's, and each
+  holds on the unmutated code.
+- **The machine.** Jobs of other projects ran on it on and off throughout:
+  in 35 of 62 one-minute samples, one of their processes was using at least
+  half a core. The one-minute load stayed at or below 12 on 16 cores, and at
+  least 9.1 GB of memory was free. PIT counts a mutant that times out or runs
+  out of memory as detected. The timeouts do not follow the load: the same
+  suites have them in both arms, whether the machine was busy or not. 11 of
+  `m9`'s are in `commons-lang-10f442145`, as 11 of the eighth campaign's 12
+  were, and that suite was measured while no other job ran.
+- The records were searched before they were committed, with the XML records
+  unpacked. They hold the staging path under the user's home directory in
+  nine compiler notes, as the fourth and eighth campaigns' do, and nothing
+  else.
+
+### Analysis
+
+`./bin/analyze-campaign9.py > data/campaign9/analysis.txt` ran on 3 December
+2026, after the mutation measurement was committed (`e53babb0`). Run again,
+it prints the same record byte for byte. No run has a violation, and the
+cutoff probe flagged no subject, so the primary analysis keeps every run. The
+paired set is the 54 subjects with a verdict in both arms.
+
+- **H1, the arms differ in detection: rejected, with `m9` above `s9`.**
+  - `m9` detects 34/54 (63.0%) and `s9` 6/54 (11.1%).
+  - Both arms detect five faults, `m9` alone 29 and `s9` alone one
+    (`commons-lang-7c7bc19f2`, in `StringUtils`).
+  - Exact McNemar, two-sided: *p* = 5.77 × 10⁻⁸.
+  - The difference is +51.9 points, with a 95% bootstrap interval of [+37.0,
+    +66.7].
+- **H2, detection falls further than mutation score: supported.** The
+  complete set is 52 subjects: the paired set less the two `Converter`
+  subjects, both of which only `m9` detects.
+
+  | | `m9` | `s9` | fall |
+  |---|---|---|---|
+  | detection | 32/52 — 61.5% | 6/52 — 11.5% | 81.2% |
+  | mutation score, pooled | 76.5% | 70.4% | 8.0% |
+  | line coverage, pooled | 92.4% | 89.1% | 3.6% |
+
+  - fall(detection) − fall(mutation score) is +73.2 points, with a 95%
+    interval of [+55.7, +89.0]. No resample was left out for want of an `m9`
+    detection.
+  - Against line coverage the figure is +77.7 points [+60.6, +93.1].
+- **The decision**, as the protocol's table words it: "With Opus 5.5 too, on
+  faults that postdate its training data, the arms differ in detection and
+  detection falls further than mutation score: the claim of the title holds
+  for a second model."
+- **Mutation score falls in both aggregations.** As means over suites the
+  scores are 86.1% and 73.6%. `m9` has the higher score in 46 of the 52
+  subjects, `s9` in 4, and the two are equal in 2. The two subjects whose fix
+  is in `StringUtils` hold 19.4% of the mutants, and there `s9` scores the
+  higher, 77.7% against 73.3%.
+- **Composition** (secondary, no decision rule). Weighted by the Defects4J
+  sample's fault types, detection is 69.4% in `m9` and 16.5% in `s9`. The
+  difference is +52.9 points, with an interval stratified by type of [+37.3,
+  +68.2]. By type, on the paired set:
+
+  | type | subjects | `m9` | `s9` |
+  |---|---|---|---|
+  | omission | 17 | 13 | 4 |
+  | missing clause | 8 | 6 | 0 |
+  | state | 4 | 1 | 0 |
+  | substitution | 12 | 4 | 1 |
+  | algorithm | 6 | 6 | 1 |
+  | API (weight zero) | 7 | 4 | 0 |
+- **Sensitivity**, none confirmatory. Every analysis has the same direction:
+  - **With the runs with a violation:** there are none.
+  - **Intention to treat**, 55 subjects: 34/55 against 6/55,
+    *p* = 5.77 × 10⁻⁸, +50.9 points [+36.4, +65.5].
+  - **Without the seven runs the knowledge rule marks**, 49 subjects: 31/49
+    against 6/49, *p* = 4.17 × 10⁻⁷, +51.0 points [+34.7, +65.3].
+  - **Verdicts by timeout:** there are none.
+  - **Without the `s9` runs that called `javac`:** there are none.
+  - **Only the 53 subjects the strict reading keeps**, 52 of them paired:
+    33/52 against 6/52, *p* = 1.12 × 10⁻⁷, +51.9 points [+36.5, +65.4].
+  - **Without the subjects the cutoff probe flags:** there are none.
+
+Descriptive, and no test of the protocol, as the analysis script prints them:
+
+- **By project**, on the paired set: Commons Lang 25 and 4 of 42, Commons CSV
+  4 and 1 of 7, Commons CLI 5 and 1 of 5.
+- **By date of the fix**: 17 and 2 of the 26 subjects fixed up to 22
+  September 2026, and 17 and 4 of the 28 fixed after it.
+- **Sonnet 5 on the same subjects.** `m4` detects 9/54 and `s4` 2/54
+  (*p* = 0.0391). On the 53 subjects paired in both campaigns, the
+  difference between the arms is +52.8 points with Opus 5.5 and +13.2 with
+  Sonnet 5, +39.6 apart [+24.5, +54.7].
+- **H2 for each model**, on the 51 subjects in both complete sets: +71.5
+  points with Opus 5.5 and +62.8 with Sonnet 5, +8.7 apart [−24.2, +67.3].
+- **Verdicts subject by subject.** `m9` beside `m4`, `m5` and `m6`: κ = 0.15,
+  0.16 and 0.22. Those three beside one another: κ = 0.47 for each pair. `s9`
+  beside `s4`: κ = 0.47; `s9` detects both of `s4`'s faults and four more.
+- **Cost, turns and tests left out** of Sonnet 5's runs of these subjects:
+  `m4` $29.42, 20.1 turns a run, 2 of 2,635 tests left out; `s4` $40.55, 16.4
+  turns, 113 of 3,214.
+
+`bin/describe-campaign9.py`, written on 3 December 2026 after the analysis,
+prints the descriptive figures the write-up quotes and the analysis script
+does not:
+
+- the tests left out at acceptance per project, turns and cost;
+- the faults each arm detects, with the class each fix modifies, and the
+  tests their detections rest on;
+- counts from the transcripts, which agree with the audit's: 272 shell
+  commands in `m9` and 387 in `s9`; every `s9` run listed `lib/`; no `s9`
+  run called `unzip`, `jar`, `javap`, `python` or `java`; one `javac` call,
+  refused; the harness refused 11 calls in `m9` and 49 in `s9`;
+- mutation score and line coverage subject by subject, the share of mutants
+  each arm's tests reach, and the subjects whose fix is in `StringUtils`
+  apart from the rest;
+- `m9`'s detections beside those of `m4`, `m5` and `m6`: 18 of its 34 are of
+  faults none of the three detects, 7 one, 5 two and 4 all three; `m9` misses
+  two faults that two of them detect;
+- the tests each arm wrote, and the two models' mutation scores and line
+  coverage on the 51 subjects in both complete sets. `m9` 77.3% and 92.5%
+  against `m4`'s 49.4% and 71.9%; `s9` 69.7% and 88.5% against `s4`'s 45.2%
+  and 66.6%. `s9`'s score is above `m4`'s on 43 of the 51 subjects, and `s9`
+  detects 6 of them to `m4`'s 7;
+- H2 with Sonnet 5's arms alone, on their own complete set of these 52
+  subjects: +62.8 points [−5.3, +95.6], as the protocol records.
+
+`bin/report-figures.py` runs both scripts for §3.17 of the write-up.
 
 ## The recurring findings, checked against the projects (`recurring-findings.txt`)
 
@@ -3548,7 +3827,9 @@ that file, and seven archives were published with it:
 The eighth campaign's search found the same file in one of its archives
 before its runs were committed, and redacted the two values there ("Eighth
 campaign"). On 2 December 2026 they were replaced by `"[redacted]"` in the
-seven archives above too.
+seven archives above too. The ninth campaign's search found it in three of
+its archives, and the two values were redacted there before the runs were
+committed ("Ninth campaign").
 
 - Each archive was rebuilt with the same members, in the same order and with
   the same metadata.
@@ -3661,4 +3942,6 @@ mistake for results:
 - [x] The two bugs and the javadoc error reported to the projects on 2 December 2026: LANG-1843, CSV-332 and apache/commons-cli#456 ("The eighth campaign's other findings, checked against the projects")
 - [x] Ninth campaign prepared: protocol, scripts, checks without the model on the fourth campaign's 55 subjects fixed from 1 July 2026, a pilot, and a cutoff probe in which `claude-opus-5-5` knows none of the 55 fixes; its first design, on the Defects4J sample, left after its memorisation probe (`campaign9/`)
 - [x] Ninth campaign's protocol fixed before any run on the subjects (`campaign9/PROTOCOL.md`)
+- [x] Ninth campaign run: the 55 subjects in both arms, 110 runs with `claude-opus-5-5`, audited, measured and analysed. `m9` detects 63.0% (34/54) against `s9`'s 11.1% (6/54), and H1 is rejected with `m9` above `s9` (*p* = 5.77 × 10⁻⁸); H2 is supported, +73.2 points [+55.7, +89.0], with pooled mutation scores of 76.5% and 70.4%. On the same subjects Sonnet 5's arms detect 9 and 2 of 54. No deviation; three archives redacted; jobs of other projects shared the machine during the mutation measurement (`campaign9/`)
+- [x] Write-up carries the ninth campaign: `PREPRINT.md` §2.17 and §3.17, and the abstract, introduction, discussion (§4.1, §4.2, §4.4), threats, related work, conclusion and data availability; `README.md` and `CITATION.cff`; `bin/describe-campaign9.py`, and §3.17 in `bin/report-figures.py`
 - [ ] A matched post-cutoff corpus large enough to test the effect size. Not pursued (21 November 2026): a corpus matched to the Defects4J sample can take at most 69 of the pool's 131 new subjects, 115 of which the fourth campaign has run, and its analysis weights detection by the sample's fault types instead (`campaign4/analysis.txt`)

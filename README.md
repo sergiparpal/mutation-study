@@ -23,7 +23,9 @@ faults fixed after the model's training data ends: 28 in a third campaign and
 fourth campaign's 115 faults, and a sixth asked it to look for faults there. A
 seventh asked it to look for faults in Defects4J's buggy versions of the 40
 bugs, and an eighth asked it to look for faults in the fourth campaign's
-faulty revisions without naming the classes.
+faulty revisions without naming the classes. A ninth made the fourth
+campaign's comparison with a second model, Claude Opus 5.5, on the 55 of its
+faults fixed after that model's training data ends.
 
 **The second campaign is the controlled one.** Its working copies hold nothing
 of the benchmark's own, a sandbox enforces the conditions, every run's
@@ -241,6 +243,37 @@ the score is 1.6% against 45.6%. On the same subjects the agent told the
 classes had detected 7 faults, and the agent shown the repair, run three
 times, 35 at least once.
 
+**The ninth campaign makes the fourth's comparison with a second model.**
+Every earlier campaign ran Claude Sonnet 5. The ninth runs Claude Opus 5.5,
+at effort `high`, in the same harness, with the fourth campaign's prompts,
+working copies, sandbox and measurements. Its subjects are the 55 of the
+fourth campaign's faults fixed from July 2026 on, after the model's training
+data. A probe asked the model about each fix, and it knew none. The protocol
+(`data/campaign9/PROTOCOL.md`) makes the fourth campaign's two hypotheses its
+own.
+
+| arm | real fault detected | mutation score | line coverage |
+|---|---|---|---|
+| implementation-visible | **34/54 — 63%** | 76.5% | 92.4% |
+| specification-only | **6/54 — 11%** | 70.4% | 89.1% |
+
+Detection is over the 54 subjects with a verdict in both arms: 29 faults are
+detected by the first arm alone and one by the second alone (exact McNemar,
+*p* = 5.8 × 10⁻⁸). The difference is 52 points, with an interval of 37 to 67.
+Mutation score and coverage are over the 52 of those subjects in whose fixed
+classes PIT makes a mutant. **Detection loses 81% of its value between the
+arms and mutation score 8%.** The gap between the two losses is 73 points,
+with an interval of 56 to 89, so by the test the protocol fixed the claim in
+the title holds for a second model.
+
+On the same subjects Sonnet 5's arms had detected 9 and 2 of 54. The stronger
+model gains most where it reads the repair: 18 of its 34 detections are of
+faults that none of Sonnet 5's three runs of that condition detected. Its
+specification-only suites score 20 points higher on mutation than Sonnet 5's
+implementation-visible suites, on the 51 subjects with a figure in all four
+arms, and detect 6 of those faults to their 7. Both models are Anthropic's,
+and the harness gives each its own system prompt and tool descriptions.
+
 Mutation score and coverage measure how much of a program a suite exercises
 and how hard it checks what it exercises. Neither measures where the expected
 values came from.
@@ -438,10 +471,14 @@ verdicts beside Sonnet 5's on the same subjects. The directory holds:
 - its protocol (`PROTOCOL.md`), fixed before any run on the subjects;
 - the subject list;
 - the output of the two sandbox checks and of the check of what the CLI
-  sends the model (`requests.txt`);
+  sends the model (`requests.txt`), before the pilot and before the runs;
 - the pilot (`pilot/`);
 - the cutoff probe: the model's answers about each subject's fix
   (`cutoff-probe/`), with their screen and their readings;
+- the records of its 110 runs (`runs-m9/`, `runs-s9/`, `suites/`);
+- their audit (`audit.txt`, `violations.txt`, `direct-javac.txt`);
+- the measurement (`results/`), mutation score and line coverage
+  (`mutation/`), and the analysis (`analysis.txt`);
 - the campaign's first design, on Defects4J, left after its pilot and
   memorisation probe (`defects4j/`).
 
@@ -450,7 +487,8 @@ Its scripts are `bin/subjects-campaign9.py`, `bin/generate-campaign9.sh`,
 `bin/mutation-campaign9.sh`, `bin/analyze-campaign9.py`,
 `bin/probe-cutoff-campaign9.sh`, `bin/grade-cutoff-campaign9.py`,
 `bin/probe-requests-campaign9.py` and `bin/campaign9-lib.sh`, all committed
-with its protocol. They use `bin/campaign8-lib.sh`, `bin/campaign3-lib.sh`,
+with its protocol, and `bin/describe-campaign9.py`, written after the
+analysis. They use `bin/campaign8-lib.sh`, `bin/campaign3-lib.sh`,
 `bin/AgentTestRunner.java`, `bin/ExcludedTestsFilter.java`,
 `bin/agent-sandbox.py` and `bin/probe-saved-copies.py` unchanged.
 
@@ -490,6 +528,9 @@ table above:
   - That the fixes postdate the training data rests on one check, of five
     issue identifiers. And only the fix is new: the code around it may be in
     the training data.
+  - The ninth campaign's test rejects too, on 54 of the same faults with
+    another model, Claude Opus 5.5. Its probe asked the model about each fix,
+    and the model knew none.
 - **The fourth campaign's H2 depends on how mutants are pooled.** Pooled,
   mutation score rises from the implementation-visible arm to the
   specification-only one. As means over suites it falls by a tenth, and the
@@ -513,6 +554,14 @@ table above:
   turns and $5, or another wording, it could look further. Its working copy
   keeps the test files the fix touches, which the sixth's lacked, so the
   comparison with the sixth differs in that as well as in the names.
+- **The ninth campaign compares two models of one family, in one harness.**
+  Both are Anthropic's. The harness gives each its own system prompt and tool
+  descriptions, and the effort level `high` is a scale of each model's own,
+  so the comparison with Sonnet 5 sets each model beside the other as the
+  harness configures it, and is descriptive. Its subjects are 55 of the
+  fourth campaign's, chosen by the model's cutoff date when Sonnet 5's result
+  on them was already known. Nothing here shows the effect with a model of
+  another family or another agent.
 - **A false alarm is relative to one fix.** In the sixth campaign, a finding
   that does not pass on the fix counts as a false alarm, and 65 of the 74 do
   not. In eight runs, though, what the findings show is another subject's
@@ -534,7 +583,9 @@ table above:
   κ 0.63). The seventh ran the second campaign's again on the 40 Defects4J
   bugs, and 5 of 39 verdicts changed (87%, κ 0.74). The between-arm
   differences the tests rest on are larger than that. But no single verdict
-  should be read as a property of its subject.
+  should be read as a property of its subject. The ninth campaign ran the
+  fourth's implementation-visible condition with another model, and its
+  verdicts agree with those of the three Sonnet 5 runs with κ of 0.15 to 0.22.
 - **The sandbox was less tight than its settings were meant to make it.** The
   third campaign's audit found that the directory the harness gives commands
   for temporary files is the host's own and shared by every run, in that
@@ -547,7 +598,7 @@ table above:
   result is the same with them in (9/27 against 6/27, *p* = 0.25). A check made
   after the campaign, with its settings and no model, confirmed that a command
   could list and read that directory. Settings that close it are in
-  `bin/agent-sandbox.py`, and the fourth to eighth campaigns ran under them.
+  `bin/agent-sandbox.py`, and the fourth to ninth campaigns ran under them.
   None of their audits found a violation.
 - **The sixth campaign shared its machine** with an unrelated job, during the
   last five hours of generation and all of the measurement. No verdict rests
@@ -586,9 +637,9 @@ tables as they were recorded. The evidence of §3.9 is printed by
 `data/contract-violation.md`, and some other figures are quoted from records
 under `data/`, as the script's header describes. What the transcript audits
 found is in the `audit.txt` and `violations.txt` of `data/campaign2/` to
-`data/campaign8/`. None of it needs Defects4J or model access.
-`./bin/analyze-campaign2.py` to `./bin/analyze-campaign8.py` print the second
-to eighth campaigns' analyses on their own, from the tables as recorded, and
+`data/campaign9/`. None of it needs Defects4J or model access.
+`./bin/analyze-campaign2.py` to `./bin/analyze-campaign9.py` print the second
+to ninth campaigns' analyses on their own, from the tables as recorded, and
 `./bin/analyze-mutation-campaign3.py` the third campaign's mutation figures.
 No Python script under `bin/` needs a package outside the standard library
 except `bin/zenodo-metadata.py`, which reads `CITATION.cff` with PyYAML.
@@ -601,11 +652,12 @@ the seventh campaign's suites (`bin/measure-campaign7.sh` and
 the campaign used, `v3.0.1-7-g8c16da82`. So does measuring Csv-4's line
 coverage again (`bin/remeasure-csv4-coverage.sh`), which also fetches JaCoCo
 from Maven Central and checks it against the hashes written in it. The
-post-cutoff corpora and the third to sixth and eighth campaigns' suites
-(`bin/measure-campaign3.sh` to `bin/measure-campaign6.sh`, and
-`bin/measure-campaign8.sh`) need clones of the upstream repositories, Java 11
-and Maven 3.9+. Their mutation score (`bin/mutation-campaign3.sh` to
-`bin/mutation-campaign6.sh`, and `bin/mutation-campaign8.sh`) also needs PIT,
+post-cutoff corpora and the third to sixth, eighth and ninth campaigns'
+suites (`bin/measure-campaign3.sh` to `bin/measure-campaign6.sh`,
+`bin/measure-campaign8.sh` and `bin/measure-campaign9.sh`) need clones of the
+upstream repositories, Java 11 and Maven 3.9+. Their mutation score
+(`bin/mutation-campaign3.sh` to `bin/mutation-campaign6.sh`,
+`bin/mutation-campaign8.sh` and `bin/mutation-campaign9.sh`) also needs PIT,
 which each script fetches from Maven Central once and checks against the
 hashes written in it. Regenerating the suites needs the model and costs
 between $0.40 and $1 per suite at list prices.

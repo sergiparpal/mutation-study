@@ -44,8 +44,13 @@ abstract: >-
   the 112 faults with a verdict (exact 95% interval up to 3.2%), and tests a
   class the fix modifies in 5 of its suites, which score 1.4% pooled on the
   mutants of those classes.
+  A ninth made the fourth campaign's comparison with a second model, Claude
+  Opus 5.5, on the 55 of its faults fixed after that model's training data.
+  Its arms detect the fault on 34 of 54 subjects (63%) against 6 (11%)
+  (p = 0.00000006), at pooled mutation scores of 76% and 70%, where Sonnet
+  5's arms had detected 9 and 2 of 54.
   The repository holds the generation and measurement scripts, the protocols
-  and full records of the second to eighth campaigns,
+  and full records of the second to ninth campaigns,
   the per-suite measurements, an EvoSuite baseline, a hand classification of
   the 40 faults, a probe of what the model recalls about each fault with no
   code in context, two post-cutoff replication corpora and the pool of

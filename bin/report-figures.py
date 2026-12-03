@@ -19,8 +19,9 @@ it runs bin/analyze-campaign5.py and bin/describe-campaign5.py. §3.14 is the
 sixth: it runs bin/analyze-campaign6.py and bin/describe-campaign6.py. §3.15
 is the seventh: it runs bin/analyze-campaign7.py and bin/describe-campaign7.py.
 §3.16 is the eighth: it runs bin/analyze-campaign8.py and
-bin/describe-campaign8.py. If a script it runs fails, the report stops there, with a line naming the
-script, and exits with status 1.
+bin/describe-campaign8.py. §3.17 is the ninth: it runs bin/analyze-campaign9.py
+and bin/describe-campaign9.py. If a script it runs fails, the report stops
+there, with a line naming the script, and exits with status 1.
 
 Not printed here: §3.3, a reading of the javadoc recorded in
 data/contract-violation.md and data/contract-violation.csv, and the evidence
@@ -418,6 +419,12 @@ def report():
     run("-B", "bin/analyze-campaign8.py")
     section("§3.16  Eighth campaign: descriptive figures")
     run("-B", "bin/describe-campaign8.py")
+
+    # ---- §3.17 -----------------------------------------------------------
+    section("§3.17  Ninth campaign: the analysis fixed by its protocol")
+    run("-B", "bin/analyze-campaign9.py")
+    section("§3.17  Ninth campaign: descriptive figures")
+    run("-B", "bin/describe-campaign9.py")
 
 
 if __name__ == "__main__":
