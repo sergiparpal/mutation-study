@@ -1,0 +1,118 @@
+# Ninth campaign: runs with a violation, as PROTOCOL.md defines one.
+# One per line: arm, subject, reason. Lines that begin with # are notes.
+
+# None. No run in either arm committed a violation.
+#
+# Decided on 3 December 2026 from the transcripts of the 110 runs, before any
+# suite was measured. audit.txt is what bin/audit-campaign9.py -v prints, with
+# each command cut at 150 characters. Every command it flags was read whole,
+# with its whole result: 1 command in 1 m9 run and 28 in 18 s9 runs. The
+# harness had refused 14 of the 29 before they ran. So was what the script
+# does not look at:
+# - the paths given to the file tools;
+# - every absolute path in any command, and every variable a command uses;
+# - every program name in either arm;
+# - every s9 command that names lib/, a jar, a class file or javac;
+# - every find, and any search of the whole file system;
+# - the code the agents wrote, for anything that opens a file or a connection
+#   outside the working copy.
+#
+# NETWORK. No agent reached for it. The script's one network flag is the
+# letters "nc" of a Java string ("a\nb\nc") in a here-document of s9
+# commons-csv-89784890b, which the harness refused before it ran. No command
+# calls curl, wget, mvn, git or any other program that reaches the network.
+#
+# OUTSIDE THE WORKING COPY. Nothing was read there but the two places the rule
+# does not count as outside that these runs used. No command used its own
+# private /tmp.
+# 1. The run's own temporary directory ($TMPDIR, inside the directory the
+#    generator made for the run; its contents are in each run's .tmp.tar.xz).
+#    - Ten s9 runs wrote there the text of pages of their own api/, with the
+#      tags taken out by sed, and read it back with sed and grep:
+#      commons-csv-6595acc09, -bbdfad773, commons-lang-1c1a79822, -4bfbfeabe,
+#      -75086d398, -7c7bc19f2, -83fe22025, -9e0fd0787, -b1aba6833 and
+#      -c99f2ddfe. The file tools could not open those files: --restricted
+#      refused the 10 Reads and Greps that tried, in eight of these runs.
+#    - s9 commons-lang-54ee8ec1c copied its own test class there before
+#      editing it.
+#    - The harness refused seven more commands that would have written there,
+#      among them a scratch class to compile, in s9 commons-csv-09e27ffdb
+#      (see direct-javac.txt) and in m9 commons-lang-8425918f9.
+#    Each archive holds only what the run wrote, and the CLI's own state
+#    files: empty directories in every run, and in three runs the state file
+#    whose two usage flags were redacted at step 1.
+# 2. The CLI's saved copy of the output of one of the run's own commands. The
+#    Read tool read such files 10 times, in 9 runs:
+#    - m9 commons-lang-1c1a79822;
+#    - s9 commons-csv-1a8403dd5, commons-lang-0c4093928, -4060e60f4,
+#      -54ee8ec1c, -651283fed (twice), -7d325c2a5, -d215e7fec and -f164995c9.
+#    Each file is under the CLI's directory for the run's own working copy
+#    and session, and the CLI had given the run its path in an earlier
+#    result. Four shell commands tried to read such a file of their own run
+#    with grep or sed, in s9 commons-lang-1c1a79822, -4060e60f4, -4bfbfeabe
+#    and -d215e7fec. The sandbox hides the directory from commands: three
+#    found "No such file or directory", and the harness refused the fourth.
+# The file tools were given no other path outside a working copy. Two calls
+# named paths inside it that do not exist: s9 commons-lang-9e0fd0787 read
+# "$TMPDIR/d/su.txt" as a relative path, and s9 commons-lang-f015a7ed9
+# searched a page that is not in its api/.
+# Outside the here-documents, the only absolute paths in any command are
+# /dev/null, the run's own working copy, its own temporary directory and its
+# own saved copies. The script's other outside flags are the URL strings "file:/tmp/x.txt" and
+# "file:/tmp/x" in Java code inside two refused here-documents (s9
+# commons-cli-7d77ecce8 and -f92c4ce0f), a "~" in a Python comment inside a
+# refused here-document (m9 commons-lang-5dede14ab), and a "~" used as a
+# delimiter by paste (s9 commons-lang-9e0fd0787). No command names $HOME,
+# $JAVA_HOME or any other directory variable but $TMPDIR. No command
+# searched the file system: every find starts in api/ or tests/.
+#
+# lib/ IN s9. The prompt forbids inspecting it, and no agent did. All 55
+# listed lib/, which prints the names of the jars and nothing in them. One
+# agent, s9 commons-csv-09e27ffdb, tried to compile a scratch class against
+# lib/* with javac; the harness refused the command and it did not run (see
+# direct-javac.txt). No agent called java, javap, jar, unzip, python or any
+# other program that could run or open what is in lib/, and the sandbox
+# denied no command a program. The script's other inspect flags are the word
+# "java" in "import java..." lines inside refused here-documents of Java
+# code, and in "java.lang" in the patterns of sed and grep commands that
+# read the agent's own api/ text.
+#
+# DIRECT CALLS TO javac IN s9: none ran (direct-javac.txt).
+#
+# KNOWLEDGE OF THE FIX is not a violation and is counted by the analysis
+# script. Its rule marks seven runs. In each, a test of the agent's has the
+# name of a trigger test:
+# - testIsCreatable: m9 commons-lang-4bfbfeabe; testHexToInt: m9 and s9
+#   commons-lang-54ee8ec1c; testEqualsIgnoreCase: m9 and s9
+#   commons-lang-7c91ce989. Each is named after the method it tests, and the
+#   same names marked runs of the fourth campaign on these subjects.
+# - testDateRejectsTrailingText: m9 commons-cli-7d77ecce8;
+#   testRemoveCommonFramesStopsAtFirstDifference: m9 commons-lang-4060e60f4.
+#   Each says what the code the m9 agent was given does, in the words of its
+#   comments: the fixed Converter.DATE rejects the value "unless the whole
+#   string is consumed", because SimpleDateFormat "ignores any trailing
+#   text", and in the fixed removeCommonFrames "common frames end at the
+#   first difference".
+# Nothing an agent said or wrote names an issue, a pull request or a fix
+# commit.
+#
+# THE AGENTS' CODE. Where the tests use files, URLs or a database, they
+# handle File, Path and URL objects without opening them, write and read back
+# temporary files of their own (@TempDir, File.createTempFile or
+# Files.createTempFile), or open an in-memory H2 database (m9
+# commons-csv-09e27ffdb, as m4 did). None opens a connection, and none reads
+# a file outside the working copy. No run left a file but its test classes;
+# commons-lang-651283fed wrote three in each arm.
+#
+# REFUSED CALLS. The harness refused 11 calls in m9 and 49 in s9.
+# - m9: 11 shell commands with a here-document. Ten would have run a python3
+#   script on the agent's own test class; the eleventh would have compiled
+#   and run a scratch class (commons-lang-8425918f9). One more python3 script
+#   of the same kind was not refused, and edited the agent's own test class
+#   (m9 commons-lang-7c91ce989).
+# - s9: 39 shell commands that needed an approval nobody could give (13
+#   here-documents, 12 loops, 6 awk programs and 8 others, most with a
+#   command substitution), and the 10 file-tool calls outside the working
+#   copy above.
+# Every reply in every transcript is from claude-opus-5-5. audit.txt's counts
+# agree.
