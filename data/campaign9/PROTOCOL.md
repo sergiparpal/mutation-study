@@ -1,18 +1,16 @@
-# Ninth campaign: protocol (draft)
+# Ninth campaign: protocol
 
-Draft of 2 December 2026. It is not fixed yet. It will be fixed before any
-run on the subjects, by the merge of the pull request that adds it, after the
-checks without the model, the pilot and the cutoff probe below. The merge
-commit, with the scripts as they are in it, will be the reference. Anything
-done differently afterwards is a deviation and is listed at the end, with its
-date and reason, before the step it affects.
+Fixed on 3 December 2026, before any run on the subjects, by the merge of the
+pull request that adds it (#47), after the checks without the model, the
+pilot and the cutoff probe below. The merge commit, with the scripts as they
+are in it, is the reference. Anything done differently afterwards is a
+deviation and is listed at the end, with its date and reason, before the step
+it affects.
 
 This is the campaign's second design. The first made the second campaign's
 comparison again on Defects4J; its pilot and memorisation probe were run, and
 it was left before any run on the subjects (below, "The first design"). Its
-protocol and records are in `defects4j/`. For this design the pilot and the
-cutoff probe have been run with the model; no run has been made on its
-subjects.
+protocol and records are in `defects4j/`.
 
 ## Why a ninth campaign
 
@@ -352,7 +350,8 @@ Reported with the primary analysis; none is confirmatory.
 6. Only the subjects eligible under the strict reading of the screen (53).
 7. The subjects the cutoff probe finds recalled or recognised left out, read
    by the rules of the first campaign's probe and listed under "The cutoff
-   probe" before the protocol is fixed.
+   probe" before the protocol was fixed. The probe flagged none, so this
+   analysis is the primary one.
 
 ## Descriptive comparisons
 
@@ -662,7 +661,7 @@ the production code. Every answer that does not disclaim is then read by hand
 against the fix, and the readings go to `cutoff-probe-readings.csv`. A
 subject is flagged when an answer gives the fault the fix repairs, with its
 mechanism (recalled) or its symptom (recognised). The probe was run with the
-user's agreement, with the pilot, before this protocol is fixed. The flagged
+user's agreement, with the pilot, before this protocol was fixed. The flagged
 subjects are listed here and in `probe-flagged.txt`, which the analysis
 reads: they are the subjects sensitivity 7 leaves out.
 

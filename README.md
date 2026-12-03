@@ -426,6 +426,34 @@ Its scripts are `bin/subjects-campaign8.py`, `bin/generate-campaign8.sh`,
 `bin/campaign3-lib.sh`, `bin/AgentTestRunner.java`,
 `bin/ExcludedTestsFilter.java` and `bin/agent-sandbox.py` unchanged.
 
+The ninth campaign is under `data/campaign9/`. It makes the fourth campaign's
+comparison again with another model, `claude-opus-5-5`, where every campaign
+since the second ran `claude-sonnet-5`. Its two arms are in `m4`'s and `s4`'s
+conditions, with their prompts and working copies, and its subjects are the
+55 of the fourth campaign's fixed from 1 July 2026 on, after the model's
+training data. The campaign asks whether, with this model, the arms differ in
+detection and detection falls further than mutation score, and it sets its
+verdicts beside Sonnet 5's on the same subjects. The directory holds:
+
+- its protocol (`PROTOCOL.md`), fixed before any run on the subjects;
+- the subject list;
+- the output of the two sandbox checks and of the check of what the CLI
+  sends the model (`requests.txt`);
+- the pilot (`pilot/`);
+- the cutoff probe: the model's answers about each subject's fix
+  (`cutoff-probe/`), with their screen and their readings;
+- the campaign's first design, on Defects4J, left after its pilot and
+  memorisation probe (`defects4j/`).
+
+Its scripts are `bin/subjects-campaign9.py`, `bin/generate-campaign9.sh`,
+`bin/run-campaign9.sh`, `bin/audit-campaign9.py`, `bin/measure-campaign9.sh`,
+`bin/mutation-campaign9.sh`, `bin/analyze-campaign9.py`,
+`bin/probe-cutoff-campaign9.sh`, `bin/grade-cutoff-campaign9.py`,
+`bin/probe-requests-campaign9.py` and `bin/campaign9-lib.sh`, all committed
+with its protocol. They use `bin/campaign8-lib.sh`, `bin/campaign3-lib.sh`,
+`bin/AgentTestRunner.java`, `bin/ExcludedTestsFilter.java`,
+`bin/agent-sandbox.py` and `bin/probe-saved-copies.py` unchanged.
+
 ## What this does not show
 
 Several things, recorded here because they are easy to over-read from the
