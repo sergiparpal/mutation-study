@@ -1,0 +1,11 @@
+1) org.apache.commons.lang3.StringUtilsAgentTest#testAbbreviateWithMarker()
+org.opentest4j.AssertionFailedError: expected: <abcdefg> but was: <abcd>
+    at org.apache.commons.lang3.StringUtilsAgentTest.testAbbreviateWithMarker(StringUtilsAgentTest.java:100)
+
+2) org.apache.commons.lang3.StringUtilsAgentTest#testAbbreviateWithMarkerAndOffset()
+org.opentest4j.AssertionFailedError: expected: <abcdefghijklmno> but was: <defgh>
+    at org.apache.commons.lang3.StringUtilsAgentTest.testAbbreviateWithMarkerAndOffset(StringUtilsAgentTest.java:114)
+
+Tests run: 171, Failures: 2, Aborted: 0, Skipped: 0
+Test methods: 171, failed: 2
+FAILURES!!!

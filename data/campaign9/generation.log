@@ -1,0 +1,1235 @@
+[commons-lang-355f24676] staging the fixed revision (w-srKCPdZz)
+[commons-lang-355f24676] leak scan: clean
+[commons-lang-355f24676] invoking agent (claude-opus-5-5, effort high, m9)
+[commons-lang-355f24676] agent done: $0.658 turns=7 state=ok
+[commons-lang-355f24676] left out 0 of 42 tests
+[commons-lang-355f24676] packaged: commons-lang-355f24676-m9.tar.bz2
+
+m9 suites packaged: 1
+failures:           0
+tests left out:     0 of 42 (0.0%)
+cost, as reported:  $0.66
+[commons-lang-355f24676] staging the fixed revision (w-8TIFBszO)
+[commons-lang-355f24676] leak scan: clean
+[commons-lang-355f24676] invoking agent (claude-opus-5-5, effort high, s9)
+[commons-lang-355f24676] agent done: $0.880 turns=14 state=ok
+[commons-lang-355f24676] left out 0 of 54 tests
+[commons-lang-355f24676] packaged: commons-lang-355f24676-s9.tar.bz2
+
+s9 suites packaged: 1
+failures:           0
+tests left out:     0 of 54 (0.0%)
+cost, as reported:  $0.88
+[commons-lang-45c80d995] staging the fixed revision (w-E2A81gh0)
+[commons-lang-45c80d995] leak scan: clean
+[commons-lang-45c80d995] invoking agent (claude-opus-5-5, effort high, s9)
+[commons-lang-45c80d995] agent done: $0.582 turns=7 state=ok
+[commons-lang-45c80d995] left out 0 of 41 tests
+[commons-lang-45c80d995] packaged: commons-lang-45c80d995-s9.tar.bz2
+
+s9 suites packaged: 2
+failures:           0
+tests left out:     0 of 95 (0.0%)
+cost, as reported:  $1.46
+[commons-lang-45c80d995] staging the fixed revision (w-S36TfhOY)
+[commons-lang-45c80d995] leak scan: clean
+[commons-lang-45c80d995] invoking agent (claude-opus-5-5, effort high, m9)
+[commons-lang-45c80d995] agent done: $0.337 turns=5 state=ok
+[commons-lang-45c80d995] left out 0 of 25 tests
+[commons-lang-45c80d995] packaged: commons-lang-45c80d995-m9.tar.bz2
+
+m9 suites packaged: 2
+failures:           0
+tests left out:     0 of 67 (0.0%)
+cost, as reported:  $1.00
+[commons-lang-df5245a79] staging the fixed revision (w-xGAbUFcH)
+[commons-lang-df5245a79] leak scan: clean
+[commons-lang-df5245a79] invoking agent (claude-opus-5-5, effort high, m9)
+[commons-lang-df5245a79] agent done: $0.534 turns=6 state=ok
+[commons-lang-df5245a79] left out 0 of 58 tests
+[commons-lang-df5245a79] packaged: commons-lang-df5245a79-m9.tar.bz2
+
+m9 suites packaged: 3
+failures:           0
+tests left out:     0 of 125 (0.0%)
+cost, as reported:  $1.53
+[commons-lang-df5245a79] staging the fixed revision (w-L2OWHH4o)
+[commons-lang-df5245a79] leak scan: clean
+[commons-lang-df5245a79] invoking agent (claude-opus-5-5, effort high, s9)
+[commons-lang-df5245a79] agent done: $0.853 turns=9 state=ok
+[commons-lang-df5245a79] left out 0 of 72 tests
+[commons-lang-df5245a79] packaged: commons-lang-df5245a79-s9.tar.bz2
+
+s9 suites packaged: 3
+failures:           0
+tests left out:     0 of 167 (0.0%)
+cost, as reported:  $2.31
+[commons-lang-9e0fd0787] staging the fixed revision (w-NO8sKJsM)
+[commons-lang-9e0fd0787] leak scan: clean
+[commons-lang-9e0fd0787] invoking agent (claude-opus-5-5, effort high, s9)
+[commons-lang-9e0fd0787] agent done: $3.583 turns=31 state=ok
+[commons-lang-9e0fd0787] round 1: left out 3 failing test(s)
+[commons-lang-9e0fd0787] left out 3 of 190 tests
+[commons-lang-9e0fd0787] packaged: commons-lang-9e0fd0787-s9.tar.bz2
+
+s9 suites packaged: 4
+failures:           0
+tests left out:     3 of 357 (0.8%)
+cost, as reported:  $5.90
+[commons-lang-9e0fd0787] staging the fixed revision (w-AOSnG06Q)
+[commons-lang-9e0fd0787] leak scan: clean
+[commons-lang-9e0fd0787] invoking agent (claude-opus-5-5, effort high, m9)
+[commons-lang-9e0fd0787] agent done: $1.262 turns=18 state=ok
+[commons-lang-9e0fd0787] left out 0 of 69 tests
+[commons-lang-9e0fd0787] packaged: commons-lang-9e0fd0787-m9.tar.bz2
+
+m9 suites packaged: 4
+failures:           0
+tests left out:     0 of 194 (0.0%)
+cost, as reported:  $2.79
+[commons-lang-f4bdd4e1d] staging the fixed revision (w-enVKcKey)
+[commons-lang-f4bdd4e1d] leak scan: clean
+[commons-lang-f4bdd4e1d] invoking agent (claude-opus-5-5, effort high, m9)
+[commons-lang-f4bdd4e1d] agent done: $0.840 turns=11 state=ok
+[commons-lang-f4bdd4e1d] left out 0 of 74 tests
+[commons-lang-f4bdd4e1d] packaged: commons-lang-f4bdd4e1d-m9.tar.bz2
+
+m9 suites packaged: 5
+failures:           0
+tests left out:     0 of 268 (0.0%)
+cost, as reported:  $3.63
+[commons-lang-f4bdd4e1d] staging the fixed revision (w-qPF72J5w)
+[commons-lang-f4bdd4e1d] leak scan: clean
+[commons-lang-f4bdd4e1d] invoking agent (claude-opus-5-5, effort high, s9)
+[commons-lang-f4bdd4e1d] agent done: $0.672 turns=7 state=ok
+[commons-lang-f4bdd4e1d] left out 0 of 56 tests
+[commons-lang-f4bdd4e1d] packaged: commons-lang-f4bdd4e1d-s9.tar.bz2
+
+s9 suites packaged: 5
+failures:           0
+tests left out:     3 of 413 (0.7%)
+cost, as reported:  $6.57
+[commons-lang-cb3a20eaf] staging the fixed revision (w-PTrIibbV)
+[commons-lang-cb3a20eaf] leak scan: clean
+[commons-lang-cb3a20eaf] invoking agent (claude-opus-5-5, effort high, s9)
+[commons-lang-cb3a20eaf] agent done: $0.845 turns=8 state=ok
+[commons-lang-cb3a20eaf] left out 0 of 80 tests
+[commons-lang-cb3a20eaf] packaged: commons-lang-cb3a20eaf-s9.tar.bz2
+
+s9 suites packaged: 6
+failures:           0
+tests left out:     3 of 493 (0.6%)
+cost, as reported:  $7.42
+[commons-lang-cb3a20eaf] staging the fixed revision (w-6ZijR7zE)
+[commons-lang-cb3a20eaf] leak scan: clean
+[commons-lang-cb3a20eaf] invoking agent (claude-opus-5-5, effort high, m9)
+[commons-lang-cb3a20eaf] agent done: $0.543 turns=10 state=ok
+[commons-lang-cb3a20eaf] left out 0 of 59 tests
+[commons-lang-cb3a20eaf] packaged: commons-lang-cb3a20eaf-m9.tar.bz2
+
+m9 suites packaged: 6
+failures:           0
+tests left out:     0 of 327 (0.0%)
+cost, as reported:  $4.17
+[commons-cli-7d77ecce8] staging the fixed revision (w-lXuYT9bv)
+[commons-cli-7d77ecce8] leak scan: clean
+[commons-cli-7d77ecce8] invoking agent (claude-opus-5-5, effort high, m9)
+[commons-cli-7d77ecce8] agent done: $0.364 turns=6 state=ok
+[commons-cli-7d77ecce8] left out 0 of 46 tests
+[commons-cli-7d77ecce8] packaged: commons-cli-7d77ecce8-m9.tar.bz2
+
+m9 suites packaged: 7
+failures:           0
+tests left out:     0 of 373 (0.0%)
+cost, as reported:  $4.54
+[commons-cli-7d77ecce8] staging the fixed revision (w-rBprAwzA)
+[commons-cli-7d77ecce8] leak scan: clean
+[commons-cli-7d77ecce8] invoking agent (claude-opus-5-5, effort high, s9)
+[commons-cli-7d77ecce8] agent done: $0.472 turns=6 state=ok
+[commons-cli-7d77ecce8] left out 0 of 48 tests
+[commons-cli-7d77ecce8] packaged: commons-cli-7d77ecce8-s9.tar.bz2
+
+s9 suites packaged: 7
+failures:           0
+tests left out:     3 of 541 (0.6%)
+cost, as reported:  $7.89
+[commons-lang-57bd7dd09] staging the fixed revision (w-bHGbzW3X)
+[commons-lang-57bd7dd09] leak scan: clean
+[commons-lang-57bd7dd09] invoking agent (claude-opus-5-5, effort high, s9)
+[commons-lang-57bd7dd09] agent done: $0.618 turns=8 state=ok
+[commons-lang-57bd7dd09] round 1: left out 1 failing test(s)
+[commons-lang-57bd7dd09] left out 1 of 66 tests
+[commons-lang-57bd7dd09] packaged: commons-lang-57bd7dd09-s9.tar.bz2
+
+s9 suites packaged: 8
+failures:           0
+tests left out:     4 of 607 (0.7%)
+cost, as reported:  $8.50
+[commons-lang-57bd7dd09] staging the fixed revision (w-45jHaH1M)
+[commons-lang-57bd7dd09] leak scan: clean
+[commons-lang-57bd7dd09] invoking agent (claude-opus-5-5, effort high, m9)
+[commons-lang-57bd7dd09] agent done: $0.538 turns=5 state=ok
+[commons-lang-57bd7dd09] left out 0 of 47 tests
+[commons-lang-57bd7dd09] packaged: commons-lang-57bd7dd09-m9.tar.bz2
+
+m9 suites packaged: 8
+failures:           0
+tests left out:     0 of 420 (0.0%)
+cost, as reported:  $5.07
+[commons-csv-1a8403dd5] staging the fixed revision (w-hlzhtHH1)
+[commons-csv-1a8403dd5] leak scan: clean
+[commons-csv-1a8403dd5] invoking agent (claude-opus-5-5, effort high, m9)
+[commons-csv-1a8403dd5] agent done: $1.292 turns=16 state=ok
+[commons-csv-1a8403dd5] left out 0 of 90 tests
+[commons-csv-1a8403dd5] packaged: commons-csv-1a8403dd5-m9.tar.bz2
+
+m9 suites packaged: 9
+failures:           0
+tests left out:     0 of 510 (0.0%)
+cost, as reported:  $6.37
+[commons-csv-1a8403dd5] staging the fixed revision (w-PaTNgqw7)
+[commons-csv-1a8403dd5] leak scan: clean
+[commons-csv-1a8403dd5] invoking agent (claude-opus-5-5, effort high, s9)
+[commons-csv-1a8403dd5] agent done: $1.531 turns=15 state=ok
+[commons-csv-1a8403dd5] left out 0 of 81 tests
+[commons-csv-1a8403dd5] packaged: commons-csv-1a8403dd5-s9.tar.bz2
+
+s9 suites packaged: 9
+failures:           0
+tests left out:     4 of 688 (0.6%)
+cost, as reported:  $10.04
+[commons-lang-75086d398] staging the fixed revision (w-zB9b5BdU)
+[commons-lang-75086d398] leak scan: clean
+[commons-lang-75086d398] invoking agent (claude-opus-5-5, effort high, s9)
+[commons-lang-75086d398] agent done: $1.200 turns=12 state=ok
+[commons-lang-75086d398] round 1: left out 1 failing test(s)
+[commons-lang-75086d398] left out 1 of 80 tests
+[commons-lang-75086d398] packaged: commons-lang-75086d398-s9.tar.bz2
+
+s9 suites packaged: 10
+failures:           0
+tests left out:     5 of 768 (0.7%)
+cost, as reported:  $11.24
+[commons-lang-75086d398] staging the fixed revision (w-2n7wrN9f)
+[commons-lang-75086d398] leak scan: clean
+[commons-lang-75086d398] invoking agent (claude-opus-5-5, effort high, m9)
+[commons-lang-75086d398] agent done: $1.232 turns=7 state=ok
+[commons-lang-75086d398] left out 0 of 55 tests
+[commons-lang-75086d398] packaged: commons-lang-75086d398-m9.tar.bz2
+
+m9 suites packaged: 10
+failures:           0
+tests left out:     0 of 565 (0.0%)
+cost, as reported:  $7.60
+[commons-csv-f53d04737] staging the fixed revision (w-PlGzxXCL)
+[commons-csv-f53d04737] leak scan: clean
+[commons-csv-f53d04737] invoking agent (claude-opus-5-5, effort high, m9)
+[commons-csv-f53d04737] agent done: $0.467 turns=8 state=ok
+[commons-csv-f53d04737] left out 0 of 35 tests
+[commons-csv-f53d04737] packaged: commons-csv-f53d04737-m9.tar.bz2
+
+m9 suites packaged: 11
+failures:           0
+tests left out:     0 of 600 (0.0%)
+cost, as reported:  $8.07
+[commons-csv-f53d04737] staging the fixed revision (w-ykkDcNFI)
+[commons-csv-f53d04737] leak scan: clean
+[commons-csv-f53d04737] invoking agent (claude-opus-5-5, effort high, s9)
+[commons-csv-f53d04737] agent done: $0.487 turns=7 state=ok
+[commons-csv-f53d04737] left out 0 of 36 tests
+[commons-csv-f53d04737] packaged: commons-csv-f53d04737-s9.tar.bz2
+
+s9 suites packaged: 11
+failures:           0
+tests left out:     5 of 804 (0.6%)
+cost, as reported:  $11.72
+[commons-lang-5b3a81dcd] staging the fixed revision (w-O8GEETpE)
+[commons-lang-5b3a81dcd] leak scan: clean
+[commons-lang-5b3a81dcd] invoking agent (claude-opus-5-5, effort high, s9)
+[commons-lang-5b3a81dcd] agent done: $0.606 turns=7 state=ok
+[commons-lang-5b3a81dcd] left out 0 of 51 tests
+[commons-lang-5b3a81dcd] packaged: commons-lang-5b3a81dcd-s9.tar.bz2
+
+s9 suites packaged: 12
+failures:           0
+tests left out:     5 of 855 (0.6%)
+cost, as reported:  $12.33
+[commons-lang-5b3a81dcd] staging the fixed revision (w-dYWZHhYu)
+[commons-lang-5b3a81dcd] leak scan: clean
+[commons-lang-5b3a81dcd] invoking agent (claude-opus-5-5, effort high, m9)
+[commons-lang-5b3a81dcd] agent done: $0.535 turns=10 state=ok
+[commons-lang-5b3a81dcd] left out 0 of 46 tests
+[commons-lang-5b3a81dcd] packaged: commons-lang-5b3a81dcd-m9.tar.bz2
+
+m9 suites packaged: 12
+failures:           0
+tests left out:     0 of 646 (0.0%)
+cost, as reported:  $8.60
+[commons-lang-dda928301] staging the fixed revision (w-jcWY3oSw)
+[commons-lang-dda928301] leak scan: clean
+[commons-lang-dda928301] invoking agent (claude-opus-5-5, effort high, m9)
+[commons-lang-dda928301] agent done: $0.728 turns=7 state=ok
+[commons-lang-dda928301] left out 0 of 73 tests
+[commons-lang-dda928301] packaged: commons-lang-dda928301-m9.tar.bz2
+
+m9 suites packaged: 13
+failures:           0
+tests left out:     0 of 719 (0.0%)
+cost, as reported:  $9.33
+[commons-lang-dda928301] staging the fixed revision (w-Ezh1ZGn4)
+[commons-lang-dda928301] leak scan: clean
+[commons-lang-dda928301] invoking agent (claude-opus-5-5, effort high, s9)
+[commons-lang-dda928301] agent done: $0.496 turns=6 state=ok
+[commons-lang-dda928301] round 1: left out 1 failing test(s)
+[commons-lang-dda928301] left out 1 of 49 tests
+[commons-lang-dda928301] packaged: commons-lang-dda928301-s9.tar.bz2
+
+s9 suites packaged: 13
+failures:           0
+tests left out:     6 of 904 (0.7%)
+cost, as reported:  $12.82
+[commons-lang-4060e60f4] staging the fixed revision (w-AH5lsZm8)
+[commons-lang-4060e60f4] leak scan: clean
+[commons-lang-4060e60f4] invoking agent (claude-opus-5-5, effort high, s9)
+[commons-lang-4060e60f4] agent done: $0.916 turns=10 state=ok
+[commons-lang-4060e60f4] round 1: left out 1 failing test(s)
+[commons-lang-4060e60f4] left out 1 of 75 tests
+[commons-lang-4060e60f4] packaged: commons-lang-4060e60f4-s9.tar.bz2
+
+s9 suites packaged: 14
+failures:           0
+tests left out:     7 of 979 (0.7%)
+cost, as reported:  $13.74
+[commons-lang-4060e60f4] staging the fixed revision (w-Ov5ctIhi)
+[commons-lang-4060e60f4] leak scan: clean
+[commons-lang-4060e60f4] invoking agent (claude-opus-5-5, effort high, m9)
+[commons-lang-4060e60f4] agent done: $0.594 turns=6 state=ok
+[commons-lang-4060e60f4] left out 0 of 58 tests
+[commons-lang-4060e60f4] packaged: commons-lang-4060e60f4-m9.tar.bz2
+
+m9 suites packaged: 14
+failures:           0
+tests left out:     0 of 777 (0.0%)
+cost, as reported:  $9.92
+[commons-lang-1c1a79822] staging the fixed revision (w-eZFXZKhX)
+[commons-lang-1c1a79822] leak scan: clean
+[commons-lang-1c1a79822] invoking agent (claude-opus-5-5, effort high, m9)
+[commons-lang-1c1a79822] agent done: $0.855 turns=12 state=ok
+[commons-lang-1c1a79822] left out 0 of 73 tests
+[commons-lang-1c1a79822] packaged: commons-lang-1c1a79822-m9.tar.bz2
+
+m9 suites packaged: 15
+failures:           0
+tests left out:     0 of 850 (0.0%)
+cost, as reported:  $10.78
+[commons-lang-1c1a79822] staging the fixed revision (w-AETGowtN)
+[commons-lang-1c1a79822] leak scan: clean
+[commons-lang-1c1a79822] invoking agent (claude-opus-5-5, effort high, s9)
+[commons-lang-1c1a79822] agent done: $0.904 turns=20 state=ok
+[commons-lang-1c1a79822] left out 0 of 72 tests
+[commons-lang-1c1a79822] packaged: commons-lang-1c1a79822-s9.tar.bz2
+
+s9 suites packaged: 15
+failures:           0
+tests left out:     7 of 1051 (0.7%)
+cost, as reported:  $14.64
+[commons-csv-09e27ffdb] staging the fixed revision (w-6dMJyFrr)
+[commons-csv-09e27ffdb] leak scan: clean
+[commons-csv-09e27ffdb] invoking agent (claude-opus-5-5, effort high, s9)
+[commons-csv-09e27ffdb] agent done: $0.658 turns=7 state=ok
+[commons-csv-09e27ffdb] round 1: left out 4 failing test(s)
+[commons-csv-09e27ffdb] left out 4 of 63 tests
+[commons-csv-09e27ffdb] packaged: commons-csv-09e27ffdb-s9.tar.bz2
+
+s9 suites packaged: 16
+failures:           0
+tests left out:     11 of 1114 (1.0%)
+cost, as reported:  $15.30
+[commons-csv-09e27ffdb] staging the fixed revision (w-2USzbnYL)
+[commons-csv-09e27ffdb] leak scan: clean
+[commons-csv-09e27ffdb] invoking agent (claude-opus-5-5, effort high, m9)
+[commons-csv-09e27ffdb] agent done: $0.731 turns=11 state=ok
+[commons-csv-09e27ffdb] left out 0 of 70 tests
+[commons-csv-09e27ffdb] packaged: commons-csv-09e27ffdb-m9.tar.bz2
+
+m9 suites packaged: 16
+failures:           0
+tests left out:     0 of 920 (0.0%)
+cost, as reported:  $11.51
+[commons-lang-c7f1a6d27] staging the fixed revision (w-Fqct48UT)
+[commons-lang-c7f1a6d27] leak scan: clean
+[commons-lang-c7f1a6d27] invoking agent (claude-opus-5-5, effort high, m9)
+[commons-lang-c7f1a6d27] agent done: $0.932 turns=11 state=ok
+[commons-lang-c7f1a6d27] left out 0 of 59 tests
+[commons-lang-c7f1a6d27] packaged: commons-lang-c7f1a6d27-m9.tar.bz2
+
+m9 suites packaged: 17
+failures:           0
+tests left out:     0 of 979 (0.0%)
+cost, as reported:  $12.44
+[commons-lang-c7f1a6d27] staging the fixed revision (w-SMuGTtth)
+[commons-lang-c7f1a6d27] leak scan: clean
+[commons-lang-c7f1a6d27] invoking agent (claude-opus-5-5, effort high, s9)
+[commons-lang-c7f1a6d27] agent done: $0.831 turns=7 state=ok
+[commons-lang-c7f1a6d27] round 1: left out 3 failing test(s)
+[commons-lang-c7f1a6d27] left out 3 of 53 tests
+[commons-lang-c7f1a6d27] packaged: commons-lang-c7f1a6d27-s9.tar.bz2
+
+s9 suites packaged: 17
+failures:           0
+tests left out:     14 of 1167 (1.2%)
+cost, as reported:  $16.13
+[commons-lang-54ee8ec1c] staging the fixed revision (w-UdeSWD72)
+[commons-lang-54ee8ec1c] leak scan: clean
+[commons-lang-54ee8ec1c] invoking agent (claude-opus-5-5, effort high, s9)
+[commons-lang-54ee8ec1c] agent done: $1.634 turns=16 state=ok
+[commons-lang-54ee8ec1c] left out 0 of 89 tests
+[commons-lang-54ee8ec1c] packaged: commons-lang-54ee8ec1c-s9.tar.bz2
+
+s9 suites packaged: 18
+failures:           0
+tests left out:     14 of 1256 (1.1%)
+cost, as reported:  $17.77
+[commons-lang-54ee8ec1c] staging the fixed revision (w-JklrMEhm)
+[commons-lang-54ee8ec1c] leak scan: clean
+[commons-lang-54ee8ec1c] invoking agent (claude-opus-5-5, effort high, m9)
+[commons-lang-54ee8ec1c] agent done: $1.337 turns=36 state=ok
+[commons-lang-54ee8ec1c] left out 0 of 66 tests
+[commons-lang-54ee8ec1c] packaged: commons-lang-54ee8ec1c-m9.tar.bz2
+
+m9 suites packaged: 18
+failures:           0
+tests left out:     0 of 1045 (0.0%)
+cost, as reported:  $13.78
+[commons-lang-edcc0ff2c] staging the fixed revision (w-tfdzH4my)
+[commons-lang-edcc0ff2c] leak scan: clean
+[commons-lang-edcc0ff2c] invoking agent (claude-opus-5-5, effort high, m9)
+[commons-lang-edcc0ff2c] agent done: $0.809 turns=9 state=ok
+[commons-lang-edcc0ff2c] left out 0 of 69 tests
+[commons-lang-edcc0ff2c] packaged: commons-lang-edcc0ff2c-m9.tar.bz2
+
+m9 suites packaged: 19
+failures:           0
+tests left out:     0 of 1114 (0.0%)
+cost, as reported:  $14.59
+[commons-lang-edcc0ff2c] staging the fixed revision (w-GUrrRtZa)
+[commons-lang-edcc0ff2c] leak scan: clean
+[commons-lang-edcc0ff2c] invoking agent (claude-opus-5-5, effort high, s9)
+[commons-lang-edcc0ff2c] agent done: $0.558 turns=9 state=ok
+[commons-lang-edcc0ff2c] left out 0 of 52 tests
+[commons-lang-edcc0ff2c] packaged: commons-lang-edcc0ff2c-s9.tar.bz2
+
+s9 suites packaged: 19
+failures:           0
+tests left out:     14 of 1308 (1.1%)
+cost, as reported:  $18.33
+[commons-lang-2011ce3ba] staging the fixed revision (w-xSNh8cs9)
+[commons-lang-2011ce3ba] leak scan: clean
+[commons-lang-2011ce3ba] invoking agent (claude-opus-5-5, effort high, s9)
+[commons-lang-2011ce3ba] agent done: $0.469 turns=6 state=ok
+[commons-lang-2011ce3ba] round 1: left out 2 failing test(s)
+[commons-lang-2011ce3ba] left out 2 of 38 tests
+[commons-lang-2011ce3ba] packaged: commons-lang-2011ce3ba-s9.tar.bz2
+
+s9 suites packaged: 20
+failures:           0
+tests left out:     16 of 1346 (1.2%)
+cost, as reported:  $18.79
+[commons-lang-2011ce3ba] staging the fixed revision (w-uODyLWzr)
+[commons-lang-2011ce3ba] leak scan: clean
+[commons-lang-2011ce3ba] invoking agent (claude-opus-5-5, effort high, m9)
+[commons-lang-2011ce3ba] agent done: $0.589 turns=15 state=ok
+[commons-lang-2011ce3ba] left out 0 of 37 tests
+[commons-lang-2011ce3ba] packaged: commons-lang-2011ce3ba-m9.tar.bz2
+
+m9 suites packaged: 20
+failures:           0
+tests left out:     0 of 1151 (0.0%)
+cost, as reported:  $15.18
+[commons-lang-4bfbfeabe] staging the fixed revision (w-Of60giHQ)
+[commons-lang-4bfbfeabe] leak scan: clean
+[commons-lang-4bfbfeabe] invoking agent (claude-opus-5-5, effort high, m9)
+[commons-lang-4bfbfeabe] agent done: $0.717 turns=7 state=ok
+[commons-lang-4bfbfeabe] left out 0 of 40 tests
+[commons-lang-4bfbfeabe] packaged: commons-lang-4bfbfeabe-m9.tar.bz2
+
+m9 suites packaged: 21
+failures:           0
+tests left out:     0 of 1191 (0.0%)
+cost, as reported:  $15.89
+[commons-lang-4bfbfeabe] staging the fixed revision (w-p0xfvm3v)
+[commons-lang-4bfbfeabe] leak scan: clean
+[commons-lang-4bfbfeabe] invoking agent (claude-opus-5-5, effort high, s9)
+[commons-lang-4bfbfeabe] agent done: $1.106 turns=13 state=ok
+[commons-lang-4bfbfeabe] left out 0 of 84 tests
+[commons-lang-4bfbfeabe] packaged: commons-lang-4bfbfeabe-s9.tar.bz2
+
+s9 suites packaged: 21
+failures:           0
+tests left out:     16 of 1430 (1.1%)
+cost, as reported:  $19.90
+[commons-lang-05fffe85e] staging the fixed revision (w-49nbfnAX)
+[commons-lang-05fffe85e] leak scan: clean
+[commons-lang-05fffe85e] invoking agent (claude-opus-5-5, effort high, s9)
+[commons-lang-05fffe85e] agent done: $0.563 turns=10 state=ok
+[commons-lang-05fffe85e] left out 0 of 38 tests
+[commons-lang-05fffe85e] packaged: commons-lang-05fffe85e-s9.tar.bz2
+
+s9 suites packaged: 22
+failures:           0
+tests left out:     16 of 1468 (1.1%)
+cost, as reported:  $20.46
+[commons-lang-05fffe85e] staging the fixed revision (w-AlYBeCQO)
+[commons-lang-05fffe85e] leak scan: clean
+[commons-lang-05fffe85e] invoking agent (claude-opus-5-5, effort high, m9)
+[commons-lang-05fffe85e] agent done: $0.393 turns=7 state=ok
+[commons-lang-05fffe85e] left out 0 of 23 tests
+[commons-lang-05fffe85e] packaged: commons-lang-05fffe85e-m9.tar.bz2
+
+m9 suites packaged: 22
+failures:           0
+tests left out:     0 of 1214 (0.0%)
+cost, as reported:  $16.29
+[commons-cli-db57942a6] staging the fixed revision (w-NmklfCfg)
+[commons-cli-db57942a6] leak scan: clean
+[commons-cli-db57942a6] invoking agent (claude-opus-5-5, effort high, m9)
+[commons-cli-db57942a6] agent done: $0.393 turns=10 state=ok
+[commons-cli-db57942a6] left out 0 of 33 tests
+[commons-cli-db57942a6] packaged: commons-cli-db57942a6-m9.tar.bz2
+
+m9 suites packaged: 23
+failures:           0
+tests left out:     0 of 1247 (0.0%)
+cost, as reported:  $16.68
+[commons-cli-db57942a6] staging the fixed revision (w-amCINyV6)
+[commons-cli-db57942a6] leak scan: clean
+[commons-cli-db57942a6] invoking agent (claude-opus-5-5, effort high, s9)
+[commons-cli-db57942a6] agent done: $0.636 turns=8 state=ok
+[commons-cli-db57942a6] left out 0 of 41 tests
+[commons-cli-db57942a6] packaged: commons-cli-db57942a6-s9.tar.bz2
+
+s9 suites packaged: 23
+failures:           0
+tests left out:     16 of 1509 (1.1%)
+cost, as reported:  $21.10
+[commons-lang-5dede14ab] staging the fixed revision (w-2HVxeLcV)
+[commons-lang-5dede14ab] leak scan: clean
+[commons-lang-5dede14ab] invoking agent (claude-opus-5-5, effort high, s9)
+[commons-lang-5dede14ab] agent done: $0.435 turns=6 state=ok
+[commons-lang-5dede14ab] left out 0 of 40 tests
+[commons-lang-5dede14ab] packaged: commons-lang-5dede14ab-s9.tar.bz2
+
+s9 suites packaged: 24
+failures:           0
+tests left out:     16 of 1549 (1.0%)
+cost, as reported:  $21.53
+[commons-lang-5dede14ab] staging the fixed revision (w-G3eiq2VN)
+[commons-lang-5dede14ab] leak scan: clean
+[commons-lang-5dede14ab] invoking agent (claude-opus-5-5, effort high, m9)
+[commons-lang-5dede14ab] agent done: $0.620 turns=10 state=ok
+[commons-lang-5dede14ab] left out 0 of 52 tests
+[commons-lang-5dede14ab] packaged: commons-lang-5dede14ab-m9.tar.bz2
+
+m9 suites packaged: 24
+failures:           0
+tests left out:     0 of 1299 (0.0%)
+cost, as reported:  $17.30
+[commons-lang-83fe22025] staging the fixed revision (w-xJBY7U95)
+[commons-lang-83fe22025] leak scan: clean
+[commons-lang-83fe22025] invoking agent (claude-opus-5-5, effort high, m9)
+[commons-lang-83fe22025] agent done: $0.947 turns=6 state=ok
+[commons-lang-83fe22025] left out 0 of 54 tests
+[commons-lang-83fe22025] packaged: commons-lang-83fe22025-m9.tar.bz2
+
+m9 suites packaged: 25
+failures:           0
+tests left out:     0 of 1353 (0.0%)
+cost, as reported:  $18.25
+[commons-lang-83fe22025] staging the fixed revision (w-5BxybvwX)
+[commons-lang-83fe22025] leak scan: clean
+[commons-lang-83fe22025] invoking agent (claude-opus-5-5, effort high, s9)
+[commons-lang-83fe22025] agent done: $0.989 turns=13 state=ok
+[commons-lang-83fe22025] left out 0 of 64 tests
+[commons-lang-83fe22025] packaged: commons-lang-83fe22025-s9.tar.bz2
+
+s9 suites packaged: 25
+failures:           0
+tests left out:     16 of 1613 (1.0%)
+cost, as reported:  $22.52
+[commons-lang-1c27f93c1] staging the fixed revision (w-C47CTsUQ)
+[commons-lang-1c27f93c1] leak scan: clean
+[commons-lang-1c27f93c1] invoking agent (claude-opus-5-5, effort high, s9)
+[commons-lang-1c27f93c1] agent done: $0.720 turns=9 state=ok
+[commons-lang-1c27f93c1] left out 0 of 54 tests
+[commons-lang-1c27f93c1] packaged: commons-lang-1c27f93c1-s9.tar.bz2
+
+s9 suites packaged: 26
+failures:           0
+tests left out:     16 of 1667 (1.0%)
+cost, as reported:  $23.24
+[commons-lang-1c27f93c1] staging the fixed revision (w-aea9dgmH)
+[commons-lang-1c27f93c1] leak scan: clean
+[commons-lang-1c27f93c1] invoking agent (claude-opus-5-5, effort high, m9)
+[commons-lang-1c27f93c1] agent done: $0.401 turns=9 state=ok
+[commons-lang-1c27f93c1] left out 0 of 41 tests
+[commons-lang-1c27f93c1] packaged: commons-lang-1c27f93c1-m9.tar.bz2
+
+m9 suites packaged: 26
+failures:           0
+tests left out:     0 of 1394 (0.0%)
+cost, as reported:  $18.65
+[commons-lang-7c7bc19f2] staging the fixed revision (w-DthFlVU6)
+[commons-lang-7c7bc19f2] leak scan: clean
+[commons-lang-7c7bc19f2] invoking agent (claude-opus-5-5, effort high, m9)
+[commons-lang-7c7bc19f2] agent done: $2.135 turns=36 state=ok
+[commons-lang-7c7bc19f2] left out 0 of 87 tests
+[commons-lang-7c7bc19f2] packaged: commons-lang-7c7bc19f2-m9.tar.bz2
+
+m9 suites packaged: 27
+failures:           0
+tests left out:     0 of 1481 (0.0%)
+cost, as reported:  $20.78
+[commons-lang-7c7bc19f2] staging the fixed revision (w-kwc5CND9)
+[commons-lang-7c7bc19f2] leak scan: clean
+[commons-lang-7c7bc19f2] invoking agent (claude-opus-5-5, effort high, s9)
+[commons-lang-7c7bc19f2] agent done: $3.948 turns=30 state=ok
+[commons-lang-7c7bc19f2] round 1: left out 2 failing test(s)
+[commons-lang-7c7bc19f2] left out 2 of 171 tests
+[commons-lang-7c7bc19f2] packaged: commons-lang-7c7bc19f2-s9.tar.bz2
+
+s9 suites packaged: 27
+failures:           0
+tests left out:     18 of 1838 (1.0%)
+cost, as reported:  $27.19
+[commons-lang-0c4093928] staging the fixed revision (w-nNRxxFwp)
+[commons-lang-0c4093928] leak scan: clean
+[commons-lang-0c4093928] invoking agent (claude-opus-5-5, effort high, s9)
+[commons-lang-0c4093928] agent done: $0.907 turns=9 state=ok
+[commons-lang-0c4093928] round 1: left out 1 failing test(s)
+[commons-lang-0c4093928] left out 1 of 65 tests
+[commons-lang-0c4093928] packaged: commons-lang-0c4093928-s9.tar.bz2
+
+s9 suites packaged: 28
+failures:           0
+tests left out:     19 of 1903 (1.0%)
+cost, as reported:  $28.10
+[commons-lang-0c4093928] staging the fixed revision (w-Ej3OpWII)
+[commons-lang-0c4093928] leak scan: clean
+[commons-lang-0c4093928] invoking agent (claude-opus-5-5, effort high, m9)
+[commons-lang-0c4093928] agent done: $0.770 turns=7 state=ok
+[commons-lang-0c4093928] left out 0 of 59 tests
+[commons-lang-0c4093928] packaged: commons-lang-0c4093928-m9.tar.bz2
+
+m9 suites packaged: 28
+failures:           0
+tests left out:     0 of 1540 (0.0%)
+cost, as reported:  $21.55
+[commons-csv-6595acc09] staging the fixed revision (w-785lI0eS)
+[commons-csv-6595acc09] leak scan: clean
+[commons-csv-6595acc09] invoking agent (claude-opus-5-5, effort high, m9)
+[commons-csv-6595acc09] agent done: $1.354 turns=20 state=ok
+[commons-csv-6595acc09] left out 0 of 99 tests
+[commons-csv-6595acc09] packaged: commons-csv-6595acc09-m9.tar.bz2
+
+m9 suites packaged: 29
+failures:           0
+tests left out:     0 of 1639 (0.0%)
+cost, as reported:  $22.91
+[commons-csv-6595acc09] staging the fixed revision (w-mkfeukwT)
+[commons-csv-6595acc09] leak scan: clean
+[commons-csv-6595acc09] invoking agent (claude-opus-5-5, effort high, s9)
+[commons-csv-6595acc09] agent done: $1.177 turns=13 state=ok
+[commons-csv-6595acc09] round 1: left out 1 failing test(s)
+[commons-csv-6595acc09] left out 1 of 75 tests
+[commons-csv-6595acc09] packaged: commons-csv-6595acc09-s9.tar.bz2
+
+s9 suites packaged: 29
+failures:           0
+tests left out:     20 of 1978 (1.0%)
+cost, as reported:  $29.28
+[commons-lang-0add789ed] staging the fixed revision (w-mVcZjPga)
+[commons-lang-0add789ed] leak scan: clean
+[commons-lang-0add789ed] invoking agent (claude-opus-5-5, effort high, s9)
+[commons-lang-0add789ed] agent done: $0.662 turns=7 state=ok
+[commons-lang-0add789ed] round 1: left out 2 failing test(s)
+[commons-lang-0add789ed] left out 2 of 57 tests
+[commons-lang-0add789ed] packaged: commons-lang-0add789ed-s9.tar.bz2
+
+s9 suites packaged: 30
+failures:           0
+tests left out:     22 of 2035 (1.1%)
+cost, as reported:  $29.94
+[commons-lang-0add789ed] staging the fixed revision (w-B2GZ7xkK)
+[commons-lang-0add789ed] leak scan: clean
+[commons-lang-0add789ed] invoking agent (claude-opus-5-5, effort high, m9)
+[commons-lang-0add789ed] agent done: $0.962 turns=15 state=ok
+[commons-lang-0add789ed] left out 0 of 44 tests
+[commons-lang-0add789ed] packaged: commons-lang-0add789ed-m9.tar.bz2
+
+m9 suites packaged: 30
+failures:           0
+tests left out:     0 of 1683 (0.0%)
+cost, as reported:  $23.87
+[commons-lang-d215e7fec] staging the fixed revision (w-DBbiPAMR)
+[commons-lang-d215e7fec] leak scan: clean
+[commons-lang-d215e7fec] invoking agent (claude-opus-5-5, effort high, m9)
+[commons-lang-d215e7fec] agent done: $1.213 turns=8 state=ok
+[commons-lang-d215e7fec] left out 0 of 47 tests
+[commons-lang-d215e7fec] packaged: commons-lang-d215e7fec-m9.tar.bz2
+
+m9 suites packaged: 31
+failures:           0
+tests left out:     0 of 1730 (0.0%)
+cost, as reported:  $25.08
+[commons-lang-d215e7fec] staging the fixed revision (w-qK3JE8M2)
+[commons-lang-d215e7fec] leak scan: clean
+[commons-lang-d215e7fec] invoking agent (claude-opus-5-5, effort high, s9)
+[commons-lang-d215e7fec] agent done: $1.090 turns=11 state=ok
+[commons-lang-d215e7fec] round 1: left out 2 failing test(s)
+[commons-lang-d215e7fec] left out 2 of 56 tests
+[commons-lang-d215e7fec] packaged: commons-lang-d215e7fec-s9.tar.bz2
+
+s9 suites packaged: 31
+failures:           0
+tests left out:     24 of 2091 (1.1%)
+cost, as reported:  $31.03
+[commons-lang-43154e016] staging the fixed revision (w-FuzLucuO)
+[commons-lang-43154e016] leak scan: clean
+[commons-lang-43154e016] invoking agent (claude-opus-5-5, effort high, s9)
+[commons-lang-43154e016] agent done: $1.285 turns=11 state=ok
+[commons-lang-43154e016] round 1: left out 2 failing test(s)
+[commons-lang-43154e016] left out 2 of 74 tests
+[commons-lang-43154e016] packaged: commons-lang-43154e016-s9.tar.bz2
+
+s9 suites packaged: 32
+failures:           0
+tests left out:     26 of 2165 (1.2%)
+cost, as reported:  $32.31
+[commons-lang-43154e016] staging the fixed revision (w-iULGUjWv)
+[commons-lang-43154e016] leak scan: clean
+[commons-lang-43154e016] invoking agent (claude-opus-5-5, effort high, m9)
+[commons-lang-43154e016] agent done: $1.132 turns=14 state=ok
+[commons-lang-43154e016] left out 0 of 52 tests
+[commons-lang-43154e016] packaged: commons-lang-43154e016-m9.tar.bz2
+
+m9 suites packaged: 32
+failures:           0
+tests left out:     0 of 1782 (0.0%)
+cost, as reported:  $26.21
+[commons-lang-c99f2ddfe] staging the fixed revision (w-W1pggOJl)
+[commons-lang-c99f2ddfe] leak scan: clean
+[commons-lang-c99f2ddfe] invoking agent (claude-opus-5-5, effort high, m9)
+[commons-lang-c99f2ddfe] agent done: $1.103 turns=14 state=ok
+[commons-lang-c99f2ddfe] left out 0 of 65 tests
+[commons-lang-c99f2ddfe] packaged: commons-lang-c99f2ddfe-m9.tar.bz2
+
+m9 suites packaged: 33
+failures:           0
+tests left out:     0 of 1847 (0.0%)
+cost, as reported:  $27.31
+[commons-lang-c99f2ddfe] staging the fixed revision (w-DLI74n9j)
+[commons-lang-c99f2ddfe] leak scan: clean
+[commons-lang-c99f2ddfe] invoking agent (claude-opus-5-5, effort high, s9)
+[commons-lang-c99f2ddfe] agent done: $2.322 turns=22 state=ok
+[commons-lang-c99f2ddfe] left out 0 of 92 tests
+[commons-lang-c99f2ddfe] packaged: commons-lang-c99f2ddfe-s9.tar.bz2
+
+s9 suites packaged: 33
+failures:           0
+tests left out:     26 of 2257 (1.2%)
+cost, as reported:  $34.63
+[commons-lang-f4442b1c9] staging the fixed revision (w-2t7oEjAj)
+[commons-lang-f4442b1c9] leak scan: clean
+[commons-lang-f4442b1c9] invoking agent (claude-opus-5-5, effort high, s9)
+[commons-lang-f4442b1c9] agent done: $0.865 turns=8 state=ok
+[commons-lang-f4442b1c9] round 1: left out 3 failing test(s)
+[commons-lang-f4442b1c9] left out 3 of 55 tests
+[commons-lang-f4442b1c9] packaged: commons-lang-f4442b1c9-s9.tar.bz2
+
+s9 suites packaged: 34
+failures:           0
+tests left out:     29 of 2312 (1.3%)
+cost, as reported:  $35.50
+[commons-lang-f4442b1c9] staging the fixed revision (w-zz1wTHSx)
+[commons-lang-f4442b1c9] leak scan: clean
+[commons-lang-f4442b1c9] invoking agent (claude-opus-5-5, effort high, m9)
+[commons-lang-f4442b1c9] agent done: $0.882 turns=9 state=ok
+[commons-lang-f4442b1c9] left out 0 of 88 tests
+[commons-lang-f4442b1c9] packaged: commons-lang-f4442b1c9-m9.tar.bz2
+
+m9 suites packaged: 34
+failures:           0
+tests left out:     0 of 1935 (0.0%)
+cost, as reported:  $28.20
+[commons-lang-7da57b615] staging the fixed revision (w-UwAreIsb)
+[commons-lang-7da57b615] leak scan: clean
+[commons-lang-7da57b615] invoking agent (claude-opus-5-5, effort high, m9)
+[commons-lang-7da57b615] agent done: $0.430 turns=6 state=ok
+[commons-lang-7da57b615] left out 0 of 43 tests
+[commons-lang-7da57b615] packaged: commons-lang-7da57b615-m9.tar.bz2
+
+m9 suites packaged: 35
+failures:           0
+tests left out:     0 of 1978 (0.0%)
+cost, as reported:  $28.63
+[commons-lang-7da57b615] staging the fixed revision (w-WNpnIwkT)
+[commons-lang-7da57b615] leak scan: clean
+[commons-lang-7da57b615] invoking agent (claude-opus-5-5, effort high, s9)
+[commons-lang-7da57b615] agent done: $0.500 turns=8 state=ok
+[commons-lang-7da57b615] left out 0 of 50 tests
+[commons-lang-7da57b615] packaged: commons-lang-7da57b615-s9.tar.bz2
+
+s9 suites packaged: 35
+failures:           0
+tests left out:     29 of 2362 (1.2%)
+cost, as reported:  $36.00
+[commons-lang-b1aba6833] staging the fixed revision (w-8ntnSxlY)
+[commons-lang-b1aba6833] leak scan: clean
+[commons-lang-b1aba6833] invoking agent (claude-opus-5-5, effort high, s9)
+[commons-lang-b1aba6833] agent done: $1.525 turns=17 state=ok
+[commons-lang-b1aba6833] left out 0 of 108 tests
+[commons-lang-b1aba6833] packaged: commons-lang-b1aba6833-s9.tar.bz2
+
+s9 suites packaged: 36
+failures:           0
+tests left out:     29 of 2470 (1.2%)
+cost, as reported:  $37.53
+[commons-lang-b1aba6833] staging the fixed revision (w-NmgFonrg)
+[commons-lang-b1aba6833] leak scan:  1 trigger name;
+[commons-lang-b1aba6833] invoking agent (claude-opus-5-5, effort high, m9)
+[commons-lang-b1aba6833] agent done: $1.303 turns=12 state=ok
+[commons-lang-b1aba6833] left out 0 of 79 tests
+[commons-lang-b1aba6833] packaged: commons-lang-b1aba6833-m9.tar.bz2
+
+m9 suites packaged: 36
+failures:           0
+tests left out:     0 of 2057 (0.0%)
+cost, as reported:  $29.93
+[commons-cli-f92c4ce0f] staging the fixed revision (w-DeIa30ym)
+[commons-cli-f92c4ce0f] leak scan: clean
+[commons-cli-f92c4ce0f] invoking agent (claude-opus-5-5, effort high, m9)
+[commons-cli-f92c4ce0f] agent done: $0.445 turns=6 state=ok
+[commons-cli-f92c4ce0f] left out 0 of 39 tests
+[commons-cli-f92c4ce0f] packaged: commons-cli-f92c4ce0f-m9.tar.bz2
+
+m9 suites packaged: 37
+failures:           0
+tests left out:     0 of 2096 (0.0%)
+cost, as reported:  $30.37
+[commons-cli-f92c4ce0f] staging the fixed revision (w-6LRyjUi1)
+[commons-cli-f92c4ce0f] leak scan: clean
+[commons-cli-f92c4ce0f] invoking agent (claude-opus-5-5, effort high, s9)
+[commons-cli-f92c4ce0f] agent done: $0.731 turns=8 state=ok
+[commons-cli-f92c4ce0f] left out 0 of 65 tests
+[commons-cli-f92c4ce0f] packaged: commons-cli-f92c4ce0f-s9.tar.bz2
+
+s9 suites packaged: 37
+failures:           0
+tests left out:     29 of 2535 (1.1%)
+cost, as reported:  $38.26
+[commons-lang-8425918f9] staging the fixed revision (w-nZ93ZNoG)
+[commons-lang-8425918f9] leak scan: clean
+[commons-lang-8425918f9] invoking agent (claude-opus-5-5, effort high, s9)
+[commons-lang-8425918f9] agent done: $0.847 turns=8 state=ok
+[commons-lang-8425918f9] round 1: left out 4 failing test(s)
+[commons-lang-8425918f9] left out 4 of 47 tests
+[commons-lang-8425918f9] packaged: commons-lang-8425918f9-s9.tar.bz2
+
+s9 suites packaged: 38
+failures:           0
+tests left out:     33 of 2582 (1.3%)
+cost, as reported:  $39.10
+[commons-lang-8425918f9] staging the fixed revision (w-9JTL4q4J)
+[commons-lang-8425918f9] leak scan: clean
+[commons-lang-8425918f9] invoking agent (claude-opus-5-5, effort high, m9)
+[commons-lang-8425918f9] agent done: $0.612 turns=12 state=ok
+[commons-lang-8425918f9] left out 0 of 46 tests
+[commons-lang-8425918f9] packaged: commons-lang-8425918f9-m9.tar.bz2
+
+m9 suites packaged: 38
+failures:           0
+tests left out:     0 of 2142 (0.0%)
+cost, as reported:  $30.99
+[commons-csv-bbdfad773] staging the fixed revision (w-4keD5qKQ)
+[commons-csv-bbdfad773] leak scan: clean
+[commons-csv-bbdfad773] invoking agent (claude-opus-5-5, effort high, m9)
+[commons-csv-bbdfad773] agent done: $1.302 turns=17 state=ok
+[commons-csv-bbdfad773] left out 0 of 96 tests
+[commons-csv-bbdfad773] packaged: commons-csv-bbdfad773-m9.tar.bz2
+
+m9 suites packaged: 39
+failures:           0
+tests left out:     0 of 2238 (0.0%)
+cost, as reported:  $32.29
+[commons-csv-bbdfad773] staging the fixed revision (w-ZJidJzSo)
+[commons-csv-bbdfad773] leak scan: clean
+[commons-csv-bbdfad773] invoking agent (claude-opus-5-5, effort high, s9)
+[commons-csv-bbdfad773] agent done: $1.181 turns=13 state=ok
+[commons-csv-bbdfad773] round 1: left out 1 failing test(s)
+[commons-csv-bbdfad773] left out 1 of 80 tests
+[commons-csv-bbdfad773] packaged: commons-csv-bbdfad773-s9.tar.bz2
+
+s9 suites packaged: 39
+failures:           0
+tests left out:     34 of 2662 (1.3%)
+cost, as reported:  $40.28
+[commons-lang-3f0c0fd5c] staging the fixed revision (w-J0exWi21)
+[commons-lang-3f0c0fd5c] leak scan: clean
+[commons-lang-3f0c0fd5c] invoking agent (claude-opus-5-5, effort high, s9)
+[commons-lang-3f0c0fd5c] agent done: $0.682 turns=9 state=ok
+[commons-lang-3f0c0fd5c] round 1: left out 2 failing test(s)
+[commons-lang-3f0c0fd5c] left out 2 of 48 tests
+[commons-lang-3f0c0fd5c] packaged: commons-lang-3f0c0fd5c-s9.tar.bz2
+
+s9 suites packaged: 40
+failures:           0
+tests left out:     36 of 2710 (1.3%)
+cost, as reported:  $40.97
+[commons-lang-3f0c0fd5c] staging the fixed revision (w-DlU9Bput)
+[commons-lang-3f0c0fd5c] leak scan: clean
+[commons-lang-3f0c0fd5c] invoking agent (claude-opus-5-5, effort high, m9)
+[commons-lang-3f0c0fd5c] agent done: $0.877 turns=8 state=ok
+[commons-lang-3f0c0fd5c] left out 0 of 45 tests
+[commons-lang-3f0c0fd5c] packaged: commons-lang-3f0c0fd5c-m9.tar.bz2
+
+m9 suites packaged: 40
+failures:           0
+tests left out:     0 of 2283 (0.0%)
+cost, as reported:  $33.16
+[commons-cli-8010193ee] staging the fixed revision (w-rNBintzM)
+[commons-cli-8010193ee] leak scan: clean
+[commons-cli-8010193ee] invoking agent (claude-opus-5-5, effort high, m9)
+[commons-cli-8010193ee] agent done: $0.354 turns=5 state=ok
+[commons-cli-8010193ee] left out 0 of 45 tests
+[commons-cli-8010193ee] packaged: commons-cli-8010193ee-m9.tar.bz2
+
+m9 suites packaged: 41
+failures:           0
+tests left out:     0 of 2328 (0.0%)
+cost, as reported:  $33.52
+[commons-cli-8010193ee] staging the fixed revision (w-B22QIwK1)
+[commons-cli-8010193ee] leak scan: clean
+[commons-cli-8010193ee] invoking agent (claude-opus-5-5, effort high, s9)
+[commons-cli-8010193ee] agent done: $0.487 turns=7 state=ok
+[commons-cli-8010193ee] left out 0 of 47 tests
+[commons-cli-8010193ee] packaged: commons-cli-8010193ee-s9.tar.bz2
+
+s9 suites packaged: 41
+failures:           0
+tests left out:     36 of 2757 (1.3%)
+cost, as reported:  $41.45
+[commons-lang-7d325c2a5] staging the fixed revision (w-EowmWS44)
+[commons-lang-7d325c2a5] leak scan: clean
+[commons-lang-7d325c2a5] invoking agent (claude-opus-5-5, effort high, s9)
+[commons-lang-7d325c2a5] agent done: $0.751 turns=8 state=ok
+[commons-lang-7d325c2a5] round 1: left out 3 failing test(s)
+[commons-lang-7d325c2a5] left out 3 of 72 tests
+[commons-lang-7d325c2a5] packaged: commons-lang-7d325c2a5-s9.tar.bz2
+
+s9 suites packaged: 42
+failures:           0
+tests left out:     39 of 2829 (1.4%)
+cost, as reported:  $42.20
+[commons-lang-7d325c2a5] staging the fixed revision (w-tUs9sc6P)
+[commons-lang-7d325c2a5] leak scan: clean
+[commons-lang-7d325c2a5] invoking agent (claude-opus-5-5, effort high, m9)
+[commons-lang-7d325c2a5] agent done: $0.687 turns=7 state=ok
+[commons-lang-7d325c2a5] left out 0 of 45 tests
+[commons-lang-7d325c2a5] packaged: commons-lang-7d325c2a5-m9.tar.bz2
+
+m9 suites packaged: 42
+failures:           0
+tests left out:     0 of 2373 (0.0%)
+cost, as reported:  $34.21
+[commons-lang-651283fed] staging the fixed revision (w-xVnLZwSP)
+[commons-lang-651283fed] leak scan: clean
+[commons-lang-651283fed] invoking agent (claude-opus-5-5, effort high, m9)
+[commons-lang-651283fed] agent done: $1.724 turns=14 state=ok
+[commons-lang-651283fed] left out 0 of 91 tests
+[commons-lang-651283fed] packaged: commons-lang-651283fed-m9.tar.bz2
+
+m9 suites packaged: 43
+failures:           0
+tests left out:     0 of 2464 (0.0%)
+cost, as reported:  $35.93
+[commons-lang-651283fed] staging the fixed revision (w-PRn8ScYh)
+[commons-lang-651283fed] leak scan: clean
+[commons-lang-651283fed] invoking agent (claude-opus-5-5, effort high, s9)
+[commons-lang-651283fed] agent done: $1.897 turns=16 state=ok
+[commons-lang-651283fed] round 1: left out 3 failing test(s)
+[commons-lang-651283fed] left out 3 of 183 tests
+[commons-lang-651283fed] packaged: commons-lang-651283fed-s9.tar.bz2
+
+s9 suites packaged: 43
+failures:           0
+tests left out:     42 of 3012 (1.4%)
+cost, as reported:  $44.10
+[commons-lang-f164995c9] staging the fixed revision (w-z21WQvrf)
+[commons-lang-f164995c9] leak scan: clean
+[commons-lang-f164995c9] invoking agent (claude-opus-5-5, effort high, s9)
+[commons-lang-f164995c9] agent done: $1.239 turns=9 state=ok
+[commons-lang-f164995c9] round 1: left out 2 failing test(s)
+[commons-lang-f164995c9] left out 2 of 87 tests
+[commons-lang-f164995c9] packaged: commons-lang-f164995c9-s9.tar.bz2
+
+s9 suites packaged: 44
+failures:           0
+tests left out:     44 of 3099 (1.4%)
+cost, as reported:  $45.34
+[commons-lang-f164995c9] staging the fixed revision (w-YMeBXlCF)
+[commons-lang-f164995c9] leak scan: clean
+[commons-lang-f164995c9] invoking agent (claude-opus-5-5, effort high, m9)
+[commons-lang-f164995c9] agent done: $1.068 turns=10 state=ok
+[commons-lang-f164995c9] left out 0 of 56 tests
+[commons-lang-f164995c9] packaged: commons-lang-f164995c9-m9.tar.bz2
+
+m9 suites packaged: 44
+failures:           0
+tests left out:     0 of 2520 (0.0%)
+cost, as reported:  $37.00
+[commons-lang-f015a7ed9] staging the fixed revision (w-JkR4bJuL)
+[commons-lang-f015a7ed9] leak scan: clean
+[commons-lang-f015a7ed9] invoking agent (claude-opus-5-5, effort high, m9)
+[commons-lang-f015a7ed9] agent done: $0.351 turns=7 state=ok
+[commons-lang-f015a7ed9] left out 0 of 39 tests
+[commons-lang-f015a7ed9] packaged: commons-lang-f015a7ed9-m9.tar.bz2
+
+m9 suites packaged: 45
+failures:           0
+tests left out:     0 of 2559 (0.0%)
+cost, as reported:  $37.35
+[commons-lang-f015a7ed9] staging the fixed revision (w-ztqmq56H)
+[commons-lang-f015a7ed9] leak scan: clean
+[commons-lang-f015a7ed9] invoking agent (claude-opus-5-5, effort high, s9)
+[commons-lang-f015a7ed9] agent done: $0.481 turns=10 state=ok
+[commons-lang-f015a7ed9] left out 0 of 32 tests
+[commons-lang-f015a7ed9] packaged: commons-lang-f015a7ed9-s9.tar.bz2
+
+s9 suites packaged: 45
+failures:           0
+tests left out:     44 of 3131 (1.4%)
+cost, as reported:  $45.82
+[commons-lang-d98cea29f] staging the fixed revision (w-hUYoJEl1)
+[commons-lang-d98cea29f] leak scan: clean
+[commons-lang-d98cea29f] invoking agent (claude-opus-5-5, effort high, s9)
+[commons-lang-d98cea29f] agent done: $0.693 turns=13 state=ok
+[commons-lang-d98cea29f] left out 0 of 58 tests
+[commons-lang-d98cea29f] packaged: commons-lang-d98cea29f-s9.tar.bz2
+
+s9 suites packaged: 46
+failures:           0
+tests left out:     44 of 3189 (1.4%)
+cost, as reported:  $46.51
+[commons-lang-d98cea29f] staging the fixed revision (w-9kDDIzTc)
+[commons-lang-d98cea29f] leak scan: clean
+[commons-lang-d98cea29f] invoking agent (claude-opus-5-5, effort high, m9)
+[commons-lang-d98cea29f] agent done: $0.550 turns=9 state=ok
+[commons-lang-d98cea29f] left out 0 of 49 tests
+[commons-lang-d98cea29f] packaged: commons-lang-d98cea29f-m9.tar.bz2
+
+m9 suites packaged: 46
+failures:           0
+tests left out:     0 of 2608 (0.0%)
+cost, as reported:  $37.90
+[commons-lang-7c91ce989] staging the fixed revision (w-omIjK07k)
+[commons-lang-7c91ce989] leak scan:  1 trigger name;
+[commons-lang-7c91ce989] invoking agent (claude-opus-5-5, effort high, m9)
+[commons-lang-7c91ce989] agent done: $1.320 turns=14 state=ok
+[commons-lang-7c91ce989] left out 0 of 65 tests
+[commons-lang-7c91ce989] packaged: commons-lang-7c91ce989-m9.tar.bz2
+
+m9 suites packaged: 47
+failures:           0
+tests left out:     0 of 2673 (0.0%)
+cost, as reported:  $39.22
+[commons-lang-7c91ce989] staging the fixed revision (w-dGmME9gx)
+[commons-lang-7c91ce989] leak scan: clean
+[commons-lang-7c91ce989] invoking agent (claude-opus-5-5, effort high, s9)
+[commons-lang-7c91ce989] agent done: $1.272 turns=9 state=ok
+[commons-lang-7c91ce989] round 1: left out 2 failing test(s)
+[commons-lang-7c91ce989] left out 2 of 114 tests
+[commons-lang-7c91ce989] packaged: commons-lang-7c91ce989-s9.tar.bz2
+
+s9 suites packaged: 47
+failures:           0
+tests left out:     46 of 3303 (1.4%)
+cost, as reported:  $47.78
+[commons-lang-10f442145] staging the fixed revision (w-hZpIyMtH)
+[commons-lang-10f442145] leak scan: clean
+[commons-lang-10f442145] invoking agent (claude-opus-5-5, effort high, s9)
+[commons-lang-10f442145] agent done: $0.731 turns=8 state=ok
+[commons-lang-10f442145] round 1: left out 1 failing test(s)
+[commons-lang-10f442145] left out 1 of 75 tests
+[commons-lang-10f442145] packaged: commons-lang-10f442145-s9.tar.bz2
+
+s9 suites packaged: 48
+failures:           0
+tests left out:     47 of 3378 (1.4%)
+cost, as reported:  $48.52
+[commons-lang-10f442145] staging the fixed revision (w-cvzLQKFI)
+[commons-lang-10f442145] leak scan: clean
+[commons-lang-10f442145] invoking agent (claude-opus-5-5, effort high, m9)
+[commons-lang-10f442145] agent done: $0.631 turns=6 state=ok
+[commons-lang-10f442145] left out 0 of 33 tests
+[commons-lang-10f442145] packaged: commons-lang-10f442145-m9.tar.bz2
+
+m9 suites packaged: 48
+failures:           0
+tests left out:     0 of 2706 (0.0%)
+cost, as reported:  $39.85
+[commons-lang-7b7be629d] staging the fixed revision (w-QkdYk3zc)
+[commons-lang-7b7be629d] leak scan: clean
+[commons-lang-7b7be629d] invoking agent (claude-opus-5-5, effort high, m9)
+[commons-lang-7b7be629d] agent done: $0.603 turns=8 state=ok
+[commons-lang-7b7be629d] left out 0 of 60 tests
+[commons-lang-7b7be629d] packaged: commons-lang-7b7be629d-m9.tar.bz2
+
+m9 suites packaged: 49
+failures:           0
+tests left out:     0 of 2766 (0.0%)
+cost, as reported:  $40.45
+[commons-lang-7b7be629d] staging the fixed revision (w-eKSo7mTN)
+[commons-lang-7b7be629d] leak scan: clean
+[commons-lang-7b7be629d] invoking agent (claude-opus-5-5, effort high, s9)
+[commons-lang-7b7be629d] agent done: $0.718 turns=10 state=ok
+[commons-lang-7b7be629d] round 1: left out 2 failing test(s)
+[commons-lang-7b7be629d] left out 2 of 58 tests
+[commons-lang-7b7be629d] packaged: commons-lang-7b7be629d-s9.tar.bz2
+
+s9 suites packaged: 49
+failures:           0
+tests left out:     49 of 3436 (1.4%)
+cost, as reported:  $49.23
+[commons-csv-89784890b] staging the fixed revision (w-Onq4nZhD)
+[commons-csv-89784890b] leak scan: clean
+[commons-csv-89784890b] invoking agent (claude-opus-5-5, effort high, s9)
+[commons-csv-89784890b] agent done: $0.693 turns=8 state=ok
+[commons-csv-89784890b] round 1: left out 5 failing test(s)
+[commons-csv-89784890b] left out 5 of 44 tests
+[commons-csv-89784890b] packaged: commons-csv-89784890b-s9.tar.bz2
+
+s9 suites packaged: 50
+failures:           0
+tests left out:     54 of 3480 (1.6%)
+cost, as reported:  $49.93
+[commons-csv-89784890b] staging the fixed revision (w-JR23x86T)
+[commons-csv-89784890b] leak scan: clean
+[commons-csv-89784890b] invoking agent (claude-opus-5-5, effort high, m9)
+[commons-csv-89784890b] agent done: $0.371 turns=5 state=ok
+[commons-csv-89784890b] left out 0 of 35 tests
+[commons-csv-89784890b] packaged: commons-csv-89784890b-m9.tar.bz2
+
+m9 suites packaged: 50
+failures:           0
+tests left out:     0 of 2801 (0.0%)
+cost, as reported:  $40.82
+[commons-lang-d732cf0f8] staging the fixed revision (w-cc5Lwnco)
+[commons-lang-d732cf0f8] leak scan: clean
+[commons-lang-d732cf0f8] invoking agent (claude-opus-5-5, effort high, m9)
+[commons-lang-d732cf0f8] agent done: $0.973 turns=8 state=ok
+[commons-lang-d732cf0f8] left out 0 of 50 tests
+[commons-lang-d732cf0f8] packaged: commons-lang-d732cf0f8-m9.tar.bz2
+
+m9 suites packaged: 51
+failures:           0
+tests left out:     0 of 2851 (0.0%)
+cost, as reported:  $41.80
+[commons-lang-d732cf0f8] staging the fixed revision (w-HzLCaMK9)
+[commons-lang-d732cf0f8] leak scan: clean
+[commons-lang-d732cf0f8] invoking agent (claude-opus-5-5, effort high, s9)
+[commons-lang-d732cf0f8] agent done: $1.528 turns=8 state=ok
+[commons-lang-d732cf0f8] left out 0 of 71 tests
+[commons-lang-d732cf0f8] packaged: commons-lang-d732cf0f8-s9.tar.bz2
+
+s9 suites packaged: 51
+failures:           0
+tests left out:     54 of 3551 (1.5%)
+cost, as reported:  $51.45
+[commons-cli-0f561e597] staging the fixed revision (w-2aPW0Ptw)
+[commons-cli-0f561e597] leak scan: clean
+[commons-cli-0f561e597] invoking agent (claude-opus-5-5, effort high, s9)
+[commons-cli-0f561e597] agent done: $0.576 turns=9 state=ok
+[commons-cli-0f561e597] left out 0 of 35 tests
+[commons-cli-0f561e597] packaged: commons-cli-0f561e597-s9.tar.bz2
+
+s9 suites packaged: 52
+failures:           0
+tests left out:     54 of 3586 (1.5%)
+cost, as reported:  $52.03
+[commons-cli-0f561e597] staging the fixed revision (w-V8fiixcb)
+[commons-cli-0f561e597] leak scan: clean
+[commons-cli-0f561e597] invoking agent (claude-opus-5-5, effort high, m9)
+[commons-cli-0f561e597] agent done: $0.311 turns=5 state=ok
+[commons-cli-0f561e597] left out 0 of 40 tests
+[commons-cli-0f561e597] packaged: commons-cli-0f561e597-m9.tar.bz2
+
+m9 suites packaged: 52
+failures:           0
+tests left out:     0 of 2891 (0.0%)
+cost, as reported:  $42.11
+[commons-lang-2626360ce] staging the fixed revision (w-g4RflEE6)
+[commons-lang-2626360ce] leak scan: clean
+[commons-lang-2626360ce] invoking agent (claude-opus-5-5, effort high, m9)
+[commons-lang-2626360ce] agent done: $0.461 turns=8 state=ok
+[commons-lang-2626360ce] left out 0 of 34 tests
+[commons-lang-2626360ce] packaged: commons-lang-2626360ce-m9.tar.bz2
+
+m9 suites packaged: 53
+failures:           0
+tests left out:     0 of 2925 (0.0%)
+cost, as reported:  $42.57
+[commons-lang-2626360ce] staging the fixed revision (w-g6I5URCd)
+[commons-lang-2626360ce] leak scan: clean
+[commons-lang-2626360ce] invoking agent (claude-opus-5-5, effort high, s9)
+[commons-lang-2626360ce] agent done: $0.500 turns=8 state=ok
+[commons-lang-2626360ce] left out 0 of 41 tests
+[commons-lang-2626360ce] packaged: commons-lang-2626360ce-s9.tar.bz2
+
+s9 suites packaged: 53
+failures:           0
+tests left out:     54 of 3627 (1.5%)
+cost, as reported:  $52.53
+[commons-lang-89047990d] staging the fixed revision (w-3JqFvQ7W)
+[commons-lang-89047990d] leak scan: clean
+[commons-lang-89047990d] invoking agent (claude-opus-5-5, effort high, s9)
+[commons-lang-89047990d] agent done: $0.703 turns=7 state=ok
+[commons-lang-89047990d] left out 0 of 34 tests
+[commons-lang-89047990d] packaged: commons-lang-89047990d-s9.tar.bz2
+
+s9 suites packaged: 54
+failures:           0
+tests left out:     54 of 3661 (1.5%)
+cost, as reported:  $53.23
+[commons-lang-89047990d] staging the fixed revision (w-24tI1CWv)
+[commons-lang-89047990d] leak scan: clean
+[commons-lang-89047990d] invoking agent (claude-opus-5-5, effort high, m9)
+[commons-lang-89047990d] agent done: $0.459 turns=8 state=ok
+[commons-lang-89047990d] left out 0 of 30 tests
+[commons-lang-89047990d] packaged: commons-lang-89047990d-m9.tar.bz2
+
+m9 suites packaged: 54
+failures:           0
+tests left out:     0 of 2955 (0.0%)
+cost, as reported:  $43.03
+[commons-csv-f1bf8cd22] staging the fixed revision (w-ITLGMEJw)
+[commons-csv-f1bf8cd22] leak scan: clean
+[commons-csv-f1bf8cd22] invoking agent (claude-opus-5-5, effort high, m9)
+[commons-csv-f1bf8cd22] agent done: $0.921 turns=11 state=ok
+[commons-csv-f1bf8cd22] left out 0 of 91 tests
+[commons-csv-f1bf8cd22] packaged: commons-csv-f1bf8cd22-m9.tar.bz2
+
+m9 suites packaged: 55
+failures:           0
+tests left out:     0 of 3046 (0.0%)
+cost, as reported:  $43.95
+[commons-csv-f1bf8cd22] staging the fixed revision (w-YRdZDcR5)
+[commons-csv-f1bf8cd22] leak scan: clean
+[commons-csv-f1bf8cd22] invoking agent (claude-opus-5-5, effort high, s9)
+[commons-csv-f1bf8cd22] agent done: $0.666 turns=8 state=ok
+[commons-csv-f1bf8cd22] left out 0 of 66 tests
+[commons-csv-f1bf8cd22] packaged: commons-csv-f1bf8cd22-s9.tar.bz2
+
+s9 suites packaged: 55
+failures:           0
+tests left out:     54 of 3727 (1.4%)
+cost, as reported:  $53.90

@@ -1,0 +1,47 @@
+FAILED	method	org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testCloneIsEqual()	1	1	org.opentest4j.AssertionFailedError: expected: org.apache.commons.lang3.text.ExtendedMessageFormat@3911c2a7<org.apache.commons.lang3.text.ExtendedMessageFormat@979fc95> but was: org.apache.commons.lang3.text.ExtendedMessageFormat@4ac3c60d<org.apache.commons.lang3.text.ExtendedMessageFormat@979fc95>
+SUCCESSFUL	method	org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testApplyPatternToPlain()	1	0	
+SUCCESSFUL	method	org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testCustomMixedWithBuiltInNumber()	1	0	
+SUCCESSFUL	method	org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testGetFormatsByArgumentIndexContainsCustomFormat()	1	0	
+SUCCESSFUL	method	org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testBuiltInsMatchMessageFormatWithNullRegistry()	1	0	
+SUCCESSFUL	method	org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testInvalidArgumentIndex()	1	0	
+SUCCESSFUL	method	org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testNotEqualsDifferentLocale()	1	0	
+SUCCESSFUL	method	org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testDefaultLocaleConstructors()	1	0	
+SUCCESSFUL	method	org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testUnknownFormatNameThrowsWithNullRegistry()	1	0	
+SUCCESSFUL	method	org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testNotEqualsDifferentPattern()	1	0	
+SUCCESSFUL	method	org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testOverrideBuiltInFormatName()	1	0	
+SUCCESSFUL	method	org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testCustomMixedWithChoice()	1	0	
+SUCCESSFUL	method	org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testSetFormatByArgumentIndexUnsupported()	1	0	
+SUCCESSFUL	method	org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testNotEqualsDifferentRegistry()	1	0	
+SUCCESSFUL	method	org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testUnterminatedFormatElement()	1	0	
+SUCCESSFUL	method	org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testMultipleCustomAndPlainElements()	1	0	
+SUCCESSFUL	method	org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testLocaleAffectsNumberFormattingWithRegistry()	1	0	
+SUCCESSFUL	method	org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testSetFormatsByArgumentIndexUnsupported()	1	0	
+SUCCESSFUL	method	org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testNotEqualsSubclass()	1	0	
+SUCCESSFUL	method	org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testNullRegistryEqualsNullRegistry()	1	0	
+SUCCESSFUL	method	org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testBadPatternOtherConstructors()	1	0	
+SUCCESSFUL	method	org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testLocaleAffectsNumberFormatting()	1	0	
+SUCCESSFUL	method	org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testEmptyPattern()	1	0	
+SUCCESSFUL	method	org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testApplyPatternReplacesPattern()	1	0	
+SUCCESSFUL	method	org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testParseWithBuiltIns()	1	0	
+SUCCESSFUL	method	org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testToPatternRetainsCustomFormatElement()	1	0	
+SUCCESSFUL	method	org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testApplyPatternBadPatternThrows()	1	0	
+SUCCESSFUL	method	org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testUnknownFormatNameThrows()	1	0	
+SUCCESSFUL	method	org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testMutatorsUnsupportedEvenWithNullArguments()	1	0	
+SUCCESSFUL	method	org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testBuiltInsMatchMessageFormatWithRegistry()	1	0	
+FAILED	method	org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testEqualsWithEqualRegistryInstances()	1	1	org.opentest4j.AssertionFailedError: expected: org.apache.commons.lang3.text.ExtendedMessageFormat@9597028<org.apache.commons.lang3.text.ExtendedMessageFormat@3cf2c7e1> but was: org.apache.commons.lang3.text.ExtendedMessageFormat@6069db50<org.apache.commons.lang3.text.ExtendedMessageFormat@3cf2c7e1>
+SUCCESSFUL	method	org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testNotEqualsPlainMessageFormat()	1	0	
+SUCCESSFUL	method	org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testToPatternRetainsCustomFormatElementWithStyle()	1	0	
+SUCCESSFUL	method	org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testDateBuiltInMatchesMessageFormat()	1	0	
+SUCCESSFUL	method	org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testQuotedBracesAreLiteral()	1	0	
+SUCCESSFUL	method	org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testSetFormatsUnsupported()	1	0	
+SUCCESSFUL	method	org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testSetFormatUnsupported()	1	0	
+SUCCESSFUL	method	org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testCustomLowerFormat()	1	0	
+SUCCESSFUL	method	org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testMissingArgumentMatchesMessageFormat()	1	0	
+SUCCESSFUL	method	org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testFactoryReceivesTrimmedNameAndStyleAndLocale()	1	0	
+FAILED	method	org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testEqualsAndHashCode()	1	1	org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
+SUCCESSFUL	method	org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testFactoryWithoutStyle()	1	0	
+SUCCESSFUL	method	org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testNullPatternRejected()	1	0	
+SUCCESSFUL	method	org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testGetFormatsContainsCustomFormat()	1	0	
+SUCCESSFUL	method	org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testCustomUpperFormat()	1	0	
+FAILED	method	org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testToPatternRoundTrip()	1	1	org.opentest4j.AssertionFailedError: expected: org.apache.commons.lang3.text.ExtendedMessageFormat@bd4dc25<org.apache.commons.lang3.text.ExtendedMessageFormat@aa84a6c> but was: org.apache.commons.lang3.text.ExtendedMessageFormat@25084a1e<org.apache.commons.lang3.text.ExtendedMessageFormat@aa84a6c>
+SUCCESSFUL	method	org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testEscapedQuotesWithCustomFormat()	1	0	

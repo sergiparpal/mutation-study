@@ -1,0 +1,8 @@
+1) org.apache.commons.lang3.math.FractionAgentTest#testAdd()
+org.opentest4j.AssertionFailedError: numerator of 2/2 ==> expected: <1> but was: <2>
+    at org.apache.commons.lang3.math.FractionAgentTest.assertFraction(FractionAgentTest.java:18)
+    at org.apache.commons.lang3.math.FractionAgentTest.testAdd(FractionAgentTest.java:597)
+
+Tests run: 75, Failures: 1, Aborted: 0, Skipped: 0
+Test methods: 75, failed: 1
+FAILURES!!!

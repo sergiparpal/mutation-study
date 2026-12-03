@@ -1,0 +1,23 @@
+1) org.apache.commons.lang3.time.FastDatePrinterAgentTest#testThaiBuddhistEra()
+org.opentest4j.AssertionFailedError: expected: <พ.ศ. 2563> but was: <ค.ศ. 2563>
+    at org.apache.commons.lang3.time.FastDatePrinterAgentTest.testThaiBuddhistEra(FastDatePrinterAgentTest.java:511)
+
+2) org.apache.commons.lang3.time.FastDatePrinterAgentTest#testJapaneseImperialEraMatchesSimpleDateFormat()
+java.lang.ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 2
+    at org.apache.commons.lang3.time.FastDatePrinter$TextField.appendTo(FastDatePrinter.java:400)
+    at org.apache.commons.lang3.time.FastDatePrinter.applyRules(FastDatePrinter.java:1102)
+    at org.apache.commons.lang3.time.FastDatePrinter.applyRulesToString(FastDatePrinter.java:1131)
+    at org.apache.commons.lang3.time.FastDatePrinter.format(FastDatePrinter.java:1189)
+    at org.apache.commons.lang3.time.FastDatePrinterAgentTest.testJapaneseImperialEraMatchesSimpleDateFormat(FastDatePrinterAgentTest.java:495)
+
+3) org.apache.commons.lang3.time.FastDatePrinterAgentTest#testEraForeignCalendarTypeAsksCalendar()
+java.lang.ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 2
+    at org.apache.commons.lang3.time.FastDatePrinter$TextField.appendTo(FastDatePrinter.java:400)
+    at org.apache.commons.lang3.time.FastDatePrinter.applyRules(FastDatePrinter.java:1102)
+    at org.apache.commons.lang3.time.FastDatePrinter.format(FastDatePrinter.java:1170)
+    at org.apache.commons.lang3.time.FastDatePrinter.format(FastDatePrinter.java:1156)
+    at org.apache.commons.lang3.time.FastDatePrinterAgentTest.testEraForeignCalendarTypeAsksCalendar(FastDatePrinterAgentTest.java:527)
+
+Tests run: 59, Failures: 3, Aborted: 0, Skipped: 0
+Test methods: 59, failed: 3
+FAILURES!!!

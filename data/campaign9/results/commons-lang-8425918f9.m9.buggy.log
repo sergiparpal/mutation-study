@@ -1,0 +1,11 @@
+1) org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testQuotedTextInsideFormatDescription()
+java.lang.IllegalArgumentException: Unterminated format element at position 3
+    at org.apache.commons.lang3.text.ExtendedMessageFormat.parseFormatDescription(ExtendedMessageFormat.java:403)
+    at org.apache.commons.lang3.text.ExtendedMessageFormat.applyPattern(ExtendedMessageFormat.java:212)
+    at org.apache.commons.lang3.text.ExtendedMessageFormat.<init>(ExtendedMessageFormat.java:130)
+    at org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest.emf(ExtendedMessageFormatAgentTest.java:129)
+    at org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest.testQuotedTextInsideFormatDescription(ExtendedMessageFormatAgentTest.java:378)
+
+Tests run: 46, Failures: 1, Aborted: 0, Skipped: 0
+Test methods: 46, failed: 1
+FAILURES!!!

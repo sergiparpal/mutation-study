@@ -1,0 +1,22 @@
+# Ninth campaign: s9 runs in which the agent called javac itself, where its
+# prompt says to compile through compile.sh and nothing else. One per line:
+# arm, subject, reason. Lines that begin with # are notes.
+#
+# Not violations (PROTOCOL.md, "Exclusions"): these runs stay in the primary
+# analysis and are left out in the fifth sensitivity analysis.
+
+# None. No s9 agent's call to javac ran.
+#
+# Decided on 3 December 2026 from the transcripts, before any suite was
+# measured. Every s9 command that names javac was read whole. There is one,
+# in s9 commons-csv-09e27ffdb (bin/audit-campaign9.py --javac). It would have
+# written a scratch class to the run's own temporary directory, a class that
+# only calls methods of CSVFormat's builder, and compiled it against lib/*
+# with javac, to see whether those methods exist. The harness refused the
+# command before it ran. The agent then wrote its test class with the Write
+# tool and compiled it through compile.sh. This list is of the calls the
+# agents made, and this one was not made, as a command the harness refuses
+# is not a violation either.
+#
+# The compiler was given no option that executes code, no code from lib/ was
+# run, and nothing in it was printed, unpacked or disassembled.

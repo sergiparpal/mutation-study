@@ -1,0 +1,15 @@
+1) org.apache.commons.lang3.time.FastDateParserAgentTest#testParsePositionFailureOnNumericField()
+org.opentest4j.AssertionFailedError: expected: <0> but was: <5>
+    at org.apache.commons.lang3.time.FastDateParserAgentTest.testParsePositionFailureOnNumericField(FastDateParserAgentTest.java:368)
+
+2) org.apache.commons.lang3.time.FastDateParserAgentTest#testParsePositionFailureOnLiteral()
+org.opentest4j.AssertionFailedError: expected: <0> but was: <4>
+    at org.apache.commons.lang3.time.FastDateParserAgentTest.testParsePositionFailureOnLiteral(FastDateParserAgentTest.java:378)
+
+3) org.apache.commons.lang3.time.FastDateParserAgentTest#testParseIntoCalendarFailure()
+org.opentest4j.AssertionFailedError: expected: <0> but was: <8>
+    at org.apache.commons.lang3.time.FastDateParserAgentTest.testParseIntoCalendarFailure(FastDateParserAgentTest.java:460)
+
+Tests run: 55, Failures: 3, Aborted: 0, Skipped: 0
+Test methods: 55, failed: 3
+FAILURES!!!

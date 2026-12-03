@@ -1,0 +1,11 @@
+1) org.apache.commons.lang3.time.DurationUtilsAgentTest#testAcceptNegativeDurationRoundsMillisDown()
+org.opentest4j.AssertionFailedError: expected: <-1> but was: <0>
+    at org.apache.commons.lang3.time.DurationUtilsAgentTest.testAcceptNegativeDurationRoundsMillisDown(DurationUtilsAgentTest.java:97)
+
+2) org.apache.commons.lang3.time.DurationUtilsAgentTest#testAcceptComponentsRecomposeOriginal()
+org.opentest4j.AssertionFailedError: recompose PT-0.000000001S ==> expected: <PT-0.000000001S> but was: <PT0.000999999S>
+    at org.apache.commons.lang3.time.DurationUtilsAgentTest.testAcceptComponentsRecomposeOriginal(DurationUtilsAgentTest.java:120)
+
+Tests run: 50, Failures: 2, Aborted: 0, Skipped: 0
+Test methods: 50, failed: 2
+FAILURES!!!

@@ -1,0 +1,13 @@
+1) org.apache.commons.lang3.reflect.MethodUtilsAgentTest#testInvokeExactStaticMethodErrors()
+org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.NoSuchMethodException> but was: <java.lang.NullPointerException>
+    at org.apache.commons.lang3.reflect.MethodUtilsAgentTest.testInvokeExactStaticMethodErrors(MethodUtilsAgentTest.java:719)
+Caused by: java.lang.NullPointerException
+
+2) org.apache.commons.lang3.reflect.MethodUtilsAgentTest#testInvokeStaticMethodRejectsInstanceMethods()
+org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.NoSuchMethodException> but was: <java.lang.NullPointerException>
+    at org.apache.commons.lang3.reflect.MethodUtilsAgentTest.testInvokeStaticMethodRejectsInstanceMethods(MethodUtilsAgentTest.java:682)
+Caused by: java.lang.NullPointerException
+
+Tests run: 56, Failures: 2, Aborted: 0, Skipped: 0
+Test methods: 56, failed: 2
+FAILURES!!!

@@ -1,0 +1,14 @@
+1) org.apache.commons.lang3.ClassUtilsAgentTest#testGetPackageCanonicalName()
+java.lang.IllegalArgumentException: Invalid class name 
+    at org.apache.commons.lang3.ClassUtils.getCanonicalName(ClassUtils.java:527)
+    at org.apache.commons.lang3.ClassUtils.getPackageCanonicalName(ClassUtils.java:892)
+    at org.apache.commons.lang3.ClassUtilsAgentTest.testGetPackageCanonicalName(ClassUtilsAgentTest.java:694)
+
+2) org.apache.commons.lang3.ClassUtilsAgentTest#testGetClassArrayDimensionLimit()
+org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalArgumentException> but was: <java.lang.ClassNotFoundException>
+    at org.apache.commons.lang3.ClassUtilsAgentTest.testGetClassArrayDimensionLimit(ClassUtilsAgentTest.java:460)
+Caused by: java.lang.ClassNotFoundException: [[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[I
+
+Tests run: 56, Failures: 2, Aborted: 0, Skipped: 0
+Test methods: 56, failed: 2
+FAILURES!!!

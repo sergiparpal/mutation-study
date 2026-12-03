@@ -1,0 +1,2 @@
+org.apache.commons.lang3.ClassUtilsAgentTest#testGetPackageCanonicalName()
+org.apache.commons.lang3.ClassUtilsAgentTest#testGetClassArrayDimensionLimit()

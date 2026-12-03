@@ -1,0 +1,119 @@
+CLI:    2.1.316 (Claude Code)  (/home/sergi/.local/share/claude/versions/2.1.316)
+model:  claude-opus-5-5, effort high, at most $10 a run
+commit: adf7617d19f01b0e405866b48b56721129ccff59
+start:  2026-12-03T08:22:08Z
+
+ 1  commons-lang-355f24676     m9  ok
+ 1  commons-lang-355f24676     s9  ok
+ 2  commons-lang-45c80d995     s9  ok
+ 2  commons-lang-45c80d995     m9  ok
+ 3  commons-lang-df5245a79     m9  ok
+ 3  commons-lang-df5245a79     s9  ok
+ 4  commons-lang-9e0fd0787     s9  ok
+ 4  commons-lang-9e0fd0787     m9  ok
+ 5  commons-lang-f4bdd4e1d     m9  ok
+ 5  commons-lang-f4bdd4e1d     s9  ok
+ 6  commons-lang-cb3a20eaf     s9  ok
+ 6  commons-lang-cb3a20eaf     m9  ok
+ 7  commons-cli-7d77ecce8      m9  ok
+ 7  commons-cli-7d77ecce8      s9  ok
+ 8  commons-lang-57bd7dd09     s9  ok
+ 8  commons-lang-57bd7dd09     m9  ok
+ 9  commons-csv-1a8403dd5      m9  ok
+ 9  commons-csv-1a8403dd5      s9  ok
+10  commons-lang-75086d398     s9  ok
+10  commons-lang-75086d398     m9  ok
+11  commons-csv-f53d04737      m9  ok
+11  commons-csv-f53d04737      s9  ok
+12  commons-lang-5b3a81dcd     s9  ok
+12  commons-lang-5b3a81dcd     m9  ok
+13  commons-lang-dda928301     m9  ok
+13  commons-lang-dda928301     s9  ok
+14  commons-lang-4060e60f4     s9  ok
+14  commons-lang-4060e60f4     m9  ok
+15  commons-lang-1c1a79822     m9  ok
+15  commons-lang-1c1a79822     s9  ok
+16  commons-csv-09e27ffdb      s9  ok
+16  commons-csv-09e27ffdb      m9  ok
+17  commons-lang-c7f1a6d27     m9  ok
+17  commons-lang-c7f1a6d27     s9  ok
+18  commons-lang-54ee8ec1c     s9  ok
+18  commons-lang-54ee8ec1c     m9  ok
+19  commons-lang-edcc0ff2c     m9  ok
+19  commons-lang-edcc0ff2c     s9  ok
+20  commons-lang-2011ce3ba     s9  ok
+20  commons-lang-2011ce3ba     m9  ok
+21  commons-lang-4bfbfeabe     m9  ok
+21  commons-lang-4bfbfeabe     s9  ok
+22  commons-lang-05fffe85e     s9  ok
+22  commons-lang-05fffe85e     m9  ok
+23  commons-cli-db57942a6      m9  ok
+23  commons-cli-db57942a6      s9  ok
+24  commons-lang-5dede14ab     s9  ok
+24  commons-lang-5dede14ab     m9  ok
+25  commons-lang-83fe22025     m9  ok
+25  commons-lang-83fe22025     s9  ok
+26  commons-lang-1c27f93c1     s9  ok
+26  commons-lang-1c27f93c1     m9  ok
+27  commons-lang-7c7bc19f2     m9  ok
+27  commons-lang-7c7bc19f2     s9  ok
+28  commons-lang-0c4093928     s9  ok
+28  commons-lang-0c4093928     m9  ok
+29  commons-csv-6595acc09      m9  ok
+29  commons-csv-6595acc09      s9  ok
+30  commons-lang-0add789ed     s9  ok
+30  commons-lang-0add789ed     m9  ok
+31  commons-lang-d215e7fec     m9  ok
+31  commons-lang-d215e7fec     s9  ok
+32  commons-lang-43154e016     s9  ok
+32  commons-lang-43154e016     m9  ok
+33  commons-lang-c99f2ddfe     m9  ok
+33  commons-lang-c99f2ddfe     s9  ok
+34  commons-lang-f4442b1c9     s9  ok
+34  commons-lang-f4442b1c9     m9  ok
+35  commons-lang-7da57b615     m9  ok
+35  commons-lang-7da57b615     s9  ok
+36  commons-lang-b1aba6833     s9  ok
+36  commons-lang-b1aba6833     m9  ok
+37  commons-cli-f92c4ce0f      m9  ok
+37  commons-cli-f92c4ce0f      s9  ok
+38  commons-lang-8425918f9     s9  ok
+38  commons-lang-8425918f9     m9  ok
+39  commons-csv-bbdfad773      m9  ok
+39  commons-csv-bbdfad773      s9  ok
+40  commons-lang-3f0c0fd5c     s9  ok
+40  commons-lang-3f0c0fd5c     m9  ok
+41  commons-cli-8010193ee      m9  ok
+41  commons-cli-8010193ee      s9  ok
+42  commons-lang-7d325c2a5     s9  ok
+42  commons-lang-7d325c2a5     m9  ok
+43  commons-lang-651283fed     m9  ok
+43  commons-lang-651283fed     s9  ok
+44  commons-lang-f164995c9     s9  ok
+44  commons-lang-f164995c9     m9  ok
+45  commons-lang-f015a7ed9     m9  ok
+45  commons-lang-f015a7ed9     s9  ok
+46  commons-lang-d98cea29f     s9  ok
+46  commons-lang-d98cea29f     m9  ok
+47  commons-lang-7c91ce989     m9  ok
+47  commons-lang-7c91ce989     s9  ok
+48  commons-lang-10f442145     s9  ok
+48  commons-lang-10f442145     m9  ok
+49  commons-lang-7b7be629d     m9  ok
+49  commons-lang-7b7be629d     s9  ok
+50  commons-csv-89784890b      s9  ok
+50  commons-csv-89784890b      m9  ok
+51  commons-lang-d732cf0f8     m9  ok
+51  commons-lang-d732cf0f8     s9  ok
+52  commons-cli-0f561e597      s9  ok
+52  commons-cli-0f561e597      m9  ok
+53  commons-lang-2626360ce     m9  ok
+53  commons-lang-2626360ce     s9  ok
+54  commons-lang-89047990d     s9  ok
+54  commons-lang-89047990d     m9  ok
+55  commons-csv-f1bf8cd22      m9  ok
+55  commons-csv-f1bf8cd22      s9  ok
+
+m9: 55 runs with a status, 55 packaged
+s9: 55 runs with a status, 55 packaged
+end:    2026-12-03T14:21:47Z

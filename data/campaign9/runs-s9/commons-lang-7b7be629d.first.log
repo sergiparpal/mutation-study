@@ -1,0 +1,15 @@
+1) org.apache.commons.lang3.builder.HashCodeBuilderAgentTest#builderDefaultsMatchDefaultConstructor()
+java.lang.IllegalArgumentException: HashCodeBuilder requires an odd initial value
+    at org.apache.commons.lang3.Validate.isTrue(Validate.java:575)
+    at org.apache.commons.lang3.builder.HashCodeBuilder.<init>(HashCodeBuilder.java:602)
+    at org.apache.commons.lang3.builder.HashCodeBuilder.<init>(HashCodeBuilder.java:109)
+    at org.apache.commons.lang3.builder.HashCodeBuilder$Builder.get(HashCodeBuilder.java:129)
+    at org.apache.commons.lang3.builder.HashCodeBuilderAgentTest.builderDefaultsMatchDefaultConstructor(HashCodeBuilderAgentTest.java:510)
+
+2) org.apache.commons.lang3.builder.HashCodeBuilderAgentTest#appendBooleanAddsOneOrZero()
+org.opentest4j.AssertionFailedError: expected: <630> but was: <629>
+    at org.apache.commons.lang3.builder.HashCodeBuilderAgentTest.appendBooleanAddsOneOrZero(HashCodeBuilderAgentTest.java:271)
+
+Tests run: 58, Failures: 2, Aborted: 0, Skipped: 0
+Test methods: 58, failed: 2
+FAILURES!!!

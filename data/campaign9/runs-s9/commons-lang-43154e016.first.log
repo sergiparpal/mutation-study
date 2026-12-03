@@ -1,0 +1,14 @@
+1) org.apache.commons.lang3.reflect.TypeUtilsAgentTest#testUnrollVariables()
+org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
+    at org.apache.commons.lang3.reflect.TypeUtilsAgentTest.testUnrollVariables(TypeUtilsAgentTest.java:955)
+
+2) org.apache.commons.lang3.reflect.TypeUtilsAgentTest#testIsAssignableTypeVariables()
+java.lang.IllegalStateException: found an unhandled type: T
+    at org.apache.commons.lang3.reflect.TypeUtils.isAssignable(TypeUtils.java:1199)
+    at org.apache.commons.lang3.reflect.TypeUtils.isAssignable(TypeUtils.java:1159)
+    at org.apache.commons.lang3.reflect.TypeUtils.isAssignable(TypeUtils.java:1134)
+    at org.apache.commons.lang3.reflect.TypeUtilsAgentTest.testIsAssignableTypeVariables(TypeUtilsAgentTest.java:626)
+
+Tests run: 74, Failures: 2, Aborted: 0, Skipped: 0
+Test methods: 74, failed: 2
+FAILURES!!!

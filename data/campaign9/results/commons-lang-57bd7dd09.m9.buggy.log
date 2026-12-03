@@ -1,0 +1,12 @@
+1) org.apache.commons.lang3.LocaleUtilsAgentTest#testToLocaleLanguageOnlyInvalid()
+org.opentest4j.AssertionFailedError: Expected IllegalArgumentException for: éé ==> Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.
+    at org.apache.commons.lang3.LocaleUtilsAgentTest.assertInvalid(LocaleUtilsAgentTest.java:54)
+    at org.apache.commons.lang3.LocaleUtilsAgentTest.testToLocaleLanguageOnlyInvalid(LocaleUtilsAgentTest.java:226)
+
+2) org.apache.commons.lang3.LocaleUtilsAgentTest#testCountriesByLanguageInvalidNotCached()
+org.opentest4j.AssertionFailedError: dé ==> expected: <false> but was: <true>
+    at org.apache.commons.lang3.LocaleUtilsAgentTest.testCountriesByLanguageInvalidNotCached(LocaleUtilsAgentTest.java:653)
+
+Tests run: 47, Failures: 2, Aborted: 0, Skipped: 0
+Test methods: 47, failed: 2
+FAILURES!!!
