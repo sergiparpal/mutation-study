@@ -1,0 +1,8 @@
+---- org.apache.commons.lang3.StringUtilsAgentTest ----
+1) org.apache.commons.lang3.StringUtilsAgentTest#testAbbreviateNullMarkerReturnsInput()
+org.opentest4j.AssertionFailedError: expected: <abcdefg> but was: <abcd>
+    at org.apache.commons.lang3.StringUtilsAgentTest.testAbbreviateNullMarkerReturnsInput(StringUtilsAgentTest.java:132)
+
+Tests run: 2, Failures: 1, Aborted: 0, Skipped: 0
+Test methods: 2, failed: 1, left out beforehand: 185
+FAILURES!!!

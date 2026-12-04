@@ -1,0 +1,8 @@
+1) org.apache.commons.lang3.reflect.MethodUtilsAgentTest#testInvokeStaticMethodOnInstanceMethod()
+org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.NullPointerException> but was: <java.lang.NoSuchMethodException>
+    at org.apache.commons.lang3.reflect.MethodUtilsAgentTest.testInvokeStaticMethodOnInstanceMethod(MethodUtilsAgentTest.java:1393)
+Caused by: java.lang.NoSuchMethodException: No method: org.apache.commons.lang3.reflect.MethodUtilsAgentTest$TestBean.echo(java.lang.String)
+
+Tests run: 91, Failures: 1, Aborted: 0, Skipped: 0
+Test methods: 91, failed: 1, left out beforehand: 2
+FAILURES!!!

@@ -1,0 +1,23 @@
+1) org.apache.commons.lang3.reflect.MemberUtilsAgentTest#testCompareMethodFitTooFewArgs()
+java.lang.NullPointerException
+    at org.apache.commons.lang3.reflect.MemberUtils.getTotalTransformationCost(MemberUtils.java:205)
+    at org.apache.commons.lang3.reflect.MemberUtils.compareParameterTypes(MemberUtils.java:123)
+    at org.apache.commons.lang3.reflect.MemberUtils.compareMethodFit(MemberUtils.java:110)
+    at org.apache.commons.lang3.reflect.MemberUtilsAgentTest.testCompareMethodFitTooFewArgs(MemberUtilsAgentTest.java:320)
+
+2) org.apache.commons.lang3.reflect.MemberUtilsAgentTest#testIsMatchingMethodVarArgs()
+java.lang.NullPointerException
+    at org.apache.commons.lang3.reflect.MemberUtils.isMatchingExecutable(MemberUtils.java:255)
+    at org.apache.commons.lang3.reflect.MemberUtils.isMatchingMethod(MemberUtils.java:274)
+    at org.apache.commons.lang3.reflect.MemberUtilsAgentTest.testIsMatchingMethodVarArgs(MemberUtilsAgentTest.java:231)
+
+3) org.apache.commons.lang3.reflect.MethodUtilsAgentTest#testGetMatchingMethod()
+java.lang.NullPointerException
+    at org.apache.commons.lang3.reflect.MethodUtils.distance(MethodUtils.java:87)
+    at org.apache.commons.lang3.reflect.MethodUtils.lambda$getMatchingMethod$5(MethodUtils.java:445)
+    at org.apache.commons.lang3.reflect.MethodUtils.getMatchingMethod(MethodUtils.java:444)
+    at org.apache.commons.lang3.reflect.MethodUtilsAgentTest.testGetMatchingMethod(MethodUtilsAgentTest.java:649)
+
+Tests run: 98, Failures: 3, Aborted: 0, Skipped: 0
+Test methods: 98, failed: 3
+FAILURES!!!

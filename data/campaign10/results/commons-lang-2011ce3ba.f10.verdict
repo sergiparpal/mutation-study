@@ -1,0 +1,1 @@
+commons-lang-2011ce3ba,f10,faulty,Pass,,36,1,0,,1,1,0,1,Fail,,1,1,0,0,org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testLoneOpeningBraceAtEndOfPattern()

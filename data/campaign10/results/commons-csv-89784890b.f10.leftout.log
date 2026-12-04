@@ -1,0 +1,8 @@
+---- org.apache.commons.csv.ExtendedBufferedReaderAgentTest ----
+1) org.apache.commons.csv.ExtendedBufferedReaderAgentTest#testBulkReadAtEofDoesNotDecreasePosition()
+org.opentest4j.AssertionFailedError: expected: <2> but was: <1>
+    at org.apache.commons.csv.ExtendedBufferedReaderAgentTest.testBulkReadAtEofDoesNotDecreasePosition(ExtendedBufferedReaderAgentTest.java:322)
+
+Tests run: 1, Failures: 1, Aborted: 0, Skipped: 0
+Test methods: 1, failed: 1, left out beforehand: 44
+FAILURES!!!

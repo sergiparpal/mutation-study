@@ -1,0 +1,15 @@
+1) org.apache.commons.csv.ExtendedBufferedReaderAgentTest#testReadArrayFillsCompletelyFromChunkedSource()
+org.opentest4j.AssertionFailedError: expected: <5> but was: <1>
+    at org.apache.commons.csv.ExtendedBufferedReaderAgentTest.testReadArrayFillsCompletelyFromChunkedSource(ExtendedBufferedReaderAgentTest.java:295)
+
+2) org.apache.commons.csv.ExtendedBufferedReaderAgentTest#testPeekArrayFillsCompletelyFromChunkedSource()
+org.opentest4j.AssertionFailedError: expected: <4> but was: <1>
+    at org.apache.commons.csv.ExtendedBufferedReaderAgentTest.testPeekArrayFillsCompletelyFromChunkedSource(ExtendedBufferedReaderAgentTest.java:358)
+
+3) org.apache.commons.csv.ExtendedBufferedReaderAgentTest#testReadArrayShortSourceStopsAtEof()
+org.opentest4j.AssertionFailedError: expected: <2> but was: <1>
+    at org.apache.commons.csv.ExtendedBufferedReaderAgentTest.testReadArrayShortSourceStopsAtEof(ExtendedBufferedReaderAgentTest.java:306)
+
+Tests run: 43, Failures: 3, Aborted: 0, Skipped: 0
+Test methods: 43, failed: 3
+FAILURES!!!

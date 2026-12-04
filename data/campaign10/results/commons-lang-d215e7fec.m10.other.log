@@ -1,0 +1,7 @@
+1) org.apache.commons.lang3.ClassUtilsAgentTest#testGetAbbreviatedNameArrays()
+org.opentest4j.AssertionFailedError: expected: <[Lj.l.String;> but was: <[.l.String;>
+    at org.apache.commons.lang3.ClassUtilsAgentTest.testGetAbbreviatedNameArrays(ClassUtilsAgentTest.java:243)
+
+Tests run: 59, Failures: 1, Aborted: 0, Skipped: 0
+Test methods: 59, failed: 1
+FAILURES!!!

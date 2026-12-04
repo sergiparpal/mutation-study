@@ -1,0 +1,3 @@
+FAILED	method	org.apache.commons.lang3.reflect.MethodUtilsAgentTest#testInvokeMethodWrapperVarArgsWithNull()	1	1	java.lang.IllegalArgumentException
+FAILED	method	org.apache.commons.lang3.reflect.MethodUtilsAgentTest#testGetMatchingAccessibleMethodExplicitArrayAfterBoxedParameter()	1	1	org.opentest4j.AssertionFailedError: expected: <public java.lang.String org.apache.commons.lang3.reflect.MethodUtilsAgentTest$TestBean.foo(java.lang.Integer,java.lang.String[])> but was: <null>
+FAILED	method	org.apache.commons.lang3.reflect.MethodUtilsAgentTest#testInvokeMethodVarArgsExplicitSubtypeArray()	1	1	java.lang.NoSuchMethodException: No method: org.apache.commons.lang3.reflect.MethodUtilsAgentTest$TestBean.numbers([Ljava.lang.Integer;)

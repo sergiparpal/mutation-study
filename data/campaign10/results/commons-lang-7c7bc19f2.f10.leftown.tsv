@@ -1,0 +1,2 @@
+FAILED	method	org.apache.commons.lang3.StringUtilsAgentTest#testJoinObjectArrayRangeNullDelimiter()	1	1	java.lang.NullPointerException: The delimiter must not be null
+FAILED	method	org.apache.commons.lang3.StringUtilsAgentTest#testAbbreviateNullMarkerReturnsInput()	1	1	org.opentest4j.AssertionFailedError: expected: <abcdefg> but was: <abcd>

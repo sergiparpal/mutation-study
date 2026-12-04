@@ -1,0 +1,12 @@
+1) org.apache.commons.lang3.time.FastDateParserAgentTest#testWeekYearDayOfWeekOverflowFoldsIntoWeeks()
+java.lang.IllegalArgumentException: invalid dayOfWeek: 9
+    at java.base/java.util.GregorianCalendar.setWeekDate(GregorianCalendar.java:2197)
+    at org.apache.commons.lang3.time.FastDateParser$WeekDateRecorder.applyWeekDate(FastDateParser.java:696)
+    at org.apache.commons.lang3.time.FastDateParser.parse(FastDateParser.java:1216)
+    at org.apache.commons.lang3.time.FastDateParser.parse(FastDateParser.java:1186)
+    at org.apache.commons.lang3.time.FastDateParser.parse(FastDateParser.java:1155)
+    at org.apache.commons.lang3.time.FastDateParserAgentTest.testWeekYearDayOfWeekOverflowFoldsIntoWeeks(FastDateParserAgentTest.java:308)
+
+Tests run: 72, Failures: 1, Aborted: 0, Skipped: 0
+Test methods: 72, failed: 1
+FAILURES!!!

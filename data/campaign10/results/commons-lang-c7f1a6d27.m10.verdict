@@ -1,0 +1,1 @@
+commons-lang-c7f1a6d27,m10,fixed,Fail,,60,0,3,org.apache.commons.lang3.time.FastDatePrinterAgentTest#testEraThaiBuddhistMatchesSimpleDateFormat();org.apache.commons.lang3.time.FastDatePrinterAgentTest#testEraOfForeignCalendarTypeUsesCalendarNames();org.apache.commons.lang3.time.FastDatePrinterAgentTest#testEraJapaneseImperialMatchesSimpleDateFormat(),,,1,1,Fail,,,,,,

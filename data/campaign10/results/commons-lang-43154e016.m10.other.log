@@ -1,0 +1,11 @@
+1) org.apache.commons.lang3.reflect.TypeUtilsAgentTest#testWildcardHashCodeMatchesJdk()
+org.opentest4j.AssertionFailedError: expected: <1426407543> but was: <88700417>
+    at org.apache.commons.lang3.reflect.TypeUtilsAgentTest.testWildcardHashCodeMatchesJdk(TypeUtilsAgentTest.java:578)
+
+2) org.apache.commons.lang3.reflect.TypeUtilsAgentTest#testWildcardBuilder()
+org.opentest4j.AssertionFailedError: array lengths differ, expected: <1> but was: <0>
+    at org.apache.commons.lang3.reflect.TypeUtilsAgentTest.testWildcardBuilder(TypeUtilsAgentTest.java:554)
+
+Tests run: 43, Failures: 2, Aborted: 0, Skipped: 0
+Test methods: 43, failed: 2
+FAILURES!!!

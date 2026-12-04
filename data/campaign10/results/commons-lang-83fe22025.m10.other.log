@@ -1,0 +1,13 @@
+1) org.apache.commons.lang3.math.NumberUtilsAgentTest#testCreateNumberHexWithLongSuffix()
+org.opentest4j.AssertionFailedError: -0x8000000000000000L ==> Unexpected type, expected: <java.lang.Long> but was: <java.math.BigInteger>
+    at org.apache.commons.lang3.math.NumberUtilsAgentTest.assertNumber(NumberUtilsAgentTest.java:77)
+    at org.apache.commons.lang3.math.NumberUtilsAgentTest.testCreateNumberHexWithLongSuffix(NumberUtilsAgentTest.java:398)
+
+2) org.apache.commons.lang3.math.NumberUtilsAgentTest#testCreateNumberHex()
+org.opentest4j.AssertionFailedError: -0x80000000 ==> Unexpected type, expected: <java.lang.Integer> but was: <java.lang.Long>
+    at org.apache.commons.lang3.math.NumberUtilsAgentTest.assertNumber(NumberUtilsAgentTest.java:77)
+    at org.apache.commons.lang3.math.NumberUtilsAgentTest.testCreateNumberHex(NumberUtilsAgentTest.java:379)
+
+Tests run: 56, Failures: 2, Aborted: 0, Skipped: 0
+Test methods: 56, failed: 2
+FAILURES!!!

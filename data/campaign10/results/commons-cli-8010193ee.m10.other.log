@@ -1,0 +1,15 @@
+1) org.apache.commons.cli.ConverterAgentTest#testDateNonLenientRejectsFeb30()
+org.opentest4j.AssertionFailedError: Expected java.text.ParseException to be thrown, but nothing was thrown.
+    at org.apache.commons.cli.ConverterAgentTest.testDateNonLenientRejectsFeb30(ConverterAgentTest.java:452)
+
+2) org.apache.commons.cli.ConverterAgentTest#testDateNonLeapYearFeb29Rejected()
+org.opentest4j.AssertionFailedError: Expected java.text.ParseException to be thrown, but nothing was thrown.
+    at org.apache.commons.cli.ConverterAgentTest.testDateNonLeapYearFeb29Rejected(ConverterAgentTest.java:462)
+
+3) org.apache.commons.cli.ConverterAgentTest#testDateRejectsOutOfRangeHour()
+org.opentest4j.AssertionFailedError: Expected java.text.ParseException to be thrown, but nothing was thrown.
+    at org.apache.commons.cli.ConverterAgentTest.testDateRejectsOutOfRangeHour(ConverterAgentTest.java:472)
+
+Tests run: 49, Failures: 3, Aborted: 0, Skipped: 0
+Test methods: 49, failed: 3
+FAILURES!!!

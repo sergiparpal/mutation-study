@@ -1,0 +1,11 @@
+1) org.apache.commons.lang3.time.DurationUtilsAgentTest#testAcceptNegativeOneNano()
+org.opentest4j.AssertionFailedError: expected: <-1> but was: <0>
+    at org.apache.commons.lang3.time.DurationUtilsAgentTest.testAcceptNegativeOneNano(DurationUtilsAgentTest.java:103)
+
+2) org.apache.commons.lang3.time.DurationUtilsAgentTest#testAcceptNegativeMixed()
+org.opentest4j.AssertionFailedError: expected: <-2> but was: <-1>
+    at org.apache.commons.lang3.time.DurationUtilsAgentTest.testAcceptNegativeMixed(DurationUtilsAgentTest.java:120)
+
+Tests run: 38, Failures: 2, Aborted: 0, Skipped: 0
+Test methods: 38, failed: 2
+FAILURES!!!
