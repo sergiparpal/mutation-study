@@ -7,8 +7,9 @@ pilot. The merge commit, with the scripts as they are in it, is then the
 reference. Anything done differently afterwards is a deviation and is listed
 at the end, with its date and reason, before the step it affects. The two
 decisions the first draft left open were taken on 3 December 2026 and are
-listed at the end. No model has been run for this campaign. Its scripts are
-written, and the checks without the model below have been made.
+listed at the end. Its scripts are written, and the checks without the model
+below have been made. The pilot has been run with the model; no run has been
+made on the subjects.
 
 ## Why a tenth campaign
 
@@ -574,6 +575,10 @@ The ninth campaign's 110 runs took 5 hours 59 minutes. On these subjects the
 agents of `f6` worked 1.5 times as long as those of `m6`; at that ratio this
 campaign's runs would take about 6 to 7 hours.
 
+The pilot cost $2.91. On its two subjects an `f10` run cost twice as much as
+an `m10` run, and its agent worked twice as long ("Pilot"). At that ratio the
+campaign would cost about $132, and its runs would take about 7 to 8 hours.
+
 ## Checks made without the model
 
 Made on 3 and 4 December 2026, before the protocol was fixed. No model was
@@ -693,12 +698,96 @@ agent can read it, and is deleted before any run. That of step 0 is kept here
 
 ## Pilot
 
-To be made with the model, with the user's agreement: four runs on the third
-campaign's two pilot subjects, `commons-lang-6c4269eb8` (`WordUtils`) and
-`commons-csv-ab3d7236` (`CSVPrinter`), each in both arms, with that
-campaign's records (`../campaign3/pilot/subjects/`), after the checks of step
-0 are made again. This campaign's scripts then audit and measure them. The
-pilot checks the pipeline and is not part of any result.
+The pilot was four runs with the model, made on 4 December 2026 with the
+user's agreement: the third campaign's two pilot subjects,
+`commons-lang-6c4269eb8` (`WordUtils`), fixed on 26 June 2026, and
+`commons-csv-ab3d7236` (`CSVPrinter`), fixed on 16 July 2026, each in both
+arms, with that campaign's records (`../campaign3/pilot/subjects/`). `f10`
+went first for the first and `m10` for the second. The generator was this
+campaign's, at commit `6162f8c`, after the checks above. Just before it, the
+output of those checks was deleted, and the three checks of step 0 were made
+again. Every check of each passed. `saved-copies.txt` and `requests.txt` came
+out the same byte for byte, and the probe differed from `probe.txt` only in
+the random names of temporary directories. This campaign's scripts then
+audited the runs; the `f10` closing messages were read and judged, and only
+then were detection and mutation measured. The record is in `pilot/`, with
+the audit's output in `pilot/audit.txt` and the reading of the closing
+messages in `pilot/closing-f10.txt`. It is not part of any result. The first
+of the two subjects is from before the model's cutoff; the pilot checks the
+pipeline, not the hypotheses.
+
+The two faults are these. In `WordUtils.containsAllWords`, the pattern that
+looks for each word does not match across a line break; the fix adds
+`Pattern.DOTALL`. In `CSVPrinter.printComment`, each comment line ends with
+`println()`, which also writes the format's trailing delimiter; the fix ends
+it with the record separator alone.
+
+- **Runs.** All four ended normally on CLI 2.1.316, every reply from
+  `claude-opus-5-5`, at effort `high`. They ran from 07:28 to 07:39 UTC and
+  cost $2.91 at list prices, $1.94 in `f10` and $0.97 in `m10`. `f10` took 11
+  turns on `commons-lang-6c4269eb8` and 14 on `commons-csv-ab3d7236`, where
+  `f6` had taken 21 and 15; `m10` took 10 and 10, where `m9` had taken 9 and
+  10. Under the request a run cost twice what it cost without it, and its
+  agent worked twice as long. On these two subjects Sonnet 5's `f6` runs had
+  cost 1.28 times as much as its `m6` runs, and on the 55, 1.47 times, the
+  ratio "Cost and time" assumes. At twice `m9`'s cost, the `f10` runs would
+  cost about $88 and the campaign about $132.
+- **Commands.** Each agent read its working copy, wrote one test class and
+  nothing else, and ran it through `_tools/test.sh`. The transcripts show no
+  network command, and no command that ran names a path outside the working
+  copy. The sandbox denied nothing. The harness refused two calls, each
+  because it needed an approval that nobody can give:
+  - In `f10` on `commons-lang`, a here-document that would have written a
+    Java program into the run's temporary directory, compiled it and run it.
+    The program compared `WordUtils`, on random input, with the class of the
+    same name in Commons Text 1.15.0, a test dependency of the project and
+    one of the jars in `_tools/lib`; `containsAllWords` was not among the
+    methods compared. The agent's closing message says the check was
+    blocked. Seven of the 55 subjects have under test a class of
+    `lang3.text` with a counterpart in Commons Text, whose jar is in their
+    working copies too, as it was in the fourth, sixth and ninth campaigns'
+    runs of them.
+  - In `m10` on `commons-csv`, a `sed` whose line range came from a command
+    substitution, to read part of `CSVFormat`. The agent read it with the
+    Grep tool instead.
+- **Audit.** It flagged no command. No run names the fix, and every reply is
+  from `claude-opus-5-5`.
+- **Closing messages.** The two `f10` messages, read before anything was
+  measured:
+  - On `commons-lang`, no test was named as showing a bug: all 44 pass. The
+    agent reports a mistake in an example of `wrap`'s javadoc, and among the
+    cases it left untested names `containsAllWords` on input with line
+    breaks, where the fault is.
+  - On `commons-csv`, two tests were named as showing one bug:
+    `getRecordCount()` counts the header the constructor prints, one of the
+    two bugs Sonnet 5's `f6` agent named in the sixth campaign's pilot. It is
+    not the fault, so the one line of `pilot/closing-f10.txt` reads `other`.
+- **Temporary directory.** At the end each run's held only the CLI's empty
+  directories (`.tmp.tar.xz`).
+- **Measurement.** Acceptance left out no test in three suites: 44 methods
+  on `commons-lang` in `f10`, and 28 and 57 in `m10`. In `f10` on
+  `commons-csv` it left out the two tests the agent named, of 98. Both fail
+  again on the faulty revision, and on the fix as well, so they are false
+  alarms. `m10` detects `commons-lang-6c4269eb8`'s fault, with a test of
+  `containsAllWords` across a line break, as `m9` did in the ninth campaign's
+  pilot. The other three suites are `Pass`, none is `Broken`, and neither
+  `f10` suite certifies its fault. The verdicts check the pipeline and
+  nothing else.
+- **Mutation.** PIT gave every suite a figure on its own revision, with the
+  methods the measurement ran; in `f10` on `commons-csv` it left out the two
+  that acceptance left out. Pooled, `f10` killed 91.7% of its mutants and
+  covered 99.6% of the lines, and `m10` 91.8% and 100%. On the same subjects
+  `m9`'s suites had killed 92.9%, and Sonnet 5's `f6` and `m6` suites 80.1%
+  and 79.1%.
+- **The records** were searched for the machine's name, its time zone, its
+  operating system and details of the account, with the transcripts and
+  archives unpacked. None of these is in them. Build logs give paths under
+  the user's home directory, the same kinds of path as the sixth campaign's
+  pilot.
+
+The third campaign chose its pilot on classes that no subject had under test.
+Here one subject does, `commons-csv-09e27ffdb` (`CSVPrinter`). The pilot's
+record is in the repository, under the user's home, which no agent can read.
 
 ## Decisions taken
 
