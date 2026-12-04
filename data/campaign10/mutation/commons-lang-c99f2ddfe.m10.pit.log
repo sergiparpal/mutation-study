@@ -1,0 +1,116 @@
+9:02:57 AM PIT >> INFO : Verbose logging is disabled. If you encounter a problem, please enable it before reporting an issue.
+9:02:58 AM PIT >> INFO : Created 2 mutation test units in pre scan
+9:02:59 AM PIT >> INFO : Sending 1 test classes to minion
+9:02:59 AM PIT >> INFO : Sent tests to minion
+9:03:01 AM PIT >> INFO : Calculated coverage in 2 seconds.
+9:03:01 AM PIT >> INFO : 0 tests took longer than 2000 ms
+9:03:01 AM PIT >> INFO : Slowest test ([engine:junit-jupiter]/[class:org.apache.commons.lang3.ArrayUtilsAgentTest]/[method:testShuffleIsDeterministicPermutation()]) took 300 ms
+9:03:01 AM PIT >> INFO : Largest test ([engine:junit-jupiter]/[class:org.apache.commons.lang3.ArrayUtilsAgentTest]/[method:testRemoveElements()]) covered 289 blocks
+9:03:03 AM PIT >> INFO : Created 2 mutation test units
+9:03:17 AM PIT >> WARNING : Minion exited abnormally due to TIMED_OUT
+9:03:55 AM PIT >> WARNING : Minion exited abnormally due to TIMED_OUT
+9:04:07 AM PIT >> WARNING : Minion exited abnormally due to TIMED_OUT
+9:04:54 AM PIT >> WARNING : Minion exited abnormally due to TIMED_OUT
+9:05:56 AM PIT >> WARNING : Minion exited abnormally due to TIMED_OUT
+9:06:16 AM PIT >> WARNING : Minion exited abnormally due to TIMED_OUT
+9:06:31 AM PIT >> WARNING : Minion exited abnormally due to TIMED_OUT
+9:06:39 AM PIT >> WARNING : Minion exited abnormally due to TIMED_OUT
+9:06:52 AM PIT >> WARNING : Minion exited abnormally due to TIMED_OUT
+9:06:58 AM PIT >> WARNING : Minion exited abnormally due to TIMED_OUT
+9:07:10 AM PIT >> WARNING : Minion exited abnormally due to TIMED_OUT
+9:07:18 AM PIT >> WARNING : Minion exited abnormally due to TIMED_OUT
+9:07:33 AM PIT >> WARNING : Minion exited abnormally due to TIMED_OUT
+9:08:20 AM PIT >> WARNING : Minion exited abnormally due to TIMED_OUT
+9:08:24 AM PIT >> INFO : Completed in 326 seconds
+================================================================================
+- Mutators
+================================================================================
+> org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
+>> Generated 304 Killed 222 (73%)
+> KILLED 222 SURVIVED 82 TIMED_OUT 0 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 0 EQUIVALENT 0 
+--------------------------------------------------------------------------------
+> org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+>> Generated 304 Killed 108 (36%)
+> KILLED 105 SURVIVED 196 TIMED_OUT 3 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 0 EQUIVALENT 0 
+--------------------------------------------------------------------------------
+> org.pitest.mutationtest.engine.gregor.mutators.returns.PrimitiveReturnsMutator
+>> Generated 97 Killed 89 (92%)
+> KILLED 89 SURVIVED 0 TIMED_OUT 0 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 8 EQUIVALENT 0 
+--------------------------------------------------------------------------------
+> org.pitest.mutationtest.engine.gregor.mutators.IncrementsMutator
+>> Generated 48 Killed 40 (83%)
+> KILLED 40 SURVIVED 8 TIMED_OUT 0 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 0 EQUIVALENT 0 
+--------------------------------------------------------------------------------
+> org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+>> Generated 165 Killed 138 (84%)
+> KILLED 138 SURVIVED 19 TIMED_OUT 0 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 8 EQUIVALENT 0 
+--------------------------------------------------------------------------------
+> org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+>> Generated 61 Killed 61 (100%)
+> KILLED 61 SURVIVED 0 TIMED_OUT 0 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 0 EQUIVALENT 0 
+--------------------------------------------------------------------------------
+> org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+>> Generated 394 Killed 301 (76%)
+> KILLED 301 SURVIVED 93 TIMED_OUT 0 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 0 EQUIVALENT 0 
+--------------------------------------------------------------------------------
+> org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+>> Generated 295 Killed 263 (89%)
+> KILLED 263 SURVIVED 7 TIMED_OUT 0 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 25 EQUIVALENT 0 
+--------------------------------------------------------------------------------
+> org.pitest.mutationtest.engine.gregor.mutators.MathMutator
+>> Generated 234 Killed 163 (70%)
+> KILLED 152 SURVIVED 47 TIMED_OUT 11 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 24 EQUIVALENT 0 
+--------------------------------------------------------------------------------
+> org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+>> Generated 37 Killed 32 (86%)
+> KILLED 32 SURVIVED 0 TIMED_OUT 0 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 5 EQUIVALENT 0 
+--------------------------------------------------------------------------------
+> org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+>> Generated 11 Killed 11 (100%)
+> KILLED 11 SURVIVED 0 TIMED_OUT 0 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 0 EQUIVALENT 0 
+--------------------------------------------------------------------------------
+================================================================================
+- Timings
+================================================================================
+> pre-scan for mutations : < 1 second
+> scan classpath : < 1 second
+> coverage and dependency analysis : 2 seconds
+> build mutation tests : 2 seconds
+> run mutation analysis : 5 minutes and 20 seconds
+--------------------------------------------------------------------------------
+> Total  : 5 minutes and 26 seconds
+--------------------------------------------------------------------------------
+> 0 tests took longer than 2000 ms
+> Slowest test ([engine:junit-jupiter]/[class:org.apache.commons.lang3.ArrayUtilsAgentTest]/[method:testShuffleIsDeterministicPermutation()]) took 300 ms
+> Largest test ([engine:junit-jupiter]/[class:org.apache.commons.lang3.ArrayUtilsAgentTest]/[method:testRemoveElements()]) covered 289 blocks
+================================================================================
+- Statistics
+================================================================================
+>> Line Coverage (for mutated classes only): 1837/1956 (94%)
+>> 1 tests examined
+>> Generated 1950 mutations Killed 1428 (73%)
+>> Mutations with no coverage 70. Test strength 76%
+>> Ran 2120 tests (1.09 tests per mutation)
+Enhanced functionality available at https://www.arcmutate.com/

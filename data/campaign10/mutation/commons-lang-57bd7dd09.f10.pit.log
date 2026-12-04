@@ -1,0 +1,80 @@
+9:24:09 AM PIT >> INFO : Verbose logging is disabled. If you encounter a problem, please enable it before reporting an issue.
+9:24:09 AM PIT >> INFO : Created 1 mutation test units in pre scan
+9:24:10 AM PIT >> INFO : Sending 8 test classes to minion
+9:24:10 AM PIT >> INFO : Sent tests to minion
+9:24:10 AM PIT >> INFO : MINION : c3.exclude: left out org.apache.commons.lang3.LocaleUtilsAgentTest#testToLocaleScriptSuffixNotTreatedAsVariant()
+9:24:10 AM PIT >> INFO : MINION : c3.exclude: left out org.apache.commons.lang3.LocaleUtilsAgentTest#testToLocaleOfAllAvailableToStringsNeverReturnsDifferentLocale()
+9:24:11 AM PIT >> INFO : Calculated coverage in 1 seconds.
+9:24:11 AM PIT >> INFO : 0 tests took longer than 2000 ms
+9:24:11 AM PIT >> INFO : Slowest test ([engine:junit-jupiter]/[class:org.apache.commons.lang3.LocaleUtilsAgentTest]/[method:testToLocaleSpecialCases()]) took 87 ms
+9:24:11 AM PIT >> INFO : Largest test ([engine:junit-jupiter]/[class:org.apache.commons.lang3.LocaleUtilsAgentTest]/[method:testToLocaleInvalidLanguageCountryVariant()]) covered 72 blocks
+9:24:11 AM PIT >> INFO : Created 1 mutation test units
+9:24:21 AM PIT >> INFO : Completed in 11 seconds
+================================================================================
+- Mutators
+================================================================================
+> org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
+>> Generated 3 Killed 2 (67%)
+> KILLED 2 SURVIVED 1 TIMED_OUT 0 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 0 EQUIVALENT 0 
+--------------------------------------------------------------------------------
+> org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+>> Generated 3 Killed 3 (100%)
+> KILLED 3 SURVIVED 0 TIMED_OUT 0 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 0 EQUIVALENT 0 
+--------------------------------------------------------------------------------
+> org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+>> Generated 11 Killed 10 (91%)
+> KILLED 10 SURVIVED 1 TIMED_OUT 0 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 0 EQUIVALENT 0 
+--------------------------------------------------------------------------------
+> org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+>> Generated 51 Killed 48 (94%)
+> KILLED 48 SURVIVED 3 TIMED_OUT 0 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 0 EQUIVALENT 0 
+--------------------------------------------------------------------------------
+> org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+>> Generated 14 Killed 13 (93%)
+> KILLED 13 SURVIVED 0 TIMED_OUT 0 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 1 EQUIVALENT 0 
+--------------------------------------------------------------------------------
+> org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+>> Generated 9 Killed 8 (89%)
+> KILLED 8 SURVIVED 1 TIMED_OUT 0 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 0 EQUIVALENT 0 
+--------------------------------------------------------------------------------
+> org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+>> Generated 3 Killed 3 (100%)
+> KILLED 3 SURVIVED 0 TIMED_OUT 0 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 0 EQUIVALENT 0 
+--------------------------------------------------------------------------------
+================================================================================
+- Timings
+================================================================================
+> pre-scan for mutations : < 1 second
+> scan classpath : < 1 second
+> coverage and dependency analysis : 1 seconds
+> build mutation tests : < 1 second
+> run mutation analysis : 10 seconds
+--------------------------------------------------------------------------------
+> Total  : 11 seconds
+--------------------------------------------------------------------------------
+> 0 tests took longer than 2000 ms
+> Slowest test ([engine:junit-jupiter]/[class:org.apache.commons.lang3.LocaleUtilsAgentTest]/[method:testToLocaleSpecialCases()]) took 87 ms
+> Largest test ([engine:junit-jupiter]/[class:org.apache.commons.lang3.LocaleUtilsAgentTest]/[method:testToLocaleInvalidLanguageCountryVariant()]) covered 72 blocks
+================================================================================
+- Statistics
+================================================================================
+>> Line Coverage (for mutated classes only): 81/82 (99%)
+>> 8 tests examined
+>> Generated 94 mutations Killed 87 (93%)
+>> Mutations with no coverage 1. Test strength 94%
+>> Ran 227 tests (2.41 tests per mutation)
+Enhanced functionality available at https://www.arcmutate.com/
