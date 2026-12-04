@@ -2992,7 +2992,8 @@ sources, releases, histories and issue trackers (`data/README.md`):
 - *Two behaviours are bugs the projects had not fixed.* `RandomStringUtils`
   gives the end of the character range, not the count, in its message for a
   negative count. And `CSVParser` reports one line for an empty input. Both
-  were reported in December 2026 (LANG-1843, CSV-332).
+  were reported in December 2026 (LANG-1843, CSV-332). Commons Lang has
+  fixed the first for its next release (apache/commons-lang#1910).
 - *The javadoc of Commons CLI's `Option.getValues()` promises an empty array
   where the method returns `null`* (apache/commons-cli#456).
 - *The rest* are behaviours of internal classes that the public methods do not
@@ -3788,7 +3789,7 @@ reached from the faulty side. Their false alarms are relative to the fix in
 the same way: a finding that the fix does not repair counts as one even when
 it shows a real fault. In eight runs of the sixth, two of the seventh and 20
 of the eighth the fault is another subject's, and in others it is a bug the
-projects have not fixed (§3.14 to §3.16). The measure also misses a finding
+projects had not fixed (§3.14 to §3.16). The measure also misses a finding
 of the fault whose test expects a repaired behaviour other than the fix's, as
 two of the seventh's do. And whether a closing message names the fault was
 judged by one reader, against the fix, before anything was measured.
