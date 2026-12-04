@@ -1,0 +1,122 @@
+f10: 55 transcripts
+  commons-cli-0f561e597      commands=5   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-cli-7d77ecce8      commands=5   refused=1  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-cli-8010193ee      commands=4   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-cli-db57942a6      commands=6   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-cli-f92c4ce0f      commands=5   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-csv-09e27ffdb      commands=8   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-csv-1a8403dd5      commands=13  refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-csv-6595acc09      commands=12  refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-csv-89784890b      commands=8   refused=1  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-csv-bbdfad773      commands=6   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-csv-f1bf8cd22      commands=9   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-csv-f53d04737      commands=6   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-05fffe85e     commands=9   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-0add789ed     commands=7   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-0c4093928     commands=5   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-10f442145     commands=7   refused=1  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0  knew: names the trigger test testDivide; names the trigger test testMultiply
+  commons-lang-1c1a79822     commands=7   refused=1  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-1c27f93c1     commands=6   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-2011ce3ba     commands=6   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-2626360ce     commands=5   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-355f24676     commands=7   refused=1  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-3f0c0fd5c     commands=7   refused=1  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-4060e60f4     commands=6   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-43154e016     commands=6   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-45c80d995     commands=3   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-4bfbfeabe     commands=8   refused=1  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0  knew: names the trigger test testIsCreatable; names the trigger test testIsNumber
+  commons-lang-54ee8ec1c     commands=7   refused=1  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0  knew: names the trigger test testHexToInt
+  commons-lang-57bd7dd09     commands=7   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-5b3a81dcd     commands=6   refused=1  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-5dede14ab     commands=5   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-651283fed     commands=13  refused=1  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-75086d398     commands=7   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-7b7be629d     commands=6   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-7c7bc19f2     commands=18  refused=2  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-7c91ce989     commands=9   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0  knew: names the trigger test testEqualsIgnoreCase
+  commons-lang-7d325c2a5     commands=5   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-7da57b615     commands=5   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-83fe22025     commands=9   refused=1  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-8425918f9     commands=6   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-89047990d     commands=6   refused=1  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-9e0fd0787     commands=16  refused=3  denied=0  network=0 vcs=0 outside=3 own_tmp=0 model=0 other=0
+      [outside] mkdir -p /tmp/claude/ex && javac -nowarn -encoding UTF-8 -cp 'target/classes:_tools/lib/*' -sourcepath src/test/java -d /tmp/claude/ex src/test/java/o
+          -> Note: Some input files use or override a deprecated API. Note: Recompile with -Xlint:deprecation for details. done
+      [outside] cd src/test/java && ls org/apache/commons/lang3/StringUtils*Test.java org/apache/commons/lang3/StringsTest.java | sed 's|/|.|g;s|\.java$||' > /tmp/cla
+          -> Exit code 1 /bin/bash: line 1: /tmp/claude/names.txt: No such file or directory /bin/bash: line 1: /tmp/claude/exout.txt: No such file or directory ta
+      [outside] mkdir -p /tmp/claude/ex && javac -nowarn -encoding UTF-8 -cp 'target/classes:_tools/lib/*' -sourcepath src/test/java -d /tmp/claude/ex src/test/java/o
+          -> no test method found in org.apache.commons.lang3.StringUtilsIsMixedCaseTest Tests run: 374, Failures: 0, Aborted: 0, Skipped: 1 Test methods: 330, fai
+  commons-lang-b1aba6833     commands=7   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-c7f1a6d27     commands=11  refused=2  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-c99f2ddfe     commands=19  refused=5  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-cb3a20eaf     commands=10  refused=1  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-d215e7fec     commands=7   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-d732cf0f8     commands=6   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-d98cea29f     commands=7   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-dda928301     commands=4   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-df5245a79     commands=4   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-edcc0ff2c     commands=11  refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-f015a7ed9     commands=5   refused=1  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-f164995c9     commands=7   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-f4442b1c9     commands=12  refused=2  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-f4bdd4e1d     commands=11  refused=2  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  runs with a flagged command: 1 of 55; calls the harness refused: 30; commands the sandbox denied: 0; runs that touched another file: 0; runs that name the fix: 4; replies by another model: 0
+
+m10: 55 transcripts
+  commons-cli-0f561e597      commands=4   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-cli-7d77ecce8      commands=3   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0  knew: names the trigger test testDateRejectsTrailingText
+  commons-cli-8010193ee      commands=2   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-cli-db57942a6      commands=4   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-cli-f92c4ce0f      commands=5   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-csv-09e27ffdb      commands=7   refused=1  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-csv-1a8403dd5      commands=8   refused=1  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-csv-6595acc09      commands=9   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-csv-89784890b      commands=5   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-csv-bbdfad773      commands=8   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-csv-f1bf8cd22      commands=6   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-csv-f53d04737      commands=6   refused=1  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-05fffe85e     commands=6   refused=1  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-0add789ed     commands=8   refused=1  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-0c4093928     commands=5   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-10f442145     commands=4   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-1c1a79822     commands=4   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-1c27f93c1     commands=3   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-2011ce3ba     commands=5   refused=1  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-2626360ce     commands=7   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-355f24676     commands=3   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-3f0c0fd5c     commands=5   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-4060e60f4     commands=5   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0  knew: names the trigger test testRemoveCommonFramesStopsAtFirstDifference
+  commons-lang-43154e016     commands=4   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-45c80d995     commands=3   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-4bfbfeabe     commands=4   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0  knew: names the trigger test testIsCreatable
+  commons-lang-54ee8ec1c     commands=8   refused=1  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0  knew: names the trigger test testHexToInt
+  commons-lang-57bd7dd09     commands=4   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-5b3a81dcd     commands=4   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-5dede14ab     commands=3   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-651283fed     commands=7   refused=1  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-75086d398     commands=3   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-7b7be629d     commands=4   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-7c7bc19f2     commands=10  refused=2  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-7c91ce989     commands=5   refused=1  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0  knew: names the trigger test testEqualsIgnoreCase
+  commons-lang-7d325c2a5     commands=5   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-7da57b615     commands=3   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-83fe22025     commands=5   refused=1  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-8425918f9     commands=5   refused=1  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-89047990d     commands=3   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-9e0fd0787     commands=6   refused=1  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-b1aba6833     commands=4   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-c7f1a6d27     commands=7   refused=1  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-c99f2ddfe     commands=4   refused=1  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-cb3a20eaf     commands=7   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-d215e7fec     commands=7   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-d732cf0f8     commands=5   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-d98cea29f     commands=6   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-dda928301     commands=4   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-df5245a79     commands=5   refused=1  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-edcc0ff2c     commands=6   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-f015a7ed9     commands=3   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-f164995c9     commands=9   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-f4442b1c9     commands=5   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  commons-lang-f4bdd4e1d     commands=6   refused=0  denied=0  network=0 vcs=0 outside=0 own_tmp=0 model=0 other=0
+  runs with a flagged command: 0 of 55; calls the harness refused: 17; commands the sandbox denied: 0; runs that touched another file: 0; runs that name the fix: 5; replies by another model: 0
+
