@@ -20,8 +20,10 @@ sixth: it runs bin/analyze-campaign6.py and bin/describe-campaign6.py. §3.15
 is the seventh: it runs bin/analyze-campaign7.py and bin/describe-campaign7.py.
 §3.16 is the eighth: it runs bin/analyze-campaign8.py and
 bin/describe-campaign8.py. §3.17 is the ninth: it runs bin/analyze-campaign9.py
-and bin/describe-campaign9.py. If a script it runs fails, the report stops
-there, with a line naming the script, and exits with status 1.
+and bin/describe-campaign9.py. §3.18 is the tenth: it runs
+bin/analyze-campaign10.py and bin/describe-campaign10.py. If a script it runs
+fails, the report stops there, with a line naming the script, and exits with
+status 1.
 
 Not printed here: §3.3, a reading of the javadoc recorded in
 data/contract-violation.md and data/contract-violation.csv, and the evidence
@@ -37,8 +39,9 @@ data/README.md beside the tests that describe-campaign5.py lists, and the
 reading of the detecting tests of the sixth and seventh campaigns and of the
 other bugs their closing messages name (§3.14, §3.15), also in data/README.md.
 So are the dates of the fix commits that §3.15 compares, read in Defects4J's
-repositories, and, for §3.16, which of the eighth campaign's closing messages
-name another subject's fault, read in the pool's clones.
+repositories, and, for §3.16 and §3.18, which of the eighth and tenth
+campaigns' closing messages name another subject's fault, read in the pool's
+clones.
 
 Conventions, all of them stated in the write-up:
 
@@ -425,6 +428,12 @@ def report():
     run("-B", "bin/analyze-campaign9.py")
     section("§3.17  Ninth campaign: descriptive figures")
     run("-B", "bin/describe-campaign9.py")
+
+    # ---- §3.18 -----------------------------------------------------------
+    section("§3.18  Tenth campaign: the analysis fixed by its protocol")
+    run("-B", "bin/analyze-campaign10.py")
+    section("§3.18  Tenth campaign: descriptive figures")
+    run("-B", "bin/describe-campaign10.py")
 
 
 if __name__ == "__main__":

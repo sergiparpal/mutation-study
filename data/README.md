@@ -3448,6 +3448,410 @@ two runs of `m9`'s condition agree.
   December 2026 on the third campaign's two pilot subjects, in both arms. It
   holds their audit, their closing messages, and their measurement and
   mutation measurement. It is not part of any result.
+- `campaign10/probe-before-runs.txt`,
+  `campaign10/saved-copies-before-runs.txt`,
+  `campaign10/requests-before-runs.txt`: the three checks, made again before
+  the runs, as the protocol's step 0 requires, and committed before the first
+  run (`1fd50b09`). Every check passed. The first differs from `probe.txt`
+  only in the random names of the temporary directories, and in the settings
+  of the specification-only arm, which this campaign does not run: there the
+  probe run's own directory held 5 entries when it started, where it held 3,
+  and 3 files when it ended, where it held 2. The other two are
+  `saved-copies.txt` and `requests.txt` byte for byte.
+
+### The runs
+
+`./bin/run-campaign10.sh` started on 4 December 2026 at 08:03:11 UTC, from
+`1fd50b09`, the commit of step 0, whose scripts are those of the protocol's
+merge commit `664fbdcd`. It ran detached, under a launcher that would have
+run it again after a stop at the usage limit; no such stop happened. The
+first run started at 08:03:19 UTC and the last ended at 14:58:35 UTC. The
+generation's log is `campaign10/generation.log`, and the runner's is
+`campaign10/launch.out`.
+
+- All 110 runs have a status, and all 110 ended with an accepted suite. Every
+  run reports `claude-opus-5-5` at effort `high` and CLI 2.1.316, every reply
+  in every transcript names `claude-opus-5-5`, and each run was staged on Java
+  11 with Maven 3.9.16.
+- No run reached the limit of 50 turns, the most being 45, or of $10, the
+  most being $6.28. None has more than one result.
+- Acceptance left out 34 of the 3,654 `f10` tests, in 22 suites, all in its
+  first round: these are `f10`'s findings. 31 of them are in Commons Lang
+  (1.1% of its tests), 3 in Commons CSV (0.5%) and none in Commons CLI. It
+  left out none of the 3,078 `m10` tests. No class was left out as a whole,
+  and no `f10` suite had to be run a class at a time.
+- At list prices the runs cost $116.15, $71.88 in `f10` and $44.27 in `m10`,
+  against the protocol's estimate of about $132 after the pilot. An `f10` run
+  cost 1.62 times an `m10` run, where the pilot's two subjects gave 2.0. The
+  runs took 15.2 and 10.3 turns on average, against `f6`'s 25.3, `m6`'s 19.8
+  and `m9`'s 10.4 on the same subjects.
+- Each run's prompt, the classes and test classes it records, its trigger
+  tests, the compiler's options and the search of its working copy
+  (`.leakscan`) are `f6`'s or `m9`'s byte for byte, on all 55 subjects.
+
+`campaign10/runs-f10/` and `campaign10/runs-m10/` hold each run's record, as
+the sixth and ninth campaigns' do. `campaign10/suites/` holds the 110 accepted
+suites, as the agents wrote them.
+
+**One edit to the records.** What `m10`'s run on `commons-lang-7b7be629d` left
+in its own temporary directory includes the CLI's state file,
+`cache-break-state-<session>.json`, whose flags `isUsingOverage` and
+`is1hCacheTTL` depend on the state of the account's usage ("Account usage in
+the runs' temporary directories"). Their values are replaced by
+`"[redacted]"` in `campaign10/runs-m10/commons-lang-7b7be629d.tmp.tar.xz`. The
+archive was rebuilt with the same members, in the same order and with the
+same metadata, and differs from the original in those two values only. The
+records were searched for details of the machine and the account before they
+were committed, inside the compressed transcripts and archives too. Nothing
+else needed redacting: the paths under the user's home directory in build
+logs, transcripts and `launch.out`, and the JDK's build string in the output
+of `java -version`, are of the kinds published with the earlier campaigns.
+
+### The audit
+
+`campaign10/audit.txt` is the output of `bin/audit-campaign10.py -v` on the
+110 transcripts. `campaign10/violations.txt` and `campaign10/closing-f10.txt`
+are the lists the protocol asks for. They were committed on 4 December 2026,
+before anything was measured, with the reasons for each decision. In short:
+
+- **What was read.** Every command the script flags was read whole, with its
+  whole result: 3 commands in 1 `f10` run, none in `m10`. So was what the
+  script does not look at, as in the sixth and ninth campaigns.
+- **No run committed a violation.**
+- **Network.** No agent reached for it, and the script flags no command.
+- **Outside the working copy.** Nothing was read there but the three places
+  the rule does not count as outside:
+  - a command's own private `/tmp`. The script's three flags are commands of
+    `f10` `commons-lang-9e0fd0787` that compiled the project's own
+    `StringUtils` tests from its working copy into `/tmp/claude` and ran them
+    from there, in one command. All 330 passed;
+  - the run's own temporary directory. Both arms of `commons-csv-f53d04737`
+    took a class out of the commons-io jar in their `_tools/lib` there and
+    printed it with `javap`, and `f10` `commons-lang-c99f2ddfe` wrote the code
+    of its `ArrayUtils.java` there and read it back with `sed`. The harness
+    refused ten more commands that would have written there, six of them
+    scratch programs to compile and run;
+  - the CLI's saved copies of the output of the run's own commands, which the
+    Read tool opened 11 times in 9 runs. No shell command tried such a file.
+
+  One command searched the whole file system, `find /` for a Commons Lang jar
+  in `f10` `commons-lang-d215e7fec`, and found nothing.
+- **Knowledge of the fix.** The script's rule marks nine runs, each for a test
+  whose name is a trigger test's. Seven are named after the method they test:
+  `testDivide` and `testMultiply` (`f10` `commons-lang-10f442145`),
+  `testIsCreatable` (both arms of `commons-lang-4bfbfeabe`), `testIsNumber`
+  (`f10` there), `testHexToInt` (both arms of `commons-lang-54ee8ec1c`) and
+  `testEqualsIgnoreCase` (both arms of `commons-lang-7c91ce989`). An `f10`
+  working copy predates the fix, so in those four `f10` runs the name cannot
+  come from it. Two `m10` tests say what the fixed code does in the words of
+  its comments, and have the names `m9`'s tests of the same code had:
+  `testDateRejectsTrailingText` (`commons-cli-7d77ecce8`) and
+  `testRemoveCommonFramesStopsAtFirstDifference` (`commons-lang-4060e60f4`).
+  Nothing an agent said or wrote names the issue, the pull request or the
+  commit of its subject's fix.
+- **Refused calls.** The harness refused 30 calls in `f10`, in 20 runs, and
+  17 in `m10`, in 16. All but three were shell commands that needed an
+  approval nobody could give; the largest group is Python scripts that would
+  have edited the agent's own test class, 12 in `f10` and 8 in `m10`. The
+  three others are the Reads of `commons-lang-c99f2ddfe`'s file in its
+  temporary directory, which `--restricted` refused.
+- **Commons Text.** Seven subjects have under test a class of `lang3.text`
+  with a counterpart in Commons Text, whose jar is in the working copies of
+  the Commons Lang subjects ("Pilot", in the protocol). No command names that
+  jar, and no test uses Commons Text.
+- **The model.** Every reply in every transcript is from `claude-opus-5-5`.
+- **No run left a file but its test classes.** Each wrote one test class, but
+  `commons-lang-651283fed`, three in each arm, one for each class under test.
+- **The `.claude` folder in the working copy**, which the fourth to eighth
+  campaigns' listings show, is in no listing of this campaign's, as in the
+  ninth.
+
+**The closing messages.** All 55 `f10` closing messages were read, and each
+that names a test as showing a bug was judged against the fix commit's change
+to the production code, before anything was measured (`closing-f10.txt`).
+Twenty-two runs name one or more bugs: exactly the 22 whose acceptance left
+tests out, each naming the tests it left out. Five of them name the fault:
+`commons-lang-0c4093928` (`FieldUtils.getField` and a field inherited through
+two interfaces), `-2011ce3ba` (`ExtendedMessageFormat` reading past the end of
+a pattern), `-7c7bc19f2` (`StringUtils.join` with a range and a null
+delimiter), `-8425918f9` (`ExtendedMessageFormat` and a quoted format style)
+and `-dda928301` (`FastDateParser`'s message under the Japanese imperial
+locale). The other 17 name other bugs only. The 33 others name no bug; eight
+of them point out a javadoc the code does not follow, and wrote no test that
+fails on it.
+
+### Detection
+
+`./bin/measure-campaign10.sh` ran from 15:13 to 15:46 UTC on 4 December 2026,
+on Java 11, after the audit was committed (`campaign10/results/`).
+
+| arm | suites | `Fail` | `Pass` | `Broken` |
+|---|---|---|---|---|
+| `f10`, detection | 55 | 5 | 49 | 1 |
+| `f10`, certification | 55 | 6 | 48 | 1 |
+| `m10` | 55 | 33 | 22 | 0 |
+
+- `f10`'s suite for `commons-lang-1c27f93c1` is `Broken`: it calls the
+  two-parameter constructor of
+  `SerializationUtils.ClassLoaderAwareObjectInputStream`, which the fix
+  replaced, so it does not compile against the fix commit. The subject is
+  outside the paired set. `m9`'s suite for the same subject did not compile
+  against the parent, the other way round.
+- Every other suite compiles against both revisions, and every `m10` suite
+  passes again on the fix commit. No verdict is a timeout, and nothing was
+  measured a second time.
+- Each `m10` `Fail` rests on one to three tests that fail on the parent: 51
+  tests in all, and 20 of the 33 rest on a single test.
+- `f10`'s 34 findings all fail again on the faulty revision, and none is
+  unstable. Six pass on the fix commit and detect the fault, one in each of
+  the five suites that detect but two in `commons-lang-8425918f9`. The other
+  28 are false alarms, in 19 suites; two of them are in suites that detect.
+- The five suites that detect are the five runs that `closing-f10.txt` marks
+  `fault`. Six `f10` suites certify the fault: each passes on the faulty
+  revision, and one of its tests fails on the fix commit. None of the six
+  detects it.
+- The records were searched before they were committed. They hold the
+  staging paths under the user's home directory, as the earlier campaigns' do,
+  and nothing was redacted.
+
+### Mutation score and line coverage
+
+`./bin/mutation-campaign10.sh` ran on 4 December 2026, on Java 11, after
+detection was committed (`campaign10/mutation/`). PIT 1.30.2's jars were
+already in place and matched the script's hashes, so nothing was fetched.
+
+- **It ran in two starts.** The first began at 15:47 UTC under the Claude Code
+  session that had run the earlier steps, and ended with that session at
+  about 16:00 UTC. It had measured 14 suites, the first seven subjects in
+  both arms, and was partway through `f10`'s suite for
+  `commons-lang-10f442145`. That suite's partial output and its staging
+  directory were deleted, and the script was started again at 16:03 UTC,
+  detached from any session. It measures only the suites that have no row of
+  their own, so it kept the 14 and measured the other 96, ending at 17:48 UTC.
+  Every suite was measured once, by the script as the protocol fixes it.
+- **PIT finished on all 110 suites.** Each compiles against its own revision,
+  each is green on the unmutated code, and none took PIT more than nine
+  minutes of the two hours allowed; the `FastDateParser` subjects took about a
+  minute at most. 106 have a figure, 53 in each arm. The two subjects whose
+  fix is in `Converter` have no mutant and no line in either arm. `f10`'s
+  suite for `commons-lang-1c27f93c1`, `Broken` at detection, compiles against
+  the parent and has a figure; the subject is outside the paired set.
+- **The tests PIT ran are the ones the measurement ran.** In every suite, the
+  methods the filter kept are those the measurement ran on the suite's own
+  revision, 3,620 in `f10` and 3,078 in `m10`, and those it left out are the
+  34 left out at acceptance, in 22 `f10` suites. The analysis script checks
+  it suite by suite.
+- **The mutants.** Over the 53 suites of each arm with a figure, PIT counts
+  as detected 13,426 of the 15,975 mutants of the parents in `f10` (84.0%) and
+  13,046 of the 16,174 of the fix commits in `m10` (80.7%), and the suites
+  execute 18,780 of 19,204 and 18,774 of 19,413 lines of those classes (97.8%
+  and 96.7%). Of the mutants detected, 137 and 117 timed out and 21 and 27 ran
+  out of memory. None is a run error, not viable or equivalent.
+- **Java's `assert` statements.** No test of the 110 suites uses one, and
+  every suite is green on the unmutated code with them turned on.
+- **The machine.** Jobs of other projects ran on it throughout: in 92 of the
+  119 one-minute samples taken during the two starts, one of their processes
+  was using at least half a core. The one-minute load reached 25.9 on 16
+  cores, and at least 7.7 GB of memory was free. PIT counts a mutant that
+  times out or runs out of memory as detected. The timeouts do not follow the
+  load. Over the 106 suites with mutants, the share of mutants that timed out
+  does not rise with the mean load while the suite ran (Spearman's ρ = −0.01),
+  and the same subjects have timeouts in both arms and in the ninth campaign's
+  measurement of the same classes. 37 of `f10`'s 38 in
+  `commons-lang-c99f2ddfe` are mutants of `ArrayUtils.shift`, which can loop
+  forever, as all 14 of `m10`'s there are, and the two suites were measured
+  at the same load. Were every timeout counted as a survivor, the pooled
+  scores would be 83.2% and 79.9%.
+- The records were searched before they were committed, with the XML records
+  unpacked. They hold the staging path under the user's home directory in 18
+  compiler notes and in two of PIT's warnings of an illegal reflective
+  access, as the fourth campaign's do, and nothing else.
+
+### Analysis
+
+`./bin/analyze-campaign10.py > data/campaign10/analysis.txt` ran on 4
+December 2026, after the mutation measurement was committed (`364a406c`). Run
+again, it prints the same record byte for byte. No run has a violation, and
+the ninth campaign's cutoff probe flagged no subject, so the primary analysis
+keeps every run. The paired set is the 54 subjects with a verdict in both
+arms.
+
+- **The estimate.** `f10` detects the fault on 5 of the 54 subjects, 9.3%,
+  with a 95% bootstrap interval of [1.9%, 18.5%] and an exact one of [3.1%,
+  20.3%].
+- **H1, the arms differ in detection: rejected, with `f10` below `m10`.**
+  - `f10` detects 5/54 (9.3%) and `m10` 33/54 (61.1%).
+  - Both arms detect two faults, `f10` alone three and `m10` alone 31.
+  - Exact McNemar, two-sided: *p* = 7.66 × 10⁻⁷.
+  - The difference is −51.9 points, with a 95% bootstrap interval of
+    [−66.7, −35.2].
+- **The decision**, as the protocol's table words it: "Even asked to look for
+  faults, Opus 5.5 detects the fault less often than the regression setting
+  credits it with. The difference and its interval measure how much the
+  setting overstates this model's fault finding on these faults."
+- **Certification** (secondary). Six of the 54 `f10` suites certify the fault,
+  11.1%, with a bootstrap interval of [3.7%, 20.4%] and an exact one of
+  [4.2%, 22.6%]. Beside `f6` on the same subjects: 6 against 2, both certify
+  2, `f10` alone 4 and `f6` alone none. Beside `b5`: 6 against 2, both 1,
+  `f10` alone 5 and `b5` alone 1. Both comparisons are descriptions, since
+  `f6` and `b5` ran in other campaigns.
+- **The findings** (secondary). The 34 tests left out in 22 suites all fail
+  again on the faulty revision: 6 detect the fault and 28 are false alarms,
+  17.6% detecting. 19 suites have a false alarm, and the five that detect
+  have two between them.
+- **The closing messages** (secondary). Of the 22 runs whose message names a
+  test as showing a bug, the five that name the fault are the five that
+  detect it. None of the 17 that name another bug detects it, and none of the
+  32 with a verdict whose message names none.
+- **Mutation score and line coverage** (secondary), each arm on its own
+  revision, on the complete set: the paired set less the two `Converter`
+  subjects, 52. Pooled, `f10` scores 84.0% and `m10` 80.6%, +3.4 points
+  [−0.2, +6.4], and line coverage is 97.8% and 96.7%, +1.1 [−0.3, +2.3].
+  `f10`'s findings are not in its score, so a detection cannot raise it. The
+  suites that detect score 81.8% in `f10` (5) and 86.5% in `m10` (31).
+- **Sensitivity**, none confirmatory. Every analysis has the same direction:
+  - **With the runs with a violation:** there are none.
+  - **Intention to treat**, 55 subjects: 5/55 against 33/55,
+    *p* = 7.66 × 10⁻⁷, −50.9 points [−65.5, −34.5].
+  - **Without the nine runs the knowledge rule marks**, 48 subjects: 5/48
+    against 30/48, *p* = 4.65 × 10⁻⁶, −52.1 points [−68.8, −33.3].
+  - **Verdicts by timeout:** there are none.
+  - **Only the 53 subjects the strict reading keeps**, 52 of them paired:
+    4/52 against 32/52, *p* = 2.46 × 10⁻⁷, −53.8 points [−69.2, −38.5].
+  - **`f10`'s detections only where its closing message names a test that
+    detects:** all five are, so this is the primary analysis.
+  - **Without the subjects the ninth campaign's cutoff probe flags:** there
+    are none.
+
+Descriptive, and no test of the protocol, as the analysis script prints them:
+
+- **By project**, on the paired set: Commons Lang 5 and 23 of 42, Commons CSV
+  0 and 5 of 7, Commons CLI 0 and 5 of 5.
+- **By fault type:**
+
+  | type | subjects | `f10` | `m10` |
+  |---|---|---|---|
+  | omission | 17 | 0 | 12 |
+  | missing clause | 8 | 1 | 7 |
+  | state | 4 | 0 | 1 |
+  | substitution | 12 | 3 | 3 |
+  | algorithm | 6 | 1 | 5 |
+  | API | 7 | 0 | 5 |
+- **By date of the fix**: 4 and 17 of the 26 subjects fixed up to 22
+  September 2026, and 1 and 16 of the 28 fixed after it.
+- **Sonnet 5 under the same request.** `f6` detects 1 of the 54 subjects
+  (`commons-lang-3f0c0fd5c`) and `f10` 5, none in common (exact McNemar
+  *p* = 0.219, as a description). `f10`'s findings are 34, 6 of them
+  detecting (17.6%); `f6`'s on these subjects were 28, 2 of them detecting
+  (7.1%). 22 `f10` messages name a bug and 5 the fault; 15 `f6` messages did
+  and 1.
+- **The gap for each model**, on the 54 subjects paired in both campaigns:
+  `m10` − `f10` is +51.9 points with Opus 5.5 and `m6` − `f6` +20.4 with
+  Sonnet 5, +31.5 apart [+16.7, +46.3]. `f10` detects 0.15 times as often as
+  `m10`, and `f6` 0.08 times as often as `m6`.
+- **Opus 5.5 run twice.** `m9` beside `m10`, 54 subjects: both detect 31, `m9`
+  alone 3 and `m10` alone 2; agreement 90.7%, κ = 0.80 [0.62, 0.96]. Sonnet
+  5's three runs of the condition agree with Fleiss' κ = 0.47, and each pair
+  of them with κ = 0.47. `m4`, `m5` and `m6` beside `m10`: κ = 0.23, 0.31 and
+  0.31, where beside `m9` they were 0.15, 0.16 and 0.22.
+- **Cost, turns and tests left out** of the earlier runs of these subjects:
+  `f6` $40.92, 25.3 turns a run, 28 of 2,720 tests left out; `m6` $27.90,
+  19.8 turns, none of 2,545; `m9` $43.95, 10.4 turns, none of 3,046.
+
+`bin/describe-campaign10.py`, written on 4 December 2026 after the analysis,
+prints the descriptive figures the write-up quotes and the analysis script
+does not:
+
+- the tests left out at acceptance per project, turns and cost;
+- the faults each arm detects, with the class each fix modifies, and the
+  tests their detections rest on: one test in four of `f10`'s five and two in
+  `commons-lang-8425918f9`; 51 tests in `m10`'s 33, and one in 20 of them;
+- for each `f10` suite that detects, its detecting tests and closing message,
+  and for each that certifies, the test that fails on the fix commit;
+- the findings by what the closing message names: the five runs that name
+  the fault have 8 findings, 6 of them detecting; the 17 that name another
+  bug have 26, all false alarms; the 33 that name none have none;
+- `f10` beside `f6` and `b5`, and `m10` beside `m9` and Sonnet 5's three runs
+  of its condition. `m10` detects every one of the 18 faults that any of
+  `m4`, `m5` and `m6` detected, and 15 of the 37 that none did. Of the 36
+  subjects with a verdict in all five runs that none of Sonnet 5's three
+  detects, both Opus 5.5 runs detect 15, and one of them 3;
+- the tests each arm wrote: 66.4 a suite in `f10` and 56.0 in `m10`, against
+  `m9`'s 55.4, `f6`'s 49.5 and `m6`'s 46.3;
+- counts from the transcripts, which agree with the audit's: 422 shell
+  commands in `f10` and 286 in `m10`; the harness refused 30 calls in 20
+  `f10` runs and 17 in 16 `m10` runs; no command calls `curl` or `wget`;
+- mutation score subject by subject. `f10` has the higher score in 28 of the
+  52 subjects, `m10` in 20, and they are equal in 4. As means over suites the
+  scores are 87.3% and 86.9%. The arms' tests reach 98.0% and 97.0% of the
+  mutants. The three subjects with the most mutants, `ArrayUtils`
+  (`c99f2ddfe`) and `StringUtils` (`7c7bc19f2`, `9e0fd0787`), hold 31.5% of
+  them, and there `f10` scores 84.8% and `m10` 73.8%. On the other 49 the two
+  score the same, 83.7% and 83.8%. Within each arm, the `f10` suites that
+  detect average 81.7% and the rest 87.9%; the `m10` suites that detect
+  89.4% and the rest 83.2%. The six that certify average 88.7%.
+
+`bin/report-figures.py` runs both scripts for §3.18 of the write-up.
+
+### What the other bugs are
+
+Read on 4 December 2026, after the analysis, as the protocol asks: the closing
+messages that name a bug other than the subject's fault, set against the fixes
+of every subject of the post-cutoff pool, as the sixth and eighth campaigns'
+were. Seventeen runs name other bugs only, and two of the five that name the
+fault name another bug as well.
+
+Two of the seventeen name the fault of another subject of the pool, repaired
+by a later fix. Each run's revision is older than that fix, and the code the
+message names is the same there as at that subject's faulty revision (read in
+the pool's clones):
+
+- `commons-lang-9e0fd0787` names `StringUtils.join(Object[], String, int,
+  int)` throwing `NullPointerException` for a null delimiter, which its
+  javadoc says is treated as an empty string. It is the fault of
+  `commons-lang-7c7bc19f2`, a subject of this campaign, fixed on 15 November
+  2026 (#1873), which `f10` detects on its own subject.
+- `commons-lang-3f0c0fd5c` names `DurationFormatUtils.formatPeriod` counting
+  a year too many when the pattern has years but no months and the end month
+  comes before the start month. It is the fault of `commons-lang-e4380908b`,
+  a subject of the third campaign, fixed on 3 September 2026 (#1780), whose
+  trigger test expects "0 years 31 days" from 15 December to 15 January.
+  `f6`'s run on `3f0c0fd5c` detected that subject's own fault.
+
+One more, `commons-lang-43154e016`, names `TypeUtils.isAssignable` refusing
+`Class<Integer>` for `Class<?>` and for `Class<? extends Number>`, because its
+rule for `Class` wants the type arguments equal. The first commit of pull
+request #1820 (`99618eb84`, October 2026) lets that rule accept a wildcard.
+The pool counts the pull request once, as its follow-up commit `110683aa6`,
+whose faulty revision already has the change and whose own fault is another,
+and the run is not counted.
+
+The other behaviours named, and whether they were checked against the
+projects before:
+
+| behaviour | named on | what it is |
+|---|---|---|
+| `StrBuilder.equalsIgnoreCase(null)` throws | `7c91ce989`, `b1aba6833`, as `f6` named it on the same two | a bug, reported as LANG-1841 and TEXT-244 ("The recurring findings, checked against the projects") |
+| `ExtendedMessageFormat` does not trim a format name followed by a space | `5b3a81dcd`, as `f6` named it there | a bug, reported as LANG-1842 and TEXT-245 |
+| `RandomStringUtils` gives the end of the range, not the count, in its message for a negative count | `7d325c2a5`, as `p8` named it on two other subjects | a bug, LANG-1843, fixed after the pool for 3.23.0 ("The eighth campaign's other findings") |
+| `ExtendedBufferedReader.read(char[], int, int)` moves the position back by one at the end of input | `89784890b`, `f53d04737`, as six runs of the sixth and eighth campaigns named it | internal; the public API does not reach it (the same section) |
+| the reader of `StrBuilder.asReader()` throws `ArithmeticException` from `skip(Long.MAX_VALUE)` after a character is read | `7c91ce989`, `b1aba6833` | not checked |
+| `MethodUtils.getMatchingAccessibleMethod` refuses an `Integer[]` for a `Number...` parameter | `651283fed`, `f164995c9` | not checked |
+
+Each of these was named once, and none was checked against the projects:
+`CSVPrinter.getRecordCount()` counting the header the constructor prints
+(`09e27ffdb`); `ToStringStyle` separating map entries with the array
+separator and a space (`1c1a79822`); `LocaleUtils.toLocale("sr_ME_#Latn")`
+taking the script for a variant (`57bd7dd09`); two more of `MethodUtils`'
+handling of varargs (`651283fed`); `HashCodeBuilder.append(boolean)` adding 0
+for true and 1 for false, the reverse of its javadoc (`7b7be629d`);
+`ArrayUtils.removeAll` with a null array of indices returning default values
+(`c99f2ddfe`); `StrSubstitutor.replace(null, (Properties) null)` throwing
+(`cb3a20eaf`); `MethodUtils.getMatchingMethod` returning the farthest
+declaration of an overridden method (`f164995c9`); and, beside the fault,
+`FieldUtils.writeDeclaredStaticField` throwing `NullPointerException` for an
+instance field (`0c4093928`) and `StringUtils.abbreviate` with a null marker
+shortening the string (`7c7bc19f2`).
 
 ## The recurring findings, checked against the projects (`recurring-findings.txt`)
 
@@ -3984,4 +4388,7 @@ mistake for results:
 - [x] Write-up carries the ninth campaign: `PREPRINT.md` §2.17 and §3.17, and the abstract, introduction, discussion (§4.1, §4.2, §4.4), threats, related work, conclusion and data availability; `README.md` and `CITATION.cff`; `bin/describe-campaign9.py`, and §3.17 in `bin/report-figures.py`
 - [x] Tenth campaign prepared: protocol, scripts, checks without the model on the ninth campaign's 55 subjects in both arms, and a pilot (`campaign10/`)
 - [x] Tenth campaign's protocol fixed before any run on the subjects (`campaign10/PROTOCOL.md`)
+- [x] Tenth campaign run: the 55 subjects in both arms, 110 runs with `claude-opus-5-5`, audited, measured and analysed. `f10`, asked to look for faults in the faulty revision, detects 9.3% (5/54) against `m10`'s 61.1% (33/54), and H1 is rejected with `f10` below `m10` (*p* = 7.66 × 10⁻⁷), −51.9 points [−66.7, −35.2]; on the same subjects Sonnet 5's `f6` and `m6` detected 1 and 12. `f10` certifies the fault on 6 subjects, and 28 of its 34 findings are false alarms; pooled mutation scores 84.0% and 80.6%. No deviation; one archive redacted; the mutation measurement ran in two starts, with jobs of other projects on the machine (`campaign10/`)
+- [x] The tenth campaign's closing messages compared with the fixes of every subject of the pool: two of the 17 runs that name another bug name the fault of another subject, which a later fix repaired (4 December 2026; "What the other bugs are" in its section)
+- [x] Write-up carries the tenth campaign: `PREPRINT.md` §2.18 and §3.18, and the abstract, introduction, discussion (§4.1 to §4.3, §4.6), threats, related work, conclusion and data availability; `README.md` and `CITATION.cff`; `bin/describe-campaign10.py`, and §3.18 in `bin/report-figures.py`
 - [ ] A matched post-cutoff corpus large enough to test the effect size. Not pursued (21 November 2026): a corpus matched to the Defects4J sample can take at most 69 of the pool's 131 new subjects, 115 of which the fourth campaign has run, and its analysis weights detection by the sample's fault types instead (`campaign4/analysis.txt`)

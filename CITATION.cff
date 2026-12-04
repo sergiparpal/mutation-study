@@ -49,8 +49,12 @@ abstract: >-
   Its arms detect the fault on 34 of 54 subjects (63%) against 6 (11%)
   (p = 0.00000006), at pooled mutation scores of 76% and 70%, where Sonnet
   5's arms had detected 9 and 2 of 54.
+  A tenth made the sixth's request of Opus 5.5, on the same 55 faults. Its
+  suites detect the fault on 5 of 54 subjects (9%), against 33 (61%) for its
+  implementation-visible arm, run again (p = 0.0000008), at pooled mutation
+  scores of 84% and 81%, where Sonnet 5 had detected 1 and 12 of 54.
   The repository holds the generation and measurement scripts, the protocols
-  and full records of the second to ninth campaigns,
+  and full records of the second to tenth campaigns,
   the per-suite measurements, an EvoSuite baseline, a hand classification of
   the 40 faults, a probe of what the model recalls about each fault with no
   code in context, two post-cutoff replication corpora and the pool of
