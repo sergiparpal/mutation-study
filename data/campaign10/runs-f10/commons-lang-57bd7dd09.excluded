@@ -1,0 +1,2 @@
+org.apache.commons.lang3.LocaleUtilsAgentTest#testToLocaleScriptSuffixNotTreatedAsVariant()
+org.apache.commons.lang3.LocaleUtilsAgentTest#testToLocaleOfAllAvailableToStringsNeverReturnsDifferentLocale()

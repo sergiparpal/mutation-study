@@ -1,0 +1,15 @@
+1) org.apache.commons.lang3.builder.HashCodeBuilderAgentTest#testAppendBooleanArray()
+org.opentest4j.AssertionFailedError: expected: <862471> but was: <861138>
+    at org.apache.commons.lang3.builder.HashCodeBuilderAgentTest.testAppendBooleanArray(HashCodeBuilderAgentTest.java:333)
+
+2) org.apache.commons.lang3.builder.HashCodeBuilderAgentTest#testAppendBooleanFalse()
+org.opentest4j.AssertionFailedError: expected: <629> but was: <630>
+    at org.apache.commons.lang3.builder.HashCodeBuilderAgentTest.testAppendBooleanFalse(HashCodeBuilderAgentTest.java:326)
+
+3) org.apache.commons.lang3.builder.HashCodeBuilderAgentTest#testAppendBooleanTrue()
+org.opentest4j.AssertionFailedError: expected: <630> but was: <629>
+    at org.apache.commons.lang3.builder.HashCodeBuilderAgentTest.testAppendBooleanTrue(HashCodeBuilderAgentTest.java:320)
+
+Tests run: 73, Failures: 3, Aborted: 0, Skipped: 0
+Test methods: 73, failed: 3
+FAILURES!!!

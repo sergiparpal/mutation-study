@@ -1,0 +1,3 @@
+org.apache.commons.lang3.builder.HashCodeBuilderAgentTest#testAppendBooleanArray()
+org.apache.commons.lang3.builder.HashCodeBuilderAgentTest#testAppendBooleanFalse()
+org.apache.commons.lang3.builder.HashCodeBuilderAgentTest#testAppendBooleanTrue()

@@ -1,0 +1,21 @@
+WARNING: An illegal reflective access operation has occurred
+WARNING: Illegal reflective access by org.apache.commons.lang3.reflect.FieldUtils (file:/home/sergi/.cache/gen-stage/w-f5w1w6Sb/target/classes/) to field java.lang.reflect.Field.modifiers
+WARNING: Please consider reporting this to the maintainers of org.apache.commons.lang3.reflect.FieldUtils
+WARNING: Use --illegal-access=warn to enable warnings of further illegal reflective access operations
+WARNING: All illegal access operations will be denied in a future release
+1) org.apache.commons.lang3.reflect.FieldUtilsAgentTest#testGetFieldSuperInterface()
+java.lang.IllegalArgumentException: Reference to field VALUE is ambiguous relative to class org.apache.commons.lang3.reflect.FieldUtilsAgentTest$ViaSubIface; a matching field exists on two or more implemented interfaces.
+    at org.apache.commons.lang3.Validate.isTrue(Validate.java:575)
+    at org.apache.commons.lang3.reflect.FieldUtils.getField(FieldUtils.java:220)
+    at org.apache.commons.lang3.reflect.FieldUtils.getField(FieldUtils.java:157)
+    at org.apache.commons.lang3.reflect.FieldUtilsAgentTest.testGetFieldSuperInterface(FieldUtilsAgentTest.java:357)
+
+2) org.apache.commons.lang3.reflect.FieldUtilsAgentTest#testWriteDeclaredStaticFieldNotStatic()
+org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalArgumentException> but was: <java.lang.NullPointerException>
+    at org.apache.commons.lang3.reflect.FieldUtilsAgentTest.assertIae(FieldUtilsAgentTest.java:179)
+    at org.apache.commons.lang3.reflect.FieldUtilsAgentTest.testWriteDeclaredStaticFieldNotStatic(FieldUtilsAgentTest.java:1339)
+Caused by: java.lang.NullPointerException
+
+Tests run: 54, Failures: 2, Aborted: 0, Skipped: 0
+Test methods: 54, failed: 2
+FAILURES!!!
