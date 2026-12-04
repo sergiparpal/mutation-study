@@ -1,15 +1,12 @@
-# Tenth campaign: protocol (draft)
+# Tenth campaign: protocol
 
-Draft of 3 December 2026. Until the protocol is fixed, anything below can
-change. It will be fixed as the fifth to ninth campaigns' were: by the merge
-of the pull request that adds it, after the checks without the model and the
-pilot. The merge commit, with the scripts as they are in it, is then the
+Fixed on 4 December 2026, before any run on the subjects, by the merge of the
+pull request that adds it (#49), after the checks without the model and the
+pilot below. The merge commit, with the scripts as they are in it, is the
 reference. Anything done differently afterwards is a deviation and is listed
 at the end, with its date and reason, before the step it affects. The two
 decisions the first draft left open were taken on 3 December 2026 and are
-listed at the end. Its scripts are written, and the checks without the model
-below have been made. The pilot has been run with the model; no run has been
-made on the subjects.
+listed at the end.
 
 ## Why a tenth campaign
 

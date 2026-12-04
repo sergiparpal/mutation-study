@@ -3411,6 +3411,44 @@ does not:
 
 `bin/report-figures.py` runs both scripts for §3.17 of the write-up.
 
+## Tenth campaign
+
+The tenth campaign asks `claude-opus-5-5`, at effort `high` and with a limit
+of $10 a run, to look for faults, as the sixth campaign asked
+`claude-sonnet-5`. One arm, `f10`, is shown the faulty revision of each fix,
+the parent of the fix commit, with `f6`'s prompt and acceptance. Beside it the
+ninth campaign's implementation-visible arm is made a second time on the fix
+commit (`m10`, in `m9`'s condition, which is `m4`'s). Its subjects are the
+ninth campaign's 55, the fourth campaign's subjects whose fix commit is dated
+1 July 2026 or later, after the model's training data, in a new order; their
+records are the fourth campaign's. The tests that `f10`'s acceptance leaves
+out, those that fail on the faulty revision, are its findings. A finding that
+fails there again and passes on the fix detects the fault. The ninth
+campaign's cutoff probe, made with the same model and effort, flagged none of
+the 55 subjects, and it is not asked again.
+
+The protocol is `campaign10/PROTOCOL.md`. It was fixed on 4 December 2026,
+before any run on the subjects, by the merge of its pull request. Its estimate
+is `f10`'s detection rate. Its hypothesis, H1, is that detection in `f10` and
+detection in `m10` differ. Beside them it sets Sonnet 5's `f6` and `m6` and
+Opus 5.5's `m9` on the same subjects, as a description: for each model, the
+gap between the arm shown the repair and the arm asked to look, and how far
+two runs of `m9`'s condition agree.
+
+- `campaign10/subjects.txt`: the 55 subjects in the order of the runs, with
+  the ninth campaign's columns. `bin/subjects-campaign10.py` writes it from
+  `campaign9/subjects.txt`. Its `--check` confirms the list and the ninth
+  campaign's, and checks that every fix commit has one parent at which every
+  class under test exists.
+- `campaign10/probe.txt`, `campaign10/saved-copies.txt`,
+  `campaign10/requests.txt`: the output of `bin/agent-sandbox.py probe`, of
+  `bin/probe-saved-copies.py` and of `bin/probe-requests-campaign9.py`, with
+  CLI 2.1.316. The last two are the ninth campaign's, byte for byte.
+- `campaign10/pilot/`: the pilot. It is four runs with the model, made on 4
+  December 2026 on the third campaign's two pilot subjects, in both arms. It
+  holds their audit, their closing messages, and their measurement and
+  mutation measurement. It is not part of any result.
+
 ## The recurring findings, checked against the projects (`recurring-findings.txt`)
 
 Checked on 28 November 2026, after the sixth and seventh campaigns' analyses.
@@ -3944,4 +3982,6 @@ mistake for results:
 - [x] Ninth campaign's protocol fixed before any run on the subjects (`campaign9/PROTOCOL.md`)
 - [x] Ninth campaign run: the 55 subjects in both arms, 110 runs with `claude-opus-5-5`, audited, measured and analysed. `m9` detects 63.0% (34/54) against `s9`'s 11.1% (6/54), and H1 is rejected with `m9` above `s9` (*p* = 5.77 × 10⁻⁸); H2 is supported, +73.2 points [+55.7, +89.0], with pooled mutation scores of 76.5% and 70.4%. On the same subjects Sonnet 5's arms detect 9 and 2 of 54. No deviation; three archives redacted; jobs of other projects shared the machine during the mutation measurement (`campaign9/`)
 - [x] Write-up carries the ninth campaign: `PREPRINT.md` §2.17 and §3.17, and the abstract, introduction, discussion (§4.1, §4.2, §4.4), threats, related work, conclusion and data availability; `README.md` and `CITATION.cff`; `bin/describe-campaign9.py`, and §3.17 in `bin/report-figures.py`
+- [x] Tenth campaign prepared: protocol, scripts, checks without the model on the ninth campaign's 55 subjects in both arms, and a pilot (`campaign10/`)
+- [x] Tenth campaign's protocol fixed before any run on the subjects (`campaign10/PROTOCOL.md`)
 - [ ] A matched post-cutoff corpus large enough to test the effect size. Not pursued (21 November 2026): a corpus matched to the Defects4J sample can take at most 69 of the pool's 131 new subjects, 115 of which the fourth campaign has run, and its analysis weights detection by the sample's fault types instead (`campaign4/analysis.txt`)
