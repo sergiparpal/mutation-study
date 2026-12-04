@@ -1,0 +1,11 @@
+1) org.apache.commons.lang3.reflect.TypeUtilsAgentTest#testIsAssignableClassOfTypeToUnboundedWildcard()
+org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
+    at org.apache.commons.lang3.reflect.TypeUtilsAgentTest.testIsAssignableClassOfTypeToUnboundedWildcard(TypeUtilsAgentTest.java:271)
+
+2) org.apache.commons.lang3.reflect.TypeUtilsAgentTest#testIsAssignableClassOfTypeToBoundedWildcard()
+org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
+    at org.apache.commons.lang3.reflect.TypeUtilsAgentTest.testIsAssignableClassOfTypeToBoundedWildcard(TypeUtilsAgentTest.java:278)
+
+Tests run: 87, Failures: 2, Aborted: 0, Skipped: 0
+Test methods: 87, failed: 2
+FAILURES!!!

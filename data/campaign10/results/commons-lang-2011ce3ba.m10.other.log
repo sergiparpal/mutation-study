@@ -1,0 +1,9 @@
+1) org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testUnterminatedElement()
+org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalArgumentException> but was: <java.lang.ArrayIndexOutOfBoundsException>
+    at org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest.assertIae(ExtendedMessageFormatAgentTest.java:132)
+    at org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest.testUnterminatedElement(ExtendedMessageFormatAgentTest.java:381)
+Caused by: java.lang.ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 5
+
+Tests run: 39, Failures: 1, Aborted: 0, Skipped: 0
+Test methods: 39, failed: 1
+FAILURES!!!

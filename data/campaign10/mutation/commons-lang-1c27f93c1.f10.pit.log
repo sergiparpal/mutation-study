@@ -1,0 +1,54 @@
+9:44:39 AM PIT >> INFO : Verbose logging is disabled. If you encounter a problem, please enable it before reporting an issue.
+9:44:40 AM PIT >> INFO : Created 2 mutation test units in pre scan
+9:44:41 AM PIT >> INFO : Sending 37 test classes to minion
+9:44:41 AM PIT >> INFO : Sent tests to minion
+9:44:42 AM PIT >> INFO : Calculated coverage in 2 seconds.
+9:44:42 AM PIT >> INFO : 0 tests took longer than 2000 ms
+9:44:42 AM PIT >> INFO : Slowest test ([engine:junit-jupiter]/[class:org.apache.commons.lang3.SerializationUtilsAgentTest]/[method:testDeserializeEmptyBytes()]) took 117 ms
+9:44:42 AM PIT >> INFO : Largest test ([engine:junit-jupiter]/[class:org.apache.commons.lang3.SerializationUtilsAgentTest]/[method:testCloneValidationFailure()]) covered 37 blocks
+9:44:42 AM PIT >> INFO : Created 2 mutation test units
+9:44:46 AM PIT >> INFO : Completed in 6 seconds
+================================================================================
+- Mutators
+================================================================================
+> org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+>> Generated 2 Killed 2 (100%)
+> KILLED 2 SURVIVED 0 TIMED_OUT 0 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 0 EQUIVALENT 0 
+--------------------------------------------------------------------------------
+> org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+>> Generated 3 Killed 3 (100%)
+> KILLED 3 SURVIVED 0 TIMED_OUT 0 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 0 EQUIVALENT 0 
+--------------------------------------------------------------------------------
+> org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+>> Generated 9 Killed 9 (100%)
+> KILLED 9 SURVIVED 0 TIMED_OUT 0 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 0 EQUIVALENT 0 
+--------------------------------------------------------------------------------
+================================================================================
+- Timings
+================================================================================
+> pre-scan for mutations : < 1 second
+> scan classpath : < 1 second
+> coverage and dependency analysis : 2 seconds
+> build mutation tests : < 1 second
+> run mutation analysis : 3 seconds
+--------------------------------------------------------------------------------
+> Total  : 6 seconds
+--------------------------------------------------------------------------------
+> 0 tests took longer than 2000 ms
+> Slowest test ([engine:junit-jupiter]/[class:org.apache.commons.lang3.SerializationUtilsAgentTest]/[method:testDeserializeEmptyBytes()]) took 117 ms
+> Largest test ([engine:junit-jupiter]/[class:org.apache.commons.lang3.SerializationUtilsAgentTest]/[method:testCloneValidationFailure()]) covered 37 blocks
+================================================================================
+- Statistics
+================================================================================
+>> Line Coverage (for mutated classes only): 44/44 (100%)
+>> 37 tests examined
+>> Generated 14 mutations Killed 14 (100%)
+>> Mutations with no coverage 0. Test strength 100%
+>> Ran 16 tests (1.14 tests per mutation)
+Enhanced functionality available at https://www.arcmutate.com/

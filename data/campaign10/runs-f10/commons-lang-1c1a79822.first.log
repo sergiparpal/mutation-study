@@ -1,0 +1,7 @@
+1) org.apache.commons.lang3.builder.ToStringStyleAgentTest#testMapAndCollectionSeparatorsWithSpacedArraySeparator()
+org.opentest4j.AssertionFailedError: expected: <m={a=1, b=2},l=[1, 2],x=[1, 2],> but was: <m={a=1,  b=2},l=[1, 2],x=[1, 2],>
+    at org.apache.commons.lang3.builder.ToStringStyleAgentTest.testMapAndCollectionSeparatorsWithSpacedArraySeparator(ToStringStyleAgentTest.java:628)
+
+Tests run: 71, Failures: 1, Aborted: 0, Skipped: 0
+Test methods: 71, failed: 1
+FAILURES!!!

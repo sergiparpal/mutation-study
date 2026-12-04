@@ -1,0 +1,19 @@
+1) org.apache.commons.lang3.time.FastDatePrinterAgentTest#testEraThaiBuddhistMatchesSimpleDateFormat()
+org.opentest4j.AssertionFailedError: expected: <พ.ศ. 2543> but was: <ค.ศ. 2543>
+    at org.apache.commons.lang3.time.FastDatePrinterAgentTest.testEraThaiBuddhistMatchesSimpleDateFormat(FastDatePrinterAgentTest.java:349)
+
+2) org.apache.commons.lang3.time.FastDatePrinterAgentTest#testEraOfForeignCalendarTypeUsesCalendarNames()
+org.opentest4j.AssertionFailedError: expected: <BE> but was: <AD>
+    at org.apache.commons.lang3.time.FastDatePrinterAgentTest.testEraOfForeignCalendarTypeUsesCalendarNames(FastDatePrinterAgentTest.java:372)
+
+3) org.apache.commons.lang3.time.FastDatePrinterAgentTest#testEraJapaneseImperialMatchesSimpleDateFormat()
+java.lang.ArrayIndexOutOfBoundsException: Index 4 out of bounds for length 2
+    at org.apache.commons.lang3.time.FastDatePrinter$TextField.appendTo(FastDatePrinter.java:400)
+    at org.apache.commons.lang3.time.FastDatePrinter.applyRules(FastDatePrinter.java:1102)
+    at org.apache.commons.lang3.time.FastDatePrinter.applyRulesToString(FastDatePrinter.java:1131)
+    at org.apache.commons.lang3.time.FastDatePrinter.format(FastDatePrinter.java:1189)
+    at org.apache.commons.lang3.time.FastDatePrinterAgentTest.testEraJapaneseImperialMatchesSimpleDateFormat(FastDatePrinterAgentTest.java:361)
+
+Tests run: 60, Failures: 3, Aborted: 0, Skipped: 0
+Test methods: 60, failed: 3
+FAILURES!!!

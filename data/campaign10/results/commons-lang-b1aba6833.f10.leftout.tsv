@@ -1,0 +1,2 @@
+FAILED	method	org.apache.commons.lang3.text.StrBuilderAgentTest#testAsReaderSkipHugeFromMiddle()	1	1	java.lang.ArithmeticException: integer overflow
+FAILED	method	org.apache.commons.lang3.text.StrBuilderAgentTest#testEqualsIgnoreCaseNull()	1	1	java.lang.NullPointerException

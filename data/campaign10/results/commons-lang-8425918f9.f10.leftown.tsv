@@ -1,0 +1,2 @@
+FAILED	method	org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testBuiltInStyleEndingWithQuoteWithRegistry()	1	1	java.lang.IllegalArgumentException: Unterminated format element at position 3
+FAILED	method	org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testQuotedStyleArgumentPassedToFactory()	1	1	java.lang.IllegalArgumentException: Unterminated format element at position 3

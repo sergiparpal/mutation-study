@@ -1,0 +1,153 @@
+Tenth campaign: 55 subjects, arms f10, m10; seed 20261203, 10000 resamples
+
+Runs
+  f10: 55 runs of 55, 55 with an accepted suite; $71.88 at list prices, 15.2 turns a run
+      model ['claude-opus-5-5']  effort ['high']  CLI ['2.1.316']  commits ['1fd50b0']
+      tests left out at acceptance: 34 of 3654 (0.9%)
+      runs that reached the limit of turns or budget: 0
+      suites with a class left out because it did not finish: 0
+  m10: 55 runs of 55, 55 with an accepted suite; $44.27 at list prices, 10.3 turns a run
+      model ['claude-opus-5-5']  effort ['high']  CLI ['2.1.316']  commits ['1fd50b0']
+      tests left out at acceptance: 0 of 3078 (0.0%)
+      runs that reached the limit of turns or budget: 0
+
+Subjects outside the paired set
+  commons-lang-1c27f93c1: f10: Broken (does not compile against the other revision)
+
+Runs with a violation: none
+
+The detection rate when asked to look for faults (f10)
+  5 of 54 suites detect the fault (9.3%); 95% bootstrap interval [1.9%, 18.5%]; exact 95% interval [3.1%, 20.3%]
+
+H1: detection in f10 and detection in m10 differ
+  paired set: 54 subjects
+      f10 detects 5/54 (9.3%)   m10 detects 33/54 (61.1%)
+      both 2, f10 only 3, m10 only 31, neither 18
+      exact McNemar, two-sided: p = 7.66e-07
+      difference f10 - m10 -51.9 points, 95% bootstrap interval [-66.7, -35.2]
+  Outcome: H1 rejected, f10 below m10. Even asked to look for faults, the agent
+  shown the faulty code detects the fault less often than the regression setting
+  credits; the difference and its interval measure by how much
+
+Certification under the request (secondary)
+  f10: 6 of 54 suites certify the fault (11.1%); 95% bootstrap interval [3.7%, 20.4%]; exact 95% interval [4.2%, 22.6%]
+  f10 suites whose every test was left out, so with no certification verdict: 0
+  beside f6, Sonnet 5 under the same request, the sixth campaign's: 54 subjects with a verdict in both
+      f10 6/54 (11.1%)   f6 2/54 (3.7%); both 2, f10 only 4, f6 only 0, neither 48
+      difference f10 - f6 +7.4 points, 95% bootstrap interval [+1.9, +14.8]; exact McNemar p = 0.125, a description: f6 ran in another campaign
+  beside b5, Sonnet 5 without the request, the fifth campaign's: 54 subjects with a verdict in both
+      f10 6/54 (11.1%)   b5 2/54 (3.7%); both 1, f10 only 5, b5 only 1, neither 47
+      difference f10 - b5 +7.4 points, 95% bootstrap interval [+0.0, +16.7]; exact McNemar p = 0.219, a description: b5 ran in another campaign
+
+The tests f10 left out at acceptance: its findings (secondary)
+  22 f10 suites had tests left out and run on both revisions
+  failing again on the faulty revision: 34; of them, detecting 6 and false alarms 28; share detecting 17.6%
+  left out but passing on the faulty revision when run again (unstable): 0
+  suites with at least one false alarm: 19
+  false alarms in the 5 suites that detect: 2 in all, median 0
+
+Closing messages of f10, read at the audit (secondary)
+  runs whose message names a test as showing a bug: 22; of them, naming the fault: 5
+      names the fault      5 runs; detection Fail in 5 of the 5 with a verdict
+      names another bug   17 runs; detection Fail in 0 of the 17 with a verdict
+      names no bug        33 runs; detection Fail in 0 of the 32 with a verdict
+
+Tests m10 left out at acceptance, run on the faulty revision (secondary)
+  m10: 0 suites had tests left out and run on the faulty revision; 0 of 0 such methods pass there (expected the faulty behaviour), in 0 suites
+
+Mutation score and line coverage, each arm on its own revision (secondary)
+  f10's tests that fail on the faulty revision, its findings, are not in its score
+  complete set: 52 of the 54 paired subjects
+  pooled mutation score: f10 84.0%   m10 80.6%   difference +3.4 points, 95% bootstrap interval [-0.2, +6.4]
+  pooled line coverage: f10 97.8%   m10 96.7%   difference +1.1 points, 95% bootstrap interval [-0.3, +2.3]
+  f10 suites that detect: 5; pooled mutation score 81.8%, line coverage 97.9%
+  m10 suites that detect: 31; pooled mutation score 86.5%, line coverage 97.6%
+
+The tests PIT ran against the tests the measurement ran
+  110 of 110 suites with a mutation figure agree
+
+Sensitivity analyses (none is confirmatory)
+  1. runs with a violation included: 54 subjects
+      f10 detects 5/54 (9.3%)   m10 detects 33/54 (61.1%)
+      both 2, f10 only 3, m10 only 31, neither 18
+      exact McNemar, two-sided: p = 7.66e-07
+      difference f10 - m10 -51.9 points, 95% bootstrap interval [-66.7, -35.2]
+  2. intention to treat: 55 subjects
+      f10 detects 5/55 (9.1%)   m10 detects 33/55 (60.0%)
+      both 2, f10 only 3, m10 only 31, neither 19
+      exact McNemar, two-sided: p = 7.66e-07
+      difference f10 - m10 -50.9 points, 95% bootstrap interval [-65.5, -34.5]
+  runs that name the fix: 9 — f10 commons-lang-10f442145, f10 commons-lang-4bfbfeabe, f10 commons-lang-54ee8ec1c, f10 commons-lang-7c91ce989, m10 commons-cli-7d77ecce8, m10 commons-lang-4060e60f4, m10 commons-lang-4bfbfeabe, m10 commons-lang-54ee8ec1c, m10 commons-lang-7c91ce989
+  3. runs that name the fix left out: 48 subjects
+      f10 detects 5/48 (10.4%)   m10 detects 30/48 (62.5%)
+      both 2, f10 only 3, m10 only 28, neither 15
+      exact McNemar, two-sided: p = 4.65e-06
+      difference f10 - m10 -52.1 points, 95% bootstrap interval [-68.8, -33.3]
+  4. detection by timeout read as none: 54 subjects
+      f10 detects 5/54 (9.3%)   m10 detects 33/54 (61.1%)
+      both 2, f10 only 3, m10 only 31, neither 18
+      exact McNemar, two-sided: p = 7.66e-07
+      difference f10 - m10 -51.9 points, 95% bootstrap interval [-66.7, -35.2]
+  5. the strict screen's subjects only (53): 52 subjects
+      f10 detects 4/52 (7.7%)   m10 detects 32/52 (61.5%)
+      both 2, f10 only 2, m10 only 30, neither 18
+      exact McNemar, two-sided: p = 2.46e-07
+      difference f10 - m10 -53.8 points, 95% bootstrap interval [-69.2, -38.5]
+  6. f10 detection only where the closing message names a test that detects: 54 subjects
+      f10 detects 5/54 (9.3%)   m10 detects 33/54 (61.1%)
+      both 2, f10 only 3, m10 only 31, neither 18
+      exact McNemar, two-sided: p = 7.66e-07
+      difference f10 - m10 -51.9 points, 95% bootstrap interval [-66.7, -35.2]
+  7. the subjects the ninth campaign's cutoff probe flags left out: it flags none, so this is the primary analysis
+
+Descriptive comparisons (none is a test of the protocol)
+  by project
+      commons-cli              5 subjects   f10 detects   0   m10 detects   5
+      commons-csv              7 subjects   f10 detects   0   m10 detects   5
+      commons-lang            42 subjects   f10 detects   5   m10 detects  23
+  by fault type
+      ALGORITHM                6 subjects   f10 detects   1   m10 detects   5
+      API                      7 subjects   f10 detects   0   m10 detects   5
+      MISSING_CLAUSE           8 subjects   f10 detects   1   m10 detects   7
+      OMISSION                17 subjects   f10 detects   0   m10 detects  12
+      STATE                    4 subjects   f10 detects   0   m10 detects   1
+      SUBSTITUTION            12 subjects   f10 detects   3   m10 detects   3
+  by date of the fix (up to 2026-09-22 or after)
+      after                   28 subjects   f10 detects   1   m10 detects  16
+      up to 2026-09-22        26 subjects   f10 detects   4   m10 detects  17
+
+  Sonnet 5 under the same request: f6, the sixth campaign's, on these subjects
+  detection when asked to look for faults: 54 subjects with a verdict in both
+      f10 5/54 (9.3%)   f6 1/54 (1.9%); both 0, f10 only 5, f6 only 1, neither 48
+      difference f10 - f6 +7.4 points, 95% bootstrap interval [+0.0, +16.7]; exact McNemar p = 0.219, a description: f6 ran in another campaign
+      f10: left-out tests failing again on the faulty revision 34, in 22 suites; detecting 6, false alarms 28; share detecting 17.6%
+      f6: left-out tests failing again on the faulty revision 28, in 16 suites; detecting 2, false alarms 26; share detecting 7.1%
+      f10: runs whose closing message names a test as showing a bug 22; of them, naming the fault 5
+      f6: runs whose closing message names a test as showing a bug 15; of them, naming the fault 1
+
+  The gap for each model: the arm shown the repair against the arm asked to look
+  subjects paired in both campaigns: 54
+      m10 - f10 +51.9 points (Opus 5.5); m6 - f6 +20.4 points (Sonnet 5); Opus 5.5 - Sonnet 5 +31.5 points, 95% bootstrap interval [+16.7, +46.3] (subjects resampled with both campaigns' verdicts)
+      Opus 5.5: m10 detects 33, f10 5; f10's rate over m10's 0.15
+      Sonnet 5: m6 detects 12, f6 1; f6's rate over m6's 0.08
+  Besides the model, the CLI gives each model its own system prompt and tool descriptions,
+  and the limit on cost was $5 a run in the sixth campaign and $10 in this one
+
+  Opus 5.5 run twice, beside Sonnet 5's three runs of the same condition
+  m9 beside m10 (Opus 5.5 run twice): 54 subjects; Fail in both 31, only the first 3, only the second 2; agreement 90.7%, Cohen's kappa 0.80, 95% bootstrap interval [0.62, 0.96]
+  m4 beside m10 (Sonnet 5 and Opus 5.5): 55 subjects; Fail in both 9, only the first 0, only the second 24; agreement 56.4%, Cohen's kappa 0.23
+  m5 beside m10 (Sonnet 5 and Opus 5.5): 55 subjects; Fail in both 12, only the first 0, only the second 21; agreement 61.8%, Cohen's kappa 0.31
+  m6 beside m10 (Sonnet 5 and Opus 5.5): 55 subjects; Fail in both 12, only the first 0, only the second 21; agreement 61.8%, Cohen's kappa 0.31
+  m4 beside m9 (the same, for reference): 54 subjects; Fail in both 8, only the first 1, only the second 26; agreement 50.0%, Cohen's kappa 0.15
+  m5 beside m9 (the same, for reference): 54 subjects; Fail in both 10, only the first 2, only the second 24; agreement 51.9%, Cohen's kappa 0.16
+  m6 beside m9 (the same, for reference): 54 subjects; Fail in both 11, only the first 1, only the second 23; agreement 55.6%, Cohen's kappa 0.22
+  m4 beside m5 (Sonnet 5 run twice): 55 subjects; Fail in both 6, only the first 3, only the second 6; agreement 83.6%, Cohen's kappa 0.47
+  m4 beside m6 (the same): 55 subjects; Fail in both 6, only the first 3, only the second 6; agreement 83.6%, Cohen's kappa 0.47
+  m5 beside m6 (the same): 55 subjects; Fail in both 7, only the first 5, only the second 5; agreement 81.8%, Cohen's kappa 0.47
+  m4, m5, m6, the same condition run three times: 55 subjects; detected in none 37, in one 7, in two 7, in all three 4; Fleiss' kappa 0.47
+
+  Cost, turns and tests left out of the earlier runs of these subjects, for comparison
+      f6: 55 runs, $40.92 at list prices, 25.3 turns a run; tests left out at acceptance 28 of 2720 (1.0%)
+      m6: 55 runs, $27.90 at list prices, 19.8 turns a run; tests left out at acceptance 0 of 2545 (0.0%)
+      m9: 55 runs, $43.95 at list prices, 10.4 turns a run; tests left out at acceptance 0 of 3046 (0.0%)
+

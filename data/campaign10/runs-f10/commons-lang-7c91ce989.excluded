@@ -1,0 +1,2 @@
+org.apache.commons.lang3.text.StrBuilderAgentTest#testAsReaderSkipHugeValue()
+org.apache.commons.lang3.text.StrBuilderAgentTest#testEqualsIgnoreCaseNull()

@@ -1,0 +1,11 @@
+1) org.apache.commons.csv.CSVFormatAgentTest#testFormatParseRoundTripMultiCharDelimiter()
+org.opentest4j.AssertionFailedError: array contents differ at index [0], expected: <a|> but was: <a>
+    at org.apache.commons.csv.CSVFormatAgentTest.testFormatParseRoundTripMultiCharDelimiter(CSVFormatAgentTest.java:1067)
+
+2) org.apache.commons.csv.CSVFormatAgentTest#testFormatMultiCharDelimiterPrefix()
+org.opentest4j.AssertionFailedError: expected: <"a|"||b> but was: <a|||b>
+    at org.apache.commons.csv.CSVFormatAgentTest.testFormatMultiCharDelimiterPrefix(CSVFormatAgentTest.java:809)
+
+Tests run: 86, Failures: 2, Aborted: 0, Skipped: 0
+Test methods: 86, failed: 2
+FAILURES!!!

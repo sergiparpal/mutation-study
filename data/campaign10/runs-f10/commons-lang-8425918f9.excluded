@@ -1,0 +1,2 @@
+org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testBuiltInStyleEndingWithQuoteWithRegistry()
+org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testQuotedStyleArgumentPassedToFactory()

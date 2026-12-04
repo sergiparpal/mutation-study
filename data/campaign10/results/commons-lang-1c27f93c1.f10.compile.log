@@ -1,0 +1,32 @@
+---- the other revision (fixed) ----
+/home/sergi/.cache/gen-stage/measure-hMcDMTuK/suite-f10/org/apache/commons/lang3/SerializationUtilsAgentTest.java:645: error: constructor ClassLoaderAwareObjectInputStream in class ClassLoaderAwareObjectInputStream cannot be applied to given types;
+        final SerializationUtils.ClassLoaderAwareObjectInputStream in = new SerializationUtils.ClassLoaderAwareObjectInputStream(
+                                                                        ^
+  required: InputStream,ClassLoader,List<Class<?>>
+  found: ByteArrayInputStream,ClassLoader
+  reason: actual and formal argument lists differ in length
+/home/sergi/.cache/gen-stage/measure-hMcDMTuK/suite-f10/org/apache/commons/lang3/SerializationUtilsAgentTest.java:662: error: constructor ClassLoaderAwareObjectInputStream in class ClassLoaderAwareObjectInputStream cannot be applied to given types;
+            final SerializationUtils.ClassLoaderAwareObjectInputStream in = new SerializationUtils.ClassLoaderAwareObjectInputStream(
+                                                                            ^
+  required: InputStream,ClassLoader,List<Class<?>>
+  found: ByteArrayInputStream,BootstrapOnlyClassLoader
+  reason: actual and formal argument lists differ in length
+/home/sergi/.cache/gen-stage/measure-hMcDMTuK/suite-f10/org/apache/commons/lang3/SerializationUtilsAgentTest.java:683: error: constructor ClassLoaderAwareObjectInputStream in class ClassLoaderAwareObjectInputStream cannot be applied to given types;
+            final SerializationUtils.ClassLoaderAwareObjectInputStream in = new SerializationUtils.ClassLoaderAwareObjectInputStream(
+                                                                            ^
+  required: InputStream,ClassLoader,List<Class<?>>
+  found: ByteArrayInputStream,BootstrapOnlyClassLoader
+  reason: actual and formal argument lists differ in length
+/home/sergi/.cache/gen-stage/measure-hMcDMTuK/suite-f10/org/apache/commons/lang3/SerializationUtilsAgentTest.java:703: error: constructor ClassLoaderAwareObjectInputStream in class ClassLoaderAwareObjectInputStream cannot be applied to given types;
+        final SerializationUtils.ClassLoaderAwareObjectInputStream in = new SerializationUtils.ClassLoaderAwareObjectInputStream(
+                                                                        ^
+  required: InputStream,ClassLoader,List<Class<?>>
+  found: ByteArrayInputStream,BootstrapOnlyClassLoader
+  reason: actual and formal argument lists differ in length
+/home/sergi/.cache/gen-stage/measure-hMcDMTuK/suite-f10/org/apache/commons/lang3/SerializationUtilsAgentTest.java:717: error: constructor ClassLoaderAwareObjectInputStream in class ClassLoaderAwareObjectInputStream cannot be applied to given types;
+                new SerializationUtils.ClassLoaderAwareObjectInputStream(new ByteArrayInputStream(new byte[] {0, 0, 0, 0}),
+                ^
+  required: InputStream,ClassLoader,List<Class<?>>
+  found: ByteArrayInputStream,ClassLoader
+  reason: actual and formal argument lists differ in length
+5 errors

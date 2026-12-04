@@ -1,0 +1,25 @@
+---- org.apache.commons.lang3.reflect.MethodUtilsAgentTest ----
+1) org.apache.commons.lang3.reflect.MethodUtilsAgentTest#testInvokeMethodWrapperVarArgsWithNull()
+java.lang.IllegalArgumentException
+    at org.apache.commons.lang3.reflect.MethodUtils.toVarArgs(MethodUtils.java:1118)
+    at org.apache.commons.lang3.reflect.MethodUtils.toVarArgs(MethodUtils.java:1070)
+    at org.apache.commons.lang3.reflect.MethodUtils.invokeMethod(MethodUtils.java:875)
+    at org.apache.commons.lang3.reflect.MethodUtils.invokeMethod(MethodUtils.java:973)
+    at org.apache.commons.lang3.reflect.MethodUtils.invokeMethod(MethodUtils.java:934)
+    at org.apache.commons.lang3.reflect.MethodUtilsAgentTest.testInvokeMethodWrapperVarArgsWithNull(MethodUtilsAgentTest.java:931)
+
+2) org.apache.commons.lang3.reflect.MethodUtilsAgentTest#testGetMatchingAccessibleMethodExplicitArrayAfterBoxedParameter()
+org.opentest4j.AssertionFailedError: expected: <public java.lang.String org.apache.commons.lang3.reflect.MethodUtilsAgentTest$TestBean.foo(java.lang.Integer,java.lang.String[])> but was: <null>
+    at org.apache.commons.lang3.reflect.MethodUtilsAgentTest.testGetMatchingAccessibleMethodExplicitArrayAfterBoxedParameter(MethodUtilsAgentTest.java:945)
+
+3) org.apache.commons.lang3.reflect.MethodUtilsAgentTest#testInvokeMethodVarArgsExplicitSubtypeArray()
+java.lang.NoSuchMethodException: No method: org.apache.commons.lang3.reflect.MethodUtilsAgentTest$TestBean.numbers([Ljava.lang.Integer;)
+    at org.apache.commons.lang3.reflect.MethodUtils.requireNonNull(MethodUtils.java:1062)
+    at org.apache.commons.lang3.reflect.MethodUtils.invokeMethod(MethodUtils.java:874)
+    at org.apache.commons.lang3.reflect.MethodUtils.invokeMethod(MethodUtils.java:973)
+    at org.apache.commons.lang3.reflect.MethodUtils.invokeMethod(MethodUtils.java:934)
+    at org.apache.commons.lang3.reflect.MethodUtilsAgentTest.testInvokeMethodVarArgsExplicitSubtypeArray(MethodUtilsAgentTest.java:954)
+
+Tests run: 3, Failures: 3, Aborted: 0, Skipped: 0
+Test methods: 3, failed: 3, left out beforehand: 128
+FAILURES!!!

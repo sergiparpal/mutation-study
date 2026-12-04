@@ -1,0 +1,7 @@
+1) org.apache.commons.lang3.time.FastDatePrinterAgentTest#testNegativeWeekYearForBcDates()
+org.opentest4j.AssertionFailedError: expected: <-0004> but was: <000,>
+    at org.apache.commons.lang3.time.FastDatePrinterAgentTest.testNegativeWeekYearForBcDates(FastDatePrinterAgentTest.java:372)
+
+Tests run: 45, Failures: 1, Aborted: 0, Skipped: 0
+Test methods: 45, failed: 1
+FAILURES!!!

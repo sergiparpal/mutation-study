@@ -1,0 +1,9 @@
+---- org.apache.commons.lang3.ArrayUtilsAgentTest ----
+1) org.apache.commons.lang3.ArrayUtilsAgentTest#testRemoveAllWithNullIndicesKeepsElements()
+org.opentest4j.AssertionFailedError: removeAll null indices boolean: expected [[true, false, true, false, true]] but was [[false, false, false, false, false]] ==> expected: <true> but was: <false>
+    at org.apache.commons.lang3.ArrayUtilsAgentTest.assertArr(ArrayUtilsAgentTest.java:146)
+    at org.apache.commons.lang3.ArrayUtilsAgentTest.testRemoveAllWithNullIndicesKeepsElements(ArrayUtilsAgentTest.java:1009)
+
+Tests run: 1, Failures: 1, Aborted: 0, Skipped: 0
+Test methods: 1, failed: 1, left out beforehand: 59
+FAILURES!!!

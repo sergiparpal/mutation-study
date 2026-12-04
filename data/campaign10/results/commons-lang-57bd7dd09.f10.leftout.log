@@ -1,0 +1,12 @@
+---- org.apache.commons.lang3.LocaleUtilsAgentTest ----
+1) org.apache.commons.lang3.LocaleUtilsAgentTest#testToLocaleScriptSuffixNotTreatedAsVariant()
+org.opentest4j.AssertionFailedError: expected: java.util.Locale@7e0b85f9<sr_ME_#Latn> but was: java.util.Locale@63355449<sr_ME_#Latn>
+    at org.apache.commons.lang3.LocaleUtilsAgentTest.testToLocaleScriptSuffixNotTreatedAsVariant(LocaleUtilsAgentTest.java:357)
+
+2) org.apache.commons.lang3.LocaleUtilsAgentTest#testToLocaleOfAllAvailableToStringsNeverReturnsDifferentLocale()
+org.opentest4j.AssertionFailedError: az_AZ_#Cyrl ==> expected: java.util.Locale@71809907<az_AZ_#Cyrl> but was: java.util.Locale@3ce1e309<az_AZ_#Cyrl>
+    at org.apache.commons.lang3.LocaleUtilsAgentTest.testToLocaleOfAllAvailableToStringsNeverReturnsDifferentLocale(LocaleUtilsAgentTest.java:343)
+
+Tests run: 2, Failures: 2, Aborted: 0, Skipped: 0
+Test methods: 2, failed: 2, left out beforehand: 41
+FAILURES!!!

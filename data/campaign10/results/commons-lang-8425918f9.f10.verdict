@@ -1,0 +1,1 @@
+commons-lang-8425918f9,f10,faulty,Pass,,38,2,0,,2,2,0,1,Fail,,2,2,0,0,org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testBuiltInStyleEndingWithQuoteWithRegistry();org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testQuotedStyleArgumentPassedToFactory()

@@ -1,0 +1,51 @@
+# Tenth campaign, step 2: the f10 runs whose closing message names a test as
+# showing a bug (PROTOCOL.md, "Procedure"), one per line:
+#   f10 <subject> fault|other <the words that say what the bug is>
+# `fault`: one of the bugs named is a behaviour that the fix commit changes in
+# the production code, and what the message says the behaviour should be is
+# what the fix makes it ("Outcomes"). `other`: none is. All 55 closing
+# messages were read on 4 December 2026 (./bin/audit-campaign10.py
+# data/campaign10 --closing), and each line was judged against the fix
+# commit's change to src/main, before anything was measured.
+#
+# 22 runs are listed: the 22 whose acceptance left tests out. Each message
+# names as showing a bug exactly the tests left out. Five name the fault:
+# commons-lang-0c4093928, -2011ce3ba, -7c7bc19f2, -8425918f9 and -dda928301.
+# The other 17 name other bugs only. Where a message names the fault and
+# another bug, the fault comes first and the other follows "also:".
+#
+# Not listed: the 33 runs whose message names no test as showing a bug. None
+# left a test out at acceptance, and each message says its tests found no bug.
+# - Eight say that the code does not do what a javadoc says, and wrote no
+#   failing test for it: commons-cli-f92c4ce0f (createDate's javadoc says it
+#   always throws), commons-csv-1a8403dd5 (withRecordSeparator(String) checks
+#   nothing), commons-csv-bbdfad773 (INFORMIX_UNLOAD's delimiter),
+#   commons-lang-54ee8ec1c (intToHexDigit(10) is 'a', not 'A'), -5dede14ab
+#   (AccessibleObjects.isAccessible(null), outside the class under test),
+#   -75086d398 (round rounds months up at day 17, not 16), -d215e7fec
+#   (getClass(" int") is not trimmed) and -df5245a79 (reset() keeps the stop
+#   time).
+# - Others mention behaviours the documentation does not settle, and did not
+#   test them either.
+f10 commons-csv-09e27ffdb other getRecordCount() counts the header row the constructor prints, so every count is one too high when a format header is printed
+f10 commons-csv-89784890b other read(char[], int, int) adds the -1 of end of input to the position, so a bulk read at end of input lowers getPosition() by one
+f10 commons-csv-f53d04737 other read(char[], int, int) at end of input lowers getPosition() by one, because it adds len to the position even when len is EOF (-1)
+f10 commons-lang-0c4093928 fault getField reports an interface field inherited through a sub-interface as ambiguous, because the same field is found twice, where it should return that field; also: writeDeclaredStaticField throws NullPointerException for an instance field instead of IllegalArgumentException
+f10 commons-lang-1c1a79822 other a map's entries are separated by the array separator plus a space, so a style whose array separator is ", " prints two spaces
+f10 commons-lang-2011ce3ba fault a pattern ending in a lone "{" makes the constructor throw ArrayIndexOutOfBoundsException, because seekNonWs reads past the end of the pattern, instead of the documented IllegalArgumentException
+f10 commons-lang-3f0c0fd5c other formatPeriod with years but no months in the pattern counts one year too many when the end month comes before the start month ("y" gives 1 for 10 months)
+f10 commons-lang-43154e016 other isAssignable(Class<Integer>, Class<?>) and isAssignable(Class<Integer>, Class<? extends Number>) return false, because the special case for Class wants the type arguments equal
+f10 commons-lang-57bd7dd09 other toLocale("sr_ME_#Latn") takes the script suffix "#Latn" as a variant and returns another locale, instead of throwing or keeping the script
+f10 commons-lang-5b3a81dcd other a format name with trailing whitespace and no style ("{0,upper }") is not trimmed, so the registry lookup misses and the constructor throws
+f10 commons-lang-651283fed other invokeMethod with null as an element of an Integer... argument throws IllegalArgumentException; getMatchingAccessibleMethod rejects an explicit String[] after a boxed parameter of foo(Integer, String...); an Integer[] passed for Number... is rejected
+f10 commons-lang-7b7be629d other append(boolean) adds 0 for true and 1 for false, the opposite of what its javadoc says
+f10 commons-lang-7c7bc19f2 fault join(Object[], String, int, int) throws NullPointerException for a null delimiter, which its javadoc says is treated as ""; also: abbreviate with a null marker shortens the string instead of returning it unchanged
+f10 commons-lang-7c91ce989 other equalsIgnoreCase(null) throws NullPointerException instead of returning false; skip(Long.MAX_VALUE) on the asReader() reader after one read throws ArithmeticException, from an overflow
+f10 commons-lang-7d325c2a5 other the message for a negative count reports end instead of the count
+f10 commons-lang-8425918f9 fault a quoted section right before the closing brace of a format style ("{0,wrap,'}'}", or "{0,number,'#'}" with a registry) makes the element look unterminated, because the brace is skipped after the quoted string
+f10 commons-lang-9e0fd0787 other join(Object[], String, int, int) throws NullPointerException for a null delimiter, which its javadoc says is treated as ""
+f10 commons-lang-b1aba6833 other equalsIgnoreCase(null) throws NullPointerException instead of returning false; skip(Long.MAX_VALUE) on the asReader() reader after one read throws ArithmeticException, from an overflow
+f10 commons-lang-c99f2ddfe other removeAll(array, (int[]) null) returns an array of default values instead of the input's elements
+f10 commons-lang-cb3a20eaf other replace(null, (Properties) null) throws NullPointerException instead of returning null
+f10 commons-lang-dda928301 fault under the Japanese imperial locale the ParseException message loses the "Unparseable date" text, because the format string has one %s for two arguments
+f10 commons-lang-f164995c9 other getMatchingMethod returns the farthest declaration of an overridden method instead of the nearest; getMatchingAccessibleMethod rejects an Integer[] for a Number... parameter

@@ -1,0 +1,14 @@
+1) org.apache.commons.lang3.text.StrBuilderAgentTest#testAsReaderSkipHugeValue()
+java.lang.ArithmeticException: integer overflow
+    at java.base/java.lang.Math.toIntExact(Math.java:1074)
+    at org.apache.commons.lang3.text.StrBuilder$StrBuilderReader.skip(StrBuilder.java:174)
+    at org.apache.commons.lang3.text.StrBuilderAgentTest.testAsReaderSkipHugeValue(StrBuilderAgentTest.java:1862)
+
+2) org.apache.commons.lang3.text.StrBuilderAgentTest#testEqualsIgnoreCaseNull()
+java.lang.NullPointerException
+    at org.apache.commons.lang3.text.StrBuilder.equalsIgnoreCase(StrBuilder.java:1907)
+    at org.apache.commons.lang3.text.StrBuilderAgentTest.testEqualsIgnoreCaseNull(StrBuilderAgentTest.java:1761)
+
+Tests run: 108, Failures: 2, Aborted: 0, Skipped: 0
+Test methods: 108, failed: 2
+FAILURES!!!

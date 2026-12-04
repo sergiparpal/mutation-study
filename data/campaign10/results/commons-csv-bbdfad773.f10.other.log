@@ -1,0 +1,7 @@
+1) org.apache.commons.csv.CSVFormatAgentTest#testFormatMultiCharDelimiter()
+org.opentest4j.AssertionFailedError: expected: <a|> but was: <"a|">
+    at org.apache.commons.csv.CSVFormatAgentTest.testFormatMultiCharDelimiter(CSVFormatAgentTest.java:887)
+
+Tests run: 87, Failures: 1, Aborted: 0, Skipped: 0
+Test methods: 87, failed: 1
+FAILURES!!!

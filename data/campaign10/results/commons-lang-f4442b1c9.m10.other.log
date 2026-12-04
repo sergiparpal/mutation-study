@@ -1,0 +1,13 @@
+1) org.apache.commons.lang3.time.FastDateParserAgentTest#testRoundTripWithFastDateFormatPrinter()
+java.text.ParseException: Unparseable date: '2017-10-09 09:14:15 -04:00', parse position = java.text.ParsePosition[index=20,errorIndex=20]
+    at org.apache.commons.lang3.time.FastDateParser.parse(FastDateParser.java:1209)
+    at org.apache.commons.lang3.time.FastDateParserAgentTest.testRoundTripWithFastDateFormatPrinter(FastDateParserAgentTest.java:767)
+
+2) org.apache.commons.lang3.time.FastDateParserAgentTest#testTripleZAcceptsExtendedAndBasicForm()
+java.text.ParseException: Unparseable date: '10:00 +05:30', parse position = java.text.ParsePosition[index=6,errorIndex=6]
+    at org.apache.commons.lang3.time.FastDateParser.parse(FastDateParser.java:1209)
+    at org.apache.commons.lang3.time.FastDateParserAgentTest.testTripleZAcceptsExtendedAndBasicForm(FastDateParserAgentTest.java:538)
+
+Tests run: 81, Failures: 2, Aborted: 0, Skipped: 0
+Test methods: 81, failed: 2
+FAILURES!!!

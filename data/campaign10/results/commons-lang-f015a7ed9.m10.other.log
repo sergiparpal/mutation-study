@@ -1,0 +1,7 @@
+1) org.apache.commons.lang3.text.translate.NumericEntityUnescaperAgentTest#testDecimalEntityDoesNotConsumeHexLetters()
+org.opentest4j.AssertionFailedError: expected: <ab;> but was: <&#12ab;>
+    at org.apache.commons.lang3.text.translate.NumericEntityUnescaperAgentTest.testDecimalEntityDoesNotConsumeHexLetters(NumericEntityUnescaperAgentTest.java:277)
+
+Tests run: 38, Failures: 1, Aborted: 0, Skipped: 0
+Test methods: 38, failed: 1
+FAILURES!!!

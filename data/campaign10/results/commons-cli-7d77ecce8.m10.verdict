@@ -1,0 +1,1 @@
+commons-cli-7d77ecce8,m10,fixed,Fail,,50,0,2,org.apache.commons.cli.ConverterAgentTest#testDateRejectsTrailingText();org.apache.commons.cli.ConverterAgentTest#testDateRejectsTrailingWhitespace(),,,1,0,Fail,,,,,,

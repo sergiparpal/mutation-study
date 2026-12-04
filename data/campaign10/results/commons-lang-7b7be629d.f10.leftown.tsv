@@ -1,0 +1,3 @@
+FAILED	method	org.apache.commons.lang3.builder.HashCodeBuilderAgentTest#testAppendBooleanArray()	1	1	org.opentest4j.AssertionFailedError: expected: <862471> but was: <861138>
+FAILED	method	org.apache.commons.lang3.builder.HashCodeBuilderAgentTest#testAppendBooleanFalse()	1	1	org.opentest4j.AssertionFailedError: expected: <629> but was: <630>
+FAILED	method	org.apache.commons.lang3.builder.HashCodeBuilderAgentTest#testAppendBooleanTrue()	1	1	org.opentest4j.AssertionFailedError: expected: <630> but was: <629>

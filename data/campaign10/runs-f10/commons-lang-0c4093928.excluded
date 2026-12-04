@@ -1,0 +1,2 @@
+org.apache.commons.lang3.reflect.FieldUtilsAgentTest#testGetFieldSuperInterface()
+org.apache.commons.lang3.reflect.FieldUtilsAgentTest#testWriteDeclaredStaticFieldNotStatic()

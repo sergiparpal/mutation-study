@@ -1,0 +1,7 @@
+1) org.apache.commons.lang3.time.FastDateParserAgentTest#testJapaneseImperialParseExceptionMessage()
+org.opentest4j.AssertionFailedError: ; the ja_JP_JP_#u-ca-japanese locale does not support dates before 1868-01-01. ==> expected: <true> but was: <false>
+    at org.apache.commons.lang3.time.FastDateParserAgentTest.testJapaneseImperialParseExceptionMessage(FastDateParserAgentTest.java:611)
+
+Tests run: 72, Failures: 1, Aborted: 0, Skipped: 0
+Test methods: 72, failed: 1
+FAILURES!!!

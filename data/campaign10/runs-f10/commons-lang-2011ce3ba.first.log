@@ -1,0 +1,9 @@
+1) org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testLoneOpeningBraceAtEndOfPattern()
+org.opentest4j.AssertionFailedError: { ==> Unexpected exception type thrown, expected: <java.lang.IllegalArgumentException> but was: <java.lang.ArrayIndexOutOfBoundsException>
+    at org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest.assertBadPattern(ExtendedMessageFormatAgentTest.java:498)
+    at org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest.testLoneOpeningBraceAtEndOfPattern(ExtendedMessageFormatAgentTest.java:529)
+Caused by: java.lang.ArrayIndexOutOfBoundsException: Index 1 out of bounds for length 1
+
+Tests run: 37, Failures: 1, Aborted: 0, Skipped: 0
+Test methods: 37, failed: 1
+FAILURES!!!

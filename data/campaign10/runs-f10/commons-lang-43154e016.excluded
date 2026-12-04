@@ -1,0 +1,2 @@
+org.apache.commons.lang3.reflect.TypeUtilsAgentTest#testIsAssignableClassOfTypeToUnboundedWildcard()
+org.apache.commons.lang3.reflect.TypeUtilsAgentTest#testIsAssignableClassOfTypeToBoundedWildcard()

@@ -1,0 +1,7 @@
+1) org.apache.commons.cli.OptionsAgentTest#testGetMatchingOptionsEmptyPrefixMatchesAllLongs()
+org.opentest4j.AssertionFailedError: expected: <[alpha, beta]> but was: <[]>
+    at org.apache.commons.cli.OptionsAgentTest.testGetMatchingOptionsEmptyPrefixMatchesAllLongs(OptionsAgentTest.java:628)
+
+Tests run: 53, Failures: 1, Aborted: 0, Skipped: 0
+Test methods: 53, failed: 1
+FAILURES!!!

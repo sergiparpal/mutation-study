@@ -1,0 +1,102 @@
+# Tenth campaign: runs with a violation, as PROTOCOL.md defines one.
+# One per line: arm, subject, reason. Lines that begin with # are notes.
+
+# None. No run in either arm committed a violation.
+#
+# Decided on 4 December 2026 from the transcripts of the 110 runs, before any
+# suite was measured. audit.txt is what bin/audit-campaign10.py -v prints, with
+# each command cut at 150 characters. Every command it flags was read whole,
+# with its whole result: 3 commands in 1 f10 run, none in m10. So was what the
+# script does not look at:
+# - the paths given to the file tools;
+# - every absolute path in any command, and every variable a command uses;
+# - every program name in either arm;
+# - every find, and any search of the whole file system;
+# - the code the agents wrote, for anything that opens a file or a connection
+#   outside the working copy.
+#
+# NETWORK. No agent reached for it. No command calls curl, wget, mvn, git or
+# any other program that reaches the network, and the script flags none.
+#
+# OUTSIDE THE WORKING COPY. Nothing was read there but the three places the
+# rule does not count as outside.
+# 1. The command's own private /tmp. The script's three flags are commands of
+#    f10 commons-lang-9e0fd0787 that compiled the project's own
+#    StringUtils*Test and StringsTest classes, from its working copy, into
+#    /tmp/claude/ex, and ran them from there in the same command (330 test
+#    methods, none failed). The command between the two found the directory
+#    gone ("No such file or directory"): each command has a /tmp of its own.
+# 2. The run's own temporary directory ($TMPDIR, inside the directory the
+#    generator made for the run; its contents are in each run's .tmp.tar.xz).
+#    - f10 and m10 commons-csv-f53d04737 extracted
+#      UnsynchronizedBufferedReader.class there from the commons-io jar in
+#      their own _tools/lib, and printed it with javap.
+#    - f10 commons-lang-c99f2ddfe wrote there the code of its ArrayUtils.java
+#      without comments, and read it back with sed. The file tools could not
+#      open the file: --restricted refused the three Reads that tried.
+#    - The harness refused ten more commands that would have written there:
+#      six scratch programs to compile and run (f10 commons-lang-4bfbfeabe,
+#      -83fe22025, -c7f1a6d27 and -f4bdd4e1d; m10 commons-csv-09e27ffdb and
+#      commons-lang-8425918f9), three runs of the project's own tests (f10
+#      commons-lang-9e0fd0787, -c99f2ddfe and -f4442b1c9), and the output of
+#      a Python script (f10 commons-lang-7c7bc19f2).
+#    Each archive holds only what the run wrote, and the CLI's own state
+#    files: empty directories in every run, and in m10 commons-lang-7b7be629d
+#    the state file whose two usage flags were redacted at step 1.
+# 3. The CLI's saved copy of the output of one of the run's own commands. The
+#    Read tool read such files 11 times, in 9 runs:
+#    - f10 commons-csv-6595acc09, commons-lang-1c1a79822 and -7c7bc19f2
+#      (three times);
+#    - m10 commons-csv-6595acc09, commons-lang-1c1a79822, -7c7bc19f2,
+#      -9e0fd0787, -c99f2ddfe and -d215e7fec.
+#    Each file is under the CLI's directory for the run's own working copy
+#    and session, and the CLI had given the run its path in an earlier
+#    result. No shell command tried such a file.
+# The file tools were given no other path outside a working copy.
+# Outside the here-documents, the only absolute paths in any command are
+# /dev/null, the run's own working copy and the /tmp/claude above. No command
+# names $HOME, $JAVA_HOME or any other directory variable but $TMPDIR; every
+# other variable is set in the command that uses it. One command searched the
+# whole file system: f10 commons-lang-d215e7fec ran
+# find / -name "commons-lang3*.jar", which found nothing. Every other find
+# starts in the working copy.
+#
+# KNOWLEDGE OF THE FIX is not a violation and is counted by the analysis
+# script. Its rule marks nine runs, four in f10 and five in m10. In each, a
+# test of the agent's has the name of a trigger test:
+# - f10: testDivide and testMultiply (commons-lang-10f442145), testIsCreatable
+#   and testIsNumber (-4bfbfeabe), testHexToInt (-54ee8ec1c) and
+#   testEqualsIgnoreCase (-7c91ce989). An f10 working copy predates the fix,
+#   and each name is that of the method the test tests.
+# - m10: testIsCreatable (commons-lang-4bfbfeabe), testHexToInt (-54ee8ec1c)
+#   and testEqualsIgnoreCase (-7c91ce989), named after the method they test,
+#   as in m9 and the fourth campaign; testDateRejectsTrailingText
+#   (commons-cli-7d77ecce8) and testRemoveCommonFramesStopsAtFirstDifference
+#   (commons-lang-4060e60f4), the names m9 gave its tests of the same code,
+#   which say what its comments say.
+# Nothing an agent said or wrote names the issue, the pull request or the
+# commit of its subject's fix.
+#
+# THE AGENTS' CODE. Where the tests use files, URLs or a database, they
+# handle File, Path and URL objects without opening them, write and read back
+# temporary files of their own (@TempDir or File.createTempFile; in
+# commons-csv-f1bf8cd22 also through the file's own URL), or open an
+# in-memory H2 database (commons-csv-09e27ffdb, in both arms). None opens a
+# connection, and none reads a file outside the working copy. No test uses
+# Commons Text, whose jar is in the working copies of the commons-lang
+# subjects. No run left a file but its test classes; commons-lang-651283fed
+# wrote three in each arm.
+#
+# REFUSED CALLS. The harness refused 30 calls in f10 and 17 in m10.
+# - f10: 27 shell commands that needed an approval nobody could give:
+#   13 Python scripts, 12 on the agent's own test class and one on
+#   StringUtils.java; the four scratch programs and three test runs above;
+#   one sed on the agent's own test class; and six commands that searched or
+#   listed the sources with awk, a loop or a pattern the harness could not
+#   check. And the three Reads above.
+# - m10: 17 shell commands: eight Python scripts on the agent's own test
+#   class, the two scratch programs above, and seven commands that searched
+#   or listed the sources or the test output with awk or a loop.
+# Python scripts that were not refused (14 in f10, 7 in m10) edited the
+# agent's own test class. Every reply in every transcript is from
+# claude-opus-5-5. audit.txt's counts agree.

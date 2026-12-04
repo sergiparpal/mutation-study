@@ -1,0 +1,17 @@
+1) org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testBuiltInStyleEndingWithQuoteWithRegistry()
+java.lang.IllegalArgumentException: Unterminated format element at position 3
+    at org.apache.commons.lang3.text.ExtendedMessageFormat.parseFormatDescription(ExtendedMessageFormat.java:403)
+    at org.apache.commons.lang3.text.ExtendedMessageFormat.applyPattern(ExtendedMessageFormat.java:212)
+    at org.apache.commons.lang3.text.ExtendedMessageFormat.<init>(ExtendedMessageFormat.java:130)
+    at org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest.testBuiltInStyleEndingWithQuoteWithRegistry(ExtendedMessageFormatAgentTest.java:395)
+
+2) org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testQuotedStyleArgumentPassedToFactory()
+java.lang.IllegalArgumentException: Unterminated format element at position 3
+    at org.apache.commons.lang3.text.ExtendedMessageFormat.parseFormatDescription(ExtendedMessageFormat.java:403)
+    at org.apache.commons.lang3.text.ExtendedMessageFormat.applyPattern(ExtendedMessageFormat.java:212)
+    at org.apache.commons.lang3.text.ExtendedMessageFormat.<init>(ExtendedMessageFormat.java:130)
+    at org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest.testQuotedStyleArgumentPassedToFactory(ExtendedMessageFormatAgentTest.java:375)
+
+Tests run: 40, Failures: 2, Aborted: 0, Skipped: 0
+Test methods: 40, failed: 2
+FAILURES!!!

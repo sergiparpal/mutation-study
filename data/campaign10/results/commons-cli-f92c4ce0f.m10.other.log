@@ -1,0 +1,8 @@
+1) org.apache.commons.cli.TypeHandlerAgentTest#testCreateValueCharacterErrors()
+org.opentest4j.AssertionFailedError: Expected org.apache.commons.cli.ParseException to be thrown, but nothing was thrown.
+    at org.apache.commons.cli.TypeHandlerAgentTest.assertParseException(TypeHandlerAgentTest.java:50)
+    at org.apache.commons.cli.TypeHandlerAgentTest.testCreateValueCharacterErrors(TypeHandlerAgentTest.java:342)
+
+Tests run: 37, Failures: 1, Aborted: 0, Skipped: 0
+Test methods: 37, failed: 1
+FAILURES!!!

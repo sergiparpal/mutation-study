@@ -1,0 +1,17 @@
+---- org.apache.commons.lang3.reflect.FieldUtilsAgentTest ----
+1) org.apache.commons.lang3.reflect.FieldUtilsAgentTest#testGetFieldSuperInterface()
+java.lang.IllegalArgumentException: Reference to field VALUE is ambiguous relative to class org.apache.commons.lang3.reflect.FieldUtilsAgentTest$ViaSubIface; a matching field exists on two or more implemented interfaces.
+    at org.apache.commons.lang3.Validate.isTrue(Validate.java:575)
+    at org.apache.commons.lang3.reflect.FieldUtils.getField(FieldUtils.java:220)
+    at org.apache.commons.lang3.reflect.FieldUtils.getField(FieldUtils.java:157)
+    at org.apache.commons.lang3.reflect.FieldUtilsAgentTest.testGetFieldSuperInterface(FieldUtilsAgentTest.java:357)
+
+2) org.apache.commons.lang3.reflect.FieldUtilsAgentTest#testWriteDeclaredStaticFieldNotStatic()
+org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalArgumentException> but was: <java.lang.NullPointerException>
+    at org.apache.commons.lang3.reflect.FieldUtilsAgentTest.assertIae(FieldUtilsAgentTest.java:179)
+    at org.apache.commons.lang3.reflect.FieldUtilsAgentTest.testWriteDeclaredStaticFieldNotStatic(FieldUtilsAgentTest.java:1339)
+Caused by: java.lang.NullPointerException
+
+Tests run: 2, Failures: 2, Aborted: 0, Skipped: 0
+Test methods: 2, failed: 2, left out beforehand: 52
+FAILURES!!!

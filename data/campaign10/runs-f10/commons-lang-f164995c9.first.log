@@ -1,0 +1,11 @@
+1) org.apache.commons.lang3.reflect.MethodUtilsAgentTest#testGetMatchingAccessibleMethodArrayForVarArgs()
+org.opentest4j.AssertionFailedError: expected: <public java.lang.Object org.apache.commons.lang3.reflect.MethodUtilsAgentTest$TestBean.varOverloadEcho(java.lang.Number[])> but was: <null>
+    at org.apache.commons.lang3.reflect.MethodUtilsAgentTest.testGetMatchingAccessibleMethodArrayForVarArgs(MethodUtilsAgentTest.java:1464)
+
+2) org.apache.commons.lang3.reflect.MethodUtilsAgentTest#testGetMatchingMethodPrefersNearestOverride()
+org.opentest4j.AssertionFailedError: expected: <public java.lang.String org.apache.commons.lang3.reflect.MethodUtilsAgentTest$LevelB.op(java.lang.String)> but was: <public java.lang.String org.apache.commons.lang3.reflect.MethodUtilsAgentTest$LevelA.op(java.lang.String)>
+    at org.apache.commons.lang3.reflect.MethodUtilsAgentTest.testGetMatchingMethodPrefersNearestOverride(MethodUtilsAgentTest.java:1536)
+
+Tests run: 93, Failures: 2, Aborted: 0, Skipped: 0
+Test methods: 93, failed: 2
+FAILURES!!!

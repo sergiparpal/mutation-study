@@ -1,0 +1,2 @@
+SUCCESSFUL	method	org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testBuiltInStyleEndingWithQuoteWithRegistry()	1	0	
+SUCCESSFUL	method	org.apache.commons.lang3.text.ExtendedMessageFormatAgentTest#testQuotedStyleArgumentPassedToFactory()	1	0	
