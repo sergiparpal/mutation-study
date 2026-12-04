@@ -492,6 +492,30 @@ analysis. They use `bin/campaign8-lib.sh`, `bin/campaign3-lib.sh`,
 `bin/AgentTestRunner.java`, `bin/ExcludedTestsFilter.java`,
 `bin/agent-sandbox.py` and `bin/probe-saved-copies.py` unchanged.
 
+The tenth campaign is under `data/campaign10/`. It asks `claude-opus-5-5` to
+look for faults, as the sixth campaign asked `claude-sonnet-5`, on the ninth
+campaign's 55 subjects. One arm is shown the faulty revision with the sixth
+campaign's request, and the ninth campaign's implementation-visible arm is run
+a second time beside it, on the fix commit. The campaign measures how often
+Opus 5.5 detects the fault when asked to look, and whether it does so as often
+as when it is shown the repair, and it sets its verdicts beside Sonnet 5's
+`f6` and `m6` and its own `m9`. The directory holds:
+
+- its protocol (`PROTOCOL.md`), fixed before any run on the subjects;
+- the subject list;
+- the output of the two sandbox checks and of the check of what the CLI
+  sends the model (`requests.txt`);
+- the pilot (`pilot/`).
+
+Its scripts are `bin/subjects-campaign10.py`, `bin/generate-campaign10.sh`,
+`bin/run-campaign10.sh`, `bin/audit-campaign10.py`,
+`bin/measure-campaign10.sh`, `bin/mutation-campaign10.sh`,
+`bin/analyze-campaign10.py` and `bin/campaign10-lib.sh`, all committed with
+its protocol. They use `bin/campaign8-lib.sh`, `bin/campaign3-lib.sh`,
+`bin/AgentTestRunner.java`, `bin/ExcludedTestsFilter.java`,
+`bin/agent-sandbox.py`, `bin/probe-saved-copies.py` and the ninth campaign's
+`bin/probe-requests-campaign9.py` unchanged.
+
 ## What this does not show
 
 Several things, recorded here because they are easy to over-read from the

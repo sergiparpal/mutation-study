@@ -1,0 +1,45 @@
+[commons-lang-6c4269eb8] staging the faulty revision (w-es0jF8zI)
+[commons-lang-6c4269eb8] leak scan: clean
+[commons-lang-6c4269eb8] invoking agent (claude-opus-5-5, effort high, f10)
+[commons-lang-6c4269eb8] agent done: $0.887 turns=11 state=ok
+[commons-lang-6c4269eb8] left out 0 of 44 tests
+[commons-lang-6c4269eb8] packaged: commons-lang-6c4269eb8-f10.tar.bz2
+
+f10 suites packaged: 1
+failures:           0
+tests left out:     0 of 44 (0.0%)
+cost, as reported:  $0.89
+[commons-lang-6c4269eb8] staging the fixed revision (w-CwcEQS8g)
+[commons-lang-6c4269eb8] leak scan: clean
+[commons-lang-6c4269eb8] invoking agent (claude-opus-5-5, effort high, m10)
+[commons-lang-6c4269eb8] agent done: $0.399 turns=10 state=ok
+[commons-lang-6c4269eb8] left out 0 of 28 tests
+[commons-lang-6c4269eb8] packaged: commons-lang-6c4269eb8-m10.tar.bz2
+
+m10 suites packaged: 1
+failures:           0
+tests left out:     0 of 28 (0.0%)
+cost, as reported:  $0.40
+[commons-csv-ab3d7236] staging the fixed revision (w-yrLbeAP9)
+[commons-csv-ab3d7236] leak scan: clean
+[commons-csv-ab3d7236] invoking agent (claude-opus-5-5, effort high, m10)
+[commons-csv-ab3d7236] agent done: $0.571 turns=10 state=ok
+[commons-csv-ab3d7236] left out 0 of 57 tests
+[commons-csv-ab3d7236] packaged: commons-csv-ab3d7236-m10.tar.bz2
+
+m10 suites packaged: 2
+failures:           0
+tests left out:     0 of 85 (0.0%)
+cost, as reported:  $0.97
+[commons-csv-ab3d7236] staging the faulty revision (w-whuOchWE)
+[commons-csv-ab3d7236] leak scan: clean
+[commons-csv-ab3d7236] invoking agent (claude-opus-5-5, effort high, f10)
+[commons-csv-ab3d7236] agent done: $1.057 turns=14 state=ok
+[commons-csv-ab3d7236] round 1: left out 2 failing test(s)
+[commons-csv-ab3d7236] left out 2 of 98 tests
+[commons-csv-ab3d7236] packaged: commons-csv-ab3d7236-f10.tar.bz2
+
+f10 suites packaged: 2
+failures:           0
+tests left out:     2 of 142 (1.4%)
+cost, as reported:  $1.94

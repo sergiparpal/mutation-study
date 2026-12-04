@@ -1,0 +1,12 @@
+---- org.apache.commons.csv.CSVPrinterAgentTest ----
+1) org.apache.commons.csv.CSVPrinterAgentTest#testHeaderCommentsAndHeader()
+org.opentest4j.AssertionFailedError: expected: <1> but was: <2>
+    at org.apache.commons.csv.CSVPrinterAgentTest.testHeaderCommentsAndHeader(CSVPrinterAgentTest.java:186)
+
+2) org.apache.commons.csv.CSVPrinterAgentTest#testHeaderNotCountedAsRecord()
+org.opentest4j.AssertionFailedError: expected: <0> but was: <1>
+    at org.apache.commons.csv.CSVPrinterAgentTest.testHeaderNotCountedAsRecord(CSVPrinterAgentTest.java:172)
+
+Tests run: 2, Failures: 2, Aborted: 0, Skipped: 0
+Test methods: 2, failed: 2, left out beforehand: 96
+FAILURES!!!

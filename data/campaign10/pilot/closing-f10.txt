@@ -1,0 +1,1 @@
+f10 commons-csv-ab3d7236 other the header row is counted as a record: getRecordCount() is 1, not 0, right after the constructor prints the header, and 2, not 1, with header comments, a header and one record
