@@ -3666,11 +3666,11 @@ each run's revision is older than its fix.
 **Reported to the projects, 2 December 2026.** Before each report the default
 branches, the issue trackers and the pull requests were searched again.
 
-| behaviour | report | state on 2 December 2026 |
+| behaviour | report | state on 4 December 2026 |
 |---|---|---|
-| `RandomStringUtils`'s message for a negative count | [LANG-1843](https://issues.apache.org/jira/browse/LANG-1843), affecting 3.21.0 and 3.22.0 | open |
+| `RandomStringUtils`'s message for a negative count | [LANG-1843](https://issues.apache.org/jira/browse/LANG-1843), affecting 3.21.0 and 3.22.0 | fixed on 3 December for 3.23.0 by [apache/commons-lang#1910](https://github.com/apache/commons-lang/pull/1910) (`037407f30`), which passes the count to the message. The snapshot built after it, `3.23.0-20261203.180159-4`, gives -5 for the ticket's three examples |
 | `CSVParser.getCurrentLineNumber()` after an empty input | [CSV-332](https://issues.apache.org/jira/browse/CSV-332), affecting 1.9.0 and 1.14.1 | open |
-| the javadoc of `Option.getValues()` | [apache/commons-cli#456](https://github.com/apache/commons-cli/pull/456), which puts `null` back in it | open; its checks await a maintainer's approval |
+| the javadoc of `Option.getValues()` | [apache/commons-cli#456](https://github.com/apache/commons-cli/pull/456), which puts `null` back in it | open; its checks pass except the experimental build on Java 28's early access, which fails on the default branch too |
 
 As in November, the tickets carry the reproduction on the latest release, the
 version that brought the behaviour in, and its cause in the code. The two
@@ -3939,7 +3939,7 @@ mistake for results:
 - [x] Account usage redacted in seven published archives of the fourth to sixth campaigns: the two flags of the CLI's state file, as in the eighth campaign (2 December 2026; "Account usage in the runs' temporary directories")
 - [x] The closing messages of the sixth and eighth campaigns compared with the fixes of every subject of the pool, not only the 115: eight of the sixth's 32 runs that name another bug, and 20 of the eighth's 39 that name a bug, name the fault of another subject, which a later fix repaired (2 December 2026; "What the other bugs are" in each campaign's section)
 - [x] The eighth campaign's other findings checked against the projects' sources, latest releases, histories, issue trackers and pull requests: two bugs the projects had not fixed, `RandomStringUtils`'s message for a negative count and the line number of an empty CSV input, an error in the javadoc of CLI's `Option.getValues()`, two faults fixed in commons-lang3 3.21.0, and the rest internal or asserted by the projects' tests; 24 of the 39 messages name a fault that a later commit repaired (`campaign8-findings.txt`, 2 December 2026)
-- [x] The two bugs and the javadoc error reported to the projects on 2 December 2026: LANG-1843, CSV-332 and apache/commons-cli#456 ("The eighth campaign's other findings, checked against the projects")
+- [x] The two bugs and the javadoc error reported to the projects on 2 December 2026: LANG-1843 (fixed for 3.23.0), CSV-332 and apache/commons-cli#456 ("The eighth campaign's other findings, checked against the projects")
 - [x] Ninth campaign prepared: protocol, scripts, checks without the model on the fourth campaign's 55 subjects fixed from 1 July 2026, a pilot, and a cutoff probe in which `claude-opus-5-5` knows none of the 55 fixes; its first design, on the Defects4J sample, left after its memorisation probe (`campaign9/`)
 - [x] Ninth campaign's protocol fixed before any run on the subjects (`campaign9/PROTOCOL.md`)
 - [x] Ninth campaign run: the 55 subjects in both arms, 110 runs with `claude-opus-5-5`, audited, measured and analysed. `m9` detects 63.0% (34/54) against `s9`'s 11.1% (6/54), and H1 is rejected with `m9` above `s9` (*p* = 5.77 × 10⁻⁸); H2 is supported, +73.2 points [+55.7, +89.0], with pooled mutation scores of 76.5% and 70.4%. On the same subjects Sonnet 5's arms detect 9 and 2 of 54. No deviation; three archives redacted; jobs of other projects shared the machine during the mutation measurement (`campaign9/`)
