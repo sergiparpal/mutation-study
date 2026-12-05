@@ -2681,11 +2681,11 @@ throws where its javadoc says it returns false, and so does Commons Text's
 `TextStringBuilder`, which replaces the class (TEXT-244, LANG-1841). A
 registered format name followed by a space is not found, although the class's
 javadoc says that format names are trimmed of surrounding whitespace "in the
-manner of `java.text.MessageFormat`" (TEXT-245, LANG-1842). The third is an
-error in the javadoc. Its list of rules says that `split` cannot be called
-twice, but the class has allowed it since 2005, and since version 3.20.0 it
-keeps every split. The project has corrected the list for its next release
-(apache/commons-lang#1899).
+manner of `java.text.MessageFormat`" (TEXT-245, LANG-1842). Commons Lang has
+fixed both for its next release. The third is an error in the javadoc. Its
+list of rules says that `split` cannot be called twice, but the class has
+allowed it since 2005, and since version 3.20.0 it keeps every split. The
+project has corrected the list for its next release (apache/commons-lang#1899).
 
 **Certification under the request.** Five of 113 F6 suites certify the fault,
 4.4%, with an interval from 0.9% to 8.8%. Each passes on the faulty revision,
@@ -3890,7 +3890,7 @@ Two things bear on that figure:
   code, 65 do not pass on the fix, in 39 suites, and 32 messages name a bug
   that is not the fault. Some of those are real: in eight runs the bug named is
   another subject's fault, which a later fix repaired, and two behaviours that
-  several runs name are bugs the projects have not fixed (§3.14). A false
+  several runs name are bugs the projects had not fixed (§3.14). A false
   alarm here is relative to one fix. It is not a verdict on the behaviour it
   tests.
 
