@@ -47,7 +47,7 @@ abstract: >-
   A ninth made the fourth campaign's comparison with a second model, Claude
   Opus 5.5, on the 55 of its faults fixed after that model's training data.
   Its arms detect the fault on 34 of 54 subjects (63%) against 6 (11%)
-  (p = 0.00000006), at pooled mutation scores of 76% and 70%, where Sonnet
+  (p = 0.00000006), at pooled mutation scores of 77% and 70%, where Sonnet
   5's arms had detected 9 and 2 of 54.
   A tenth made the sixth's request of Opus 5.5, on the same 55 faults. Its
   suites detect the fault on 5 of 54 subjects (9%), against 33 (61%) for its
