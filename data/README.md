@@ -3831,8 +3831,8 @@ projects before:
 
 | behaviour | named on | what it is |
 |---|---|---|
-| `StrBuilder.equalsIgnoreCase(null)` throws | `7c91ce989`, `b1aba6833`, as `f6` named it on the same two | a bug, reported as LANG-1841 and TEXT-244 ("The recurring findings, checked against the projects") |
-| `ExtendedMessageFormat` does not trim a format name followed by a space | `5b3a81dcd`, as `f6` named it there | a bug, reported as LANG-1842 and TEXT-245 |
+| `StrBuilder.equalsIgnoreCase(null)` throws | `7c91ce989`, `b1aba6833`, as `f6` named it on the same two | a bug, reported as LANG-1841 and TEXT-244, fixed in Commons Lang for 3.23.0 ("The recurring findings, checked against the projects") |
+| `ExtendedMessageFormat` does not trim a format name followed by a space | `5b3a81dcd`, as `f6` named it there | a bug, reported as LANG-1842 and TEXT-245, fixed in Commons Lang for 3.23.0 |
 | `RandomStringUtils` gives the end of the range, not the count, in its message for a negative count | `7d325c2a5`, as `p8` named it on two other subjects | a bug, LANG-1843, fixed after the pool for 3.23.0 ("The eighth campaign's other findings") |
 | `ExtendedBufferedReader.read(char[], int, int)` moves the position back by one at the end of input | `89784890b`, `f53d04737`, as six runs of the sixth and eighth campaigns named it | internal; the public API does not reach it (the same section) |
 | the reader of `StrBuilder.asReader()` throws `ArithmeticException` from `skip(Long.MAX_VALUE)` after a character is read | `7c91ce989`, `b1aba6833` | not checked |
@@ -3946,10 +3946,10 @@ been reported to the projects.
 default branches, the issue tracker and the pull requests were searched again:
 none of the four behaviours had been changed or reported.
 
-| behaviour | report | state on 30 November 2026 |
+| behaviour | report | state on 5 December 2026 |
 |---|---|---|
-| `equalsIgnoreCase(null)` throws | [TEXT-244](https://issues.apache.org/jira/browse/TEXT-244), for `TextStringBuilder` and Commons Text's `StrBuilder`; [LANG-1841](https://issues.apache.org/jira/browse/LANG-1841), for Commons Lang's `StrBuilder` | open |
-| `ExtendedMessageFormat` does not trim a format name followed by a space | [TEXT-245](https://issues.apache.org/jira/browse/TEXT-245); [LANG-1842](https://issues.apache.org/jira/browse/LANG-1842) | open |
+| `equalsIgnoreCase(null)` throws | [TEXT-244](https://issues.apache.org/jira/browse/TEXT-244), for `TextStringBuilder` and Commons Text's `StrBuilder`; [LANG-1841](https://issues.apache.org/jira/browse/LANG-1841), for Commons Lang's `StrBuilder` | TEXT-244 open. LANG-1841 fixed on 4 December for 3.23.0 by [apache/commons-lang#1912](https://github.com/apache/commons-lang/pull/1912) (`3dd842ffd`), which returns false for `null`. On the snapshot built after both fixes, `3.23.0-20261204.130850-5`, the ticket's example returns false, and the ticket was closed on 5 December |
+| `ExtendedMessageFormat` does not trim a format name followed by a space | [TEXT-245](https://issues.apache.org/jira/browse/TEXT-245); [LANG-1842](https://issues.apache.org/jira/browse/LANG-1842) | TEXT-245 open. LANG-1842 fixed on 3 December for 3.23.0 by `ecdcd5141`, which trims the name whether or not a style follows. On the same snapshot all five of the ticket's patterns work, and the ticket was closed on 5 December |
 | `StopWatch`'s rule that `split()` cannot be invoked twice | [apache/commons-lang#1899](https://github.com/apache/commons-lang/pull/1899), which takes `split()` out of the rule | merged on 29 November; the maintainer then rewrote more of the class javadoc and added a test of consecutive splits (`150202040`) |
 | the `@throws` of `withRecordSeparator(String)` | [apache/commons-csv#645](https://github.com/apache/commons-csv/pull/645), which removed it | closed without merging. The `with*` methods build the new format through `validate()`, so the maintainer kept an `@throws IllegalArgumentException`, replaced its condition with "when any attribute is invalid or inconsistent with other attributes", and gave the other deprecated `with*` methods the same `@throws` (`2b38814`, 29 November) |
 
@@ -4321,7 +4321,7 @@ the subject's fault: 17 name other bugs only, and two name the fault as well.
     fixed since: `7d325c2a5` the `RandomStringUtils` message (LANG-1843),
     `5b3a81dcd` `ExtendedMessageFormat` (LANG-1842, `ecdcd5141`, 3 December),
     and `7c91ce989` and `b1aba6833` `equalsIgnoreCase(null)` (LANG-1841,
-    `399b69f6c`, 4 December). Commons Text has fixed neither of its two,
+    `3dd842ffd`, 4 December). Commons Text has fixed neither of its two,
     TEXT-244 and TEXT-245.
 - **One more names a bug the projects had not fixed:** `c99f2ddfe`,
   `removeAll`. Of the ten, `7c91ce989` and `b1aba6833` name the reader of
@@ -4620,7 +4620,7 @@ mistake for results:
 - [x] Write-up carries the seventh campaign: `PREPRINT.md` §2.15 and §3.15, and the abstract, introduction, discussion (§4.1, §4.2, §4.3, §4.6), threats, related work, conclusion and data availability; `README.md` and `CITATION.cff`; `bin/describe-campaign7.py`, and §3.15 in `bin/report-figures.py`
 - [x] Csv-4's line coverage measured again with JaCoCo beside Cobertura, in the seven suites Cobertura measured: 75 to 95 of `CSVParser`'s 100 lines, where Cobertura had 21 to 28. Cobertura leaves most of the class uninstrumented, and no other class of the sample. The figures count the new measurement; the tables and analyses stay as recorded (`csv4-coverage/`)
 - [x] The four behaviours the find-faults runs named more than once, checked against the projects' sources, latest releases, histories and issue tracker: two bugs with no issue reported, `equalsIgnoreCase(null)` and `ExtendedMessageFormat`'s untrimmed format names, and two errors in the javadoc (`recurring-findings.txt`)
-- [x] The four behaviours reported to the projects on 29 and 30 November 2026: the two bugs as TEXT-244 and LANG-1841, and TEXT-245 and LANG-1842; the two errors in the javadoc as pull requests, apache/commons-lang#1899 (merged) and apache/commons-csv#645 (closed when the maintainer rewrote the sentence in `2b38814`) ("The recurring findings, checked against the projects")
+- [x] The four behaviours reported to the projects on 29 and 30 November 2026: the two bugs as TEXT-244 and LANG-1841, and TEXT-245 and LANG-1842 (the Lang tickets fixed for 3.23.0); the two errors in the javadoc as pull requests, apache/commons-lang#1899 (merged) and apache/commons-csv#645 (closed when the maintainer rewrote the sentence in `2b38814`) ("The recurring findings, checked against the projects")
 - [x] Eighth campaign prepared: protocol, scripts, checks without the model on the fourth campaign's 115 subjects, and a pilot (`campaign8/`)
 - [x] Eighth campaign's protocol fixed before any run on the subjects (`campaign8/PROTOCOL.md`)
 - [x] Eighth campaign run: the 115 subjects in one arm, 115 runs, audited, measured and analysed. Asked to look for faults in the project, without the classes named, `p8` detects none of the 112 faults with a verdict, 0.0% with an exact interval to 3.2%; 5 of its 112 suites test a class the fix modifies, and the pooled mutation score is 1.4%. No deviation; one archive redacted; another job shared the machine during the end of the measurement and the mutation measurement (`campaign8/`)
