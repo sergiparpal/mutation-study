@@ -240,9 +240,9 @@ bug they show is another subject's fault, which a later fix repaired.
 Mutation score and coverage are taken on the classes the fixes modify, over
 the 109 subjects with a figure, so they say mostly whether a suite reached
 those classes. On the 107 subjects with a figure in the sixth campaign too,
-the score is 1.6% against 45.6%. On the same subjects the agent told the
-classes had detected 7 faults, and the agent shown the repair, run three
-times, 35 at least once.
+the score is 1.6% against 45.6%. On the 112 subjects with a verdict, the agent
+told the classes had detected 7 faults, and the agent shown the repair, run
+three times, 35 at least once.
 
 **The ninth campaign makes the fourth's comparison with a second model.**
 Every earlier campaign ran Claude Sonnet 5. The ninth runs Claude Opus 5.5,
@@ -406,7 +406,8 @@ the fault. The directory holds:
 - the output of the two sandbox checks, before the pilot and before the runs;
 - the pilot (`pilot/`);
 - the records of its 230 runs (`runs-b5/`, `runs-m5/`, `suites/`), with the
-  first attempts the harness failed (`harness-failed/`);
+  first attempts the harness failed (`runs-b5/harness-failed/`,
+  `runs-m5/harness-failed/`);
 - their audit (`audit.txt`, `violations.txt`, `closing-b5.txt`);
 - the measurement (`results/`), mutation score and line coverage
   (`mutation/`), and the analysis (`analysis.txt`).
@@ -739,5 +740,6 @@ upstream repositories, Java 11 and Maven 3.9+. Their mutation score
 (`bin/mutation-campaign3.sh` to `bin/mutation-campaign6.sh` and
 `bin/mutation-campaign8.sh` to `bin/mutation-campaign10.sh`) also needs PIT,
 which each script fetches from Maven Central once and checks against the
-hashes written in it. Regenerating the suites needs the model and costs
-between $0.40 and $1 per suite at list prices.
+hashes written in it. Regenerating the suites needs the model. At list
+prices a campaign's arm cost $0.40 to $1.31 a suite on average, and the first
+campaign's six Opus 5 suites $1.69 each.
