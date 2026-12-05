@@ -3851,7 +3851,10 @@ for true and 1 for false, the reverse of its javadoc (`7b7be629d`);
 declaration of an overridden method (`f164995c9`); and, beside the fault,
 `FieldUtils.writeDeclaredStaticField` throwing `NullPointerException` for an
 instance field (`0c4093928`) and `StringUtils.abbreviate` with a null marker
-shortening the string (`7c7bc19f2`).
+shortening the string (`7c7bc19f2`). The same day, after the write-up, these
+were checked against the projects with six javadoc mismatches that runs naming
+no bug point out ("The tenth campaign's other findings, checked against the
+projects").
 
 ## The recurring findings, checked against the projects (`recurring-findings.txt`)
 
@@ -4117,6 +4120,250 @@ branches, the issue trackers and the pull requests were searched again.
 As in November, the tickets carry the reproduction on the latest release, the
 version that brought the behaviour in, and its cause in the code. The two
 errors in internal javadoc were not reported.
+
+## The tenth campaign's other findings, checked against the projects (`campaign10-findings.txt`)
+
+Checked on 4 December 2026, after the tenth campaign's write-up; the reports
+went out on 5 December. No model was run. These are the behaviours that the
+`f10` closing messages name besides the subjects' faults and that no earlier
+check had taken up: the 13 that the tenth's "What the other bugs are" lists as
+not checked, and six of the eight javadoc mismatches that runs naming no bug
+point out (`campaign10/closing-f10.txt`). The other two of the eight, in
+`withRecordSeparator` (`1a8403dd5`) and `AccessibleObjects.isAccessible`
+(`5dede14ab`), were checked on 28 November and on 2 December. Whether each of
+the 19 is a bug was read as on 2 December:
+
+- **The current sources.** Shallow clones of the projects' default branches,
+  made that day: commons-lang `6586fbf` (4 December), commons-text `b62ceb4`,
+  commons-csv `e4e2833` and commons-cli `ef1162e` (30 November), still the
+  heads on 5 December. Compiled from source, they give what the releases
+  give, except where a fix below changed it.
+- **The latest releases.** commons-lang3 3.22.0, commons-text 1.15.0,
+  commons-csv 1.14.1 and commons-cli 1.11.0. `bin/check-campaign10-findings.sh`
+  runs each behaviour on them with `bin/Campaign10Findings.java`, and each
+  behaviour that changed between releases on the release before the change,
+  and writes `campaign10-findings.txt`. It ran on 5 December, on Java 11.
+- **The histories.** The projects' own repositories. commons-lang 2.6 and
+  commons-text 1.0 and 1.3 were compiled from their tags to date the oldest
+  behaviours.
+- **The issue trackers and the pull requests.** Apache JIRA's text search over
+  LANG, TEXT, CSV and CLI, and the four repositories' pull requests. Neither
+  had a report of any behaviour below that the projects had not fixed.
+
+| behaviour | named by | what it is |
+|---|---|---|
+| the reader of `asReader()` throws `ArithmeticException` from `skip(Long.MAX_VALUE)` after a read, in Commons Lang's `StrBuilder` and Commons Text's `TextStringBuilder` and `StrBuilder` | `f10` on `7c91ce989` and `b1aba6833` | a bug: this exception since 3.13.0 and Text 1.10.0, a wrong result before |
+| `ArrayUtils.removeAll(array, (int[]) null)` returns an array of default values | `f10` on `c99f2ddfe` | a bug, since 3.15.0 |
+| `MethodUtils.getMatchingMethod` returns the farthest declaration of an overridden method | `f10` on `f164995c9` | a bug, since 3.19.0 |
+| `FieldUtils.writeDeclaredStaticField` throws `NullPointerException` for an instance field, where its javadoc says `IllegalArgumentException` | `f10` on `0c4093928`, beside the fault | a bug, since 2.6 at least |
+| `ClassUtils.getClass(" int")` throws, where the javadoc says whitespace is removed | `f10` on `d215e7fec`, without a test | a bug against the javadoc, which says so since 3.21.0 |
+| `HashCodeBuilder.append(boolean)` adds 0 for true and 1 for false, the reverse of its javadoc | `f10` on `7b7be629d` | an error in the javadoc, since 2010 |
+| `DateUtils.round` to the month rounds a 31-day month up from day 17, where the javadoc says day 16 | `f10` on `75086d398`, without a test | an error in the javadoc, since 3.22.0 |
+| CLI's `TypeHandler.createDate` converts the date, where its javadoc says it always throws | `f10` on `f92c4ce0f`, without a test | an error in the javadoc, since 1.7.0 |
+| `ToStringStyle` separates a map's entries with the array separator and a space | `f10` on `1c1a79822` | what the project's tests assert, since 3.21.0 |
+| `LocaleUtils.toLocale("sr_ME_#Latn")` takes the script for a variant | `f10` on `57bd7dd09` | what the project's tests assert, since 3.21.0 |
+| `MethodUtils` finds no method for an `Integer[]` passed to a `Number...` parameter | `f10` on `651283fed` and `f164995c9` | a fault, fixed after the pool (`bd57d0680`), not released |
+| `MethodUtils.invokeMethod` refuses a null element of an `Integer...` argument | `f10` on `651283fed` | the same |
+| `MethodUtils` finds no method for an explicit `String[]` after the boxed parameter of `foo(Integer, String...)` | `f10` on `651283fed` | the same |
+| `StopWatch` keeps the previous session's stop time after `reset()` and `start()` | `f10` on `df5245a79`, without a test | a fault, fixed on 18 November 2026 (`5551df008`), not released |
+| Commons Lang's `StrSubstitutor.replace(null, (Properties) null)` throws `NullPointerException` | `f10` on `cb3a20eaf` | a fault, fixed on 4 December 2026 (`4d585ed6c`), not released |
+| `CSVPrinter.getRecordCount()` counts the header record that the constructor prints | `f10` on `09e27ffdb` | an error in the javadoc, corrected on 4 September 2026 (`d042bb37`), not released |
+| `StringUtils.abbreviate` with a null marker shortens the string | `f10` on `7c7bc19f2`, beside the fault | an error in a javadoc example since 3.21.0, corrected on 15 November 2026 (`a5ff3be60`), not released |
+| `CSVFormat.INFORMIX_UNLOAD` is pipe-delimited, where its javadoc says comma-delimited | `f10` on `bbdfad773`, without a test | an error in the javadoc, corrected on 29 November 2026 (`4bd1b5ce`), not released |
+| `Conversion.intToHexDigit(10)` is `'a'`, where its javadoc says `'A'` | `f10` on `54ee8ec1c`, without a test | an error in the javadoc, corrected in 3.22.0 (`f43042ba3`) |
+
+**The bugs.**
+
+- **The reader of `asReader()`.** After one `read()` from the reader of
+  `new StrBuilder("abcdef").asReader()`, `skip(Long.MAX_VALUE)` throws
+  `ArithmeticException` ("integer overflow"), where `java.io.StringReader`
+  skips the five characters left. `skip` tests `pos + n > size()`; with `pos`
+  positive and `n` near `Long.MAX_VALUE` the sum overflows to a negative
+  number, `n` is not cut to what is left, and `Math.toIntExact(n)` throws.
+  `Math.toIntExact` came in January 2022 (Lang `1eba02e2a`, in 3.13.0; Text
+  `a0533c0d`, in 1.10.0). Before it, `pos += n` made `skip` return
+  `Long.MAX_VALUE` and move the reader back to the start, as 3.12.0 and Text
+  1.9 do in `campaign10-findings.txt`, and Lang 2.6 and Text 1.0 too. Lang's
+  `StrBuilder` is deprecated in favour of Commons Text, whose
+  `TextStringBuilder` and `StrBuilder` have the same `skip`.
+- **`ArrayUtils.removeAll`.** With a null array of indices it returns a new
+  array of the input's length holding default values: `[0, 0]` for
+  `{7, 8}`, `[null, null]` for `{"a", "b"}`. Its javadoc says it returns "a
+  new array with the same elements of the input array except those at the
+  specified positions", and with an empty array of indices it does.
+  `aeca68f2a` ("Make ArraySorter null-safe", February 2024, in 3.15.0) let
+  `removeAll(Object, int...)` take null indices, but it copies the elements
+  only when the indices are not null; 3.14.0 throws `NullPointerException`.
+  The tests that commit added use arrays whose only element is the default
+  value already, so they pass either way.
+- **`MethodUtils.getMatchingMethod`.** For `C extends B extends A`, where `B`
+  overrides `A`'s `op(String)` and `wide(Object)`, it returns `A.op(String)`
+  and `A.wide(Object)` for `C`, where `C.class.getMethod` returns `B.op`, so
+  an annotation on `B.op` is not found. The fix for LANG-1778 (`1e4558389`,
+  #1414, in 3.19.0) reverses the list of superclasses and interfaces before
+  searching it, which puts the farthest superclass first. LANG-1778's case, an
+  abstract class and the interface it implements, has no chain of two
+  classes. 3.18.0 returns `B.op` and `B.wide`.
+- **`FieldUtils.writeDeclaredStaticField`.** For an instance field it throws
+  `NullPointerException` from `Field.set(null, value)`, where its `@throws`
+  says `IllegalArgumentException` for a field that is not static.
+  `writeStaticField` and `readDeclaredStaticField` check first, and throw
+  `IllegalArgumentException` ("is not static"). It is so in 2.6, whose
+  javadoc promised the same.
+- **`ClassUtils.getClass`.** Since 3.21.0 (`f788ce2b5`, November 2025) its
+  javadoc says "The provided class name is normalized by removing all
+  whitespace." That holds for the names of classes and arrays,
+  `" java.lang.String "` and `"int[] "`, but `getClass(" int")` throws
+  `ClassNotFoundException`: a primitive type is looked up by the name as
+  given, before the whitespace goes. 3.20.0 does the same.
+
+**The errors in the javadoc.**
+
+- **`HashCodeBuilder.append(boolean)`.** Its javadoc says it adds 1 when true
+  and 0 when false. It adds `value ? 0 : 1`, which
+  `HashCodeBuilderTest.testBoolean()` asserts, and changing it would change
+  the hash codes it has always given. The sentence was written in 2010 for
+  LANG-628, which reported that the javadoc did not match the code, and put
+  the two values the wrong way round.
+- **`DateUtils.round`.** The javadoc that LANG-441 brought in 3.22.0
+  (`d97a916de`) says months round up "at day 16 (day 15 in a 28-day month)".
+  `modify` rounds up when the day minus one is more than half the month's
+  length minus one, in integer arithmetic, so a 31-day month rounds up from
+  day 17: 16 May 2008 23:59:59.999 rounds to 1 May, as
+  `DateUtilsRoundingTest.testRoundMonth()` asserts. Day 16 holds for 29- and
+  30-day months.
+- **CLI's `TypeHandler.createDate`.** Its javadoc says it "is not yet
+  implemented and always throws an UnsupportedOperationException", and that
+  it returns null for an invalid date. Since 1.7.0 (#216) it converts the
+  string with `Converter.DATE`, and an invalid one makes it throw
+  `IllegalArgumentException`.
+
+**What the project's tests assert.**
+
+- **`ToStringStyle` and maps.** Since 3.21.0 the style appends a map's
+  entries itself, so that collections that contain each other no longer
+  overflow the stack (`552d7d07d`, #1648), and puts the array separator and a
+  space between them; the code marks the space "backward compatibility", for
+  the default separator `,` gives `Map.toString()`'s `, `. With `", "` as the
+  separator a map prints as `{a=1,  b=2}`, where 3.20.0 printed
+  `{a=1, b=2}`. The test added for LANG-1840 on 19 November 2026
+  (`MultilineRecursiveToStringStyleTest.testLANG1840MapWithNullValue`,
+  `05fffe85e`) expects that space after the multi-line style's separator.
+- **`LocaleUtils.toLocale`.** LANG-1823 (`3df7f4440`, #1630, in 3.21.0) made
+  it accept the strings with `#` that `Locale.toString()` gives a locale with
+  a script, and keeps the part from `#` on as the variant: `"sr_ME_#Latn"`
+  gives a locale with the variant `#Latn` and no script, not `sr-Latn-ME`.
+  `LocaleUtilsTest.testLang1823()` asserts the same of `"th_TH_#Thai"`. Of
+  Java 11's available locales, 49 come back as another locale; 3.20.0 throws
+  `IllegalArgumentException` for those and two more.
+
+**Faults fixed after the runs.** None of the fixes is a subject of the pool,
+and each run's revision is older than its fix.
+
+- **`MethodUtils` and varargs.** `651283fed`'s run names three:
+  `invokeMethod(bean, "integers", 1, null)` throws `IllegalArgumentException`
+  for `integers(Integer...)`, and `getMatchingAccessibleMethod` returns null
+  both for `(int, String[])` on `foo(Integer, String...)` and for an
+  `Integer[]` on `numbers(Number...)`. `f164995c9`'s names the last too.
+  `bd57d0680` ("Fix reflective varargs array and null handling", 20 November
+  2026) fixes all three. It is the commit after `06e9c27a9`, the head the
+  pool was listed from on 19 November.
+- **`StopWatch`.** `df5245a79`'s run says that `reset()` keeps the stop time:
+  after `reset()` and `start()`, `getStopInstant()` returns the previous
+  session's stop, where a new watch returns null and `reset()`'s javadoc says
+  it "clears the internal values". `5551df008` (18 November 2026) clears it
+  in `start()`. It is a candidate of the post-cutoff pool that the screen
+  left out with the other direct commits a maintainer made on 15 and 18
+  November marked as assisted by Codex (`postcutoff-pool/candidates.tsv`).
+- **Commons Lang's `StrSubstitutor`.** `replace(null, (Properties) null)`
+  throws `NullPointerException`, where its javadoc says a null source
+  "returns null" and the properties "may be null". `4d585ed6c` fixed it on 4
+  December 2026, the day of this check, with no ticket.
+
+**The javadoc corrected after the runs.** In each the project kept the code,
+and each run's revision is older than the correction.
+
+- **`CSVPrinter.getRecordCount()`.** On a format with a header it is 1 after
+  the constructor, which prints the header record, and 2 after one record.
+  1.14.1's javadoc says the count "does not include comments or headers".
+  `d042bb37` (#633, 4 September 2026) changed the javadoc to count the header
+  record that the constructor writes.
+- **`StringUtils.abbreviate`.** Since 3.21.0 a null marker counts as an empty
+  one and the string is cut to the width (#1571, `4a5ef8ed2`):
+  `abbreviate("abcdefg", null, 4)` is `"abcd"`, where 3.20.0 gave
+  `"abcdefg"`. The javadoc kept the example `abbreviate("abcdefg", null, *) =
+  "abcdefg"` through 3.22.0. `a5ff3be60` (15 November 2026), another of the
+  commits marked as assisted by Codex that the screen left out, corrected it.
+- **`CSVFormat.INFORMIX_UNLOAD`.** 1.14.1's javadoc calls it "a
+  comma-delimited format" and lists `setDelimiter(',')`. It uses `|`.
+  `4bd1b5ce` ("Correct and complete CSVFormat Javadoc", 29 November 2026)
+  corrected it.
+- **`Conversion.intToHexDigit`.** Up to 3.21.0 its javadoc said "10 returns
+  'A'"; it returns `'a'`. #1844 (`f43042ba3`, 30 October 2026) corrected it,
+  in 3.22.0.
+
+**One more in Commons Text.** In 1.15.0 and on the default branch,
+`StringSubstitutor.replace(null, (Properties) null)` and the deprecated
+`StrSubstitutor`'s throw `NullPointerException` too, against the same javadoc
+as Lang's: `StrSubstitutor` since 1.0, `StringSubstitutor` since it came in
+1.3. No run names it.
+
+**Every bug the messages name, accounted for.** 19 runs name a bug besides
+the subject's fault: 17 name other bugs only, and two name the fault as well.
+
+- **Ten of the 17 name a fault that a later commit repaired.**
+  - Two name the fault of another subject of the pool, and `43154e016` a
+    behaviour that the first commit of #1820 repaired ("What the other bugs
+    are").
+  - Three name a fault fixed after the runs outside the pool: `651283fed` and
+    `f164995c9` the varargs, and `cb3a20eaf` Commons Lang's `StrSubstitutor`.
+  - Four name a bug reported from an earlier check, which Commons Lang has
+    fixed since: `7d325c2a5` the `RandomStringUtils` message (LANG-1843),
+    `5b3a81dcd` `ExtendedMessageFormat` (LANG-1842, `ecdcd5141`, 3 December),
+    and `7c91ce989` and `b1aba6833` `equalsIgnoreCase(null)` (LANG-1841,
+    `399b69f6c`, 4 December). Commons Text has fixed neither of its two,
+    TEXT-244 and TEXT-245.
+- **One more names a bug the projects had not fixed:** `c99f2ddfe`,
+  `removeAll`. Of the ten, `7c91ce989` and `b1aba6833` name the reader of
+  `asReader()` as well, and `f164995c9` `getMatchingMethod`.
+- **Two name an error in the javadoc:** `7b7be629d`, `HashCodeBuilder`, and
+  `09e27ffdb`, `getRecordCount()`, which the project has corrected.
+- **Four name neither.** `89784890b` and `f53d04737` name the internal
+  `ExtendedBufferedReader` ("The eighth campaign's other findings"), and
+  `1c1a79822` and `57bd7dd09` what the project's tests assert.
+- **The two that name the fault** name a bug, `writeDeclaredStaticField`
+  (`0c4093928`), and a javadoc the project has corrected, `abbreviate`
+  (`7c7bc19f2`).
+
+Of the eight runs that name no bug and point out a javadoc, `75086d398` and
+`f92c4ce0f` point out an error still in it, and `d215e7fec` a bug against it;
+all three are reported. `df5245a79`'s `StopWatch` fault and the javadoc of
+`1a8403dd5`, `bbdfad773` and `54ee8ec1c` were corrected after the runs.
+`5dede14ab`'s is the javadoc of an internal method.
+
+**Reported to the projects, 5 December 2026.** Before each report the default
+branches, the issue trackers and the pull requests were searched again. As
+before, the tickets carry the reproduction on the latest release, the version
+that brought the behaviour in, and its cause in the code. 2.6 is the oldest
+version a LANG ticket can give ("The recurring findings, checked against the
+projects"), and their text says since when. The pull requests change javadoc
+only.
+
+| behaviour | report | state on 5 December 2026 |
+|---|---|---|
+| the reader of `asReader()` | [TEXT-246](https://issues.apache.org/jira/browse/TEXT-246), for `TextStringBuilder` and Commons Text's `StrBuilder`, affecting 1.0 and 1.15.0; [LANG-1844](https://issues.apache.org/jira/browse/LANG-1844), for Commons Lang's `StrBuilder`, affecting 2.6 and 3.22.0 | open |
+| `ArrayUtils.removeAll` with a null array of indices | [LANG-1845](https://issues.apache.org/jira/browse/LANG-1845), affecting 3.15.0 and 3.22.0 | open |
+| `MethodUtils.getMatchingMethod` and an overridden method | [LANG-1846](https://issues.apache.org/jira/browse/LANG-1846), affecting 3.19.0 and 3.22.0 | open |
+| `FieldUtils.writeDeclaredStaticField` on an instance field | [LANG-1847](https://issues.apache.org/jira/browse/LANG-1847), affecting 2.6 and 3.22.0 | open |
+| `ClassUtils.getClass` and the whitespace around a primitive type's name | [LANG-1848](https://issues.apache.org/jira/browse/LANG-1848), affecting 3.21.0 and 3.22.0 | open |
+| Commons Text's `StringSubstitutor.replace(null, (Properties) null)` | [TEXT-247](https://issues.apache.org/jira/browse/TEXT-247), affecting 1.0 and 1.15.0 | open |
+| the javadoc of `HashCodeBuilder.append(boolean)` | [apache/commons-lang#1915](https://github.com/apache/commons-lang/pull/1915), which swaps the two values | open |
+| the javadoc of `DateUtils.round` | [apache/commons-lang#1916](https://github.com/apache/commons-lang/pull/1916), which adds the 31-day month | open |
+| the javadoc of `TypeHandler.createDate` | [apache/commons-cli#457](https://github.com/apache/commons-cli/pull/457), which says what the method does | open |
+
+The pull requests were opened at 11:52 UTC and the tickets filed between 12:00
+and 12:30 UTC. At 12:56 UTC none had a comment, and no pull request in the
+projects cited one of the tickets.
 
 ## Csv-4's line coverage, measured again (`csv4-coverage/`)
 
@@ -4391,4 +4638,6 @@ mistake for results:
 - [x] Tenth campaign run: the 55 subjects in both arms, 110 runs with `claude-opus-5-5`, audited, measured and analysed. `f10`, asked to look for faults in the faulty revision, detects 9.3% (5/54) against `m10`'s 61.1% (33/54), and H1 is rejected with `f10` below `m10` (*p* = 7.66 × 10⁻⁷), −51.9 points [−66.7, −35.2]; on the same subjects Sonnet 5's `f6` and `m6` detected 1 and 12. `f10` certifies the fault on 6 subjects, and 28 of its 34 findings are false alarms; pooled mutation scores 84.0% and 80.6%. No deviation; one archive redacted; the mutation measurement ran in two starts, with jobs of other projects on the machine (`campaign10/`)
 - [x] The tenth campaign's closing messages compared with the fixes of every subject of the pool: two of the 17 runs that name another bug name the fault of another subject, which a later fix repaired (4 December 2026; "What the other bugs are" in its section)
 - [x] Write-up carries the tenth campaign: `PREPRINT.md` §2.18 and §3.18, and the abstract, introduction, discussion (§4.1 to §4.3, §4.6), threats, related work, conclusion and data availability; `README.md` and `CITATION.cff`; `bin/describe-campaign10.py`, and §3.18 in `bin/report-figures.py`
+- [x] The tenth campaign's other findings checked against the projects' sources, latest releases, histories, issue trackers and pull requests: of 19 behaviours, five bugs the projects had not fixed, three errors in the javadoc, five faults fixed and four javadoc corrected after the runs, and two that the project's tests assert; ten of the 17 messages that name only another bug name a fault that a later commit repaired (`campaign10-findings.txt`, 4 December 2026)
+- [x] The five bugs, Commons Text's counterpart of a fault fixed in Commons Lang, and the three errors in the javadoc reported to the projects on 5 December 2026: TEXT-246, TEXT-247 and LANG-1844 to LANG-1848, and apache/commons-lang#1915, apache/commons-lang#1916 and apache/commons-cli#457 ("The tenth campaign's other findings, checked against the projects")
 - [ ] A matched post-cutoff corpus large enough to test the effect size. Not pursued (21 November 2026): a corpus matched to the Defects4J sample can take at most 69 of the pool's 131 new subjects, 115 of which the fourth campaign has run, and its analysis weights detection by the sample's fault types instead (`campaign4/analysis.txt`)
