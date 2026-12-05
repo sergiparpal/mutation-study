@@ -1,3 +1,4 @@
 *:Zone.Identifier
 .claude/claim-ledger/
 .claude/settings.json
+__pycache__/
