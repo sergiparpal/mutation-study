@@ -3413,8 +3413,41 @@ already. `StrBuilder.equalsIgnoreCase(null)` throws and `ExtendedMessageFormat`
 does not trim a format name followed by a space, and F6 had named both on the
 same subjects (§3.14). `RandomStringUtils` gives the wrong number in its
 message for a negative count, which the eighth campaign's agent had named on
-two other subjects, and which Commons Lang has since fixed (§3.16). The other
-behaviours named were not checked against the projects (data/README.md).
+two other subjects, and which Commons Lang has since fixed (§3.16).
+
+Whether the other behaviours named are bugs was then checked against the
+projects' sources, releases, histories and issue trackers, with six that runs
+naming no bug point out in the javadoc (`data/README.md`). Of the 19:
+
+- *Five are faults a later commit outside the pool repaired.* Three are in
+  `MethodUtils`' handling of varargs, fixed the day after the pool was
+  listed. One is `StopWatch` keeping a stop time across a reset, fixed by a
+  commit the screen left out of the pool, and one is Commons Lang's
+  `StrSubstitutor.replace(null, null)`, fixed on 4 December 2026.
+- *Four are errors in javadoc that a later commit corrected,* keeping the
+  code: in `CSVPrinter.getRecordCount()`, `StringUtils.abbreviate` with a null
+  marker, `CSVFormat.INFORMIX_UNLOAD`'s delimiter and
+  `Conversion.intToHexDigit`.
+- *Five are bugs the projects had not fixed,* reported in December 2026. The
+  reader of `StrBuilder.asReader()` throws from `skip` after a read (TEXT-246,
+  LANG-1844); `ArrayUtils.removeAll` with a null array of indices returns
+  default values (LANG-1845); `MethodUtils.getMatchingMethod` returns the
+  farthest declaration of an overridden method (LANG-1846);
+  `FieldUtils.writeDeclaredStaticField` throws the wrong exception for an
+  instance field (LANG-1847); and `ClassUtils.getClass` keeps the whitespace
+  around a primitive type's name, which its javadoc says it removes
+  (LANG-1848).
+- *Three are errors in javadoc still on the default branches,* in
+  `HashCodeBuilder.append(boolean)`, `DateUtils.round` and Commons CLI's
+  `TypeHandler.createDate` (apache/commons-lang#1915 and #1916,
+  apache/commons-cli#457).
+- *Two are what the project's tests assert:* the separator between a map's
+  entries in `ToStringStyle`, and `LocaleUtils.toLocale` keeping a locale's
+  script as its variant.
+
+With the three known bugs, which Commons Lang has fixed since they were
+reported, ten of the 17 messages that name only another bug name a fault that
+a later commit repaired.
 
 **Certification under the request.** Six of 54 F10 suites certify the fault,
 11.1%, with an exact interval from 4.2% to 22.6%. Each passes on the faulty
@@ -3914,8 +3947,10 @@ six times as many. Two things bear on that figure:
   an interval from 16.7 to 46.3.
 - *What the agent reports still matches what it finds.* The five runs that
   detect the fault are the five whose closing message names it. Of its 34
-  findings, 28 do not pass on the fix, and in two runs the bug named is
-  another subject's fault, which a later fix repaired (§3.18).
+  findings, 28 do not pass on the fix. Ten of the 17 messages that name only
+  another bug name a fault that a later commit repaired, two of them another
+  subject's, and five behaviours named are bugs the projects had not fixed
+  (§3.18).
 
 On these faults, then, the regression setting credits an agent shown the
 repair with 24%. An agent told the classes finds 6%, and an agent told only to
@@ -5211,6 +5246,10 @@ They use `bin/campaign8-lib.sh`, `bin/campaign3-lib.sh`,
 `bin/agent-sandbox.py`, `bin/probe-saved-copies.py` and
 `bin/probe-requests-campaign9.py` unchanged. `bin/describe-campaign10.py`,
 written after the analysis, prints the descriptive figures of §3.18.
+`bin/check-campaign10-findings.sh`, with `bin/Campaign10Findings.java`, runs
+on the projects' latest releases the other behaviours that F10's closing
+messages name, and those that changed on the release before the change, and
+writes `data/campaign10-findings.txt`.
 
 Raw artifacts are under `data/`. For the first campaign: one directory per arm
 holding, for each bug, the record of the run (its closing message, cost and

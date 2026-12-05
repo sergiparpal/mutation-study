@@ -1,0 +1,146 @@
+commons-lang3 3.22.0, commons-text 1.15.0, commons-csv 1.14.1, commons-cli 1.11.0
+
+1. The Reader of asReader() on "abcdef": read(), skip(Long.MAX_VALUE), read(); Reader.skip should skip what is left
+java.io.StringReader, for reference -> read() 'a', skip(Long.MAX_VALUE) 5, then read() -1
+commons-lang3 text.StrBuilder -> ArithmeticException: "integer overflow"
+commons-text TextStringBuilder -> ArithmeticException: "integer overflow"
+commons-text StrBuilder -> ArithmeticException: "integer overflow"
+
+2. ArrayUtils.removeAll: the javadoc says "a new array with the same elements of the input array except those at the specified positions"
+removeAll(new int[] {7, 8}, (int[]) null) -> [0, 0]
+removeAll(new String[] {"a", "b"}, (int[]) null) -> [null, null]
+removeAll(new int[] {7, 8}, new int[0]) -> [7, 8]
+
+3. MethodUtils.getMatchingMethod: C extends B extends A, and B overrides op(String) and wide(Object)
+getMatchingMethod(C.class, "op", String.class) -> A.op(String)
+C.class.getMethod("op", String.class), for reference -> B.op(String)
+getMatchingMethod(B.class, "op", String.class) -> B.op(String)
+getMatchingMethod(C.class, "wide", String.class) -> A.wide(Object)
+getMatchingMethod(C.class, "op", String.class).isAnnotationPresent(Marked.class), B.op being @Marked -> false
+
+4. FieldUtils on an instance field: writeDeclaredStaticField's javadoc says IllegalArgumentException if the field is not static
+writeDeclaredStaticField(Holder.class, "instanceField", "x") -> NullPointerException
+writeStaticField(Holder.class, "instanceField", "x") -> IllegalArgumentException: "The field Campaign10Findings$Holder.instanceField is not static"
+readDeclaredStaticField(Holder.class, "instanceField") -> IllegalArgumentException: "The field 'instanceField' is not static"
+
+5. ClassUtils.getClass: since 3.21.0 the javadoc says "The provided class name is normalized by removing all whitespace"
+getClass("int") -> int
+getClass(" int") -> ClassNotFoundException: " int"
+getClass(" java.lang.String ") -> class java.lang.String
+getClass("int[] ") -> class [I
+
+6. HashCodeBuilder(17, 37).append(boolean): the javadoc says it adds 1 when true and 0 when false, so 17 * 37 + 1 = 630 for true
+append(true).toHashCode() -> 629
+append(false).toHashCode() -> 630
+append(new boolean[] {true, false, true}).toHashCode(), which the javadoc makes ((17 * 37 + 1) * 37 + 0) * 37 + 1 = 862471 -> 861138
+
+7. DateUtils.round(date, Calendar.MONTH): since 3.22.0 the javadoc says months round up "at day 16 (day 15 in a 28-day month)"
+2008-05-16 23:59:59.999 -> 2008-05-01
+2008-05-17 00:00:00.000 -> 2008-06-01
+2008-06-15 23:59:59.999 -> 2008-06-01
+2008-06-16 00:00:00.000 -> 2008-07-01
+2007-02-14 23:59:59.999 -> 2007-02-01
+2007-02-15 00:00:00.000 -> 2007-03-01
+
+8. Commons CLI's TypeHandler.createDate: the javadoc says it is not yet implemented and always throws UnsupportedOperationException
+createDate("Thu Jan 01 00:00:00 UTC 1970") -> 0 ms
+createDate("not a date") -> IllegalArgumentException: "org.apache.commons.cli.ParseException: java.text.ParseException: Unparseable date: "not a date""
+
+9. A ToStringStyle with "[", ", " and "]" for arrays appends a map {a=1, b=2}, a list [1, 2] and an array {1, 2}; Map.toString() gives {a=1, b=2}
+append(buffer, "m", map, true), then "l" and "x" -> m={a=1,  b=2},l=[1, 2],x=[1, 2],
+
+10. LocaleUtils.toLocale on the string Java prints for sr-Latn-ME (sr_ME_#Latn)
+toLocale("sr_ME_#Latn") -> language 'sr', country 'ME', script '', variant '#Latn'
+Locale.forLanguageTag("sr-Latn-ME"), for reference -> language 'sr', country 'ME', script 'Latn', variant ''
+toLocale("th_TH_#Thai"), which the project's testLang1823 asserts -> language 'th', country 'TH', script '', variant '#Thai'
+the JDK's available locales whose toString() toLocale returns as another locale -> 49 [az_AZ_#Cyrl, az_AZ_#Latn, az__#Cyrl, az__#Latn, bs_BA_#Cyrl, bs_BA_#Latn, bs__#Cyrl, bs__#Latn, pa_IN_#Guru, pa_PK_#Arab, pa__#Arab, pa__#Guru, shi_MA_#Latn, shi_MA_#Tfng, shi__#Latn, shi__#Tfng, sr_BA_#Cyrl, sr_BA_#Latn, sr_ME_#Cyrl, sr_ME_#Latn, sr_RS_#Cyrl, sr_RS_#Latn, sr_XK_#Cyrl, sr_XK_#Latn, sr__#Cyrl, sr__#Latn, uz_AF_#Arab, uz_UZ_#Cyrl, uz_UZ_#Latn, uz__#Arab, uz__#Cyrl, uz__#Latn, vai_LR_#Latn, vai_LR_#Vaii, vai__#Latn, vai__#Vaii, yue_CN_#Hans, yue_HK_#Hant, yue__#Hans, yue__#Hant, zh_CN_#Hans, zh_HK_#Hans, zh_HK_#Hant, zh_MO_#Hans, zh_MO_#Hant, zh_SG_#Hans, zh_TW_#Hant, zh__#Hans, zh__#Hant], and 0 for which it throws IllegalArgumentException
+
+11. MethodUtils with an Integer[] for numbers(Number...)
+getMatchingAccessibleMethod(Varargs.class, "numbers", Integer[].class) -> null
+invokeMethod(new Varargs(), "numbers", (Object) new Integer[] {1, 2}) -> NoSuchMethodException: "No method: Campaign10Findings$Varargs.numbers([Ljava.lang.Integer;)"
+
+12. MethodUtils.invokeMethod with a null element for integers(Integer...)
+invokeMethod(new Varargs(), "integers", 1, null) -> IllegalArgumentException
+
+13. MethodUtils with an explicit String[] for foo(Integer, String...)
+getMatchingAccessibleMethod(Varargs.class, "foo", int.class, String[].class) -> null
+
+14. StopWatch: reset()'s javadoc says "This method clears the internal values to allow the object to be reused", and getStopInstant()'s "Gets the Instant this StopWatch was stopped"
+createStarted(), then getStopInstant() -> null
+createStarted(), stop(), reset(), start(), then getStopInstant() is the first session's stop instant -> true
+
+15. replace(Object, Properties): the javadoc says of the source "null returns null", and of the properties "may be null"
+commons-lang3 text.StrSubstitutor.replace(null, new Properties()) -> null
+commons-lang3 text.StrSubstitutor.replace("x", (Properties) null) -> x
+commons-lang3 text.StrSubstitutor.replace(null, (Properties) null) -> NullPointerException
+commons-text StringSubstitutor.replace(null, (Properties) null) -> NullPointerException
+commons-text StrSubstitutor.replace(null, (Properties) null) -> NullPointerException
+
+16. CSVPrinter on a format with the header "A,B": the 1.14.1 javadoc says getRecordCount() "does not include comments or headers"
+getRecordCount() after the constructor, then after printRecord("1", "2") -> 1, then 2, having printed "A,B\r\n1,2\r\n"
+
+17. StringUtils.abbreviate with a null marker: the javadoc, up to 3.22.0, gives abbreviate("abcdefg", null, *) = "abcdefg"
+abbreviate("abcdefg", null, 4) -> abcd
+abbreviate("abcdefghijklmno", null, 5, 4) -> fghi
+abbreviate("abcdefghijklmno", null, 0, 10) -> abcdefghij
+
+18. CSVFormat.INFORMIX_UNLOAD: the 1.14.1 javadoc calls it "a comma-delimited format" and lists setDelimiter(',')
+INFORMIX_UNLOAD.getDelimiterString() -> |
+
+19. Conversion.intToHexDigit: up to 3.21.0 the javadoc says "10 returns 'A'"
+intToHexDigit(10) -> 'a'
+
+Items 9, 10 and 17 on commons-lang3 3.20.0, the release before 3.21.0
+
+commons-lang3 3.20.0
+
+9. A ToStringStyle with "[", ", " and "]" for arrays appends a map {a=1, b=2}, a list [1, 2] and an array {1, 2}; Map.toString() gives {a=1, b=2}
+append(buffer, "m", map, true), then "l" and "x" -> m={a=1, b=2},l=[1, 2],x=[1, 2],
+
+10. LocaleUtils.toLocale on the string Java prints for sr-Latn-ME (sr_ME_#Latn)
+toLocale("sr_ME_#Latn") -> IllegalArgumentException: "Invalid locale format: sr_ME_#Latn"
+Locale.forLanguageTag("sr-Latn-ME"), for reference -> language 'sr', country 'ME', script 'Latn', variant ''
+toLocale("th_TH_#Thai"), which the project's testLang1823 asserts -> IllegalArgumentException: "Invalid locale format: th_TH_#Thai"
+the JDK's available locales whose toString() toLocale returns as another locale -> 0 [], and 51 for which it throws IllegalArgumentException
+
+17. StringUtils.abbreviate with a null marker: the javadoc, up to 3.22.0, gives abbreviate("abcdefg", null, *) = "abcdefg"
+abbreviate("abcdefg", null, 4) -> abcdefg
+abbreviate("abcdefghijklmno", null, 5, 4) -> abcdefghijklmno
+abbreviate("abcdefghijklmno", null, 0, 10) -> abcdefghijklmno
+
+Item 3 on commons-lang3 3.18.0, the release before 3.19.0
+
+commons-lang3 3.18.0
+
+3. MethodUtils.getMatchingMethod: C extends B extends A, and B overrides op(String) and wide(Object)
+getMatchingMethod(C.class, "op", String.class) -> B.op(String)
+C.class.getMethod("op", String.class), for reference -> B.op(String)
+getMatchingMethod(B.class, "op", String.class) -> B.op(String)
+getMatchingMethod(C.class, "wide", String.class) -> B.wide(Object)
+getMatchingMethod(C.class, "op", String.class).isAnnotationPresent(Marked.class), B.op being @Marked -> true
+
+Item 2 on commons-lang3 3.14.0, the release before 3.15.0
+
+commons-lang3 3.14.0
+
+2. ArrayUtils.removeAll: the javadoc says "a new array with the same elements of the input array except those at the specified positions"
+removeAll(new int[] {7, 8}, (int[]) null) -> NullPointerException
+removeAll(new String[] {"a", "b"}, (int[]) null) -> NullPointerException
+removeAll(new int[] {7, 8}, new int[0]) -> [7, 8]
+
+Item 1 on commons-lang3 3.12.0, the release before 3.13.0
+
+commons-lang3 3.12.0
+
+1. The Reader of asReader() on "abcdef": read(), skip(Long.MAX_VALUE), read(); Reader.skip should skip what is left
+java.io.StringReader, for reference -> read() 'a', skip(Long.MAX_VALUE) 5, then read() -1
+commons-lang3 text.StrBuilder -> read() 'a', skip(Long.MAX_VALUE) 9223372036854775807, then read() 'a'
+
+Item 1 on commons-text 1.9, the release before 1.10.0
+
+commons-text 1.9
+
+1. The Reader of asReader() on "abcdef": read(), skip(Long.MAX_VALUE), read(); Reader.skip should skip what is left
+java.io.StringReader, for reference -> read() 'a', skip(Long.MAX_VALUE) 5, then read() -1
+commons-text TextStringBuilder -> read() 'a', skip(Long.MAX_VALUE) 9223372036854775807, then read() 'a'
+commons-text StrBuilder -> read() 'a', skip(Long.MAX_VALUE) 9223372036854775807, then read() 'a'
