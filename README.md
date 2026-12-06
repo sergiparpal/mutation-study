@@ -343,6 +343,7 @@ values came from.
 | `bin/check-recurring-findings.sh` | runs, on the projects' latest releases, the behaviours that several find-faults runs named; output in `data/recurring-findings.txt` |
 | `bin/check-campaign8-findings.sh` | runs, on the projects' latest releases, the other behaviours that the eighth campaign's closing messages name; output in `data/campaign8-findings.txt` |
 | `bin/check-campaign10-findings.sh` | runs, on the projects' latest releases and on the release before each change, the other behaviours that the tenth campaign's closing messages name; output in `data/campaign10-findings.txt` |
+| `bin/check-campaign7-findings.sh` | runs, on recent releases of the projects and on an older release for each change, the other behaviours that the seventh campaign's closing messages name; output in `data/campaign7-findings.txt` |
 | `bin/report-figures.py` | recomputes most of the figures of §3 of the write-up from `data/` |
 | `bin/audit-trigger-leaks.py` | what the generated suites and run records give away about what the agent knew |
 
@@ -636,15 +637,18 @@ table above:
   that does not pass on the fix counts as a false alarm, and 65 of the 74 do
   not. In eight runs, though, what the findings show is another subject's
   fault, which a later fix repaired. In the seventh, 38 of the 42 do not pass
-  on the fixed version, and in two runs they show another bug's fault in the
-  same way. In the eighth all 66 are false alarms, and in 20 runs they show
+  on the fixed version, and in four runs they show another Defects4J bug's
+  fault in the same way, in two of them a bug outside the sample. In eight
+  more runs of the seventh, a later commit repaired a fault the findings
+  show. In the eighth all 66 are false alarms, and in 20 runs they show
   another subject's fault. In four more runs of the eighth, a later commit
   outside the pool repaired the fault the findings show. In the tenth, 28 of
   the 34 do not pass on the fix, and in two runs they show another subject's
   fault. In eight more runs of the tenth, a later commit repaired a fault the
-  findings show. Four behaviours that several runs name, and five more that
-  the tenth's runs name, are bugs the projects had not fixed, reported to them
-  in November and December 2026 (`data/README.md`). The count
+  findings show. Four behaviours that several runs name, five more that the
+  tenth's runs name and one that a seventh campaign run names are bugs the
+  projects had not fixed, reported to them in November and December 2026
+  (`data/README.md`). The count
   of false alarms is an upper bound on the findings that show no fault, not a
   measure of them. In the other direction, two seventh campaign runs name the
   fault and do not detect it: their tests expect a repaired behaviour other
