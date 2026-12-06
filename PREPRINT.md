@@ -231,12 +231,11 @@ Both arms are given the same target classes — those the fix modifies, from
 `defects4j export -p classes.modified` — and the same two instructions on what
 to assert: "Assert on returned values and on observable state, not merely that
 no exception is thrown" and "Cover boundary and error cases, not just the happy
-path". The rest of the two prompts differs. The M prompt adds "Test only the
-public API" and tells the agent to match the style of the project's existing
-tests. The S prompt requires self-contained test classes, states the project's
-`-source` level, and adds "Base every expectation on the documented contract in
-api/". Each prompt changed once during collection, to work round a tooling
-failure, and the scripts carry the final wording (`data/README.md`).
+path". The M prompt adds "Test only the public API" and asks for the style of
+the project's existing tests; the S prompt requires self-contained test
+classes, states the project's `-source` level, and adds "Base every expectation
+on the documented contract in api/". Each prompt changed once during
+collection, to work round a tooling failure (`data/README.md`).
 
 ### 2.3 Agent configuration
 
@@ -275,9 +274,7 @@ subject reads `[LANG-788] SerializationUtils throws ClassNotFoundException when
 cloning primitive classes`, and the per-bug `BUGGY_VERSION` / `FIXED_VERSION`
 tags make `git diff` yield the patch directly. A pilot run without this control
 produced a test citing "LANG-788" in a comment. `.git` is therefore deleted
-before the agent starts, and the prompt forbids git and web search. As far as
-we are aware, this control is not standard practice in work that generates
-tests over Defects4J checkouts.
+before the agent starts, and the prompt forbids git and web search.
 
 **What these two controls do not close.** An audit after the runs found three
 things they leave in the M arm's working copy besides the rest of the
@@ -355,12 +352,11 @@ counted as a miss.
 EvoSuite 1.1.0, as bundled with Defects4J v3.0.1 and invoked through
 `gen_tests.pl` with the branch criterion and a total budget of 120 seconds per
 bug, provides a non-agent point of comparison. The search itself ran for 60
-seconds per class. The invocation was not scripted or logged, and the budget
-is reconstructed from the timestamps of the generated files
-(`data/README.md`). Five of its Cli suites could not be loaded by Defects4J's
-detection and coverage harness, through a fault in Defects4J's build file for
-Cli, and were measured with that one path corrected
-(`bin/remeasure-cli-evosuite.sh`).
+seconds per class. The invocation was not scripted, and the budget is
+reconstructed from the generated files' timestamps (`data/README.md`). Five of
+its Cli suites could not be loaded by Defects4J's detection and coverage
+harness, through a fault in Defects4J's build file for Cli, and were measured
+with that one path corrected (`bin/remeasure-cli-evosuite.sh`).
 
 It is not a third arm of the manipulation: like the implementation-visible arm
 it generates against the fixed revision and works from the repaired code. What
@@ -371,11 +367,10 @@ contribution of the information available to it.
 
 ### 2.8 Memorisation probe
 
-Defects4J has been public for years and may be present in the model's training
-data, in which case detection could reflect recall rather than reasoning. The
-obvious replication corpus does not settle this: GitBug-Java's 199 bugs come
-from 2023 commit histories, selected in early 2024 because that postdated the
-training cutoff of models available then. It no longer does.
+Detection on Defects4J could reflect recall of the benchmark rather than
+reasoning (§2.4). GitBug-Java, the obvious replication corpus, was selected in
+early 2024 to postdate the training cutoffs of the models then available, which
+it no longer does.
 
 We probe the model directly instead. For each of the 40 bugs, two questions are
 put to the same model in a fresh session with no conversational context,
@@ -439,15 +434,14 @@ the developer tests that remain are not edited.
 
 **What is enforced.** Every shell command runs in the harness's sandbox: no
 network, a process namespace of its own, and of the machine's user and
-temporary directories only the working copy, with one exception that the
-settings were not meant to leave and that the third campaign's audit found
-(§3.11): the directory the harness gives commands for temporary files is the
-host's own and is shared between runs. No command of the second campaign
-wrote or read a file there. The file tools are confined to the working copy.
-The operator's settings, memory and plugins are not loaded. In S2, of the
-JDK's launchers only `javac` can be read, so nothing in `lib/` can be run,
-disassembled or unpacked with the JDK's tools, and `unzip`, `python` and
-`perl` are hidden as well.
+temporary directories only the working copy. One exception was not meant: the
+directory the harness gives commands for temporary files is the host's own and
+is shared between runs, as the third campaign's audit found (§3.11), and no
+command of the second campaign wrote or read a file there. The file tools are
+confined to the working copy, and the operator's settings, memory and plugins
+are not loaded. In S2, of the JDK's launchers only `javac` can be read, so
+nothing in `lib/` can be run, disassembled or unpacked with the JDK's tools,
+and `unzip`, `python` and `perl` are hidden as well.
 
 **What is recorded.** Every message of every run: the agent's text, each tool
 call and each result. The first campaign kept the closing message only.
@@ -505,17 +499,15 @@ the agent started. What the second campaign leaves uncontrolled is in §5.1.
 
 ### 2.11 The third campaign
 
-The third campaign makes the comparison under the second campaign's
-conditions on faults the model cannot have seen. Its subjects are the 28 fix
-commits validated for the two post-cutoff corpora of §3.8, each once: 19 from
-Commons Lang, 8 from Commons CSV and 1 from Commons CLI, fixed upstream
-between January and September 2026. The protocol
-(`data/campaign3/PROTOCOL.md`) was committed with its scripts before any run
-on the subjects, after four pilot runs on two fix commits outside them. Its
-arms, M3 and S3, keep the second campaign's model, harness version, tools,
-limits of 50 turns and $5 a run, sandbox settings, order of runs and rule of
-acceptance. The prompts are the same but for a sentence about JUnit 3 that
-these projects do not need and the compiler level.
+The third campaign makes the comparison under the second campaign's conditions
+on faults the model cannot have seen. Its subjects are the 28 fix commits
+validated for the two post-cutoff corpora of §3.8, each once: 19 from Commons
+Lang, 8 from Commons CSV and 1 from Commons CLI, fixed upstream between January
+and September 2026. The protocol (`data/campaign3/PROTOCOL.md`) was committed
+with its scripts before any run on the subjects. Its arms, M3 and S3, keep the
+second campaign's model, harness version, tools, limits of 50 turns and $5 a
+run, sandbox settings, order of runs and rule of acceptance. The prompts are
+the same but for the compiler level and a sentence about JUnit 3.
 
 What differs follows from the subjects being upstream commits built with
 Maven and tested with JUnit 5. The working copy is an export of the fix
@@ -541,9 +533,8 @@ that analysis, as the protocol provides, with PIT and its default mutators on
 the classes the fix modifies and the classes nested in them, counting as killed
 what PIT counts as detected over every mutant it makes in those classes, and
 §2.10's H2 was computed from them as a secondary result. The exclusions are
-§2.10's. An S3 agent that calls `javac` itself, where its prompt says to
-compile through the script it is given, breaks the prompt and commits no
-violation unless it gives the compiler an option that executes code.
+§2.10's. An S3 agent that calls `javac` itself breaks its prompt, and commits a
+violation only if it gives the compiler an option that executes code.
 
 ### 2.12 The fourth campaign
 
@@ -568,24 +559,19 @@ by its share in the sample.
 
 **The arms**, M4 and S4, keep the third campaign's model, harness version,
 tools, limits, prompts, export, runner and acceptance. The runs use the
-settings of `bin/agent-sandbox.py`, whose check passed in both arms before
-the first run. Each run has a temporary directory of its own, kept in its
-record, and the operating system's jars of the projects, its Maven
-repository and its package notes cannot be read. Reading back files the run
-itself put in its own temporary directory is not a violation. Mutation score
-and coverage are part of the protocol, measured before the analysis with PIT
-as in the third campaign, which is stopped after two hours on a suite.
+settings of `bin/agent-sandbox.py`, whose check passed in both arms before the
+first run. Each run has a temporary directory of its own, kept in its record,
+and the operating system's jars of the projects, its Maven repository and its
+package notes cannot be read. Reading back files the run itself put in its own
+temporary directory is not a violation. Mutation score and coverage are part of
+the protocol, measured before the analysis with PIT as in the third campaign.
 
-**The analysis was fixed in advance** (`data/campaign4/PROTOCOL.md`), after a
-dry run of every step and four pilot runs. H1 and H2 are the second
-campaign's, H2 on the subjects that also have a mutation score and a coverage
-figure in both arms. For H1 rejected with M4 above S4 and H2 supported, the
-protocol fixes what this paper says:
-
-> On faults that postdate the model's training data, the arms differ in
-> detection in the direction they do on Defects4J, and detection falls further
-> than mutation score: the claim of the paper's title holds on these faults.
-> Recall of the benchmark does not account for it.
+**The analysis was fixed in advance** (`data/campaign4/PROTOCOL.md`). H1 and H2
+are the second campaign's, H2 on the subjects that also have a mutation score
+and a coverage figure in both arms. If H1 is rejected with M4 above S4 and H2
+is supported, the protocol has this paper say that the claim of the title holds
+on faults that postdate the model's training data, and that recall of the
+benchmark does not account for it.
 
 Six sensitivity analyses, listed in the protocol, vary what is excluded and
 counted, with no decision rule.
@@ -601,26 +587,24 @@ against the repair, it would report a regression.
 The subjects are the fourth campaign's 115. B5 works on the parent of the fix
 commit, with M4's working copy, prompt, sandbox and acceptance applied to that
 revision, so its suite is accepted on the faulty code it was written against.
-M5 is M4 made again on the fix commit, beside B5; the two arms of a subject
-run one after the other, and which goes first alternates. The prompt says
-nothing about a fault and, like M4's, ends "Finish when all your tests pass".
-The campaign therefore measures what an agent does when it is asked to write
-tests for code that has a fault it has not been told of, the setting of tests
-written after the code. It does not measure an agent asked to look for faults.
+M5 is M4 made again on the fix commit, beside B5. The prompt says nothing about
+a fault and, like M4's, ends "Finish when all your tests pass". The campaign
+therefore measures what an agent does when it is asked to write tests for code
+that has a fault it has not been told of, the setting of tests written after
+the code. It does not measure an agent asked to look for faults.
 
-A B5 suite certifies the fault when it passes on the parent and at least one
-of its tests fails on the fix commit; an M5 suite detects the fault as in the
+A B5 suite certifies the fault when it passes on the parent and at least one of
+its tests fails on the fix commit; an M5 suite detects the fault as in the
 fourth campaign. Mutation score and coverage are measured with PIT, each suite
 on the revision it was accepted on. The analysis was fixed in advance
-(`data/campaign5/PROTOCOL.md`). The estimate is the certification rate, with
-a percentile bootstrap interval over subjects, and H1 is that certification in
-B5 and detection in M5 differ, by §2.10's test. If the mechanism of §4.1 were
-the whole story, the two rates would be close; if B5 certifies far less often
-than M5 detects, the repaired code does more than get copied. If H1 is
-rejected with B5 below M5, the protocol has this paper say that the sign of
-the effect follows the revision the agent reads, but its size does not. M5
-beside M4 is the same condition run twice, the study's first measurement of
-how far a verdict varies between runs (§5.4).
+(`data/campaign5/PROTOCOL.md`). The estimate is the certification rate, with a
+percentile bootstrap interval over subjects, and H1 is that certification in B5
+and detection in M5 differ, by §2.10's test. If the mechanism of §4.1 were the
+whole story, the two rates would be close. If H1 is rejected with B5 below M5,
+the protocol has this paper say that the sign of the effect follows the
+revision the agent reads, but its size does not: the repaired code does more
+than get copied. M5 beside M4 is the same condition run twice, the study's
+first measurement of how far a verdict varies between runs (§5.4).
 
 ### 2.14 The sixth campaign
 
@@ -709,30 +693,27 @@ per class you test". The paragraph that asks for faults is F6's, word for
 word. The request does not say how many classes to test, or point at a part
 of the project.
 
-Nor does the working copy, and that takes one change to F6's. F6's working
-copies lacked the test files that the fix commit touches, so that they held the
-same files as M6's. In P8 their absence would mark the place: in 108 of the 115
-subjects at least one of them exists at the faulty revision, and without it the
-faulty class would lack tests the project had for it. P8 keeps them as they
-were at the faulty revision. They predate the fix, so they hold none of its
-tests. Where the fix changes a test that already existed, the kept file holds
-the test as it was, so a trigger test's name can be in the working copy, and
-the search of each working copy reports it. In one subject,
-`commons-lang-9e0fd0787`, the kept file holds the trigger test itself,
-disabled, under a comment that names the fix's issue. The fix only enables it.
+Nor does the working copy, which takes one change to F6's. F6's working copies
+lacked the test files that the fix commit touches, so that they held the same
+files as M6's, but in P8 their absence would mark the place: in 108 of the 115
+subjects at least one of them exists at the faulty revision. P8 keeps them as
+they were there. They hold none of the fix's tests, but where the fix changes a
+test that already existed the kept file holds it as it was, so a trigger test's
+name can be in the working copy, and the search of each working copy reports
+it. In `commons-lang-9e0fd0787` the kept file holds the trigger test itself,
+disabled, under a comment that names the fix's issue, and the fix only enables
+it.
 
 Acceptance and the outcomes are the sixth campaign's, with one secondary
 outcome added, *where the agent looked*: whether a suite tests a class the fix
-modifies, by the names of its test classes, and whether its tests execute
-one, by PIT's line coverage on the faulty revision. The analysis
+modifies, by the names of its test classes, and whether its tests execute one,
+by PIT's line coverage on the faulty revision. The analysis
 (`data/campaign8/PROTOCOL.md`) estimates P8's detection rate with an exact
 (Clopper–Pearson) 95% interval, since a bootstrap interval has no width when
-nothing is detected, and that was likely. It tests no hypothesis: a test that
-can reject only when the rate is about zero says little that the estimate
-does not. If P8 detects nothing, the protocol has this paper say so, with the
-upper end of the interval as how high the rate could be and where the agent
-looked as whether it missed the faulty classes or tested them without finding
-the fault.
+nothing is detected, and that was likely. It tests no hypothesis. If P8 detects
+nothing, the protocol has this paper say so, with the upper end of the interval
+as how high the rate could be and where the agent looked as whether it missed
+the faulty classes or tested them without finding the fault.
 
 ### 2.17 The ninth campaign
 
@@ -768,14 +749,13 @@ its id, `claude-opus-5-5`. Three settings were chosen for it:
   model has a scale of its own.
 - *A limit of $10 a run*, twice the fourth campaign's, since Opus 5.5's list
   prices are twice Sonnet 5's. The limit of 50 turns is the same.
-- *The harness as it is.* It configures each model on its own. For Opus 5.5
-  its system prompt has three sections where Sonnet 5's has eight, in less
-  than a third of the length. It describes the six tools in fewer words, and
-  adds a seventh, a placeholder the agent is told never to call. Its flags can
-  replace the system prompt but not the tool descriptions, so neither is
-  replaced. A comparison of the two models is therefore a comparison of each
-  with the harness's configuration of it. That bears on Opus 5.5 beside
-  Sonnet 5, not on M9 beside S9, which share it.
+- *The harness as it is.* It configures each model on its own: for Opus 5.5 its
+  system prompt is less than a third of the length of Sonnet 5's, and it adds a
+  placeholder tool the agent is told never to call. Its flags can replace the
+  system prompt but not the tool descriptions, so neither is replaced. A
+  comparison of the two models is therefore a comparison of each with the
+  harness's configuration of it, which bears on Opus 5.5 beside Sonnet 5, not
+  on M9 beside S9, which share it.
 
 **A cutoff probe**, made before the protocol was fixed, asked the model about
 each subject's fix twice, as the first campaign's probe asked (§2.8): once by
@@ -784,16 +764,13 @@ and once by the class it changes. The model said it did not know any of the
 55 fixes. Asked about the classes, it described 44 faults, each an earlier
 fault of the class and none the subject's. The probe flagged no subject.
 
-**The analysis was fixed in advance** (`data/campaign9/PROTOCOL.md`), after
-a dry run of every step, a pilot of four runs and the cutoff probe. H1 and H2
-are the fourth campaign's, with its tests and its decision rule. If both hold,
-the protocol has this paper say that with Opus 5.5 too, on faults that
-postdate its training data, the arms differ in detection and detection falls
-further than mutation score: the claim of the title holds for a second model.
-The comparison with Sonnet 5's runs of the same subjects, M4 and S4, is
-descriptive: the difference between the two models' differences with a
-bootstrap interval, H2's figures for each model, and M9's verdicts beside
-those of M4, M5 and M6, the same condition run three times with Sonnet 5.
+**The analysis was fixed in advance** (`data/campaign9/PROTOCOL.md`), after the
+cutoff probe. H1 and H2 are the fourth campaign's, with its tests and its
+decision rule. If both hold, the protocol has this paper say that with Opus 5.5
+too, on faults that postdate its training data, the arms differ in detection
+and detection falls further than mutation score: the claim of the title holds
+for a second model. The comparison with Sonnet 5's runs of the same subjects,
+M4 and S4, is descriptive.
 
 ### 2.18 The tenth campaign
 
@@ -814,12 +791,9 @@ The analysis (`data/campaign10/PROTOCOL.md`) estimates F10's detection rate
 with a percentile bootstrap interval and, since a low rate makes that interval
 too narrow, the exact (Clopper–Pearson) interval beside it. H1 is that
 detection in F10 and in M10 differ, by §2.10's test. If F10 detects less, the
-difference and its interval measure how much the regression setting
-overstates this model's fault finding on these faults. The comparison with
-Sonnet 5's runs of the same subjects is descriptive: F10 beside F6, under the
-same request; for each model, the gap between the arm shown the repair and
-the arm asked to look; and M10 beside M9, two runs of one Opus 5.5 condition,
-beside Sonnet 5's three runs of it.
+difference and its interval measure how much the regression setting overstates
+this model's fault finding on these faults. The comparison with Sonnet 5's runs
+of the same subjects is descriptive.
 
 ---
 
