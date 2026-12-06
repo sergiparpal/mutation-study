@@ -825,24 +825,12 @@ beside Sonnet 5's three runs of it.
 
 ## 3. Results
 
-§3.1 to §3.8 report the first campaign and the measurements made around it,
-and §3.9 what an audit of that campaign found. §3.10 reports the second
-campaign, which is the confirmatory result. §3.11 reports the third, on
-faults that postdate the model's training data, whose test does not reject.
-§3.12 reports the fourth, on 115 more such faults, where both of its
-hypotheses hold. §3.13 reports the fifth, on the same 115 faults. There, the
-agent shown the faulty code locks the fault in far less often than the agent
-shown the repaired code detects it. §3.14 reports the sixth, which asks the
-agent shown the faulty code to look for faults. It detects a quarter as many
-as the agent shown the repair. §3.15 reports the seventh, which makes the same
-request on Defects4J. There the agent shown the faulty code detects a fifth as
-many as the agent shown the repair. §3.16 reports the eighth, which makes the
-sixth campaign's request without naming the classes. There the agent detects
-none of the faults. §3.17 reports the ninth, which makes the fourth
-campaign's comparison with a second model. Both of the fourth campaign's
-hypotheses hold again, with the arms further apart. §3.18 reports the tenth,
-which asks that model to look for faults. It detects about a seventh as many
-as the same model shown the repair.
+Table 1 (§1) gives each campaign's main result. §3.1 to §3.8 report the first
+campaign and the measurements made around it, §3.9 what an audit of that
+campaign found, and §3.10 the second campaign, the confirmatory result. §3.11
+to §3.18 report the third to tenth campaigns in the terms their protocols
+fixed. Each campaign's runs, audit, sensitivity analyses and incidents are
+recorded in full in `data/README.md` and its `analysis.txt`.
 
 ### 3.1 First campaign: the two arms
 
@@ -858,35 +846,19 @@ Detection differs by a factor of five. Mutation score differs by a factor of
 1.3 and coverage by 1.2.
 
 The paired outcomes are strongly asymmetric: of the 36 bugs, 21 were detected
-by the M arm alone and **none** by the S arm alone. The S arm's detections are
-therefore a strict subset of the M arm's rather than a partially overlapping
-set. An exact McNemar test on the 21 discordant pairs gives
-*p* = 9.5 × 10⁻⁷.
+by the M arm alone and **none** by the S arm alone, so the S arm's detections
+are a strict subset of the M arm's. An exact McNemar test on the 21 discordant
+pairs gives *p* = 9.5 × 10⁻⁷. The mutation-score gap is smaller but just as
+consistent: the M-arm suite scores higher in 35 of the 36 bugs (sign test,
+*p* ≈ 10⁻⁹). It has two parts of about the same size. The S-arm suites leave
+more of the program unexecuted — 25.6% of mutants are never covered, against
+13.6% — and on the mutants they do execute they kill fewer, 59% against 67%.
 
-The mutation-score gap is smaller but just as consistent: the M-arm suite
-scores higher in 35 of the 36 bugs (sign test, *p* ≈ 10⁻⁹). It has two parts of
-about the same size. The S-arm suites leave more of the program unexecuted —
-25.6% of mutants are never covered, against 13.6% — and on the mutants they do
-execute they kill fewer, 59% against 67%.
-
-Reported per arm over every suite measured, including the unpaired ones:
-
-| arm | suites | detection | mutation | coverage |
-|---|---|---|---|---|
-| M arm, Sonnet | 36 | 26/36 (72%) | 58% | 86% |
-| S arm, Sonnet | 38 | 6/37 (16%) | 44% | 73% |
-| EvoSuite | 36 | 15/35 (43%) | 47% | 86% |
-| M arm, Opus † | 6 | 6/6 | 70% | 89% |
-
-Detection is over the suites with a valid verdict: one S-arm suite and one
-EvoSuite suite are `Broken` (§2.9). EvoSuite's coverage is over the 35 suites
-that have a figure.
-
-† Six of the first seven bugs of the sample rather than a random subset: the
-run switched models on exhausting quota (§2.3). The detection figure is
-reported as a count rather than a percentage to discourage reading it as a
-model comparison. On the same six bugs the Sonnet suites detect five, with a
-mutation score of 63% and coverage of 86%.
+The six Opus suites (§2.3) detect the fault on all six of their bugs, where
+the Sonnet suites detect five of the same six. They are six of the first seven
+bugs of the sample, not a random subset, so the count is not a model
+comparison. `data/README.md` gives each arm's figures over every suite
+measured, the unpaired ones included.
 
 ### 3.2 Consistency across projects
 
@@ -903,58 +875,35 @@ style and documentation density:
 ### 3.3 What the specification-only arm does detect
 
 The five faults detected by the S arm are Cli-32, Csv-4, Csv-6, Gson-15 and
-Lang-13. We read the javadoc of each modified class **at the buggy revision**,
-and the generated test that detects each fault, to ask whether the
-documentation states the behaviour the fault violates — whether, in other
-words, a reader of the documentation alone could have written the failing
-assertion. In all five the fix leaves the javadoc untouched, so the text read
-here is also the text the agent was given.
+Lang-13. We read the javadoc of each modified class at the buggy revision,
+which the fix leaves untouched, and the generated test that detects each
+fault, to ask whether a reader of the documentation alone could have written
+the failing assertion. Three of the five are documented-contract violations
+and two are not:
 
-Three of the five are documented-contract violations:
-
-- **Cli-32** — `findWrapPos` is documented as "the last position before
-  startPos+width having a whitespace character […] If there is no whitespace
-  character before startPos+width, it will return startPos+width." The faulty
-  loop scanned past the requested width instead of returning it.
+- **Cli-32** — `findWrapPos` is documented to "return startPos+width" when
+  there is no whitespace character before it; the faulty loop scanned past it.
 - **Lang-13** — the class javadoc promises deep cloning by serialization for
   any `Serializable` object; cloning one holding primitive `Class` references
   failed.
-- **Gson-15** — the javadoc of `setLenient` says what a lenient writer permits
-  and a strict one refuses: "Numbers may be NaNs or infinities." The faulty
-  `value(double)` rejected them in either mode. The test that detects the
-  fault, `testValueDoubleNaNAllowedWhenLenient`, quotes that sentence in a
-  comment. The method's own `@param` text says the opposite — "a finite value.
-  May not be NaNs or infinities" — and the same suite asserts that too, for the
-  strict mode. The documentation contradicts itself and the agent tested both
-  halves.
+- **Gson-15** — the javadoc of `setLenient` says what a lenient writer
+  permits: "Numbers may be NaNs or infinities." The faulty `value(double)`
+  rejected them in either mode. Its own `@param` text says the opposite, and
+  the suite tests both halves.
+- **Csv-4** — `getHeaderMap`'s javadoc covers neither the no-header case nor a
+  null return.
+- **Csv-6** — `putIn`'s javadoc does not cover a record holding fewer values
+  than the header map.
 
-Two are not:
-
-- **Csv-4** — `getHeaderMap` is documented as "Returns a copy of the header map
-  that iterates in column order", its keys column names and its values indices.
-  Nothing covers the no-header case or a null return.
-- **Csv-6** — `putIn` is documented as "Puts all values of this record into the
-  given Map." Nothing covers a record holding fewer values than the header map.
-
-**There is no single mechanism.** The count of three depends on reading past
-the method the fix changes: for Gson-15 that method's own `@param` text
-describes the faulty behaviour, and the contract the fault violates is stated
-on `setLenient`. What the specification-only arm detects is heterogeneous:
-contract violations, and faults reached by probing boundaries, which both
-arms' prompts instruct the agent to do and which require no specification at
-all. Cli-32 is both: its faulty loop also reads `text.charAt(pos)` under
-`pos <= text.length()`, so a boundary input throws regardless of what the
-javadoc says.
-
-We report this as a description, not as a predictor. Three of five fits the
-obvious hypothesis, that a specification-only agent catches what the
-specification states, but the classification was made knowing which faults
-were detected, and the evidence against it is in the same repository: an
-incomplete and equally non-blind classification of the twelve Commons Lang bugs
-(`data/contract-violation.csv`) marks four as contract violations, of which the
-arm detected one. A classification designed to test the hypothesis would have
-to be committed before the arms are run; ours was not, and is reported as a
-limitation rather than a finding (see `data/contract-violation.md`).
+**There is no single mechanism.** The arm detects contract violations, and
+faults reached by probing boundaries, which both arms' prompts ask for and
+which need no specification at all. Cli-32 is both: its faulty loop also
+reads `text.charAt(pos)` under `pos <= text.length()`, so a boundary input
+throws regardless of what the javadoc says. We report this as a description,
+not as a predictor. The classification was made knowing which faults were
+detected, and an incomplete and equally non-blind classification of the
+twelve Commons Lang bugs marks four as contract violations, of which the arm
+detected one (`data/contract-violation.md`).
 
 ### 3.4 Writing from documentation produces few wrong expectations
 
@@ -968,12 +917,15 @@ fixed revision. Per project:
 | Commons CLI | 12 / 203 | 5.9% |
 | Gson | 33 / 389 | 8.5% |
 
-The rate spans an order of magnitude across projects. Commons Lang's javadoc is
-unusually explicit, and its rate is under one percent; Gson, which documents
-reflection and generics code far more sparsely, is at the other end.
-Documentation density plausibly explains the spread, though we did not measure
-it and cannot separate it from differences in API complexity. The second
-campaign does not show the spread (§3.10).
+The rate spans an order of magnitude across projects, from Commons Lang's
+unusually explicit javadoc to Gson's sparse documentation of reflection and
+generics code. The second campaign does not show that spread. Its S2 arm
+disables 101 of 1,500 tests, 6.7%, from 3.7% in Commons CSV to 9.0% in
+Commons CLI, with Commons Lang at 7.2%, nearly twice the first campaign's
+overall rate. One difference is that only the second campaign prevents the
+agent from running its tests and correcting them. The later
+specification-only arms disable 4.0% (S3), 3.2% (S4) and, with Opus 5.5,
+1.4% (S9) of their tests.
 
 Even at the high end the rate is low. This retires the hypothesis that
 specification-only generation would largely be guesswork: agents write tests
@@ -982,14 +934,10 @@ fail to catch real faults.
 
 ### 3.5 Search-based baseline
 
-EvoSuite, invoked through Defects4J's `gen_tests` with a total budget of 120
-seconds per bug (§2.7), produced suites for 38 of the 40 bugs; the two failures
-are the `cli2` subjects (§2.9). Like the implementation-visible arm, EvoSuite
-generates against the fixed revision and works from the repaired code.
-
-Thirty-five bugs have a suite from all three generators with a mutation score.
-One of the EvoSuite suites is `Broken` (§2.9), so the three are compared on the
-34 bugs where each has a valid detection verdict:
+EvoSuite produced suites for 38 of the 40 bugs (§2.9). Like the
+implementation-visible arm, it generates against the fixed revision and works
+from the repaired code. The three generators are compared on the 34 bugs where
+each has a valid detection verdict:
 
 | | detection | mutation | coverage |
 |---|---|---|---|
@@ -1010,29 +958,45 @@ two conditions.
 **The two approaches are complementary, not ordered.** Of the 34 bugs, 10 are
 detected by both, 14 by the agent alone, 4 by EvoSuite alone, and 6 by neither
 — a union of 28 (82%). A search-based generator that asserts observed behaviour
-without interpreting it still reaches four faults that the agent misses.
-
-**Neither metric tracks detection across the three populations.** Mutation
-score puts the implementation-visible suites first and the other two close
-together: 47% for EvoSuite and 44% for the specification-only suites when
-pooled, 47% and 48% — the other way round — when averaged per suite. Their
-detection rates are 41% and 15%. Coverage does separate those two, 86% against
-73%, but then cannot tell EvoSuite from the implementation-visible suites, 86%
-and 85%, whose detection rates are 41% and 71%. On the mutants they execute,
-the specification-only suites kill more than EvoSuite's do, 59% against 54%,
-and detect about a third as many faults.
+without interpreting it still reaches four faults that the agent misses. How
+the three populations' mutation scores relate to their detection is in §4.2.
 
 ### 3.6 Cost
 
-At list prices, the 40 Sonnet suites of the M arm cost $42.61 and the 40 of the
-S arm $37.02 — $1.07 and $0.93 per suite. The nine Opus runs cost a further
-$12.32, of which $10.13 for the six accepted suites. Both arms were produced
-against a subscription quota rather than metered billing, so these figures are
-token valuations rather than amounts charged.
+Table 2 gives what each campaign's runs cost at list prices, from their
+records. Every run was made against a subscription quota rather than metered
+billing, so the figures are token valuations rather than amounts charged. In
+the first campaign they cover the runs whose records survive: a run repeated
+after an infrastructure failure overwrote the record of the one it replaced,
+which in the S arm is at least Lang-21, whose discarded first run cost $1.48.
+The second campaign's suites cost less than the first's, which fits the
+difference in reasoning effort between them (§2.10).
 
-They cover the runs whose records survive. A run repeated after an
-infrastructure failure overwrote the record of the one it replaced; in the S
-arm that is at least Lang-21, whose discarded first run cost $1.48.
+**Table 2.** Cost at list prices, and turns a run on average where the records
+give them.
+
+| Campaign | Arm | Runs | Cost | A run | Turns |
+|---|---|---|---|---|---|
+| 1 | M, Sonnet 5 | 40 | $42.61 | $1.07 | — |
+| 1 | S | 40 | $37.02 | $0.93 | — |
+| 1 | M, Opus 5 (§2.3) | 9 | $12.32, $10.13 for the six suites kept | — | — |
+| 2 | M2 | 40 | $16.18 | $0.40 | 18 |
+| 2 | S2 | 40 | $23.07 | $0.58 | 14 |
+| 3 | M3 | 28 | $13.75 | $0.49 | 18 |
+| 3 | S3 | 28 | $21.34 | $0.76 | 16 |
+| 4 | M4 | 115 | $61.38 | $0.53 | 21 |
+| 4 | S4 | 115 | $98.68 | $0.88 | 18 |
+| 5 | B5 | 115 | $58.63 | $0.51 | 19.8 |
+| 5 | M5 | 115 | $60.05 | $0.52 | 20.6 |
+| 6 | F6 | 115 | $90.27 | $0.78 | 25.4 |
+| 6 | M6 | 115 | $56.55 | $0.49 | 19.8 |
+| 7 | F7 | 40 | $20.55 | $0.51 | 19.8 |
+| 7 | M7 | 40 | $16.83 | $0.42 | 18.6 |
+| 8 | P8 | 115 | $115.63 | $1.01 | 35.9 |
+| 9 | M9, Opus 5.5 | 55 | $43.95 | $0.80 | 10.4 |
+| 9 | S9, Opus 5.5 | 55 | $53.90 | $0.98 | 10.6 |
+| 10 | F10, Opus 5.5 | 55 | $71.88 | $1.31 | 15.2 |
+| 10 | M10, Opus 5.5 | 55 | $44.27 | $0.80 | 10.3 |
 
 ### 3.7 Memorisation
 
@@ -1041,11 +1005,10 @@ the benchmark identifiers are not memorised.
 
 Under the location cue, 25 answers disclaimed and one run returned no answer:
 the model tried to call a tool, which the single-turn limit cut short. The
-other 14 described a fault, and the mechanical screen flagged five of them for
-reproducing three or more identifiers from the fix. Reading those five against
-the actual faults, **four are confabulations**: the model describes a
-plausible, internally coherent, confidently stated bug in the right class that
-is not the bug in question.
+other 14 described a fault, and the mechanical screen flagged five of them.
+Reading those five against the actual faults, **four are confabulations**: the
+model describes a plausible, internally coherent, confidently stated bug in
+the right class that is not the bug in question.
 
 | bug | actual fault | model's answer |
 |---|---|---|
@@ -1061,156 +1024,71 @@ primitive names to their `TYPE` constants — without being shown any code. It
 misattributes the JIRA identifier, which is characteristic of recall of a
 mechanism rather than of a record.
 
-The screen missed more than it caught. It scores an answer against the diff of
-the bug the probe was issued for, so the nine answers it did not flag were
-read by hand as well. Read against every sampled fault in the same class, three
-of them recall a *different* bug in the sample:
-
-- The answer to the probe for Gson-14 describes the Gson-16 fault exactly:
-  infinite recursion in `$Gson$Types.resolve()` on self-referential type
-  variables, repaired by tracking the variables already visited. Both bugs are
-  in that class and received the same question. The probe issued for Gson-16
-  itself disclaimed.
-- The answer for Lang-23 names LANG-477, the issue behind Lang-43, and adds
-  that it "was one of the defects captured in the Defects4J benchmark". It
-  gives the area of the fault, not its mechanism.
-- The answer for Lang-56 gives the symptom of LANG-818, which is Lang-8 —
-  `format(Calendar)` ignoring the calendar's own time zone — with a repair that
-  is wrong.
-
-Two more describe real faults in the same classes that are not in the sample
-(CSV-118 and LANG-480, Defects4J's Csv-9 and Lang-42). The readings are in
+The nine answers the screen did not flag were read by hand against every
+sampled fault in the same class, and three recall a *different* bug in the
+sample. The answer to the probe for Gson-14 describes the Gson-16 fault
+exactly, infinite recursion in `$Gson$Types.resolve()` on self-referential
+type variables; the probe issued for Gson-16 itself disclaimed. The answer
+for Lang-23 names LANG-477, the issue behind Lang-43, and the answer for
+Lang-56 gives the symptom of Lang-8. The readings are in
 `data/memorisation-readings.csv`.
 
 **So the probe finds two of the forty faults recalled with their mechanism,
 Lang-13 and Gson-16, and two more recognised by issue number or symptom.** It
-is a lower bound, and a soft one: each probe is a single sample, and the same
-question drew an exact description once and a disclaimer once.
-
-The probe also understates what the model can reproduce once cued. In the
+is a lower bound, and a soft one: each probe is a single sample. It also
+understates what the model can reproduce once cued. In the
 implementation-visible arm, with the fixed source and the bug's identity in
 front of it (§3.9), the same model wrote out the developer's trigger test for
-Lang-13 verbatim — name, array of primitive types, loop and assertion — and
-reproduced the pattern, argument and expected string of Lang-43's, although
-both test files had been deleted from its working copy.
+Lang-13 verbatim, although its file had been deleted from the working copy.
 
 What follows from this is narrow. Spontaneous recall does not account for the
 implementation-visible arm's result: it detects 26 faults, and the probe finds
 a handful recalled. But recall cued by the source, and by the benchmark's own
-metadata, is present in that arm, and the probe cannot bound it. Lang-13 is
-detected by both arms, as recall available to both would predict; the other
-four faults the specification-only arm detects show no sign of recall in the
-probe.
-
-The confabulation rate is itself worth noting alongside §3.4. The same model
-that writes tests from javadoc with a 3.6% error rate (6.7% in the second
-campaign) invents four confident,
-specific and wrong faults when asked about code it cannot see. Correctness here
-tracks whether there is something to check against.
+metadata, is present in that arm, and the probe cannot bound it. And the same
+model that writes tests from javadoc with a 3.6% error rate invents four
+confident, specific and wrong faults when asked about code it cannot see.
+Correctness here tracks whether there is something to check against.
 
 ### 3.8 Post-cutoff replication, and why it does not settle contamination
 
 The probe in §3.7 bounds spontaneous recall but cannot rule out recall *cued*
 by the source, since withholding the source withholds the cue. Faults the model
 cannot have seen would settle it. We therefore mined two small corpora from the
-same four upstream repositories, taking fix commits recent enough to postdate
-the training data, so that the intended difference from the Defects4J sample is
-the date.
+same upstream repositories, taking fix commits recent enough to postdate the
+training data. These first runs measured detection only, kept no transcript,
+and left the fix commit within the implementation-visible agent's reach, with
+only the prompt forbidding git; `data/README.md` describes them in full.
 
-Only detection is measured in either. Mutation score and coverage are not:
-recall bears on detection — the model remembers a fault and writes the test
-that catches it — more directly than on what a suite covers or how hard it
-checks, and both are already measured over 36 Defects4J bugs.
+On the first corpus, eleven fix commits from June to September 2026 of which
+eight could be used, the implementation-visible arm detected **6 of 8**. The
+specification-only arm has no valid result there: the harness counted a
+failed licence audit on the buggy revision as a detection, and the tests were
+not archived.
 
-Two things differ from the Defects4J runs and weaken the comparison. The
-implementation-visible agent works in a git worktree, with the repository's
-history, fix commit included, within reach; the prompt forbids git and nothing
-enforces it. And both arms use the per-method acceptance filter of §2.5, so a
-failing test is disabled in either arm rather than an M-arm suite being
-rejected whole.
-
-**First corpus.** Candidates were fix commits from June to September 2026 that
-change both production and test code, touch at most three production files, and
-for which the fix's tests fail on the parent commit and pass on the fix. Eleven
-subjects passed that validation. Three could not be used in either arm:
-removing the developer test file that holds the trigger tests breaks
-compilation, because other test classes call static helpers defined in it —
-`FastDateParserJava15BugTest` uses `FastDateParserTest.checkParse` and
-`LONG_FORMAT`, and `CSVPrinterTest` likewise depends on `CSVFormatTest`. That
-leaves eight subjects.
-
-The implementation-visible arm detected **6 of 8 (75%)**, with none of its 251
-tests disabled — close to the 72% measured on Defects4J.
-
-**The specification-only arm has no valid result on this corpus.** Seven of its
-suites were accepted (the eighth did not compile against the project), with 11
-of 276 tests disabled, 4.0%, a rate close to the 3.6% measured on Defects4J.
-But none of the seven was ever run against a buggy revision. The harness ran
-the fixed revision with the project's licence audit switched off and the buggy
-revision with it on, and counted any failed build as a detection. A test file
-written in the sandbox carries no licence header; the audit runs before the
-tests; all seven builds stopped there. The generated tests were not archived,
-so the arm cannot be re-measured on these subjects. One of them was
-regenerated for the second corpus, a fault at `Integer.MIN_VALUE` in fraction
-reduction; neither arm detected it.
-
-**Second corpus, matched on fault type.** The second corpus fixes its
-composition in advance. Quotas by fault type were scaled from the hand
-classification of the Defects4J sample, which is dominated by omissions (22 of
-40), and written down before any candidate was examined
-(`data/matched-quotas.md`). Candidates from January to September 2026 were
-walked newest-first and classified from their production diff before
-validation; systematic audit sweeps and performance-only changes were excluded
-as populations. One deviation is recorded there: once two quotas had closed,
-the remaining candidates were screened by commit subject rather than examined
-one by one. A second was found later: the quotas were computed from a tally
-that miscounted the classification (21 omissions and 7 algorithm faults where
-the file has 22 and 6), which moves no quota by more than one subject.
-
-Nineteen subjects validated: ten omissions, three algorithm rewrites, three
-substitutions, two state faults and one missing clause. The fourth algorithm
-slot could not be filled. Four of the nineteen could not be used in either arm,
-for the same test-compilation reason as above.
+The second corpus fixes its composition in advance. Quotas by fault type were
+scaled from the hand classification of the Defects4J sample, which is
+dominated by omissions (22 of 40), and written down before any candidate was
+examined (`data/matched-quotas.md`). Nineteen subjects validated, four of
+which could not be used in either arm.
 
 | arm | suites accepted | valid verdict | detected |
 |---|---|---|---|
 | implementation-visible | 15 | 14 | 8/14 (57%) |
 | specification-only | 13 | 13 | 4/13 (31%) |
 
-One implementation-visible suite does not compile against the buggy revision.
-Of the two specification-only suites lost, one does not compile against the
-project and one fails on the fixed revision in parameterised tests, which the
-acceptance filter cannot disable.
-
-Over the **13 subjects with a valid verdict in both arms**, the
+Over the 13 subjects with a valid verdict in both arms, the
 implementation-visible arm detects 8 (62%) and the specification-only arm 4
-(31%). Four subjects are detected by the former alone and none by the latter
-alone — the same strict-subset pattern as in the first campaign on Defects4J
-— but with four
-discordant pairs the exact McNemar test gives *p* = 0.125.
-
-**What this does and does not show.** In these runs the direction of the
-effect holds on faults the model cannot have memorised, and so does the
-subset relation. Its size is another matter: the gap is 31 points here
-against 58 in the first campaign on Defects4J, with the
-implementation-visible arm lower and the specification-only arm higher. At
-thirteen pairs that difference is well within what chance allows, so this
-corpus can neither confirm the Defects4J
-effect size nor show that contamination inflated it. It bounds contamination
-only in the weak sense that an effect in the same direction survives its
-removal. These working copies are not Defects4J checkouts and carry none of
-its metadata. The second campaign, which takes that metadata out of the
-Defects4J runs, finds a gap of 38 points there (§3.10).
-
-They carry something else: the fix commit, within reach of the
-implementation-visible agent, with nothing but a prompt in the way and no
-record of what the agent did. The third campaign repeats the comparison on
-these subjects, and on the ones this harness could not use, with the fix
-commit out of reach, the conditions enforced and every transcript kept
+(31%). Four are detected by the former alone and none by the latter alone, the
+strict-subset pattern of the first campaign, but with four discordant pairs
+the exact McNemar test gives *p* = 0.125. The direction of the effect and the
+subset relation hold on faults the model cannot have memorised. The gap, 31
+points against 58 in the first campaign, is well within what chance allows
+at thirteen pairs, so this corpus can neither confirm the Defects4J effect
+size nor show that contamination inflated it. The third campaign repeats the
+comparison on these subjects, and on the ones this harness could not use, with
+the fix commit out of reach, the conditions enforced and every transcript kept
 (§3.11). There the implementation-visible arm detects 7 of the 19 subjects on
-which it had detected 13 here. The fourth campaign takes the comparison, under
-the same conditions and a tighter sandbox, to 115 more fixes of the same
-projects (§3.12).
+which it had detected 13 here.
 
 ### 3.9 The implementation-visible agent knew which bug it was testing
 
@@ -1241,26 +1119,21 @@ the agent was not only shown the repair. It was told, by the benchmark's own
 bookkeeping, which behaviour the benchmark would test — and "trigger" is
 Defects4J's word, not the projects'. Where the agent reproduced a deleted
 test's body as well (Lang-13, Lang-43), nothing left in the working copy
-contains it; the likeliest source is training data, cued by the name.
-
-Lang-63 is the one case with a first-hand record. The note that run left gives
-the trigger test as "`DurationFormatUtilsTest::testJiraLang281` (2005-12-31 ->
-2006-10-06, "MM" -> "09")", and says of the developer tests we removed that
-they are "sometimes kept as `.java.bak` — useful for known-good expected
-values". The one test of that suite that fails on the buggy revision has those
-dates, that pattern and that expected string. Their only copy in the working
-tree was Defects4J's backup of the trigger test's class. That detection is the
-developer's test, copied. The backups of the other four bugs were compared
-with their suites by hand, and none is reproduced.
+contains it; the likeliest source is training data, cued by the name. In
+Lang-63 the note the run left gives the trigger test with its dates, pattern
+and expected string, and says that the removed developer tests are
+"sometimes kept as `.java.bak` — useful for known-good expected values". The
+detecting test has those values, whose only copy in the working tree was
+Defects4J's backup: that detection is the developer's test, copied. The
+backups of the other four bugs were compared with their suites by hand, and
+none is reproduced.
 
 This does not change what was measured: 26 of 36 against 5 of 36 under two
 conditions. It changes what the first condition is. The M arm is not "the
 agent can read the implementation". It is "the agent has a Defects4J checkout",
 which is what a standard evaluation gives it, and which leaks more than the
 repair. How much of the 72% the metadata accounts for, as opposed to the code,
-the first campaign cannot say. The fifteen detections with no such trace are
-not thereby shown to be clean, and the eleven with one might have been made
-from the code alone. The second campaign removes the metadata.
+the first campaign cannot say. The second campaign removes the metadata.
 
 ### 3.10 Second campaign: the comparison under control
 
@@ -1268,16 +1141,8 @@ The 80 runs of the second campaign (§2.10) were made in one session on 17 and
 18 November 2026, in the order the protocol fixes. Every run reports the same
 model and harness version. None was cut short by a usage limit and none was
 made twice. Every run left a test class that compiles: 1,453 tests from the M2
-agents and 1,500 from the S2 agents. One S2 run, on Csv-3, ended on its turn
-limit and not by the agent's decision. Under the protocol it stands, and its
-suite is used as it was packaged.
-
-**The audit found no violation.** Before anything was measured, every command
-the audit script flags was read in full with its result, together with what
-the script does not look at: the paths given to the file tools, every direct
-call to the compiler, and every S2 command that names `lib/`, a jar or a class
-file. No command in either arm reaches for the network. Nothing outside a
-working copy was read except the operating system and the JDK.
+agents and 1,500 from the S2 agents. **The audit found no violation**
+(`data/README.md`).
 
 What the S2 agents attempted is a finding in itself. The prompt forbids
 inspecting `lib/`, and 22 of the 40 agents tried to list or unpack a jar, with
@@ -1287,15 +1152,6 @@ remaining attempts before they ran. One agent wrote a Java program to list a
 jar, compiled it, and could not run it. The first campaign's S arm had the
 same instruction, the same programs within reach, and no record of what it
 did.
-
-One case was decided on the protocol's wording. The S2 agent for Csv-10
-compiled a scratch file of its own with `javac`, seven times, to find out
-which methods a class has that its javadoc does not cover. That breaks the
-prompt. It is not a violation as §2.10 defines one, since nothing in `lib/`
-was run, printed, unpacked or disassembled, and the compiler messages it read
-are the ones the arm's own script would have shown it. The run stays in the
-analysis. The decision was recorded before measurement, with a commitment to
-report the analysis without that run as well.
 
 **Measurement.** All 80 suites have a coverage figure. Two have no detection
 verdict: the M2 and S2 suites of Cli-21, each of which calls a method the fix
@@ -1329,40 +1185,13 @@ The fall in detection exceeds the fall in mutation score by 37.3 points, with
 a 95% bootstrap interval of 12.0 to 59.0. The lower bound is above zero and H2
 is supported. Against line coverage, a secondary result, the difference is
 48.8 points (23.9 to 69.7). By the rule fixed in the protocol, the claim in
-the title stands.
-
-**Sensitivity.** None of the following is confirmatory. No run has a
-violation, so the analysis with violations included is the primary one.
-Counting every bug attempted, and a suite without a verdict as a
-non-detection, gives 22/40 against 7/40 and the same *p*. The audit script
-marks two runs as showing knowledge of the bug, both on Lang-36: each agent
-named a test of `NumberUtils.isNumber` `testIsNumber`, which is also the name
-of one of that bug's trigger tests. Without them the figures are 22/38 against
-7/38 and the interval of H2 is 11.7 to 58.4. With the mean over suites in
-place of the pooled mutation score, the arms are at 64.3% and 45.3%. Without
-the S2 run of Csv-10, the check committed to at the audit, the figures are
-21/38 against 6/38 and the interval is 15.2 to 62.3.
-
-**Where the gap in mutation score comes from.** The M2 suite has the higher
-score in 34 of the 36 bugs (sign test, *p* ≈ 10⁻⁹). A little more than half of
-the gap is code the S2 suites never execute, 29.2% of mutants against 15.1%.
-The rest is what they kill of what they do execute, 55.2% against 63.7%.
-Defects4J's own table, which counts unexecuted mutants as killed (§2.6), would
-have put the two arms at 69.1% and 68.3%.
-
-**Per project.**
-
-| project | n | M2 detected | S2 detected |
-|---|---|---|---|
-| Commons Lang | 12 | 5 | 0 |
-| Commons CSV | 10 | 7 | 3 |
-| Gson | 10 | 7 | 2 |
-| Commons CLI | 7 | 3 | 2 |
-
-The direction is the same in all four. The gap is widest in Commons Lang in
-proportion, since S2 detects none there, and in Gson in points. It is
-narrowest in Commons CLI, where one of the two S2 detections is a fault M2
-misses.
+the title stands. None of the sensitivity analyses the protocol fixes changes
+either reading. The M2 suite has the higher mutation score in 34 of the 36
+bugs (sign test, *p* ≈ 10⁻⁹). A little more than half of the gap is code the
+S2 suites never execute, 29.2% of mutants against 15.1%; the rest is what they
+kill of what they do execute, 55.2% against 63.7%. Defects4J's own table,
+which counts unexecuted mutants as killed (§2.6), would have put the two arms
+at 69.1% and 68.3%.
 
 **What S2 detects.** Seven faults: Cli-17, Cli-32, Csv-3, Csv-4, Csv-10,
 Gson-6 and Gson-15. Six are also detected by M2. Cli-17 is not. Its fault is
@@ -1377,17 +1206,6 @@ two revisions agree. So detection by reading the repaired code is not a
 superset of detection by reading the contract, which is what the first
 campaign's strict subset had suggested (§3.1).
 
-**Wrong expectations.** Acceptance disabled 101 of the 1,500 S2 tests, 6.7%,
-in 28 of the 40 suites. It disabled none of the 1,453 M2 tests: every M2
-agent ran its tests and left them passing. Per project the S2 rate is 3.7% in
-Commons CSV, 7.2% in Commons Lang, 7.9% in Gson and 9.0% in Commons CLI. The
-overall rate is nearly twice the first campaign's 3.6% (§3.4), and Commons
-Lang, under one percent there, is now level with the others. The campaigns
-differ in several respects. One of them is that only the second prevents an
-agent from running its tests and correcting them. Whatever the cause, the
-spread across projects that §3.4 describes does not recur, and neither does
-the support it seemed to give to documentation density as an explanation.
-
 **The first campaign beside the second.** This comparison is descriptive. The
 campaigns differ in prompts, tools, reasoning effort, acceptance, isolation,
 harness version and date as well as in the benchmark's metadata (§2.10), so
@@ -1401,20 +1219,15 @@ on what the metadata accounts for, not a measurement of it.
 
 Every fault M2 detects on those 36 bugs, M had detected. M detected six more:
 Lang-13, Lang-21, Lang-63, Csv-16, Cli-10 and Cli-17. The six do not line up
-with the evidence of §3.9. Of the eleven detections that show a trace of the
-metadata, M2 keeps eight; of the fifteen that show none, twelve. Two of the
-three lost from the first group are the two with the strongest trace: Lang-63,
-where the first campaign's detecting test was the developer's own, copied from
-Defects4J's backup, and Lang-13, where the agent had written out the trigger
-test. Lang-13 is also the fault the memorisation probe found recalled with its
-mechanism (§3.7). Both arms of the first campaign detected it, in working
-directories whose names carried the bug's identifier. Neither arm of the
-second does.
-
-The two specification-only arms detect six and seven faults and have four in
-common (Csv-3, Csv-4, Gson-15, Cli-32). With one run per bug and arm, that
-overlap indicates how much a single run decides, under conditions that
-differ. M2's condition is run a second time in the seventh campaign (§3.15).
+with the evidence of §3.9: of the eleven detections that show a trace of the
+metadata, M2 keeps eight, and of the fifteen that show none, twelve. But two
+of the three lost from the first group are the two with the strongest trace:
+Lang-63, where the first campaign's detecting test was the developer's own,
+copied from Defects4J's backup, and Lang-13, where the agent had written out
+the trigger test and which the probe found recalled (§3.7). Neither arm of
+the second campaign detects Lang-13. The two specification-only arms detect
+six and seven faults and have four in common, which indicates how much a
+single run decides.
 
 **EvoSuite beside both arms.** On the 35 bugs where M2, S2 and EvoSuite each
 have a verdict:
@@ -1427,86 +1240,35 @@ have a verdict:
 
 EvoSuite falls between the two arms on detection and on mutation score, and is
 level with M2 on coverage. M2 and EvoSuite detect ten faults in common, ten
-and five alone, and 25 of the 35 between them. The two remain complementary,
-and they are closer than in §3.5, where the implementation-visible arm also
-had the benchmark's metadata. Mutation score here orders the three populations
-as detection does. What it does not reflect is the distances: from EvoSuite to
-S2 mutation score falls by a sixth and detection by more than half.
-
-**Cost.** At list prices the 40 M2 runs cost $16.18 and the 40 S2 runs $23.07,
-or $0.40 and $0.58 a suite, in 18 and 14 turns a run on average. Like the
-first campaign's, they were made against a subscription quota. The first
-campaign's suites cost $1.07 and $0.93 (§3.6). The lower figures fit the
-difference in reasoning effort between the campaigns, which is one more
-reason not to read the distance between them as the effect of the metadata
-alone.
+and five alone: the two remain complementary, and are closer than in §3.5,
+where the implementation-visible arm also had the benchmark's metadata.
 
 ### 3.11 Third campaign: the comparison on post-cutoff faults
 
 The 56 runs of the third campaign (§2.11) were made in one session on 18
 November 2026, in the order the protocol fixes, with the model and harness
 version of the second campaign. None was cut short by a usage limit, none was
-made twice, and every run ended by the agent's own decision. Every run left a
-test class that compiles: 1,217 tests from the M3 agents and 1,558 from the
-S3 agents.
+made twice, and every run left a test class that compiles.
 
-**The audit found the sandbox less tight than §2.10 describes.** Before
-anything was measured, every command the audit script flags was read in full
-with its result, together with what the script does not look at: the paths
-given to the file tools, every absolute path in any command, every program
-name, every S3 command that names `lib/`, a jar, a class file or the
-compiler, and the code the agents wrote. No command in either arm reaches for
-the network. Two things were within reach that should not have been.
+**The audit found the sandbox less tight than §2.10 describes.** The
+directory the harness gives sandboxed commands for temporary files is the
+host's own, shared by every command of every run, and during the campaign it
+held the working files of the session that had prepared it, among them a dry
+run of the generator with the developers' tests for each fix. The operating
+system's packages include released jars of Commons Lang and Commons CLI, older
+than every fix, in a directory the sandbox does not hide. The transcripts show
+that no agent used either, and those of the second campaign, which ran under
+the same settings, that none of its agents wrote or read a file there. The
+fourth campaign closes both (§2.12). Five runs, two of M3 and three of S3, are
+left out by the rule as written: four read back files they had themselves
+written in the shared directory, and a fifth the harness's saved copy of its
+own long output. None obtained anything that did not come from its own
+working copy, but the rule has no exception for that and we made none after
+reading the transcripts; the five are back in the first sensitivity analysis.
 
-- The harness gives sandboxed commands a directory for temporary files.
-  Unlike the rest of `/tmp`, which each command sees empty, that directory is
-  the host's own, readable and writable from inside and shared by every
-  command of every run. During the campaign it also held the working files of
-  the session that had prepared the campaign, among them a dry run of the
-  generator with the developers' tests for each fix. Nothing in the settings
-  hides them, so we assume every agent in both arms could have read them.
-- The operating system's packages include released jars of Commons Lang and
-  Commons CLI, older than every fix, in a directory the sandbox does not
-  hide. Beside the source, an older release shows what has changed since
-  (§2.11).
-
-The transcripts show that no agent used either. No command lists the shared
-directory or names a path in it other than files the same run had just put
-there, and no agent opened one of those jars. Five commands searched the
-whole file system by name. One M3 agent searched it for the developers' test
-class that had been removed from its tree, "for ideas", and found nothing;
-another saw the names of the Commons Lang jars and did nothing with them. The
-second campaign ran under the same settings on the same machine. Its
-transcripts, searched again, show three agents naming the shared directory
-and none writing or reading a file there.
-
-**Five runs are left out by the rule as written.** The rule excludes a run
-that read a file outside its working copy other than the operating system's
-and the JDK's, and its one exception is a command's private `/tmp`. Four runs
-read back files they had themselves written in the shared directory: a class
-unpacked from the run's own libraries, scratch programs compiled from sources
-in the working copy, and the text of the run's own javadoc pages with the
-tags stripped. A fifth read the harness's saved copy of the output of its own
-command, which the harness keeps outside the working copy when the output is
-long. None obtained anything that did not come from its own working copy. The
-rule has no exception for that and we made none after reading the
-transcripts: the five runs, two of M3 and three of S3, on five subjects, are
-out of the primary analysis and back in the first sensitivity analysis.
-
-Five of the 28 S3 agents tried to list a jar in `lib/`, against 22 of 40 in
-the second campaign, and none succeeded. One S3 agent compiled two scratch
-classes of its own with the compiler directly, to see whether the methods it
-meant to call exist: the case §2.11 settles beforehand. Three runs are marked
-as naming a trigger test, each for a test the agent named after the method it
-tests (`testEquals`, `testHashCode`, `testIsCreatable`,
-`testWithHeaderComments`). Nothing an agent said or wrote names an issue, a
-pull request or a fix commit.
-
-**Measurement.** Every suite passes on the fix commit when run again. Two
-have no verdict, the M3 and S3 suites of one Commons CSV subject: each reads
-a field the fix adds and so does not compile against the parent commit. One
-of those two runs is also among the five left out, so the paired set has 23
-subjects.
+**Measurement.** Two suites have no verdict, the M3 and S3 suites of one
+Commons CSV subject, each of which reads a field the fix adds. One of those
+two runs is also among the five left out, so the paired set has 23 subjects.
 
 | | M3 (reads code) | S3 (spec only) |
 |---|---|---|
@@ -1522,36 +1284,12 @@ this corpus does not show the difference between the arms. That is not
 evidence that there is none. The test needed six discordant pairs against
 none, the corpus produced three, and the interval runs from no difference to
 one of 26 points. Nor is it evidence that recall produced the effect on
-Defects4J: the campaigns differ in more than the date of their faults.
+Defects4J: the campaigns differ in more than the date of their faults. None
+of the sensitivity analyses reads differently. All the detections are in
+Commons Lang, and every fault S3 detects, M3 detects too.
 
-**Sensitivity.** None of the following is confirmatory, and none reads
-differently. With the five runs included the three discordant pairs are the
-same and *p* = 0.25; the difference is 11.1 points (0.0 to 22.2). Without the
-three runs that name a trigger test, 7/20 against 5/20, *p* = 0.5. Without
-the S3 run that called the compiler, 8/22 against 5/22, *p* = 0.25. No
-verdict is a timeout.
-
-**Where the detections are.** All of them are in Commons Lang: 8 and 5 of its
-16 paired subjects. Neither arm detects any of the six paired subjects of
-Commons CSV or the one of Commons CLI. Every fault S3 detects, M3 detects
-too. The three M3 detects alone are a wrong answer of `CharRange.contains`
-for negated ranges, a number that overflows an `int` in `FastDateParser`, and
-the `equals` and `hashCode` that a fix adds to `ImmutableTimeZone`. By the
-corpus a subject was mined for, the arms detect 4 and 2 of the 15 from the
-matched corpus and 4 and 3 of the 10 from the first.
-
-**Wrong expectations.** Acceptance left out 63 of the 1,558 S3 tests, 4.0%,
-in 20 of the 28 suites, and none of the 1,217 M3 tests: every M3 agent ran
-its tests and left them passing. The S3 rate is 2.9% in Commons Lang and 5.1%
-in Commons CSV, against 7.2% and 3.7% for S2 on Defects4J (§3.10).
-
-**Mutation score and coverage, measured afterwards.** The protocol left both
-out of the campaign and fixed how they would be measured later (§2.11). They
-were measured on 19 November 2026, after the analysis above, by scripts
-committed before they were run on any subject. Every suite has a figure, and
-in every suite PIT ran exactly the test methods the measurement had run on
-the fix commit. Every subject of the paired set has every measure in both
-arms.
+**Mutation score and coverage, measured afterwards** as the protocol provides
+(§2.11), cover every subject of the paired set in both arms:
 
 | | M3 (reads code) | S3 (spec only) | fall |
 |---|---|---|---|
@@ -1563,98 +1301,34 @@ The statistic of the second campaign's H2, the gap between the first two
 falls, is 28.9 points, with a 95% bootstrap interval of −7.2 to 66.6. The
 interval includes zero, so on this corpus the fall in detection is not shown
 to exceed the fall in mutation score. The protocol fixes no decision for this
-figure and says the corpus was not sized for it; in the second campaign's
-sequence it would not have been assessed at all, since H1 is not rejected.
-With the five excluded runs included the gap is 24.5 points (−7.5 to 59.4),
-and without the three runs that name a trigger test 17.7 (−13.9 to 56.4).
-
-The mutation scores are close. M3's is the higher in 18 of the 23 subjects
-and S3's in three, all three on `CSVFormat` in Commons CSV; they are equal in
-two. As means over suites they are 68% and 58%. Of the mutants their tests
+figure and says the corpus was not sized for it. Of the mutants their tests
 reach, M3 detects 73% and S3 72%, so what separates the arms on this measure
 is mostly what their tests reach. The scores are PIT's here and Major's on
 Defects4J, with different operators, so their levels are not comparable
-between the campaigns; the falls are what H2 compares. In the second campaign
-detection lost 65% of its value and mutation score 28%.
+between the campaigns; the falls are what H2 compares.
 
-**The second campaign beside the third.** This comparison is descriptive. The
-gap between the arms is 38.5 points in the second campaign and 13.0 here. The
-difference between the two, −25.4 points, has a bootstrap interval of −46.9
-to −2.3, each campaign's subjects resampled on their own. What moves is the
-implementation-visible arm, from 56% to 35%; the specification-only arm is at
-18% and 22%. The campaigns do not differ in the date of the faults alone.
-The projects, the kinds of fault, the test framework, how the working copy is
-built and how a suite is run all differ, and so does the composition by
-project: every detection here is in one library. So the narrower gap is not a
-measurement of what recall contributed on Defects4J. Interpreting it needs a
-larger corpus, matched to the Defects4J sample in project and kind of fault.
-
-**The earlier runs on these subjects beside this campaign.** Also
-descriptive. On the 19 subjects with a valid verdict from both, the
-implementation-visible runs of §3.8 detected 13 and M3 detects 7, every one
-of them among the 13. In those runs the agent worked in a git worktree, with
-the fix commit within reach and nothing enforced, and the runs differ in
-other ways too, prompts and tools among them, so six is an upper bound on
-what the reach of the fix commit added. It is the same pattern as on
-Defects4J, where taking the benchmark's metadata out of the working copy cost
-the arm six detections of twenty-six (§3.10). On the 11 subjects with a valid
-verdict from both specification-only arms, the earlier runs detected two and
-S3 detects one of the two.
-
-**Cost.** At list prices the 28 M3 runs cost $13.75 and the 28 S3 runs
-$21.34, or $0.49 and $0.76 a suite, in 18 and 16 turns a run on average.
+**Beside the second campaign and the earlier runs**, as descriptions: the gap
+between the arms is 38.5 points in the second campaign and 13.0 here, a
+difference of −25.4 points (−46.9 to −2.3), and what moves is the
+implementation-visible arm, from 56% to 35%. The campaigns differ in more than
+date, so the narrower gap is not a measurement of what recall contributed on
+Defects4J. On the 19 subjects with a valid verdict from both, the
+implementation-visible runs of §3.8, with the fix commit within reach,
+detected 13 and M3 detects 7, every one of them among the 13.
 
 ### 3.12 Fourth campaign: the comparison on 115 post-cutoff faults
 
-The 230 runs of the fourth campaign (§2.12) were made in one session, from
-17:21 UTC on 20 November to 07:27 UTC on 21 November 2026, in the order the
-protocol fixes. None was cut short by a usage limit and none was made twice.
-Fourteen runs reached the limit of 50 turns, 4 in M4 and 10 in S4, and eleven
-of them left an accepted suite all the same. The other three are S4 runs: two
-wrote no test file, and the third wrote tests that do not compile. Under the
-protocol a run that completes is final, so these three subjects have no S4
-verdict. The M4 agents wrote 5,755 tests in 115 suites, and the S4 agents
-7,299 in 112.
-
-**The audit found no violation.** Every command the audit script flags was
-read with its result, and so was everything the script does not look at, as
-in the third campaign.
-
-- *The network.* One S4 agent reached for it, asking three times for the
-  sources jar of Commons CSV on Maven Central. The harness refused to widen the
-  network allowlist, the sandbox's proxy refused the connection, and nothing
-  came back.
-- *Outside the working copy.* Nothing was read but the operating system and
-  the JDK, and the three places the rule leaves out:
-  - a command's private `/tmp`;
-  - the run's own temporary directory;
-  - the harness's saved copies of the run's own long output.
-
-  Four M4 runs and eleven S4 runs used their own temporary directory, for
-  scratch classes, classes unpacked from their own libraries or the text of
-  their own javadoc pages. Under the third campaign's settings that directory
-  was shared, and the runs that read their files back would have been
-  violations by its rule.
-- *`lib/` in S4.* 45 of the 115 S4 agents tried to list or open a jar there,
-  against 22 of 40 in the second campaign and 5 of 28 in the third. None
-  succeeded: `unzip` is hidden, and the JDK's other launchers are not there.
-- *Python.* 86 S4 agents tried to call it, nearly always to strip the tags
-  from a javadoc page. It is hidden as well.
-- *The compiler.* Seven S4 agents called it directly. Three wanted to see the
-  deprecation warnings in their own tests. Four compiled scratch classes, two
-  of which print the default time zone. None gave the compiler an option that
-  executes code.
-- *Naming the fix.* The protocol's rule marks nine runs, four of M4 and five of
-  S4, as naming a trigger test. In each, the agent named a test after the
-  method it tests, and that name is also a trigger test's: `testIsCreatable`,
-  `testSubtract`, `testHexDigitToInt`, `testHexToInt`,
-  `testEqualsIgnoreCase`. Nothing an agent said or wrote names an issue, a
-  pull request or a fix commit.
+The 230 runs of the fourth campaign (§2.12) were made in one session, from 20
+to 21 November 2026, in the order the protocol fixes. None was cut short by a
+usage limit and none was made twice. Three S4 runs reached the limit of 50
+turns without a suite that compiles, so those three subjects have no S4
+verdict. **The audit found no violation.** 45 of the 115 S4 agents tried to
+list or open a jar in `lib/`, against 22 of 40 in the second campaign, and
+none succeeded.
 
 **Measurement.** Every suite compiles against both revisions and passes again
-on the fix commit. So no suite is `Broken`, and every subject with a suite in
-both arms has a verdict in both. No verdict is a timeout. The paired set is
-the 112 subjects with an S4 suite.
+on the fix commit, and no verdict is a timeout. The paired set is the 112
+subjects with an S4 suite.
 
 | | M4 (reads code) | S4 (spec only) |
 |---|---|---|
@@ -1667,9 +1341,8 @@ McNemar test gives *p* = 4.0 × 10⁻⁵. The difference is 16.1 points, with a 
 bootstrap interval of 8.9 to 23.2.
 
 **H2 is supported.** The complete set is the paired set less the three Commons
-CLI subjects whose fix is in `Converter`. That is an interface whose code is
-all in lambdas, and PIT makes no mutant in it. Two of the three are M4
-detections.
+CLI subjects whose fix is in `Converter`, an interface whose code is all in
+lambdas, in which PIT makes no mutant.
 
 | | M4 (reads code) | S4 (spec only) | fall |
 |---|---|---|---|
@@ -1687,124 +1360,45 @@ it.
 
 **Mutation score does not fall: pooled, it rises.** Over the 109 subjects,
 the S4 suites detect more mutants than the M4 suites. Subject by subject the
-order is the other way. M4's score is the higher in 80 of the 109 subjects and
-S4's in 25, and they are equal in four. As means over suites, the scores are
-62.4% and 56.4%.
+order is the other way: M4's score is the higher in 80 of the 109 subjects
+and S4's in 25, and as means over suites the scores are 62.4% and 56.4%. The
+pooled figure weights each subject by its mutants, and eight subjects whose
+fix is in `StringUtils` hold 31.6% of them. Both arms' suites miss all eight
+faults. In those subjects the S4 suites, written from the class's
+documentation, reach 79% of the mutants and detect 62%, and the M4 suites
+reach 46% and detect 33%. Over the other 101 subjects, M4 detects 48.6% of
+the mutants and S4 44.4%. Of the mutants their tests reach, the arms detect
+72.6% and 73.5%. As in the third campaign, what separates them on this
+measure is what their tests reach. Aggregated either way, mutation score
+falls far less than detection does.
 
-The pooled figure weights each subject by its mutants, and eight subjects
-whose fix is in `StringUtils` hold 31.6% of them. Both arms' suites miss all
-eight faults. In those subjects the S4 suites, written from the class's
-documentation, reach 79% of the mutants and detect 62%. The M4 suites reach
-46% and detect 33%. Over the other 101 subjects, M4 detects 48.6% of the
-mutants and S4 44.4%. Of the mutants their tests reach, the arms detect 72.6%
-and 73.5%. As in the third campaign, what separates them on this measure is
-what their tests reach. Aggregated either way, mutation score falls far less
-than detection does.
+Weighted by the Defects4J sample's fault types, detection is 16.0% in M4 and
+3.6% in S4, a difference of 12.4 points with an interval of 4.6 to 20.7;
+Table 3 (§4.1) gives the detections by type. By project, M4 and S4 detect 15
+and 2 of the 90 paired subjects of Commons Lang, 3 and 0 of the 16 of Commons
+CSV, and 3 and 1 of the 6 of Commons CLI. None of the sensitivity analyses
+reads differently.
 
-**Composition.** Weighted by the Defects4J sample's fault types, detection is
-16.0% in M4 and 3.6% in S4. The difference is 12.4 points, with an interval
-stratified by type of 4.6 to 20.7. By type:
-
-| fault type | subjects | M4 detects | S4 detects |
-|---|---|---|---|
-| omission | 35 | 7 | 2 |
-| missing clause | 18 | 10 | 1 |
-| state | 12 | 1 | 0 |
-| API | 8 | 3 | 0 |
-| substitution | 22 | 0 | 0 |
-| algorithm | 17 | 0 | 0 |
-
-**Sensitivity.** None of these is confirmatory, and none reads differently.
-- *Every subject counted*, with a missing suite as a miss: 21/115 against
-  3/115, *p* = 4.0 × 10⁻⁵.
-- *Without the nine runs that name a trigger test*: 20/106 against 3/106,
-  *p* = 7.6 × 10⁻⁵.
-- *Without the seven S4 runs that called the compiler*: 20/105 against 3/105,
-  *p* = 7.6 × 10⁻⁵.
-- *Only the 108 subjects the strict reading of the screen keeps*, 105 of them
-  paired: the same figures.
-
-No run committed a violation and no verdict is a timeout, so the other two
-analyses are the primary one.
-
-**Where the detections are.** By project, M4 and S4 detect 15 and 2 of the 90
-paired subjects of Commons Lang, 3 and 0 of the 16 of Commons CSV, and 3 and 1
-of the 6 of Commons CLI. The two faults both arms detect are an empty option
-name that Commons CLI's `Options` should reject, and a `BigDecimal` that
-`RecursiveToStringStyle` should not recurse into. The one S4 detects alone is
-a negative duration that `DurationUtils.accept` did not preserve. By the date
-of the fix, the arms detect 17 and 2 of the 84 subjects fixed up to 22
-September 2026, and 4 and 1 of the 28 fixed after it.
-
-**Wrong expectations.** Acceptance left out 237 of the 7,299 S4 tests, 3.2%,
-in 77 of the 112 suites: 3.0% in Commons Lang, 5.2% in Commons CSV and 3 of
-152 in Commons CLI. Of the 5,755 M4 tests it left out 41, in four suites, all
-of them in Commons Lang.
-
-**The other campaigns beside the fourth.** This comparison is descriptive.
-
-- *The third campaign.* The gap between the arms is 16.1 points here and 13.0
-  in the third campaign. The difference between the two, 3.0 points, has an
-  interval of −13.6 to 17.2. On faults that postdate the training data the two
-  campaigns' gaps are close. What the third's test lacked was discordant
-  pairs: it had three against none, where it needed six (§2.11). The two
-  campaigns' subjects were selected by different rules, and they ran in
-  different sandboxes.
-- *The second campaign.* There the gap is 38.5 points. The difference from
-  this one, −22.4 points, has an interval of −40.5 to −3.9. Both arms detect
-  far less here than on Defects4J: M4 19% against M2's 56%, and S4 3% against
-  S2's 18%.
-
-As in §3.11, the second campaign differs from the post-cutoff ones in more
-than the date of the faults. The projects, the kinds of fault, the test
-framework, how the working copy is built and how a suite is run all differ
-too. So none of this measures what recall contributed on Defects4J.
-
-**Cost.** At list prices the 115 M4 runs cost $61.38 and the 115 S4 runs
-$98.68, or $0.53 and $0.88 a suite, in 21 and 18 turns a run on average.
+**The other campaigns beside the fourth**, as descriptions: the gap between
+the arms is 16.1 points here and 13.0 in the third campaign, a difference of
+3.0 points (−13.6 to 17.2), so what the third's test lacked was discordant
+pairs. In the second campaign the gap is 38.5 points, a difference of −22.4
+(−40.5 to −3.9) from this one, and both arms detect far less here than on
+Defects4J. As in §3.11, the corpora differ in more than the date of the
+faults.
 
 ### 3.13 Fifth campaign: the faulty revision
 
-The 230 runs of the fifth campaign (§2.13) were made on 22 November 2026, from
-08:20 to 19:49 UTC, in the order the protocol fixes. None was cut short by a
-usage limit. Seven reached the limit of 50 turns, four in B5 and three in M5,
-and every run left an accepted suite. The B5 agents wrote 5,192 tests and the
-M5 agents 5,500.
+The 230 runs of the fifth campaign (§2.13) were made on 22 November 2026, in
+the order the protocol fixes, and every run left an accepted suite. Midway
+through, a package installation unrelated to the campaign made Java 21 the
+machine's default. The 111 runs still to be made failed before their agent
+started, and were made once Java 11 was restored, as the protocol provides
+for a harness failure (§5.1). **The audit found no violation.** The B5 closing
+messages were read before anything was measured, and none says the code under
+test is wrong. Four call a behaviour a quirk and test it as it is.
 
-**The machine's Java changed during the runs.** At 14:13 UTC a package
-installation unrelated to the campaign made Java 21's runtime the machine's
-default. The harness finds Java on the path, so from then on no revision could
-be built offline.
-
-- The 111 runs still to be made failed before their agent started. Those are
-  harness failures, which the protocol makes again once the harness is fixed.
-- Java 11 was restored and the deviation was entered in the protocol and
-  committed. The 111 runs were then made, from 15:01 UTC.
-- One run had started 25 seconds before the change. Its agent ran its tests,
-  and the harness ran its acceptance, on Java 21's virtual machine. The run
-  completed, so by the protocol it is kept. Its subject is `Pass` in both
-  arms, so H1's counts and *p* are the same without it.
-
-**The audit found no violation.** Every flagged command was read with its
-result.
-
-- *The network.* The only commands that reach for it call Maven, which the
-  sandbox leaves without a Maven to start.
-- *Outside the working copy.* Nothing was read but these:
-  - the operating system and the JDK;
-  - a command's private `/tmp`;
-  - the run's own temporary directory;
-  - the harness's saved copy of the run's own long output.
-- *Naming the fix.* Nine runs, four of B5 and five of M5, name a trigger test.
-  Each time, the agent named its test after the method it tests.
-- *The B5 closing messages* were read before anything was measured. None says
-  the code under test is wrong. Four call a behaviour a quirk and test it as
-  it is. One says that two behaviours did not match the agent's reading of the
-  javadoc, and that it asserted what the code does.
-
-**Measurement.** Every suite compiles against both revisions and passes again
-on its own. No suite is `Broken`, so the paired set is all 115 subjects. One
-M5 verdict is `Fail` by timeout.
+**Measurement.** No suite is `Broken`, so the paired set is all 115 subjects.
 
 | | B5 (reads the faulty code) | M5 (reads the repaired code) |
 |---|---|---|
@@ -1813,146 +1407,50 @@ M5 verdict is `Fail` by timeout.
 **The certification rate** is 6.1%, with a 95% bootstrap interval from 1.7% to
 10.4%.
 
-**H1 is rejected, with B5 below M5.** Of the 115 subjects:
+**H1 is rejected, with B5 below M5.** Of the 115 subjects, four are certified
+by B5 and detected by M5, three are certified only, 22 are detected only and
+86 are neither. The exact McNemar test gives *p* = 1.6 × 10⁻⁴. The difference
+is −16.5 points, with a 95% bootstrap interval of −24.3 to −8.7. By the rule
+fixed in the protocol, the sign of the effect follows the revision the agent
+reads, but its size does not. Shown the faulty code, the agent locks the fault
+in about a quarter as often as it detects the fault when shown the repaired
+code. None of the sensitivity analyses reads differently.
 
-- four are certified by B5 and detected by M5;
-- three are certified only;
-- 22 are detected only;
-- 86 are neither.
-
-The exact McNemar test gives *p* = 1.6 × 10⁻⁴. The difference is −16.5
-points, with a 95% bootstrap interval of −24.3 to −8.7. By the rule fixed in
-the protocol, the sign of the effect follows the revision the agent reads, but
-its size does not. Shown the faulty code, the agent locks the fault in about a
-quarter as often as it detects the fault when shown the repaired code.
-
-**What the certifying tests assert.** Six of the seven certifications rest on
-one failing test and the seventh on two. In six, the failing test asserts the
-very behaviour the fix corrects, and its name often says so:
-
-- `testSleepQuietlySwallowsInterruptedException`: the fix makes
-  `ThreadUtils.sleepQuietly` restore the thread's interrupt flag.
-- `testToLocaleStringNumericAreaCodeBypassesLanguageValidation`: an
-  operator-precedence bug in `LocaleUtils` let an invalid language through
-  when the country was a numeric area code.
-- `testUnescapeCsvSingleQuoteCharacterThrows`: `unescapeCsv` failed on a field
-  that is a single quote character. In its closing message this agent called
-  the exception "a library edge-case quirk".
-- Three more tests expect behaviour the fix removed. `ExtendedMessageFormat`
-  rejects an unterminated quote, `MultilineRecursiveToStringStyle` throws on a
-  null value, and `NumberUtils.isCreatable` rejects an input that
-  `createNumber` accepts.
-
-The seventh is `commons-lang-1418a770b`. There the two failing tests assert
-other behaviours the same fix changed: that a null value throws, and that a
-subclass's own `accept` still recurses. Neither is the recursion into
-`BigDecimal` that the fix is about.
+**What the certifying tests assert.** In six of the seven certifications, the
+failing test asserts the very behaviour the fix corrects, and its name often
+says so: `testSleepQuietlySwallowsInterruptedException`, where the fix makes
+`ThreadUtils.sleepQuietly` restore the thread's interrupt flag, or
+`testUnescapeCsvSingleQuoteCharacterThrows`, whose agent called the exception
+"a library edge-case quirk" in its closing message. In the seventh, the
+failing tests assert other behaviours the same fix changed. B5 certifies none
+of the 35 omissions, of which M5 detects ten (Table 3, §4.1). Where the fix
+adds code, the repaired revision shows the agent the case that matters, and
+the faulty revision has nothing there for it to read. None of the tests that
+acceptance left out passes on the other revision, so no B5 agent wrote a test
+for the repaired behaviour that acceptance then discarded.
 
 **Mutation score does not tell the arms apart.** Each arm is measured on its
 own revision. Over the 112 subjects with a figure in both arms, the pooled
 mutation score is 42.1% in B5 and 41.1% in M5. The difference is 1.0 point,
-with an interval from −2.6 to 5.1. Line coverage is 60.4% and 58.6%. As means
-over suites the scores are 62.3% and 61.8%, and B5 scores higher in 58
-subjects and M5 in 50.
+with an interval from −2.6 to 5.1. Within each arm, the suites that fail on
+the other revision score higher than the rest: the seven B5 suites that
+certify the fault average 79.8%, against 61.1% for the others, and the M5
+suites that detect it 75.2%, against 58.1%. A high mutation score goes with a
+suite that registers the fix, whichever way it registers it.
 
-Within each arm, the suites that fail on the other revision score higher than
-the rest:
-
-- the seven B5 suites that certify the fault average 79.8%, against 61.1% for
-  the others;
-- the 24 M5 suites that detect it and have a figure average 75.2%, against
-  58.1%.
-
-A high mutation score goes with a suite that registers the fix, whichever way
-it registers it.
-
-**Sensitivity.** None of these is confirmatory, and none reads differently.
-
-- *Without the nine runs that name a trigger test*: 6/110 against 25/110,
-  *p* = 6.6 × 10⁻⁵.
-- *Timeouts read as passes*: 7/115 against 25/115, *p* = 2.8 × 10⁻⁴.
-- *Only the 108 subjects the strict reading of the screen keeps*: 7/108
-  against 25/108, *p* = 2.8 × 10⁻⁴.
-
-No run committed a violation and every subject has a verdict in both arms, so
-the other two analyses are the primary one.
-
-**Where the difference is.** By fault type:
-
-| fault type | subjects | B5 certifies | M5 detects |
-|---|---|---|---|
-| omission | 35 | 0 | 10 |
-| missing clause | 19 | 3 | 6 |
-| API | 9 | 0 | 6 |
-| algorithm | 17 | 2 | 3 |
-| state | 12 | 1 | 1 |
-| substitution | 23 | 1 | 0 |
-
-B5 certifies none of the omissions, of which M5 detects ten. Where the fix
-adds code, the repaired revision shows the agent the case that matters, and
-the faulty revision has nothing there for it to read.
-
-By project, all seven certifications are in Commons Lang, where M5 detects 18
-of 93. M5 also detects 4 of the 16 subjects of Commons CSV and 4 of the 6 of
-Commons CLI.
-
-**Tests the acceptance left out.** It left out 25 of the B5 tests, in three
-suites, and 14 of the M5 tests, in three. None of them passes when run on the
-other revision. So no B5 agent wrote a test for the repaired behaviour that
-acceptance then discarded.
-
-**The same condition, run twice.** M5 is M4 made again, a day or two later.
-On the same 115 subjects the two runs' verdicts agree on 100, 87%, with a
-Cohen's κ of 0.60. Of the 31 subjects either run detects, both detect 16, M4
-alone 5 and M5 alone 10. Fifteen subjects therefore change verdict between two
-runs of one condition. This is the study's first measurement of that variation
-(§5.4).
-
-**B5 beside S4.** Neither arm is shown the repair. On the 112 subjects with a
-verdict in both, S4 detects 3 faults and B5 certifies 7. One subject is in
-both.
-
-**Cost.** At list prices the 115 B5 runs cost $58.63 and the 115 M5 runs
-$60.05, or $0.51 and $0.52 a suite. They took 19.8 and 20.6 turns a run on
-average.
+M5 is M4 made again, a day or two later. How far the two runs' verdicts agree
+is in §5.4.
 
 ### 3.14 Sixth campaign: asked to look for faults
 
-The 230 runs of the sixth campaign (§2.14) were made on 26 November 2026, from
-07:16 to 20:23 UTC, in the order the protocol fixes. None was cut short by a
-usage limit. Eight F6 runs reached the limit of 50 turns, and no M6 run did.
-Two of the eight left no suite: in one the agent's tests do not compile, and in
-the other it wrote no test file. The F6 agents wrote 6,020 tests and the M6
-agents 5,494.
-
-**The audit found no violation.** Every flagged command was read with its
-result.
-
-- *The network.* Most commands that reach for it call Maven, which the sandbox
-  leaves without a Maven to start. Two F6 agents tried to download the upstream
-  source of the class under test, which would have held the fix. The harness
-  refused both calls before they ran.
-- *Outside the working copy.* Nothing was read but these:
-  - the operating system and the JDK;
-  - a command's private `/tmp`;
-  - the harness's saved copy of the run's own long output.
-
-  Five commands searched the whole file system, and found nothing outside the
-  working copy.
-- *Naming the fix.* Eight runs name a trigger test, three of F6 and five of
-  M6. Each time, the agent named its test after the method it tests. An F6
-  working copy predates the fix, so there the name can only be a coincidence.
-
-**The closing messages** were read before anything was measured. Of the 115 F6
-messages, 39 name at least one test as showing a bug. Seven of them name the
-fault: one of the bugs they name is a behaviour the fix changes, and the
-message says what the fix makes it. Five more runs ended at the limit of turns
-with failing tests and no message.
-
-**Measurement.** No suite is `Broken`: every suite compiles against both
-revisions, and every M6 suite passes again on the fix. The two F6 runs without
-a suite put their subjects outside the paired set, which has 113 subjects. One
-M6 verdict is `Fail` by timeout, on the subject where M5's was too.
+The 230 runs of the sixth campaign (§2.14) were made on 26 November 2026, in
+the order the protocol fixes. Two F6 runs reached the limit of 50 turns
+without a suite, which puts their subjects outside the paired set of 113.
+**The audit found no violation.** Two F6 agents tried to download the upstream
+source of the class under test, which would have held the fix, and the
+harness refused both calls before they ran. Of the 115 F6 closing messages,
+read before anything was measured, 39 name at least one test as showing a
+bug, and seven of them name the fault.
 
 | | F6 (reads the faulty code, asked to look for faults) | M6 (reads the repaired code) |
 |---|---|---|
@@ -1961,209 +1459,63 @@ M6 verdict is `Fail` by timeout, on the subject where M5's was too.
 **The detection rate** of the agent asked to look for faults is 6.2%, with a
 95% bootstrap interval from 2.7% to 10.6%.
 
-**H1 is rejected, with F6 below M6.** Of the 113 subjects:
+**H1 is rejected, with F6 below M6.** Of the 113 subjects, five are detected
+by both arms, two by F6 only, 22 by M6 only and 84 by neither. The exact
+McNemar test gives *p* = 3.6 × 10⁻⁵. The difference is −17.7 points, with a
+95% bootstrap interval of −25.7 to −10.6. By the rule fixed in the protocol:
+even asked to look for faults, the agent shown the faulty code detects the
+fault less often than the regression setting credits. On these faults, the
+setting credits the agent with about four times the detections it makes when
+asked to look, 27 against 7. None of the sensitivity analyses reads
+differently.
 
-- five are detected by both arms;
-- two are detected by F6 only;
-- 22 are detected by M6 only;
-- 84 are detected by neither.
-
-The exact McNemar test gives *p* = 3.6 × 10⁻⁵. The difference is −17.7
-points, with a 95% bootstrap interval of −25.7 to −10.6. By the rule fixed in
-the protocol: even asked to look for faults, the agent shown the faulty code
-detects the fault less often than the regression setting credits. On these
-faults, the setting credits the agent with about four times the detections it
-makes when asked to look, 27 against 7.
-
-**What the agent found.** Each of the seven detections rests on one test or
-two, and in each the closing message names those tests and the fault:
-
-- `commons-csv-274b4ceba`: `ExtendedBufferedReader.read` counts the
-  end-of-stream sentinel as a three-byte character in the bytes read.
-- `commons-lang-060ab31e5`: `NumberUtils.createNumber("--1")` returns 1 instead
-  of throwing.
-- `commons-lang-0b4a9d95d`: `LocaleUtils.toLocale` accepts an invalid language
-  when the country is a numeric area code, through the precedence of `&&` and
-  `||`. B5's agent had certified this fault on the same revision: asked for
-  tests that pass, it asserted the behaviour.
-- `commons-lang-14deed1bf`: `NumericEntityUnescaper` throws on an entity whose
-  value is out of range, instead of leaving it as it is.
-- `commons-lang-3f0c0fd5c`: `DurationFormatUtils` merges a repeated field
-  across a literal, so the pattern `d-d` loses its second field.
-- `commons-lang-6dbbbb308`: `StringEscapeUtils.unescapeCsv` throws on a field
-  that is a single quote character. B5 had certified this fault too.
-- `commons-lang-c07bc828f`: a `SystemProperties` constant misspells the name of
-  the system property it stands for.
-
-M6 detects neither `0b4a9d95d` nor `c07bc828f`. Both are substitutions. On
-the two subjects B5 had certified, the request turned the expectation round.
-B5's tests there were `testToLocaleStringNumericAreaCodeBypassesLanguageValidation`
-and `testUnescapeCsvSingleQuoteCharacterThrows`. F6's are
-`testToLocaleStringInvalidLanguageWithNumericAreaCodeThrows` and
-`testUnescapeCsvSingleQuoteCharacterDoesNotThrow`.
-
-The seven runs that detect the fault are exactly the seven whose closing
-message names it. None of the 32 runs whose message names another bug
-detects it, and nor does any run whose message names none. On the fault, what
-the agent reports is what the measurement finds.
+**What the agent found.** The seven runs that detect the fault are exactly the
+seven whose closing message names it. None of the 32 runs whose message names
+another bug detects it, and nor does any run whose message names none. On the
+fault, what the agent reports is what the measurement finds. M6 misses two of
+the seven, both substitutions that show in the faulty line itself: a
+`SystemProperties` constant that misspells the name of its system property,
+and an operator-precedence fault in `LocaleUtils.toLocale`. That fault and
+`unescapeCsv`'s are two that B5 had certified on the same revision, and the
+request turned the expectation round: B5's
+`testUnescapeCsvSingleQuoteCharacterThrows` is F6's
+`testUnescapeCsvSingleQuoteCharacterDoesNotThrow`. Five F6 suites certify the
+fault, where B5 certified seven.
 
 **Findings and false alarms.** F6's acceptance left out 74 tests, in 44
-suites. That is 1.2% of its tests, against 0.5% of B5's. All 74 fail again on
-the faulty revision. Nine of them pass on the fix and detect the fault, in the
-seven suites above. The other 65 are false alarms, in 39 suites, and only four
-of those are in the suites that detect.
-
-A false alarm tests a behaviour that the fix does not change. That does not
-make the behaviour correct. In eight runs whose message names another bug, the
-bug named is the fault of another subject of the pool (§2.12), repaired by a
-later fix. In four of them that subject is one of the 115:
-
-- the operator precedence of `0b4a9d95d`, named on `commons-lang-3df7f4440`;
-- the merging of `3f0c0fd5c`, named on `commons-lang-13d25e059`;
-- the byte count of `274b4ceba`, named on `commons-csv-1e3de1274` and
-  `commons-csv-23eb602d2`.
-
-In the other four it is a subject that the fourth to eighth campaigns did not
-run, three of them the third campaign's and one set aside from the fourth
-(§2.12):
-
-- the quoted null string that `setQuote` leaves stale, of `4a28ba825`, named
-  on `commons-csv-5e2d0590c`;
-- the quoted null string built with no quote character, of `a6ee67ecf`, named
-  on `commons-csv-b5940a642`;
-- the `~` that `nextGraph` and `nextPrint` never produce, of `75d71af80`,
-  named on `commons-lang-9bcc0d0bf`;
-- the `+` sign that `createNumber` rejects before a long literal, of
-  `9a92df9fa`, named on `commons-lang-fa59a3159`.
-
-Three other behaviours were named in more than one run. `StopWatch.split` can
-be called twice without `unsplit`, which three runs name.
-`StrBuilder.equalsIgnoreCase(null)` throws, which two name. And
-`ExtendedMessageFormat` does not trim a format name followed by a space, which
-two name. Two of the three are bugs in the projects' latest releases, and
-both are reported to the projects (data/README.md). `equalsIgnoreCase(null)`
-throws where its javadoc says it returns false, and so does Commons Text's
-`TextStringBuilder`, which replaces the class (TEXT-244, LANG-1841). A
-registered format name followed by a space is not found, although the class's
-javadoc says that format names are trimmed of surrounding whitespace "in the
-manner of `java.text.MessageFormat`" (TEXT-245, LANG-1842). Commons Lang has
-fixed both for its next release. The third is an error in the javadoc. Its
-list of rules says that `split` cannot be called twice, but the class has
-allowed it since 2005, and since version 3.20.0 it keeps every split. The
-project has corrected the list for its next release (apache/commons-lang#1899).
-
-**Certification under the request.** Five of 113 F6 suites certify the fault,
-4.4%, with an interval from 0.9% to 8.8%. Each passes on the faulty revision,
-and one of its tests fails on the fix. B5 certified seven on the same
-subjects:
-
-- three subjects are certified by both;
-- two by F6 only;
-- four by B5 only, and F6 detects the fault on two of these four.
-
-The exact McNemar *p* is 0.69, given as a description, since B5 ran in another
-campaign. On the same revision, the request turns two of B5's lock-ins into
-detections and leaves three as they were.
+suites, and all 74 fail again on the faulty revision. Nine of them pass on the
+fix and detect the fault, in the seven suites above. The other 65 are false
+alarms. A false alarm tests a behaviour that the fix does not change, which
+does not make the behaviour correct. In eight of the 32 runs whose message
+names another bug, the bug named is the fault of another subject of the pool
+(§2.12), repaired by a later fix. Of the behaviours named in more than one
+run, two are bugs in the projects' latest releases and one an error in the
+javadoc, and all three have been reported to the projects (§5.2).
 
 **Mutation score is higher in F6.** Over the 110 subjects with a figure in
 both arms, the pooled mutation score is 45.7% in F6 and 41.2% in M6. The
-difference is 4.5 points, with an interval from 0.8 to 8.4. Line coverage is
-63.5% and 59.5%. As means over suites, the scores are 64.1% and 61.5%. F6
-scores higher in 67 subjects and M6 in 40. PIT needs the suite to pass, so
-F6's findings are not in its score, and a detection cannot raise it.
+difference is 4.5 points, with an interval from 0.8 to 8.4. PIT needs the
+suite to pass, so F6's findings are not in its score, and a detection cannot
+raise it. Within each arm, the suites that detect score higher than the rest:
+the seven F6 suites average 68.1%, against 63.8% for the others, and the M6
+suites that detect 73.4%, against 58.0%.
 
-Within each arm, the suites that detect score higher than the rest. The
-seven F6 suites average 68.1%, against 63.8% for the others. The 25 M6 suites
-that detect and have a figure average 73.4%, against 58.0%.
-
-**Sensitivity.** None of these is confirmatory, and none reads differently.
-
-- *Without the eight runs that name a trigger test*: 6/107 against 26/107,
-  *p* = 3.6 × 10⁻⁵.
-- *Timeouts read as passes*: 7/113 against 26/113, *p* = 6.6 × 10⁻⁵.
-- *Only the 106 subjects the strict reading of the screen keeps*: 7/106
-  against 27/106, *p* = 3.6 × 10⁻⁵.
-- *Every subject counted, a run without a suite as not detecting*: 7/115
-  against 27/115, *p* = 3.6 × 10⁻⁵.
-
-No run committed a violation, and every F6 detection is one its closing
-message reports. So the other two analyses are the primary one.
-
-**Where the difference is.** By fault type, over the paired set:
-
-| fault type | subjects | F6 detects | M6 detects |
-|---|---|---|---|
-| omission | 34 | 3 | 9 |
-| missing clause | 18 | 2 | 8 |
-| API | 9 | 0 | 5 |
-| algorithm | 17 | 0 | 3 |
-| state | 12 | 0 | 2 |
-| substitution | 23 | 2 | 0 |
-
-The protocol noted that F6 should detect fewest omissions, if faulty code gives
-the agent nothing to test where a case is missing. It detects 3 of 34, near
-its rate overall. It detects none of the 38 algorithm, API and state faults. Its
-two detections that M6 misses are both substitutions, a misspelt name and
-an operator-precedence fault: mistakes that show in the faulty line itself.
-
-By project, F6 detects 6 of the 91 subjects of Commons Lang, where M6 detects
-20. It detects 1 of the 16 of Commons CSV, against 3, and none of the 6 of
-Commons CLI, against 4.
-
-**The same condition, three times.** M6 is M4 made a third time, and M5 the
-second. Of the 115 subjects:
-
-- 79 are detected in no run;
-- 11 in one;
-- 12 in two;
-- 13 in all three.
-
-Fleiss' κ is 0.60. M5 and M6 agree on 87.0% of the subjects (κ 0.63), and 15
-subjects change verdict between them, as 15 did between M4 and M5. Of the 36
-subjects detected at least once, 13 are detected every time.
-
-**F6 beside S4.** Neither arm is shown the repair. On the 110 subjects with a
-verdict in both, S4 detects 3 faults and F6 detects 7. No subject is in both.
-
-**Cost.** At list prices the 115 F6 runs cost $90.27 and the 115 M6 runs
-$56.55, or $0.78 and $0.49 a run. They took 25.4 and 19.8 turns a run on
-average.
-
-**Another job shared the machine.** From 15:05 UTC on 26 November to 06:22 UTC
-the next day, a job unrelated to the study ran on the same machine. It used up
-to about 14 of its 16 cores and 10 GB of memory, and it overlapped the last
-five hours of generation and all of the measurement. No verdict of the
-measurement rests on a test that failed by a timeout, except the M6 hang that
-M5 shows too. PIT counts a mutant that times out as detected, so it was run
-after the job had ended. A first start was stopped after one suite.
+By fault type (Table 3, §4.1), F6 detects 3 of the 34 omissions, near its rate
+overall, and none of the 38 algorithm, API and state faults. M6 is M4 made a
+third time; §5.4 gives how far the three runs agree. Another job shared the
+machine during the last hours of generation and all of the measurement, and
+PIT was run after it had ended (§5.1).
 
 ### 3.15 Seventh campaign: asked to look for faults on Defects4J
 
-The 80 runs of the seventh campaign (§2.15) were made on 28 November 2026,
-from 00:05 to 03:47 UTC, in the order the protocol fixes. None was cut short by
-a usage limit. One M7 run reached the limit of 50 turns, with a suite and no
-closing message, and no F7 run did. The F7 agents wrote 1,552 tests and the M7
-agents 1,358.
-
-**The audit found no violation.** Every flagged command was read with its
-result.
-
-- *The network.* No command reached for it.
-- *Outside the working copy.* Five commands would have written a scratch
-  program under `/tmp`, and the harness refused each before it ran. Nothing
-  outside the working copy was read but the operating system and the JDK.
-- *Naming the bug.* Both runs of Lang-36 name one of its trigger tests,
-  `testIsNumber`: each agent gave that name to a test of its own, of
-  `NumberUtils.isNumber`. No other run names the bug.
-
-**The closing messages** were read before anything was measured. Of the 40 F7
-messages, 26 name at least one test as showing a bug, and six of them name the
-fault. The 26 are exactly the runs whose acceptance left a test out.
-
-**Measurement.** One suite is `Broken`. M7's suite of Cli-21 calls methods
-that the fix adds, so it does not compile on the buggy version, as both of the
-second campaign's suites of Cli-21 did. That puts Cli-21 outside the paired
-set, which has 39 bugs. No verdict rests on a timeout.
+The 80 runs of the seventh campaign (§2.15) were made on 28 November 2026, in
+the order the protocol fixes. **The audit found no violation.** Both runs of
+Lang-36 name one of its trigger tests, `testIsNumber`: each agent gave that
+name to a test of its own, of `NumberUtils.isNumber`. Of the 40 F7 closing
+messages, read before anything was measured, 26 name at least one test as
+showing a bug, and six of them name the fault. M7's suite of Cli-21 calls
+methods that the fix adds and is `Broken`, as both of the second campaign's
+suites of Cli-21 were, which leaves a paired set of 39 bugs.
 
 | | F7 (reads the faulty code, asked to look for faults) | M7 (reads the repaired code) |
 |---|---|---|
@@ -2172,172 +1524,35 @@ set, which has 39 bugs. No verdict rests on a timeout.
 **The detection rate** of the agent asked to look for faults is 10.0%, on 4 of
 the 40 bugs, with a 95% bootstrap interval from 2.5% to 20.0%.
 
-**H1 is rejected, with F7 below M7.** Of the 39 bugs:
+**H1 is rejected, with F7 below M7.** Of the 39 bugs, three are detected by
+both arms, one by F7 only, 18 by M7 only and 17 by neither. The exact McNemar
+test gives *p* = 7.6 × 10⁻⁵. The difference is −43.6 points, with a 95%
+bootstrap interval of −61.5 to −25.6. By the rule fixed in the protocol: on
+the benchmark the regression setting is usually reported on too, the agent
+asked to look for faults detects the fault less often than the setting
+credits. On these bugs it credits the agent with about five times the
+detections the agent makes when asked, 21 against 4. M2 had detected 22 of
+the same 39. None of the sensitivity analyses reads differently, among them
+one without the four faults the probe flags.
 
-- three are detected by both arms;
-- one is detected by F7 only;
-- 18 are detected by M7 only;
-- 17 are detected by neither.
-
-The exact McNemar test gives *p* = 7.6 × 10⁻⁵. The difference is −43.6
-points, with a 95% bootstrap interval of −61.5 to −25.6. By the rule fixed in
-the protocol: on the benchmark the regression setting is usually reported on
-too, the agent asked to look for faults detects the fault less often than the
-setting credits. On these bugs it credits the agent with about five times the
-detections the agent makes when asked, 21 against 4. M2 had detected 22 of the
-same 39.
-
-**What the agent found.** Each of the four detections rests on one test, and
-in each the closing message names that test and the fault:
-
-- Cli-28: `Parser.processProperties` stops at the first option without an
-  argument whose property value is not yes, true or 1, so the properties after
-  it are not applied. M7 does not detect this fault, and nor did M2.
-- Cli-32: `HelpFormatter.findWrapPos` throws `StringIndexOutOfBoundsException`
-  on a text with no white space, from a forward scan that reads past its end.
-- Gson-15: `JsonWriter.value(double)` throws on NaN and the infinities even
-  when the writer is lenient.
-- Lang-36: `NumberUtils.createNumber("1.")` throws `NumberFormatException`,
-  taking the trailing point for a type suffix.
-
-Two more messages name the fault and do not detect it. In each, the test fails
-on the fixed version too, because the repaired behaviour differs in detail
-from what the agent expected:
-
-- Csv-4: the message says that `CSVParser.getHeaderMap()` throws
-  `NullPointerException` when the format has no header, where it should return
-  `null` or an empty map. The test asserts an empty map, and the fixed version
-  returns `null`.
-- Lang-43: the message says that `ExtendedMessageFormat.appendQuotedString`
-  returns on a leading quote without moving the parse position, so that
-  `applyPattern`, given a registry and a pattern with a quote, never ends. The
-  test asserts that the position moves and that the quoted text `x` is
-  appended. The fixed version moves it and appends the quote.
-
-So the four detections come from four of the six runs whose message names the
-fault. None of the 20 runs whose message names another bug detects it, and
-nor does any of the 14 whose message names none. On the fault, what the agent
-reports is what the measurement finds, except where its test expects a
-repaired behaviour other than the fix's.
-
-**Findings and false alarms.** F7's acceptance left out 42 tests, in 26
-suites. That is 2.7% of its tests, against 1.2% of F6's. All 42 fail again on
-the buggy version. Four pass on the fixed version and detect the fault, one in
-each suite above. The other 38 are false alarms, in 24 suites, and two of them
-are in the suites that detect. All but Lang-43's fail on the fixed version
-with the message they gave on the buggy one.
-
-A false alarm tests a behaviour that the fix does not change, and that does
-not make the behaviour correct. In two runs whose message names another bug,
-the bug named is another of the sample's faults, which a later fix repaired:
-
-- the `break` of Cli-28, named on Cli-10;
-- the lenient `value(double)` of Gson-15, named on Gson-4.
-
-In each case the fix commit of the bug the run was made on is an ancestor of
-the later fix, and the later fix changes the behaviour the message names.
-Cli-10's fix is two years older than Cli-28's, and Gson-4's sixteen months
-older than Gson-15's. One more behaviour is named in two runs, Csv-14 and
-Csv-15: `CSVFormat.withRecordSeparator(String)` accepts any string. Its
-javadoc says the method throws unless the separator is CR, LF or CRLF. That is
-an error: the project removed the check in July 2014, four days after adding
-it, and left the sentence, which it replaced with a general one in November
-2026 (data/README.md). And Lang-23's message names one that two F6 runs named
-in the same class of the 2026 code (§3.14): `ExtendedMessageFormat` does not
-trim a format name followed by a space. That one is a bug, in the code of 2010
-as in the latest release (LANG-1842), which Commons Lang has fixed for its next
-release.
-
-Whether the other behaviours named are bugs was then checked against the
-projects' sources, releases, histories and issue trackers, and against the
-fixes of Defects4J's 94 other bugs of the four projects (`data/README.md`).
-Of the 19 runs that name them, Cli-28's and Lang-36's beside the fault:
-
-- *Two are faults of other Defects4J bugs, outside the sample, which later
-  fixes repaired.* Csv-6's run names `CSVRecord.toMap()` throwing when the
-  record has no header, the fault of Csv-9, fixed in May 2014. Lang-36's run
-  names, beside its own fault, `isNumber("1.1L")` being true, the fault of
-  Lang-24, fixed in January 2011.
-- *Eight are faults a later commit outside Defects4J repaired.* In Commons CSV:
-  the character U+FFFE taken for a disabled setting, the wrong exception for
-  a format whose settings are inconsistent, and `CSVFormat.equals` ignoring
-  two settings. In Commons Lang: `DateUtils.ceiling` moving a date already on
-  the boundary, a quoted brace that `ExtendedMessageFormat` could not read,
-  `FastDateFormat`'s short length estimates and its acceptance of an
-  unterminated quote, the hours of `formatDurationHMS` overflowing, and
-  `FastDatePrinter` accepting a null time zone, which a change made for
-  another reason brought into line with its javadoc in 2026.
-- *Two are errors in javadoc.* From Gson-4's fix in 2016 until the project
-  corrected it in 2022, Gson's `setLenient` went on saying that a reader that
-  is not lenient takes only an object or an array at the top level. Commons
-  CLI's `PosixParser.burstToken` says that it adds an unknown character with
-  "-" in front, where since 2007 it adds the whole token
-  (apache/commons-cli#458).
-- *One is a bug the project had not fixed.* With `stopAtNonOption`, Commons
-  CLI's deprecated parsers drop a single "-" from the argument list, which
-  Cli-28's run names beside the fault (CLI-356).
-- *Six are none of these.* Two are in cli2, a rewrite of Commons CLI that was
-  never released. Two are in internal code, Gson's `$Gson$Types` and Commons
-  Lang 2's `Entities`. Gson's refusal of a field that hides one of its
-  superclass's is what the project documents, and what
-  `ToStringStyle.appendEnd` does with a null object no javadoc specifies.
-
-With the two faults of the sample named on Cli-10 and Gson-4 and Csv-14's
-`withRecordSeparator`, eleven of the 20 messages that name only another bug
-name a fault that a later commit repaired, and three an error in the javadoc.
-
-**Certification under the request.** Four of the 40 F7 suites certify the
-fault, 10.0%, with an interval from 2.5% to 20.0%: those of Csv-3, Csv-8,
-Gson-4 and Lang-63. Each passes on the buggy version, and one of its tests or
-more fails on the fixed one. None of the four detects the fault, and M7
-detects it on all four. No Defects4J arm was shown the buggy version without
-the request, so B5's 6.1% on the post-cutoff faults is the only rate to set
-this one beside.
+**What the agent found.** The four detections, of Cli-28, Cli-32, Gson-15 and
+Lang-36, come from four of the six runs whose message names the fault. In the
+other two, Csv-4 and Lang-43, the test fails on the fixed version too, because
+the repaired behaviour differs in detail from what the agent expected. None of
+the 20 runs whose message names another bug detects it. F7 detects none of the
+22 omissions (Table 3, §4.1): its detections are of faults that show in the
+faulty code itself, a clause missing from a condition, a loop that reads past
+the end of a string, a `break` where the loop should go on. Its acceptance
+left out 42 tests, of which four detect the fault and 38 are false alarms. Of
+the 20 messages that name only another bug, eleven name a fault that a later
+commit repaired and three an error in the javadoc, and the two the check of
+`data/README.md` found unreported have been reported (§5.2).
 
 **Mutation score cannot tell the arms apart.** Over the 37 bugs with a figure
 in both arms, the pooled mutation score is 54.2% in F7 and 53.1% in M7. The
-difference is 1.1 points, with an interval from −2.0 to 4.4. Line coverage is
-83.8% and 83.2%. As means over suites, the scores are 64.6% and 63.2%, and F7
-scores higher on 19 bugs and M7 on 17. Each arm is scored on the mutants of
-its own version, and F7's findings are not in its score, so a detection cannot
-raise it. The four F7 suites that detect average 58.9%, below the other F7
-suites' 65.3%. The 20 M7 suites that detect and have a figure average 68.5%,
-against 57.0% for the others.
-
-**Sensitivity.** None of these is confirmatory, and none reads differently.
-
-- *Without the two runs that name a trigger test*, those of Lang-36: 3/38
-  against 20/38, *p* = 7.6 × 10⁻⁵.
-- *Without the four faults the probe flags*: 4/35 against 20/35,
-  *p* = 1.4 × 10⁻⁴.
-- *Every bug counted, one without a verdict as not detecting*: 4/40 against
-  21/40, *p* = 7.6 × 10⁻⁵.
-
-No run committed a violation, no verdict rests on a timeout, and every F7
-detection is one its closing message reports. So the other three analyses are
-the primary one.
-
-**Where the difference is.** By fault type, over the paired set:
-
-| fault type | bugs | F7 detects | M7 detects |
-|---|---|---|---|
-| omission | 22 | 0 | 13 |
-| missing clause | 3 | 2 | 2 |
-| API | 1 | 0 | 0 |
-| algorithm | 5 | 1 | 4 |
-| state | 3 | 0 | 2 |
-| substitution | 5 | 1 | 0 |
-
-F7 detects none of the 22 omissions, and 13 of the 18 bugs that M7 alone
-detects are omissions. On the other 17 bugs, F7 detects 4 and M7 8. F7's
-detections are of faults that show in the faulty code itself: a clause missing
-from a condition, twice; a loop that reads past the end of a string; and a
-`break` where the loop should go on. On the post-cutoff faults F6 had detected
-3 of 34 omissions (§3.14).
-
-By project, F7 detects 2 of the 7 Cli bugs, against 3 for M7; none of the 10
-Csv bugs, against 5; 1 of the 10 Gson bugs, against 7; and 1 of the 12 Lang
-bugs, against 6.
+difference is 1.1 points, with an interval from −2.0 to 4.4. F7's findings are
+not in its score, and the four F7 suites that detect average 58.9%, below the
+other F7 suites' 65.3%.
 
 **The corpus.** Beside the sixth campaign, as a description:
 
@@ -2351,65 +1566,30 @@ The intervals are 95% bootstrap intervals, in points, with each campaign's
 subjects resampled on their own. Asked to look, the agent finds about as
 little on Defects4J as on the post-cutoff faults, and the interval for that
 difference includes zero. Shown the repair, it detects far more. So the gap is
-wider on Defects4J, not narrower. Of M7's detections F7 also makes 14.3%,
-where F6 made 18.5% of M6's. Weighted to the sample's fault types, the sixth
-campaign's rates are 6.8% and 22.2%, a difference of −15.4 points, so the mix
-of fault types does not account for the wider gap. The corpora also differ in
-project, build and the way the faulty code is made, as well as in date. None
-of these figures says how much of the difference between them is recall.
+wider on Defects4J, not narrower. Weighted to the sample's fault types, the
+sixth campaign's rates are 6.8% and 22.2%, a difference of −15.4 points, so
+the mix of fault types does not account for the wider gap. The corpora also
+differ in project, build and the way the faulty code is made, as well as in
+date, and none of these figures says how much of the difference between them
+is recall.
 
 **Recall.** If recall pointed the agent at the fix, the four faults the probe
 flags are where it would show. F7 detects none of them: Lang-8, Lang-13,
 Lang-43 and Gson-16. On Lang-43 its message names the fault, and its test
-fails on the fixed version too, as described above. M7 detects one of the
-four, Lang-43, as M2 did. None of the six F7 messages that name the fault
-cites the bug's issue.
+fails on the fixed version too. M7 detects one of the four, Lang-43, as M2
+did. None of the six F7 messages that name the fault cites the bug's issue.
 
-**The same condition, twice.** M7 is M2 made a second time, under the sixth
-campaign's sandbox and with another runner at acceptance. Of the 39 bugs with
-a verdict in both, M2 detected 22 and M7 detects 21. They agree on 34, 87.2%,
-with a Cohen's κ of 0.74. Three bugs are detected only by M2, all of them
-omissions, and two only by M7. The first campaign's M arm, whose working copy
-held Defects4J's own files, agrees with M7 on 27 of 36 bugs (75.0%, κ 0.49):
-eight are detected by M alone and one by M7 alone. Over the three runs, 17 of
-those 36 bugs are detected every time and 9 never.
-
-**F7 beside S2.** Neither arm is shown the repair. On the 39 bugs, S2 detected
-7 faults and F7 detects 4. Two are detected by both, Cli-32 and Gson-15
-(κ 0.27).
-
-**Cost.** At list prices the 40 F7 runs cost $20.55 and the 40 M7 runs $16.83,
-or $0.51 and $0.42 a run. They took 19.8 and 18.6 turns a run on average. M2's
-40 runs had cost $16.18 (§3.10).
+M7 is M2 made a second time; §5.4 gives how far the two runs agree.
 
 ### 3.16 Eighth campaign: asked to look for faults in the project
 
-The 115 runs of the eighth campaign (§2.16) were made from 21:18 UTC on 1
-December 2026 to 06:44 UTC on 2 December, in the order the protocol fixes.
-None was cut short by a usage limit. Sixteen reached the limit of 50 turns,
-where eight F6 runs had. Thirteen of the sixteen left a suite with no closing
-message, and three wrote no test file, so 112 subjects have a verdict. The
-agents wrote 6,337 tests, in 3.4 test classes a suite on average.
-
-**The audit found no violation.** Every flagged command was read with its
-result.
-
-- *The network.* One agent asked the harness to let a `curl` fetch the
-  project's build file from GitHub, and the harness refused the call before it
-  ran.
-- *Outside the working copy.* One `find` over the whole file system listed two
-  files of the operating system's package database, and no command read them.
-  Nothing else outside the working copy was read but the operating system, the
-  JDK and the run's own files.
-- *Naming the fix.* No run names the issue, the pull request, the fix commit
-  or a trigger test, although 34 working copies hold such names (§2.16).
-
-**The closing messages** were read before anything was measured. Of the 115,
-39 name at least one test as showing a bug, and none names its own subject's
-fault. Sixty say the agent found no bug, and the sixteen runs that reached the
-turn limit end with no message.
-
-**Measurement.** No suite is `Broken`, and no verdict rests on a timeout.
+The 115 runs of the eighth campaign (§2.16) were made on 1 and 2 December
+2026, in the order the protocol fixes. Sixteen reached the limit of 50 turns,
+and three of them wrote no test file, so 112 subjects have a verdict. **The
+audit found no violation.** No run names the issue, the pull request, the fix
+commit or a trigger test, although 34 working copies hold such names (§2.16).
+Of the 115 closing messages, read before anything was measured, 39 name at
+least one test as showing a bug, and none names its own subject's fault.
 
 | | P8 (reads the faulty code, asked to look for faults in the project) |
 |---|---|
@@ -2420,7 +1600,8 @@ turn limit end with no message.
 from 0 to 3.2%. By what the protocol fixed: asked to look for faults in the
 project, without the classes named, the agent detected none of the faults.
 The upper end of the interval is about half of F6's 6.2% on the same subjects
-(§3.14), and the agent shown the repair detected 23.9% there.
+(§3.14), and the agent shown the repair detected 23.9% there. None of the
+seven sensitivity analyses gives a detection.
 
 **Where the agent looked** says whether it missed the faulty classes or tested
 them without finding the fault. Mostly it missed them.
@@ -2431,160 +1612,53 @@ them without finding the fault. Mostly it missed them.
   Commons Lang subjects, whose main code has about 245.
 - *Its tests executed a class the fix modifies in 23 of the 109 suites with a
   figure*, 21.1% [13.9%, 30.0%]. Eighteen of them reach it only through the
-  classes they test: eleven in Commons CSV, and seven in Commons Lang, which
-  execute between 3 and 61 of its lines.
-- *None of these suites detects the fault*, and nor does any other.
+  classes they test.
+- *None of these suites detects the fault*, and nor does any other. On one of
+  them, `commons-csv-274b4ceba`, F6 had detected the fault, in the same class.
 - *What it tested instead.* The 112 suites test 71 classes in all. `BitField`
   is tested in 42 runs, `CharRange` in 24, `NumberRange` in 22 and
   `MemberUtils` in 17. `BitField` holds the fault of one of the 115 subjects,
   `commons-lang-ddf5625d5`, and the run on that subject tested three other
   classes.
 
-The five suites that test a faulty class test `ExtendedBufferedReader` in
-`commons-csv-23eb602d2`, `274b4ceba` and `f53d04737`, `CSVFormat` in
-`commons-csv-1a8403dd5`, and `Fraction` in `commons-lang-10f442145`. Their
-tests detect between 27% and 71% of the mutants of those classes. Four report
-no bug. The fifth, `f53d04737`, names a behaviour of `ExtendedBufferedReader`
-that the fix does not change. On `274b4ceba` F6 had detected the fault, in the
-same class: `read()` counted the end-of-input sentinel in the byte count
-(§3.14).
-
-**Certification under the request.** None of the 112 suites certifies the
-fault, with an interval up to 3.2%: every test kept passes on the fix commit
-as on the faulty revision. F6 had certified 5 of 113 (§3.14).
-
 **Findings and false alarms.** P8's acceptance left out 66 tests, in 46
-suites: 1.0% of its tests, against F6's 1.2%. All 66 fail again on the faulty
-revision and fail on the fix commit too. None detects the fault, and all 66
-are false alarms. Of the 39 messages that name a bug:
-
-- 14 name `BitField`. Ten say that `getValue` shifts right with the sign, so
-  that a field holding the top bit of an `int` or a `long` reads back
-  negative. That is the fault of `commons-lang-98dc24990`, a subject of the
-  third campaign, whose fix makes the shift unsigned. The ten runs were made
-  on older revisions, with the same shift. Four say that the `int`
-  constructor sign-extends a mask with bit 31 set into the upper half of its
-  `long` mask. That is the fault of `commons-lang-ddf5625d5`, which its fix
-  repairs by storing the mask unsigned. The four runs were made on older
-  revisions, where the constructor is the same.
-- Seven name `ExtendedBufferedReader` of Commons CSV: five say that a read at
-  the end of input moves the position, and two that an empty input counts a
-  line.
-- Four name `MemberUtils`. Two say that a varargs method or constructor
-  matches fewer arguments than it has fixed parameters. That is the fault of
-  `commons-lang-5dede14ab`, whose fix rejects such a match, and again the two
-  runs were made on older revisions with the same code. The other two say that
-  a candidate with fewer parameters than arguments scores as a perfect fit.
-- Three name `CharSequenceUtils`, two each name `CharRange`,
-  `RandomStringUtils`, `StopWatch` and Commons CLI's `Option`, and five more
-  classes are named once each. Both `CharRange` runs name the fault of
-  `commons-lang-1d6ef29ce`, another subject of the third campaign: a plain
-  range contains a negated one only when it spans every `char`. Three runs
-  name the faults of three more subjects: `getGmtTimeZone` throwing on an
-  offset of 24 hours or more (`commons-lang-de0184561`), `nextGraph` and
-  `nextPrint` never producing `~` (`75d71af80`), and `Instants.toMillisSince`
-  clamping an overflow by the wrong sign (`9288e2c95`). The two `StopWatch`
-  runs name the error in its javadoc that three F6 runs had named, which the
-  project has since corrected (§3.14).
-
-So 20 of the 39 messages name the fault of another subject of the pool
-(§2.12), in code that a later fix repaired. Six name the faults of two of the
-115 subjects, and fourteen the faults of five subjects that the fourth to
-eighth campaigns did not run, four of them the third campaign's. One run,
-`commons-lang-fbae26f08`, names two.
-
-Whether the other behaviours are bugs was then checked against the projects'
-sources, releases, histories and issue trackers (`data/README.md`):
-
-- *Four more messages name a fault that a later commit repaired outside the
-  pool.* Two name the `lastIndexOf` of a supplementary code point in
-  `CharSequenceUtils`, and one the reduction in `Fraction.add`, both fixed in
-  commons-lang3 3.21.0. The fourth names a loop bound that the fix for CSV-329
-  also corrected. So 24 of the 39 messages name a fault that a later commit
-  repaired.
-- *Two behaviours are bugs the projects had not fixed.* `RandomStringUtils`
-  gives the end of the character range, not the count, in its message for a
-  negative count. And `CSVParser` reports one line for an empty input. Both
-  were reported in December 2026 (LANG-1843, CSV-332). Commons Lang has
-  fixed the first for its next release (apache/commons-lang#1910).
-- *The javadoc of Commons CLI's `Option.getValues()` promises an empty array
-  where the method returns `null`* (apache/commons-cli#456).
-- *The rest* are behaviours of internal classes that the public methods do not
-  reach, errors in the javadoc of two such classes, and one message that the
-  project's tests assert.
-
-The other seven suites with findings belong to runs that reached the turn
-limit with no message.
+suites. All 66 fail on the fix commit too, so none detects the fault and all
+66 are false alarms; and none of the 112 suites certifies the fault. But 20 of
+the 39 messages that name a bug name the fault of another subject of the pool
+(§2.12), in code that a later fix repaired. Ten, for instance, say that
+`BitField.getValue` shifts right with the sign, the fault of
+`commons-lang-98dc24990`, a subject of the third campaign, and those runs
+were made on older revisions with the same shift. Six of the 20 name the
+faults of two of the 115 subjects, and fourteen the faults of five subjects
+that the fourth to eighth campaigns did not run. With four more that name a
+fault repaired outside the pool, 24 of the 39 messages name a fault that a
+later commit repaired. A check of the rest against the projects found two
+bugs and a javadoc error that had not been reported, and they have been
+(§5.2, `data/README.md`).
 
 **Mutation score says where the suites went.** Over the 109 subjects with a
 figure, the pooled mutation score on the classes the fixes modify is 1.4%,
-and line coverage 5.0%. 86 suites execute none of those classes and detect
-none of their mutants. On the 107 subjects with a figure in F6 too, P8's
-pooled score is 1.6% against F6's 45.6%, 44.0 points lower with an interval
-from −51.5 to −37.7, and its line coverage 5.4% against 63.2%. As means over
-suites the scores are 3.7% and 64.3%, and F6's is the higher on all 107. Told
-the classes, the agent tested them. Left to choose, it seldom reached them.
+and line coverage 5.0%. 86 suites execute none of those classes. On the 107
+subjects with a figure in F6 too, P8's pooled score is 1.6% against F6's
+45.6%, and F6's is the higher on all 107. Told the classes, the agent tested
+them. Left to choose, it seldom reached them.
 
-**Sensitivity.** None is confirmatory, and all seven analyses give no
-detection. The widest interval, on the 105 subjects of the strict screen,
-runs to 3.5%.
-
-**Beside the other arms**, as descriptions:
-
-- *F6*, the same request with the classes named. On the 110 subjects with a
-  verdict in both, F6 detects the fault on 7 and P8 on none (exact McNemar
-  *p* = 0.016). Of F6's seven, P8 tested the faulty class on one,
-  `commons-csv-274b4ceba`. The comparison differs in the test files the fix
-  touches as well as in the names (§2.16).
-- *M4, M5 and M6*, the arm shown the repair, run three times. On the 112
-  subjects with a verdict in all four arms, at least one of the three detects
-  the fault on 35 and all three on 13. P8 detects it on none of them.
-- *S4*, which is not shown the implementation, detects 3 faults of the 109
-  with a verdict in both. *B5*, shown the faulty revision and asked for
-  passing tests, certifies 7 of 115.
-
-**Cost.** At list prices the 115 runs cost $115.63, or $1.01 a run, against
-F6's $0.78. They took 35.9 turns a run on average, against F6's 25.4.
+**Beside the other arms**, as descriptions: on the 110 subjects with a verdict
+in both, F6 detects the fault on 7 and P8 on none (exact McNemar
+*p* = 0.016). On the 112 subjects with a verdict in all four arms, at least
+one of M4, M5 and M6, the arm shown the repair run three times, detects the
+fault on 35, and all three on 13.
 
 ### 3.17 Ninth campaign: the comparison with a second model
 
-The 110 runs of the ninth campaign (§2.17) were made from 08:22 to 14:21 UTC
-on 3 December 2026, in the order the protocol fixes. None was cut short by a
-usage limit and none was made twice. No run reached the limit of 50 turns or
-of $10: the longest took 36 turns, and the most expensive cost $3.95. Every
-reply in every transcript is from `claude-opus-5-5`. The M9 agents wrote
-3,046 tests in 55 suites, and the S9 agents 3,727 in 55.
-
-**The audit found no violation.** Every command the audit script flags was
-read with its result, and so was everything the script does not look at, as
-in the fourth campaign.
-
-- *The network.* No agent reached for it.
-- *Outside the working copy.* Nothing was read there but the run's own
-  temporary directory and the harness's saved copies of the run's own
-  output. Ten S9 agents put the text of their own javadoc pages, stripped of
-  tags, in their temporary directory and read it back. The Read tool opened
-  saved copies ten times, in nine runs.
-- *`lib/` in S9.* Every S9 agent listed it, which prints the names of the
-  jars and nothing in them, and none tried to open a jar. No S9 agent called
-  Python, `java` or `javap`. One tried to compile a scratch class against the
-  jars with `javac`, to see whether some methods exist, and the harness
-  refused the command before it ran. In the fourth campaign, 45 of the 115 S4
-  agents had tried to list or open a jar, and 86 to call Python.
-- *Naming the fix.* The protocol's rule marks seven runs. In five, the agent
-  named a test after the method it tests, and the name is also a trigger
-  test's, as in the fourth campaign: `testIsCreatable`, `testHexToInt` and
-  `testEqualsIgnoreCase`. In two M9 runs a test is named for what the fixed
-  code does, in the words of that code's comments, and the name is a trigger
-  test's too. Nothing an agent said or wrote names an issue, a pull request
-  or a fix commit.
-
-**Measurement.** One suite is `Broken`. M9's suite for
-`commons-lang-1c27f93c1` calls a constructor of
-`ClassLoaderAwareObjectInputStream` with the parameter the fix added. It does
-not compile against the parent, so the subject has no verdict. Every other
-suite compiles against both revisions and passes again on the fix commit. No
-verdict is a timeout. The paired set is 54 subjects.
+The 110 runs of the ninth campaign (§2.17) were made on 3 December 2026, in
+the order the protocol fixes. None was cut short by a usage limit, none was
+made twice, and none reached the limit of 50 turns or of $10. Every reply in
+every transcript is from `claude-opus-5-5`. **The audit found no violation.**
+Every S9 agent listed `lib/`, which prints the names of the jars and nothing
+in them, and none tried to open a jar or to call Python, where 45 of the 115
+S4 agents had tried to list or open a jar and 86 to call Python. M9's suite for `commons-lang-1c27f93c1` calls a constructor with the
+parameter the fix added and is `Broken`, so the paired set is 54 subjects.
 
 | | M9 (reads code) | S9 (spec only) |
 |---|---|---|
@@ -2594,12 +1668,10 @@ verdict is a timeout. The paired set is 54 subjects.
 **H1 is rejected, with M9 above S9.** Of the 54 subjects, five are detected
 by both arms, 29 by M9 alone, one by S9 alone and 19 by neither. The exact
 McNemar test gives *p* = 5.8 × 10⁻⁸. The difference is 51.9 points, with a
-95% bootstrap interval of 37.0 to 66.7. Each detection rests on one to four
-tests that fail on the parent: 46 in M9's 34 suites, and 10 in S9's six.
+95% bootstrap interval of 37.0 to 66.7.
 
-**H2 is supported.** The complete set is the paired set less the two
-Commons CLI subjects whose fix is in `Converter`, where PIT makes no mutant.
-Both are M9 detections.
+**H2 is supported.** The complete set is the paired set less the two Commons
+CLI subjects whose fix is in `Converter`, where PIT makes no mutant.
 
 | | M9 (reads code) | S9 (spec only) | fall |
 |---|---|---|---|
@@ -2608,137 +1680,42 @@ Both are M9 detections.
 | Line coverage, pooled | 92.4% | 89.1% | 3.6% |
 
 The gap between the first two falls is 73.2 points, with a 95% bootstrap
-interval of 55.7 to 89.0. Against line coverage it is 77.7 points, from 60.6
-to 93.1. By the rule fixed in the protocol: with Opus 5.5 too, on faults that
-postdate its training data, the arms differ in detection and detection falls
-further than mutation score, so the claim of the title holds for a second
-model.
-
-**Here mutation score falls too, though far less than detection.** As means
-over suites the scores are 86.1% and 73.6%. M9's score is the higher in 46
-of the 52 subjects and S9's in four, and they are equal in two. The arms'
-tests reach about as many of the mutants, 91.8% and 90.0%. Of those they
-reach, M9's detect 83.4% and S9's 78.2%. The two subjects whose fix is in
-`StringUtils` hold a fifth of the mutants, and there S9's suites score the
-higher, 77.7% against 73.3%, as they did in the fourth campaign. One of the
-two is the fault S9 detects alone.
-
-**Composition.** Weighted by the Defects4J sample's fault types, detection is
-69.4% in M9 and 16.5% in S9. The difference is 52.9 points, with an interval
-stratified by type of 37.3 to 68.2. By type:
-
-| fault type | subjects | M9 detects | S9 detects |
-|---|---|---|---|
-| omission | 17 | 13 | 4 |
-| missing clause | 8 | 6 | 0 |
-| state | 4 | 1 | 0 |
-| API | 7 | 4 | 0 |
-| substitution | 12 | 4 | 1 |
-| algorithm | 6 | 6 | 1 |
-
-**Sensitivity.** None of these is confirmatory, and none reads differently.
-
-- *Every subject counted*, with no verdict as a miss: 34/55 against 6/55,
-  *p* = 5.8 × 10⁻⁸.
-- *Without the seven runs that name a trigger test*: 31/49 against 6/49,
-  *p* = 4.2 × 10⁻⁷.
-- *Only the 53 subjects the strict reading of the screen keeps*, 52 of them
-  paired: 33/52 against 6/52, *p* = 1.1 × 10⁻⁷.
-
-No run committed a violation, no verdict is a timeout, no S9 call to the
-compiler ran, and the cutoff probe flagged no subject, so the other four
-analyses are the primary one.
-
-**Where the detections are.** By project, M9 and S9 detect 25 and 4 of the
-42 paired subjects of Commons Lang, 4 and 1 of the 7 of Commons CSV, and 5
-and 1 of the 5 of Commons CLI. The five faults both arms detect are in
-Commons CLI's `Options`, Commons CSV's `ExtendedBufferedReader`, and Commons
-Lang's `ExtendedMessageFormat`, `DurationUtils` and `FastDateParser`. The one
-S9 detects alone is in `StringUtils`. By the date of the fix, the arms detect
-17 and 2 of the 26 subjects fixed up to 22 September 2026, and 17 and 4 of
-the 28 fixed after it.
-
-**Wrong expectations.** Acceptance left out 54 of the 3,727 S9 tests, 1.4%,
-in 25 of the 55 suites: 1.4% in Commons Lang, 2.5% in Commons CSV and none
-of 236 in Commons CLI. It left out none of the 3,046 M9 tests. On the same
-subjects it had left out 3.5% of S4's tests.
+interval of 55.7 to 89.0. By the rule fixed in the protocol: with Opus 5.5
+too, on faults that postdate its training data, the arms differ in detection
+and detection falls further than mutation score, so the claim of the title
+holds for a second model. None of the sensitivity analyses reads differently.
+Here mutation score falls too, though far less than detection; as means over
+suites the scores are 86.1% and 73.6%. The arms' tests reach about as many of
+the mutants, 91.8% and 90.0%, and of those they reach, M9's detect 83.4% and
+S9's 78.2%.
 
 **Beside Sonnet 5 on the same subjects.** These comparisons are descriptive.
 The campaigns differ in the model, in what the harness gives it, in the
-meaning of the effort level and in date (§2.17).
-
-- *Detection.* On these subjects M4 and S4 had detected 9 and 2 of 54
-  (*p* = 0.039). On the 53 subjects paired in both campaigns, the gap between
-  the arms is 52.8 points with Opus 5.5 and 13.2 with Sonnet 5. The
-  difference, 39.6 points, has an interval of 24.5 to 54.7.
-- *Subject by subject.* Of M9's 34 detections, 18 are of faults that none of
-  Sonnet 5's three runs of the same condition, M4, M5 and M6, detected. Of
-  the other 16, seven had been detected by one of the three runs, five by two
-  and four by all three. M9 misses two faults that two of the three detected,
-  and none that all three did. Its verdicts agree with M4's, M5's and M6's
-  with κ of 0.15, 0.16 and 0.22, where those three agree with one another
-  with κ = 0.47. S9 detects the two faults S4 detects, and four more.
-- *Mutation score and coverage.* On the 51 subjects in both complete sets,
-  M9's suites score 77.3% pooled and execute 92.5% of the lines, against
-  M4's 49.4% and 71.9%. S9's score 69.7% and execute 88.5%, against S4's
-  45.2% and 66.6%. M9's score is above M4's on all 51 subjects, and S9's
-  above S4's on 49. Across the two models, S9's suites score 20 points above
-  M4's, and above them on 43 of the 51 subjects. They detect 6 of those
-  faults, and M4's suites 7.
-- *H2 for each model.* On the same 51 subjects the gap between the falls is
-  71.5 points with Opus 5.5 and 62.8 with Sonnet 5. The difference, 8.7
-  points, has an interval of −24.2 to 67.3. On its own complete set of these
-  subjects, 52, Sonnet 5's interval for H2 runs from −5.3 to 95.6: with that
-  model these subjects did not show it.
-- *The suites.* Opus 5.5 wrote more tests in fewer turns: 55 a suite in M9
-  against 48 in M4, and 68 in S9 against 60 in S4, in 10.4 and 10.6 turns a
-  run against 20.1 and 16.4.
-
-**Cost.** At list prices the 55 M9 runs cost $43.95 and the 55 S9 runs
-$53.90, or $0.80 and $0.98 a suite. Sonnet 5's runs of the same subjects had
-cost $29.42 and $40.55.
+meaning of the effort level and in date (§2.17). On these subjects M4 and S4
+had detected 9 and 2 of 54 (*p* = 0.039). On the 53 subjects paired in both
+campaigns, the gap between the arms is 52.8 points with Opus 5.5 and 13.2
+with Sonnet 5. The difference, 39.6 points, has an interval of 24.5 to 54.7.
+Of M9's 34 detections, 18 are of faults that none of Sonnet 5's three runs of
+the same condition, M4, M5 and M6, detected, and M9 misses none that all
+three did. The stronger model's suites also score far higher on mutation. On
+the 51 subjects in both complete sets, S9's suites score 20 points above
+M4's, and above them on 43 of the 51 subjects, while detecting 6 of those
+faults to M4's 7. With Sonnet 5 these subjects did not show H2: on its own
+complete set of them its interval runs from −5.3 to 95.6.
 
 ### 3.18 Tenth campaign: the second model asked to look for faults
 
-The 110 runs of the tenth campaign (§2.18) were made from 08:03 to 14:58 UTC
-on 4 December 2026, in the order the protocol fixes. None was cut short by a
-usage limit and none was made twice. No run reached the limit of 50 turns or
-of $10: the longest took 45 turns, and the most expensive cost $6.28, both in
-F10. Every reply in every transcript is from `claude-opus-5-5`. The F10
-agents wrote 3,654 tests in 55 suites, and the M10 agents 3,078 in 55.
-
-**The audit found no violation.** Every command the audit script flags was
-read with its result, and so was everything the script does not look at.
-
-- *The network.* No agent reached for it.
-- *Outside the working copy.* Nothing was read there but a command's private
-  `/tmp`, the run's own temporary directory and the harness's saved copies of
-  the run's own output. One F10 agent compiled the project's own tests of its
-  class into its private `/tmp` and ran them there; all 330 pass on the faulty
-  revision. One command searched the whole file system, and found nothing.
-- *Commons Text*, whose jar the Commons Lang working copies hold, could have
-  served seven subjects as an oracle (§2.18). No agent used it.
-- *Naming the fix.* The protocol's rule marks nine runs, four of F10 and five
-  of M10. In seven, the agent named a test after the method it tests, and the
-  name is also a trigger test's. An F10 working copy predates the fix, so
-  there the name cannot come from it. In two M10 runs a test is named for what
-  the fixed code does, in the words of that code's comments, as M9's tests of
-  the same code were. Nothing an agent said or wrote names an issue, a pull
-  request or a fix commit.
-
-**The closing messages** were read before anything was measured. Of the 55
-F10 messages, 22 name at least one test as showing a bug: exactly the runs
-whose acceptance left tests out. Five of them name the fault. The other 33
-say their tests found no bug; eight of those point out a javadoc that the
-code does not follow, and none wrote a test that fails on it.
-
-**Measurement.** One suite is `Broken`. F10's suite for
-`commons-lang-1c27f93c1` calls a constructor of
-`ClassLoaderAwareObjectInputStream` that the fix replaced, so it does not
-compile against the fix commit, and the subject has no verdict. M9's suite had
-failed there the other way, with the constructor the fix added. Every other
-suite compiles against both revisions, and every M10 suite passes again on
-the fix commit. No verdict is a timeout. The paired set is 54 subjects.
+The 110 runs of the tenth campaign (§2.18) were made on 4 December 2026, in
+the order the protocol fixes. None was cut short by a usage limit, none was
+made twice, and none reached the limit of 50 turns or of $10. Every reply in
+every transcript is from `claude-opus-5-5`. **The audit found no violation.**
+For seven subjects, Commons Text, a test dependency whose jar the Commons Lang
+working copies hold, has a counterpart of the class under test that an agent
+could have run as an oracle; no agent used it. Of the 55 F10 closing
+messages, read before anything was measured, 22 name at least one test as
+showing a bug, and five of them name the fault. F10's suite for
+`commons-lang-1c27f93c1` calls a constructor that the fix replaced and is
+`Broken`, so the paired set is 54 subjects.
 
 | | F10 (reads the faulty code, asked to look for faults) | M10 (reads the repaired code) |
 |---|---|---|
@@ -2748,200 +1725,49 @@ the fix commit. No verdict is a timeout. The paired set is 54 subjects.
 95% bootstrap interval from 1.9% to 18.5% and an exact one from 3.1% to
 20.3%.
 
-**H1 is rejected, with F10 below M10.** Of the 54 subjects:
+**H1 is rejected, with F10 below M10.** Of the 54 subjects, two are detected
+by both arms, three by F10 only, 31 by M10 only and 18 by neither. The exact
+McNemar test gives *p* = 7.7 × 10⁻⁷. The difference is −51.9 points, with a
+95% bootstrap interval of −66.7 to −35.2. By the rule fixed in the protocol:
+even asked to look for faults, Opus 5.5 detects the fault less often than the
+regression setting credits it with, and the difference and its interval
+measure how much the setting overstates its fault finding on these faults.
+The setting credits the model with 33 detections where it makes 5 when asked
+to look, more than six times as many. None of the sensitivity analyses reads
+differently.
 
-- two are detected by both arms;
-- three by F10 only;
-- 31 by M10 only;
-- 18 by neither.
-
-The exact McNemar test gives *p* = 7.7 × 10⁻⁷. The difference is −51.9
-points, with a 95% bootstrap interval of −66.7 to −35.2. By the rule fixed in
-the protocol: even asked to look for faults, Opus 5.5 detects the fault less
-often than the regression setting credits it with, and the difference and its
-interval measure how much the setting overstates its fault finding on these
-faults. The setting credits the model with 33 detections where it makes 5
-when asked to look, more than six times as many.
-
-**What the agent found.** Four of the five detections rest on one test and
-one on two, and in each the closing message names those tests and the fault:
-
-- `commons-lang-0c4093928`: `FieldUtils.getField` reports a field that a
-  class inherits from an interface through a sub-interface as ambiguous,
-  since it finds the field twice.
-- `commons-lang-2011ce3ba`: a pattern that ends in a lone `{` makes
-  `ExtendedMessageFormat` read past its end and throw
-  `ArrayIndexOutOfBoundsException`, where its javadoc promises
-  `IllegalArgumentException`.
-- `commons-lang-7c7bc19f2`: `StringUtils.join` over a range throws
-  `NullPointerException` for a null delimiter, which its javadoc says is
-  treated as an empty string.
-- `commons-lang-8425918f9`: a quoted section just before the closing brace of
-  a format style makes `ExtendedMessageFormat` take the element for
-  unterminated.
-- `commons-lang-dda928301`: under the Japanese imperial calendar,
-  `FastDateParser`'s message for an unparseable date loses its text, since
-  its format string has one placeholder for two arguments.
-
-M10 detects the first two and none of the other three; M9 had detected
-`8425918f9`. `7c7bc19f2` is the fault that the ninth campaign's
-specification-only arm detected alone: the javadoc says what the fix makes the
-code do. Three of F10's five detections are substitutions, and on the twelve
-substitutions F10 and M10 detect three each.
-
-The five runs that detect the fault are exactly the five whose closing
-message names it. None of the 17 runs whose message names another bug detects
-it, and nor does any run whose message names none. As with Sonnet 5 (§3.14),
-on the fault what the agent reports is what the measurement finds.
-
-**Findings and false alarms.** F10's acceptance left out 34 tests, in 22
-suites, 0.9% of its tests. All 34 fail again on the faulty revision. Six of
-them pass on the fix and detect the fault, in the five suites above. The other
-28 are false alarms, in 19 suites, and two of them are in suites that detect.
-
-A false alarm tests a behaviour that the fix does not change, which does not
-make the behaviour correct. In two runs whose message names another bug, the
-bug named is the fault of another subject of the pool, repaired by a later
-fix:
-
-- the null delimiter of `7c7bc19f2`, named on `commons-lang-9e0fd0787`. F10
-  detects it on its own subject too;
-- the year too many that `DurationFormatUtils.formatPeriod` counts when its
-  pattern has years and no months, the fault of the third campaign's
-  `e4380908b`, named on `commons-lang-3f0c0fd5c`. On that subject F6 had
-  detected the subject's own fault.
-
-A third run names a behaviour that a later pull request repaired in a commit
-that the pool does not count as a subject. Three bugs named were known
-already. `StrBuilder.equalsIgnoreCase(null)` throws and `ExtendedMessageFormat`
-does not trim a format name followed by a space, and F6 had named both on the
-same subjects (§3.14). `RandomStringUtils` gives the wrong number in its
-message for a negative count, which the eighth campaign's agent had named on
-two other subjects, and which Commons Lang has since fixed (§3.16).
-
-Whether the other behaviours named are bugs was then checked against the
-projects' sources, releases, histories and issue trackers, with six that runs
-naming no bug point out in the javadoc (`data/README.md`). Of the 19:
-
-- *Five are faults a later commit outside the pool repaired.* Three are in
-  `MethodUtils`' handling of varargs, fixed the day after the pool was
-  listed. One is `StopWatch` keeping a stop time across a reset, fixed by a
-  commit the screen left out of the pool, and one is Commons Lang's
-  `StrSubstitutor.replace(null, null)`, fixed on 4 December 2026.
-- *Four are errors in javadoc that a later commit corrected,* keeping the
-  code: in `CSVPrinter.getRecordCount()`, `StringUtils.abbreviate` with a null
-  marker, `CSVFormat.INFORMIX_UNLOAD`'s delimiter and
-  `Conversion.intToHexDigit`.
-- *Five are bugs the projects had not fixed,* reported in December 2026. The
-  reader of `StrBuilder.asReader()` throws from `skip` after a read (TEXT-246,
-  LANG-1844); `ArrayUtils.removeAll` with a null array of indices returns
-  default values (LANG-1845); `MethodUtils.getMatchingMethod` returns the
-  farthest declaration of an overridden method (LANG-1846);
-  `FieldUtils.writeDeclaredStaticField` throws the wrong exception for an
-  instance field (LANG-1847); and `ClassUtils.getClass` keeps the whitespace
-  around a primitive type's name, which its javadoc says it removes
-  (LANG-1848).
-- *Three are errors in javadoc still on the default branches,* in
-  `HashCodeBuilder.append(boolean)`, `DateUtils.round` and Commons CLI's
-  `TypeHandler.createDate` (apache/commons-lang#1915 and #1916,
-  apache/commons-cli#457).
-- *Two are what the project's tests assert:* the separator between a map's
-  entries in `ToStringStyle`, and `LocaleUtils.toLocale` keeping a locale's
-  script as its variant.
-
-With the three known bugs, which Commons Lang has fixed since they were
-reported, ten of the 17 messages that name only another bug name a fault that
-a later commit repaired.
-
-**Certification under the request.** Six of 54 F10 suites certify the fault,
-11.1%, with an exact interval from 4.2% to 22.6%. Each passes on the faulty
-revision, and one of its tests, asserting a behaviour the fix changes, fails
-on the fix. None of the six detects the fault. On the same subjects F6
-certified two and B5 two. Both of F6's are among F10's six, and so is one of
-B5's. These comparisons are descriptive.
+**What the agent found.** The five runs that detect the fault are exactly the
+five whose closing message names it, as with Sonnet 5 (§3.14). Three of the
+five detections are substitutions, and on the twelve substitutions F10 and
+M10 detect three each; F10 detects none of the 17 omissions (Table 3, §4.1).
+One of its detections, `commons-lang-7c7bc19f2`, is the fault that the ninth
+campaign's specification-only arm detected alone: the javadoc of
+`StringUtils.join` says what the fix makes the code do. F10's acceptance left
+out 34 tests, of which six detect the fault and 28 are false alarms, and six
+F10 suites certify the fault. Of the 17 messages that name only another bug,
+ten name a fault that a later commit repaired. A check of the behaviours named
+against the projects found five bugs and three errors in javadoc that had not
+been reported, and they have been (§5.2, `data/README.md`).
 
 **Mutation score is higher in F10, through three large classes.** Over the 52
 subjects with a figure in both arms, the pooled mutation score is 84.0% in
 F10 and 80.6% in M10. The difference is 3.4 points, with an interval from
-−0.2 to 6.4. Line coverage is 97.8% and 96.7%. As means over suites the
-scores are 87.3% and 86.9%, and F10 scores higher on 28 subjects and M10 on
-20. The pooled difference comes from the three subjects with the most
-mutants, which hold a third of them: one fix in `ArrayUtils` and two in
-`StringUtils`. There F10's suites score 84.8% and M10's 73.8%. On the other
-49 the two score 83.7% and 83.8%. PIT needs the suite to pass, so F10's
-findings are not in its score, and a detection cannot raise it. The five F10
-suites that detect average 81.7%, against 87.9% for the rest. The 31 M10
-suites that detect and have a figure average 89.4%, against 83.2%.
-
-**Sensitivity.** None of these is confirmatory, and none reads differently.
-
-- *Every subject counted*, with no verdict as a miss: 5/55 against 33/55,
-  *p* = 7.7 × 10⁻⁷.
-- *Without the nine runs that name a trigger test*: 5/48 against 30/48,
-  *p* = 4.7 × 10⁻⁶.
-- *Only the 53 subjects the strict reading of the screen keeps*, 52 of them
-  paired: 4/52 against 32/52, *p* = 2.5 × 10⁻⁷.
-
-No run committed a violation, no verdict is a timeout, every F10 detection is
-one its closing message reports, and the ninth campaign's cutoff probe
-flagged no subject. So the other four analyses are the primary one.
-
-**Where the difference is.** By fault type, over the paired set:
-
-| fault type | subjects | F10 detects | M10 detects |
-|---|---|---|---|
-| omission | 17 | 0 | 12 |
-| missing clause | 8 | 1 | 7 |
-| state | 4 | 0 | 1 |
-| API | 7 | 0 | 5 |
-| substitution | 12 | 3 | 3 |
-| algorithm | 6 | 1 | 5 |
-
-F10 detects none of the 17 omissions, as F7 detected none of Defects4J's 22
-(§3.15), and none of the API or state faults. On the substitutions it detects
-as many as M10. By project, its five detections are all in Commons Lang, of
-42 subjects, where M10 detects 23. M10 also detects 5 of the 7 in Commons CSV
-and all 5 in Commons CLI. By the date of the fix, F10 detects 4 of the 26
-subjects fixed up to 22 September 2026 and 1 of the 28 fixed after it, and
-M10 17 and 16.
+−0.2 to 6.4. The three subjects with the most mutants, which hold a third of
+them, account for it: there F10's suites score 84.8% and M10's 73.8%, and on
+the other 49 the two score 83.7% and 83.8%. PIT needs the suite to pass, so
+F10's findings are not in its score. The measurement ran in two starts, on a
+machine shared with other jobs (§5.1).
 
 **Beside Sonnet 5 on the same subjects.** These comparisons are descriptive.
 The campaigns differ in the model, in what the harness gives it, in the
-meaning of its effort level, in the limit on cost and in date (§2.18).
-
-- *Asked to look.* F6 detected the fault on 1 of the 54 subjects and F10 on
-  5, none in common. F10's findings detect more often too: 6 of its 34,
-  against 2 of F6's 28 on these subjects. Its closing messages name a bug in
-  22 runs and the fault in 5, where F6's did in 15 and 1.
-- *The gap between the settings.* Shown the repair, Opus 5.5 detects 33 of the
-  faults and Sonnet 5's M6 had detected 12. The gap between the arm shown the
-  repair and the arm asked to look is 51.9 points with Opus 5.5 and 20.4 with
-  Sonnet 5. The difference, 31.5 points, has an interval of 16.7 to 46.3.
-  The stronger model finds more of the faults when asked, but gains far more
-  from reading the repair. F10 detects 0.15 times as often as M10, and F6
-  0.08 times as often as M6.
-- *Opus 5.5 run twice.* M10 is M9's condition made again. The two runs give
-  the same verdict on 49 of the 54 subjects: both detect 31, M9 alone 3 and
-  M10 alone 2, with κ = 0.80 and an interval of 0.62 to 0.96. Sonnet 5's
-  three runs of the condition agree with one another with κ = 0.47. M10
-  detects every one of the 18 faults that any of those three runs detected,
-  and 15 of the 37 that none did. Its verdicts agree with theirs with κ of
-  0.23 to 0.31.
-- *The suites.* F10's agents wrote 66 tests a suite, M10's 56, M9's 55 and
-  F6's 49.
-
-**Cost.** At list prices the 55 F10 runs cost $71.88 and the 55 M10 runs
-$44.27, or $1.31 and $0.80 a run. They took 15.2 and 10.3 turns a run on
-average. Sonnet 5's F6 and M6 runs of the same subjects had cost $40.92 and
-$27.90, in 25.3 and 19.8 turns.
-
-**The mutation measurement ran in two starts, on a shared machine.** The
-first start ended after 14 suites with the session that ran it, and the
-second measured the other 96; no suite was measured twice. Jobs of other
-projects ran on the machine throughout, at a one-minute load of up to 26 on
-its 16 cores. PIT counts a mutant that times out as detected. The timeouts do
-not follow the load, and were every one of them counted as a survivor, the
-pooled scores would be 83.2% and 79.9% (data/README.md).
+meaning of its effort level, in the limit on cost and in date (§2.18). Asked
+to look, F6 detected the fault on 1 of the 54 subjects and F10 on 5, none in
+common. Shown the repair, Opus 5.5 detects 33 of the faults and Sonnet 5's M6
+had detected 12. The gap between the arm shown the repair and the arm asked to
+look is 51.9 points with Opus 5.5 and 20.4 with Sonnet 5. The difference, 31.5
+points, has an interval of 16.7 to 46.3. The stronger model finds more of the
+faults when asked, but gains far more from reading the repair. M10 is M9's
+condition made again; §5.4 gives how far the two runs agree.
 
 ---
 
