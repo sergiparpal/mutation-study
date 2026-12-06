@@ -321,6 +321,7 @@ values came from.
 | path | what |
 |---|---|
 | `PREPRINT.md` | the write-up: method, results, threats, related work |
+| `data/related-work.md` | the fuller readings of the papers that §6 of the write-up summarises: what each did, the figures it reports and how they bear on this study |
 | `data/README.md` | the method record, including deviations, tooling failures and corrections |
 | `CITATION.cff` | how to cite the work. `.zenodo.json`, which Zenodo reads when it archives a release, is written from it by `bin/zenodo-metadata.py` |
 | `data/agent-metrics-final.csv` | per-suite detection, mutation and coverage of the first campaign and of EvoSuite; the second campaign's are in `data/campaign2/results/agent-metrics.csv` |
@@ -722,7 +723,12 @@ tables as they were recorded. The evidence of §3.9 is printed by
 `data/contract-violation.md`, and some other figures are quoted from records
 under `data/`, as the script's header describes. What the transcript audits
 found is in the `audit.txt` and `violations.txt` of `data/campaign2/` to
-`data/campaign10/`. None of it needs Defects4J or model access.
+`data/campaign10/`. Each `audit.txt` is its audit script's output with `-v`,
+as the campaign's protocol runs it, and running the same command prints it
+again from the transcripts: `./bin/audit-transcripts.py data/campaign2 -v`
+for the second campaign, `./bin/audit-campaign3.py data/campaign3 -v` to
+`./bin/audit-campaign10.py data/campaign10 -v` for the others. None of it
+needs Defects4J or model access.
 `./bin/analyze-campaign2.py` to `./bin/analyze-campaign10.py` print the second
 to tenth campaigns' analyses on their own, from the tables as recorded, and
 `./bin/analyze-mutation-campaign3.py` the third campaign's mutation figures.
