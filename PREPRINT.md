@@ -1973,18 +1973,17 @@ other ways, the first three by design and the last two by oversight. The
 second campaign removes three of the five and enforces a fourth.
 
 - *Execution.* The S arm cannot run its tests. The restriction is deliberate —
-  running tests is an alternative route to reading behaviour off the
-  implementation — but it is a second difference. In the first campaign only
-  the prompt enforced it, and no transcript was kept against which compliance
-  could be checked. In the second the sandbox enforces it, and the
-  transcripts show what it held against: 22 of 40 agents tried to list or
-  unpack a jar (§3.10).
+  running tests is another route to reading behaviour off the implementation —
+  but it is a second difference. In the first campaign only the prompt enforced
+  it, and no transcript was kept to check compliance. In the second the sandbox
+  enforces it, and the transcripts show what it held against: 22 of 40 agents
+  tried to list or unpack a jar (§3.10).
 - *The rest of the checkout.* The M arm works in the project and can read its
   other tests and build files, and in the first campaign its changelog. The S
   arm has none of them. This holds in both campaigns.
 - *Acceptance.* In the first campaign a failing S-arm test is disabled, while
-  an M-arm suite must pass whole, which the agent ensures by running it
-  (§2.5). In the second the rule is the same for both arms.
+  an M-arm suite must pass whole, which the agent ensures by running it (§2.5).
+  In the second the rule is the same for both arms.
 - *Instructions.* The first campaign's prompts share their two instructions on
   assertions and differ otherwise (§2.2). The M prompt restricts tests to the
   public API, while the S arm's detection of Cli-32 calls a protected method
@@ -1992,12 +1991,11 @@ second campaign removes three of the five and enforces a fourth.
   are one text apart from what an arm requires (§2.10).
 - *Benchmark metadata.* The first campaign's M working copy names the bug and
   its trigger tests, and in at least eleven of its twenty-six detections the
-  agent shows that it knew one or the other (§3.9). This is the most serious
-  of the differences, because it is no part of what "reading the
-  implementation" means. The second campaign's working copies carry none of
-  it. What a search of them still finds is in the implementation itself: in
-  one bug, Lang-65, the repaired code marks its own repair with comments that
-  cite the issue.
+  agent shows that it knew one or the other (§3.9). This is the most serious of
+  the differences, because it is no part of what "reading the implementation"
+  means. The second campaign's working copies carry none of it. What a search
+  of them still finds is in the implementation itself: in one bug, Lang-65, the
+  repaired code marks its own repair with comments that cite the issue.
 
 The execution and acceptance differences do not manufacture the effect; they
 are part of it. An M-arm agent that sees a test fail can rewrite the assertion
@@ -2069,33 +2067,31 @@ subjects.
 
 **The sandbox enforced less than its settings were meant to.** The third
 campaign's audit found that the directory the harness gives commands for
-temporary files was the host's own, shared by every run, and that old
-released jars of two of the projects were readable (§3.11). The second
-campaign ran under the same settings. The transcripts record every command
-and every result, and in neither campaign does one show an agent reading a
-file there that it had not just written, or opening one of those jars. That
-is evidence from a complete record. It is not the isolation the design
-intended: a run that had used either would have been caught by the audit and
-not prevented by the sandbox. A check made with no model in the loop
-confirmed both openings, and settings under which a sandboxed command can use
-neither are in the repository with that check (`bin/agent-sandbox.py`). The
-fourth to tenth campaigns ran under them, after the check had passed, and
-their audits found nothing read outside the working copy but the operating
-system, the JDK and the run's own files. No sandbox setting hides every
-general-purpose tool, and the transcript audit covers the rest.
+temporary files was the host's own, shared by every run, and that old released
+jars of two of the projects were readable (§3.11). The second campaign ran
+under the same settings. In neither campaign do the transcripts, which record
+every command and every result, show an agent reading a file there that it had
+not just written, or opening one of those jars. That is evidence from a
+complete record, not the isolation the design intended: a run that had used
+either would have been caught by the audit, not prevented by the sandbox. A
+check with no model in the loop confirmed both openings; settings that close
+them are in the repository with that check (`bin/agent-sandbox.py`), and the
+fourth to tenth campaigns ran under them after it had passed. Their audits
+found nothing read outside the working copy but the operating system, the JDK
+and the run's own files. No sandbox setting hides every general-purpose tool,
+and the transcript audit covers the rest.
 
 **The machine changed, and was shared, during some campaigns.** During the
 fifth campaign a package installation made Java 21's runtime the machine's
 default. The 111 runs that then failed before their agent started were made
 again once Java 11 was restored, as the protocol provides; one run that
-straddles the change is kept, and its subject is `Pass` in both arms. That a
-change outside the study reached the harness at all is itself a gap. Jobs of
+straddles the change is kept, and its subject is `Pass` in both arms. Jobs of
 other projects shared the machine during the sixth campaign's measurement and
 the eighth to tenth campaigns' mutation measurements. No detection verdict
-rests on a timeout but one M6 hang, which M5's suite on the same subject
-shows too, and the tenth campaign's timed-out mutants, counted as survivors,
-would lower each arm's pooled score by less than a point. `data/README.md`
-records each incident.
+rests on a timeout but one M6 hang, which M5's suite on the same subject shows
+too, and the tenth campaign's timed-out mutants, counted as survivors, would
+lower each arm's pooled score by less than a point. `data/README.md` records
+each incident.
 
 **The tooling produced wrong figures without flagging them.** A table whose
 column was named `mut_killed` counted unexecuted mutants; a build that failed
@@ -2113,21 +2109,20 @@ come from.
 **Fault detection is binary and coarse.** Defects4J classifies a suite as
 detecting the fault when it passes on the fixed revision and at least one test
 fails on the buggy one. A suite that detects the fault through twelve tests and
-one that detects it through a single incidental assertion score identically.
-In the second campaign 16 of the 22 M2 detections and 6 of the 7 S2 detections
-rest on one failing test. The measure also cannot distinguish detection from
-an accidental sensitivity to something the fix happened to change. And a
-suite that does not compile against the buggy revision, because it uses
-something the fix added, is `Broken` rather than detecting; §3 says where
-that happens. Certification, the fifth campaign's measure, is the same measure
-in reverse and has the same limit. The detection of the campaigns that ask
-the agent to look for faults is the same measure reached from the faulty
-side, and their false alarms are relative to the fix in the same way: a
-finding that the fix does not repair counts as one even when it shows a real
-fault (§4.6). The measure also misses a finding of the fault whose test
-expects a repaired behaviour other than the fix's, as two of the seventh's
-do. And whether a closing message names the fault was judged by one reader,
-against the fix, before anything was measured.
+one that detects it through a single incidental assertion score identically; in
+the second campaign 16 of the 22 M2 detections and 6 of the 7 S2 detections
+rest on one failing test. The measure cannot tell detection from an accidental
+sensitivity to something else the fix changed, and a suite that does not
+compile against the buggy revision, because it uses something the fix added, is
+`Broken` rather than detecting; §3 says where that happens. Certification is
+the same measure in reverse, and the detection of the campaigns that ask the
+agent to look for faults is the same measure reached from the faulty side, with
+the same limits. Their false alarms are relative to the fix: a finding the fix
+does not repair counts as one even when it shows a real fault (§4.6), and a
+finding of the fault whose test expects a repaired behaviour other than the
+fix's is missed, as two of the seventh's are. Whether a closing message names
+the fault was judged by one reader, against the fix, before anything was
+measured.
 
 Behaviours the agents named that were bugs the projects had not fixed, or
 errors in their javadoc, were checked against the projects and reported:
@@ -2145,20 +2140,19 @@ weak one. A genuinely independent specification — a requirements document, a
 standard, a second implementation — might behave differently in either
 direction.
 
-**Mutation score is measured over the classes the fix modifies**, which is
-Defects4J's default scope. A wider scope would change the absolute figures,
-though there is no obvious reason it would change the between-arm comparison.
-In the third to sixth campaigns and the eighth to tenth it is measured with
-PIT and its default mutators instead of Major, so its levels are not
-comparable with the Defects4J campaigns'; H2 compares the falls between the
-arms. The scope is uneven between subjects. In the fourth campaign eight fixes
-in `StringUtils` put a third of the mutants in one class, and three fixes in
-an interface whose code is all in lambdas put none in theirs. Where the arms
-read two revisions, each is measured on the version it was written against,
-and the suites of the arms asked to look for faults are measured without their
-findings, since the tools need a suite that passes. In the eighth campaign,
-whose agent chose the classes it tested, the score is mostly a measure of
-whether a suite reached the classes the fix modifies (§3.16).
+**Mutation score is measured over the classes the fix modifies**, Defects4J's
+default scope. A wider scope would change the absolute figures, though there is
+no obvious reason it would change the between-arm comparison. In the third to
+sixth campaigns and the eighth to tenth it is measured with PIT and its default
+mutators instead of Major, so its levels are not comparable with the Defects4J
+campaigns'; H2 compares the falls between the arms. The scope is uneven between
+subjects: in the fourth campaign eight fixes in `StringUtils` put a third of
+the mutants in one class, and three fixes in an interface whose code is all in
+lambdas put none in theirs. Where the arms read two revisions, each is measured
+on the version it was written against, and the suites asked to look for faults
+are measured without their findings, since the tools need a suite that passes.
+In the eighth campaign the score mostly measures whether a suite reached the
+classes the fix modifies (§3.16).
 
 **The mutation and coverage figures are pooled.** Table 4 gives the mean over
 suites beside them. In the fourth campaign the direction itself turns on the
@@ -2227,47 +2221,43 @@ The verdict on a single subject is therefore not a stable property of the
 condition. The between-arm differences that the tests rest on are larger than
 that variation. There are 19 discordant pairs against one in the fourth
 campaign, 22 against three in the fifth, 22 against two in the sixth, 18
-against one in the seventh, 29 against one in the ninth and 31 against three
-in the tenth. What changes with the model is more than what changes between
-runs of one model: M9's verdicts agree with M4's, M5's and M6's with κ of
-0.15 to 0.22, and M10's with κ of 0.23 to 0.31, where those three agree with
-one another with κ = 0.47 on the same subjects. Runs made twice for other
-reasons, in the first campaign after infrastructure failures and in the fifth
-after its harness failed, are recorded in `data/README.md`.
+against one in the seventh, 29 against one in the ninth and 31 against three in
+the tenth. What changes with the model is more than what changes between runs
+of one model: M9's verdicts agree with M4's, M5's and M6's with κ of 0.15 to
+0.22, and M10's with κ of 0.23 to 0.31, where those three agree with one
+another with κ = 0.47 on the same subjects. Runs made twice for other reasons
+are recorded in `data/README.md`.
 
 **The first campaign's comparison had no analysis fixed in advance; the
-second's had.** In the first campaign only the first arm had a decision rule.
-A threshold was written down before the M arm was run: detection below 25%
-with high coverage would confirm the working hypothesis, above 60% would mean
-the hypothesis was wrong and the study should be rethought. The M arm returned
-72%, crossing the second threshold, and the study was in fact redirected — the
-specification-only arm was designed in response. The rule was not committed to
-the repository before data collection, so it cannot be verified from the
-artifact, and it covers the M arm's detection rate only: the first campaign's
-contrast between arms, its pairing, exact test and choice of metrics were
-specified after that rate was known. The second campaign's hypotheses, tests,
-exclusions and decision rule are in a protocol committed before its first run
-(§2.10), and the repository's history shows the order: protocol, runs, audit,
-measurement, analysis. The same holds for the third to tenth campaigns (§2.11
-to §2.18).
+second's had.** In the first campaign only the M arm had a decision rule,
+written down before it was run: detection below 25% with high coverage would
+confirm the working hypothesis, above 60% would mean the hypothesis was wrong
+and the study should be rethought. The M arm returned 72%, and the study was in
+fact redirected — the specification-only arm was designed in response. The rule
+was not committed to the repository before data collection, so it cannot be
+verified from the artifact, and the first campaign's contrast between arms, its
+pairing, exact test and choice of metrics were specified after that rate was
+known. The hypotheses, tests, exclusions and decision rule of the second to
+tenth campaigns are in protocols committed before their first runs (§2.10 to
+§2.18), and the repository's history shows the order: protocol, runs, audit,
+measurement, analysis.
 
 **The tests describe consistency of direction, not effect size in a
 population.** The *p* values of §3.1 and §3.10 say the asymmetry between the
 arms is very unlikely under the null; they say nothing about how large the gap
 would be in a different corpus. Table 1 gives each campaign's difference with
-its interval, and the third and fourth campaigns, on different corpora, put
-the gap at 13 points, from 0 to 26, and 16 points, from 9 to 23.
+its interval; on the third and fourth campaigns' corpora the gap is 13 and 16
+points.
 
-The interval for H2, 12 to 59 points, is wide. It supports the statement that
+The interval for H2, 12 to 59 points, is wide: it supports the statement that
 detection falls further than mutation score and gives little hold on by how
-much. H2 was tested on Defects4J and, as a hypothesis of their protocols, on
-the fourth and ninth campaigns. In the fourth it is 99.2 points, from 73.8 to
-120.9. It is that large because the pooled mutation score does not fall at
-all, and that depends on how the mutants are spread over the subjects
-(§5.2). In the ninth, where mutation score falls by 8%, it is 73.2 points,
-from 55.7 to 89.0 (§3.17). Computed afterwards on the third campaign, as its
-protocol provides, it is a secondary result on a corpus not sized for it: 28.9
-points, with an interval from −7.2 to 66.6.
+much. H2 was also tested, as a hypothesis of their protocols, on the fourth and
+ninth campaigns. In the fourth it is 99.2 points (73.8 to 120.9), that large
+because the pooled mutation score does not fall at all, which depends on how
+the mutants are spread over the subjects (§5.2); in the ninth, where mutation
+score falls by 8%, it is 73.2 points (55.7 to 89.0). Computed afterwards on the
+third campaign, as its protocol provides, it is 28.9 points (−7.2 to 66.6), a
+secondary result on a corpus not sized for it.
 
 ## 6. Related work
 
