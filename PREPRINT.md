@@ -107,12 +107,13 @@ The ninth and tenth campaigns (§2.17–§2.18, §3.17–§3.18) made the fourth
 the sixth's comparisons with a second model, Claude Opus 5.5, on the 55 of the
 fourth campaign's faults fixed after its training data. Its arms detect the
 fault on 34 and 6 of 54 subjects (*p* = 5.8 × 10⁻⁸), where Sonnet 5's had
-detected 9 and 2, and the claim in the title holds again: detection falls by
-81% between the arms and mutation score by 8%. Asked to look for faults, it
-detects the fault on 5 subjects, against 33 when it reads the repair (*p* =
-7.7 × 10⁻⁷). It finds more than Sonnet 5 did when asked, 5 faults against 1,
-but the regression setting credits it with more again: with the stronger
-model the setting overstates more, not less. Table 1 lists the ten campaigns.
+detected 9 and 2, and the claim in the title holds again: on the subjects with
+a mutation figure, detection falls by 81% between the arms and mutation score
+by 8%. Asked to look for faults, it detects the fault on 5 subjects, against 33
+when it reads the repair (*p* = 7.7 × 10⁻⁷). It finds more than Sonnet 5 did
+when asked, 5 faults against 1, but the regression setting credits it with more
+again: with the stronger model the setting overstates more, not less. Table 1
+lists the ten campaigns.
 
 **Table 1.** The ten campaigns. Detection counts the subjects whose fault the
 suites detect, over the subjects with a verdict in both arms; the fifth
@@ -348,11 +349,12 @@ counted as a miss.
 EvoSuite 1.1.0, as bundled with Defects4J v3.0.1 and invoked through
 `gen_tests.pl` with the branch criterion and a total budget of 120 seconds per
 bug, provides a non-agent point of comparison. The search itself ran for 60
-seconds per class. The invocation was not scripted, and the budget is
-reconstructed from the generated files' timestamps (`data/README.md`). Five of
-its Cli suites could not be loaded by Defects4J's detection and coverage
-harness, through a fault in Defects4J's build file for Cli, and were measured
-with that one path corrected (`bin/remeasure-cli-evosuite.sh`).
+seconds per class, and 30 for the one two-class bug that produced a suite. The
+invocation was not scripted, and the budget is reconstructed from the generated
+files' timestamps (`data/README.md`). Five of its Cli suites could not be
+loaded by Defects4J's detection and coverage harness, through a fault in
+Defects4J's build file for Cli, and were measured with that one path corrected
+(`bin/remeasure-cli-evosuite.sh`).
 
 It is not a third arm of the manipulation: like the implementation-visible arm
 it generates against the fixed revision and works from the repaired code. What
@@ -391,16 +393,17 @@ all the sampled faults in its class (§3.7).
 
 ### 2.9 Exclusions
 
-Five bugs are excluded from some or all measurements, for reasons
-`data/README.md` gives one by one. Gson-14 and Gson-16 are excluded from every
-arm: Major's compiler rejects the class name `$Gson$Types`, and EvoSuite's
-suite for the same class does not compile either. Cli-21 and Csv-3 are
-excluded from the M arm, whose suites extended a helper of the project's test
-tree and do not compile as a standalone archive; the M prompt did not ask for
-self-contained classes (§2.2). EvoSuite produced nothing for Cli-15 and
-Cli-21. Two suites are `Broken` for detection, EvoSuite's Csv-16 and the S
-arm's Cli-21, because each uses a class or method the fix introduces, and
-EvoSuite's Lang-34 has no coverage figure.
+Five bugs are excluded from some or all measurements, and three further suites
+lack a detection verdict or a coverage figure, for reasons `data/README.md`
+gives one by one. Gson-14 and Gson-16 are excluded from every arm: Major's
+compiler rejects the class name `$Gson$Types`, and EvoSuite's suite for the
+same class does not compile either. Cli-21 and Csv-3 are excluded from the M
+arm, whose suites extended a helper of the project's test tree and do not
+compile as a standalone archive; the M prompt did not ask for self-contained
+classes (§2.2). EvoSuite produced nothing for Cli-15 and Cli-21. Two suites are
+`Broken` for detection, EvoSuite's Csv-16 and the S arm's Cli-21, because each
+uses a class or method the fix introduces, and EvoSuite's Lang-34 has no
+coverage figure.
 
 This leaves 36 M-arm suites and 38 S-arm suites with a mutation score and a
 coverage figure, 37 of the latter with a detection verdict, and **36 bugs with
@@ -886,10 +889,11 @@ fixed revision. Per project:
 The rate spans an order of magnitude across projects, from Commons Lang's
 unusually explicit javadoc to Gson's sparse documentation of reflection and
 generics code. The second campaign does not show that spread: S2 disables 101
-of 1,500 tests, 6.7%, from 3.7% in Commons CSV to 9.0% in Commons CLI, and only
-that campaign prevents the agent from running its tests and correcting them.
-The later specification-only arms disable 4.0% (S3), 3.2% (S4) and, with Opus
-5.5, 1.4% (S9) of their tests.
+of 1,500 tests, 6.7%, from 3.7% in Commons CSV to 9.0% in Commons CLI. Of the
+first two campaigns only the second prevents the agent from running its tests
+and correcting them, one of several differences between them. The later
+specification-only arms disable 4.0% (S3), 3.2% (S4) and, with Opus 5.5, 1.4%
+(S9) of their tests.
 
 Even at the high end the rate is low. This retires the hypothesis that
 specification-only generation would largely be guesswork: agents write tests
@@ -947,7 +951,7 @@ give them.
 | 3 | M3 | 28 | $13.75 | $0.49 | 18 |
 | 3 | S3 | 28 | $21.34 | $0.76 | 16 |
 | 4 | M4 | 115 | $61.38 | $0.53 | 21 |
-| 4 | S4 | 115 | $98.68 | $0.88 | 18 |
+| 4 | S4 | 115 | $98.68 | $0.86 | 18 |
 | 5 | B5 | 115 | $58.63 | $0.51 | 19.8 |
 | 5 | M5 | 115 | $60.05 | $0.52 | 20.6 |
 | 6 | F6 | 115 | $90.27 | $0.78 | 25.4 |
@@ -1936,7 +1940,8 @@ subjects (2.7% to 10.6%). Published work measures this when the model is told
 what is wrong, by an issue description: LIBRO reaches 19.9% and Auto-TDD 23.6%
 (§6). Told only that the classes may contain bugs, our agent detects a quarter
 as many faults as the agent shown the repair is credited with. On Defects4J,
-where LIBRO reaches 19.9% too, it detects 10.0%, a fifth as many (§3.15).
+where LIBRO's 19.9% was measured, it detects 10.0%, a fifth as many as the
+agent shown the repair is credited with (§3.15).
 
 In every campaign that asks, what the agent reports matches what it finds: the
 runs that detect the fault are runs whose closing message names it, and on
@@ -2118,10 +2123,12 @@ measured.
 Behaviours the agents named that were bugs the projects had not fixed, or
 errors in their javadoc, were checked against the projects and reported:
 TEXT-244 to TEXT-246, LANG-1841 to LANG-1848, CSV-332 and CLI-356, and the
-javadoc corrections apache/commons-lang#1899, #1915 and #1916 and
-apache/commons-cli#456 to #458. Commons Lang has fixed LANG-1841 to LANG-1843
-for its next release, the last by apache/commons-lang#1910, and corrected the
-javadoc of #1899. `data/README.md` records each report and what became of it.
+javadoc corrections apache/commons-lang#1899, #1915 and #1916,
+apache/commons-csv#645 and apache/commons-cli#456 to #458. Commons Lang has
+fixed LANG-1841 to LANG-1843 for its next release, the last by
+apache/commons-lang#1910, and corrected the javadoc of #1899; Commons CSV
+closed #645 and rewrote that javadoc itself. `data/README.md` records each
+report and what became of it.
 
 **Javadoc is not an independent specification.** The S arm's oracle is
 documentation written by the same developers as the code, and sometimes derived
@@ -2553,10 +2560,10 @@ three comparisons the suites that find less score as high on mutation as those
 that read the repair, or higher. Told only to look in the project, the agent
 detects none of 112. With a second model, Claude Opus 5.5, though from the same
 maker and in the same harness, the arms detect 63% and 11% where Sonnet 5's had
-detected 17% and 4%, and detection falls by 81% between them and mutation score
-by 8%. Asked to look for faults, Opus 5.5 detects 9% against 61%: the stronger
-model gains most where it reads the repair, and with it the regression setting
-overstates more, not less.
+detected 17% and 4%, and, on the subjects with a mutation figure, detection
+falls by 81% between them and mutation score by 8%. Asked to look for faults,
+Opus 5.5 detects 9% against 61%: the stronger model gains most where it reads
+the repair, and with it the regression setting overstates more, not less.
 
 The first campaign, on Defects4J checkouts as they come, had given 72% against
 14%. The benchmark's own files name each bug and the tests that expose it, and
@@ -2596,13 +2603,16 @@ The second to tenth campaigns each ran under a protocol,
 runs. The second campaign's are `bin/generate-suites.sh`,
 `bin/run-campaign2.sh`, `bin/audit-transcripts.py` and
 `bin/analyze-campaign2.py`. From the third on they are named
-`bin/*-campaignN.*` and `bin/campaignN-lib.sh`, but for the third's generator,
-`bin/generate-postcutoff.sh`; the third's mutation scripts were committed after
-its runs, as its protocol provides, and before they were run on any subject. A
+`bin/*-campaignN.*`, but for the third's generator,
+`bin/generate-postcutoff.sh`, and the third and the seventh to tenth add a
+`bin/campaignN-lib.sh`; the third's mutation scripts were committed after its
+runs, as its protocol provides, and before they were run on any subject. A
 `bin/describe-campaignN.py`, written after each campaign's analysis, prints the
-descriptive figures of §3.10 to §3.18. The campaigns share
-`bin/campaign3-lib.sh`, `bin/AgentTestRunner.java`,
-`bin/ExcludedTestsFilter.java` and, from the fourth on, `bin/agent-sandbox.py`.
+descriptive figures of §3.10 to §3.18. From the third on the campaigns share
+`bin/campaign3-lib.sh`, and from the fourth on `bin/agent-sandbox.py`. All but
+the seventh, which runs JUnit 4 tests through `bin/AgentTestRunner4.java`, also
+share `bin/AgentTestRunner.java` and `bin/ExcludedTestsFilter.java`, and the
+ninth and tenth use the eighth's `bin/campaign8-lib.sh` beside their own.
 
 Raw artifacts are under `data/`. For the first campaign, one directory per arm
 holds, for each bug, the record of the run (its closing message, cost and turn
