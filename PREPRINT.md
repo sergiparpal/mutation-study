@@ -2293,29 +2293,20 @@ Generation: A Large-Scale Evaluation and Lessons Learned"* (ESEC/FSE 2023)
 extend TOGA's evaluation to 25 Java systems and 51K injected faults, and its
 accuracy does not survive the extension: 52% for assertion oracles and 75% for
 exceptional ones, where the original reports 69% and 86%. TOGA's assertions add
-105 kills to the 30,411 of 51,385 mutants that EvoSuite's suites kill, which
-they report as 0.3%. TOGA, in their words, "is designed to leverage natural
-language specifications (docstrings)", the source of truth of our
-specification-only arm, though TOGA's own paper treats the docstring as
-optional context.
+105 kills to the 30,411 of 51,385 mutants that EvoSuite's suites kill.
 
 Hossain and Dwyer, *"TOGLL: Correct and Strong Test Oracle Generation with
-LLMs"* (ICSE 2025; arXiv:2405.03786) put fine-tuned code models of 110 million
-to 2.7 billion parameters in the place of TOGA's classifier, trained on
-EvoSuite's tests for the 110 projects of SF110 to complete a test prefix with
-the oracle EvoSuite gave it. Exact match with that oracle, averaged over the
-models, is 55.4% from the prefix alone, 64.4% with the method's docstring and
-77% with its code. On TOGA's 374 Defects4J samples, TOGLL's oracles detect 64
-bugs and TOGA's 31, with no number of bugs the samples can reach, so there is
-no rate for the table below. The paper sets its oracles apart from regression
-oracles, which "are generated based on the executed program behavior", while
-TOGLL "does not execute the code". In that strict sense our
-implementation-visible agent, which runs its tests on the repaired code, writes
-regression oracles (§2.2) and TOGLL does not. But the method's code is in
-TOGLL's prompt, and the paper does not say which revision it is taken from. If
-it is the fixed one, as the Doc2OracLL paper says it is for TOGA, whose inputs
-TOGLL reuses, the 64 detections are those of a model that had read the repair:
-our implementation-visible condition without the execution.
+LLMs"* (ICSE 2025; arXiv:2405.03786) put fine-tuned code models in the place of
+TOGA's classifier, trained to complete an EvoSuite test prefix with the oracle
+EvoSuite gave it. Exact match with that oracle, averaged over the models, is
+55.4% from the prefix alone, 64.4% with the method's docstring and 77% with its
+code. On TOGA's 374 Defects4J samples, TOGLL's oracles detect 64 bugs and
+TOGA's 31, out of a number the paper does not give, so there is no rate for the
+table below. The method's code is in TOGLL's prompt, and the paper does not say
+which revision it is taken from. If it is the fixed one, as the Doc2OracLL
+paper says it is for TOGA, whose inputs TOGLL reuses, the 64 detections are
+those of a model that had read the repair: our implementation-visible condition
+without the execution.
 
 ### Documentation in place of the method's code
 
@@ -2326,10 +2317,7 @@ worth as the source of an oracle, and for the reason of §4.1: with the
 implementation in the model's input, "if the implementation contains a bug, the
 model may encode that buggy behavior into the oracle, resulting in an
 inappropriately passing test case". Ten fine-tuned code models complete a test
-prefix with one oracle, on the 55,575 samples from SF110 whose method has
-Javadoc. Exact match, averaged over the models, is 58.0% from the prefix alone,
-78.1% with the Javadoc added, 79.9% with the method's code and no Javadoc, and
-80.8% with both. On 374 Defects4J samples, three of the models detect 58 to 62
+prefix with one oracle. On 374 Defects4J samples, three of them detect 58 to 62
 bugs from the prefix alone, 63 to 68 with the Javadoc, 62 to 68 with the
 method's code in its place and 63 to 73 with both, and the authors conclude
 that "Javadoc comments alone can encode sufficient contextual information to
@@ -2346,34 +2334,24 @@ told to finish when they pass, so its expectations are observed and not
 predicted; and our agents choose the inputs as well, for a whole class. For 86
 of the 374 samples, besides, the Javadoc was written by GPT-3.5 from the
 implementation, the dependence §5.2 declares for our javadoc in a stronger
-form.
-
-What they find about the documentation itself agrees with what our
-specification-only arm detects (§3.3, §4.4). Where adding the Javadoc produced
-the dataset's oracle, it stated what the method returns in 65.6% of the 900
-cases they read; of the 144 incorrect oracles it produced where the prompt
-without it had been right, 55.6% came with Javadoc they class as vague or
-incomplete. Documentation supports an oracle where it states the contract, in
-their models as in our agent.
+form. Where adding the Javadoc produced the dataset's oracle, it stated what
+the method returns in 65.6% of the 900 cases they read: documentation supports
+an oracle where it states the contract, in their models as in our agent (§3.3,
+§4.4).
 
 For what a method throws, the same group has since found that the stated
 contract makes no measurable difference to models of this kind. Hossain, Dwyer
 and Tasnim, *"Documentation vs. Code Patterns: What Drives LLM-Based Exception
-Oracle Generation?"* (ASE 2026; arXiv:2608.00884) give TOGA, TOGLL and
-Doc2OracLL a test prefix, the method under test and its Javadoc, and measure
-how often each predicts an exception where the dataset's oracle is one: on
-OE25, TOGLL in 99.98% of the cases, Doc2OracLL in 99.7% and TOGA in 18.66%.
-Removing every `@throws` and `@exception` clause, and nothing else, lowers that
-by at most 0.16 points for any system on any benchmark, and the token whose
-replacement changes TOGLL's prediction is one the paper classes as structural
-(layout, punctuation, braces, comment markers) in 97.81% of the cases. No test
-is run, no fault is involved, there is no documentation-only condition, and the
-systems are fine-tuned models of 110 million to 7 billion parameters. We cite
-the paper because it qualifies the reading of Doc2OracLL's result, that
-completing an expected exception as accurately from the Javadoc as from the
-code does not show that the Javadoc was used, and because it makes for a
-model's prediction the argument §4.2 makes for a suite's scores: a figure can
-be high and stable without registering where the expectation came from.
+Oracle Generation?"* (ASE 2026; arXiv:2608.00884) remove every `@throws` and
+`@exception` clause from the Javadoc given to TOGA, TOGLL and Doc2OracLL, and
+nothing else, and how often each predicts an exception where the dataset's
+oracle is one falls by at most 0.16 points for any system on any benchmark. No
+test is run and no fault is involved. The paper qualifies the reading of
+Doc2OracLL's result, that completing an expected exception as accurately from
+the Javadoc as from the code does not show that the Javadoc was used, and it
+makes for a model's prediction the argument §4.2 makes for a suite's scores: a
+figure can be high and stable without registering where the expectation came
+from.
 
 ### Error propagation in code-then-test workflows
 
@@ -2396,22 +2374,18 @@ on Test Generation"* (arXiv:2409.09464) had measured the effect of incorrect
 code earlier, and over more conditions. Eleven models write tests for
 HumanEval, MBPP and APPS tasks from the task description alone, from the
 description with a correct or an incorrect solution, and from each solution
-alone. Counting every test that passes on the correct solution, the tests
-written from the description and the correct solution detect 47.4% of the
-faulty solutions, and with the incorrect solution in its place 38.1%. On real
-code with no description, 10 tasks from BugsInPy and 31 from SWE-Bench, and
-counting only suites whose every test passes on the patched code, tests written
-from the patched code detect 13.5% of the bugs and tests written from the
-pre-patch code 7.1%: the regression evaluation setting beside its alternative,
-the difference Dinella et al. had stated, measured for models handed the code
-in a prompt. Their description alone detects 40.6% (the mean of the three
-datasets in their Table 5), a seventh less than the description with the
-correct solution and more than the correct solution alone. Our specification is
-the partial documentation of a real library, and withholding the code there
-costs two thirds of the detections. Both fit the reading of §4.3, that what
-counts is how usable an oracle the generator is given. Their figure nearest to
-the certification rate of §4.6 is quoted there. They do not measure mutation
-score.
+alone. The tests written from the description and the correct solution detect
+47.4% of the faulty solutions, and with the incorrect solution in its place
+38.1%. On real code with no description, 10 tasks from BugsInPy and 31 from
+SWE-Bench, tests written from the patched code detect 13.5% of the bugs and
+tests written from the pre-patch code 7.1%: the regression evaluation setting
+beside its alternative, measured for models handed the code in a prompt. Their
+description alone detects 40.6% (the mean of the three datasets in their Table
+5), more than the correct solution alone. Our specification is the partial
+documentation of a real library, and withholding the code there costs two
+thirds of the detections. Both fit the reading of §4.3, that what counts is how
+usable an oracle the generator is given. Their figure nearest to the
+certification rate of §4.6 is quoted there. They do not measure mutation score.
 
 Konstantinou, Degiovanni and Papadakis, *"Can we find bugs using LLM-generated
 oracles?"* (arXiv:2410.21136v2, October 2026; first posted in October 2024 as
@@ -2420,25 +2394,17 @@ behaviour?"*) put the question to a single assertion. The paper shares two
 authors with the workflow study above, which is the one we mean by
 "Konstantinou et al." elsewhere. A model is given a method, an EvoSuite test
 prefix and an assertion, and asked whether the assertion is correct; the method
-is the original or a mutant of it made with μBERT. Four models under three
-prompts accept the correct assertion in 39% to 81% of the cases when shown the
-original and in 31% to 72% when shown the mutant: every model under every
-prompt accepts it less often, by 6.20 to 16.15 points (our subtractions from
-their Table 1), with or without the method's docstring. In the authors' words,
-"the LLM follows the actual code execution to find the test oracle": the
-mechanism of §4.1, one assertion at a time. Telling the model that the code
-might be buggy, tried on one model and reported without figures, "did not alter
-the fundamental reasoning pattern of the model". Our sixth campaign gives that
-instruction to an agent writing whole suites against faulty code, which detects
-the fault on 6.2% of 113 post-cutoff subjects (§3.14), and our seventh on the
-forty Defects4J bugs, where it detects 10.0% (§3.15). The paper's last
-experiment scores the models' passing assertions by mutation score, 18.01% to
-20.62% against EvoSuite's 17.11% to 19.84%, and reports "higher fault detection
-capabilities" for assertions that, by its first result, take their expectations
-from the code: the reading §4.2 argues a mutation score cannot carry. The
-authors know of "no established metric for directly quantifying oracle
-relevance". With no real fault, no condition without the code and no agent, the
-paper has no rate for the table below.
+is the original or a mutant of it. Every one of four models under three prompts
+accepts the correct assertion less often when shown the mutant, by 6.20 to
+16.15 points (our subtractions from their Table 1): "the LLM follows the actual
+code execution to find the test oracle", the mechanism of §4.1, one assertion
+at a time. Telling the model that the code might be buggy, tried on one model
+and reported without figures, "did not alter the fundamental reasoning pattern
+of the model"; our sixth and seventh campaigns give that instruction to an
+agent writing whole suites (§3.14, §3.15). The paper's last experiment reports
+"higher fault detection capabilities", by mutation score, for assertions that
+by its first result take their expectations from the code: the reading §4.2
+argues a mutation score cannot carry.
 
 ### Tests written before the fix exists
 
@@ -2475,13 +2441,12 @@ and fault distributions. The ordering is the point, and the last two rows are
 the ones that concern evaluation methodology rather than development practice.
 On the subjects of the sixth and eighth campaigns the agent that reads the
 repaired implementation detects 24% (§3.14), and on the seventh's 54% (§3.15).
-With Claude Opus 5.5, on the 55 post-cutoff faults of §3.17, the agents that
-read the repaired implementation and the javadoc detect 63% and 11%; asked to
-look for faults in the faulty implementation, the same model detects 9.3%,
-against 61% for the repaired one (§3.18). The fifth campaign's arm that reads
-the faulty implementation has no row: its suites are accepted on the faulty
-code, so they cannot detect the fault; they certify it in 6% of the subjects
-(§3.13).
+With Opus 5.5 the agents that read the repaired implementation and the javadoc
+detect 63% and 11% (§3.17), and the agent asked to look for faults 9.3%,
+against 61% for the repaired implementation (§3.18). The fifth campaign's arm
+that reads the faulty implementation has no row: its suites are accepted on the
+faulty code, so they cannot detect the fault; they certify it in 6% of the
+subjects (§3.13).
 
 ### Coverage and mutants as proxies
 
@@ -2533,12 +2498,11 @@ changes, for 318 methods from all 17 projects, once with the fixed version and
 once with the buggy one. For the suites generated from the fixed version, the
 share of bugs detected correlates over the configurations with raw mutation
 score at *r* = 0.86 when scores are averaged over methods and 0.62 when they
-are pooled (our per-suite mean and pooled figure), and weakly among the suites
-of a single model. For the buggy version they hold mutation analysis
-inapplicable: it needs a suite that passes on the code under test, which "would
-exclude precisely the tests that expose the bug". The metrics, they conclude,
-are usable for comparing models when the code given to them can be assumed
-correct and the aim is regression testing.
+are pooled, and weakly among the suites of a single model. For the buggy
+version they hold mutation analysis inapplicable: it needs a suite that passes
+on the code under test, which "would exclude precisely the tests that expose
+the bug". The metrics, they conclude, are usable for comparing models when the
+code given to them can be assumed correct and the aim is regression testing.
 
 The two results fit together. Where they find mutation score a good guide,
 every generator has read the same repaired method and the generators differ in
@@ -2557,24 +2521,17 @@ Molinelli, Di Grazia, Martin-Lopez, Ernst and Pezzè, *"Do LLMs Generate Useful
 Test Oracles? An Empirical Study with an Unbiased Dataset"* (ASE 2025) take
 mutation score as the measure of a generated oracle's worth, "a proxy for error
 detection", on 13,866 assertions that developers wrote after 1 September 2024,
-the latest training cutoff among the ten open models they try, in 135 Java
-projects. Each assertion is removed and a model, shown the test so far and the
-source of the methods it calls, is asked to write it. With one model and one
-prompt, PIT scores on four projects the 39 of 79 generated assertions that
-pass, because "PIT requires a green test suite": as means over the projects,
-19% with no assertion, 43% with the generated ones, 45% with the developers'
-and 50% with both. This is the comparison of §4.2 made inside one test, the
-developers' expectations beside those of a model that read the bodies of the
-methods called, kept only where they pass on them. The scores are close, which
-says that the model's assertions are about as strong, not where their expected
-values came from. The authors note that the failing tests PIT leaves out "may
-still be useful to uncover real bugs (for instance, failures due to correct
-oracles in a faulty program)". Their control for contamination makes the
-assertion new, and the code it concerns need not be; ours, in the third and
-fourth campaigns, makes the fault and its repair new, and the documentation and
-most of the code are not (§2.11, §2.12). With no fault other than PIT's
-mutants, no condition without the code and no agent, the paper measures no
-detection rate and has no row in the table above.
+the latest training cutoff among the ten open models they try. Each assertion
+is removed and a model, shown the test so far and the source of the methods it
+calls, is asked to write it. With one model and one prompt, PIT scores on four
+projects the 39 of 79 generated assertions that pass, because "PIT requires a
+green test suite": as means over the projects, 19% with no assertion, 43% with
+the generated ones and 45% with the developers'. This is the comparison of §4.2
+made inside one test, and scores this close say that the model's assertions are
+about as strong, not where their expected values came from. Their control for
+contamination makes the assertion new, and the code it concerns need not be;
+ours, in the third and fourth campaigns, makes the fault and its repair new,
+and the documentation and most of the code are not (§2.11, §2.12).
 
 ## 7. Conclusion
 
