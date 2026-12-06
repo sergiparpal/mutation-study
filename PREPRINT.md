@@ -1783,44 +1783,47 @@ tests encode the repair, so they detect the fault by construction. Show it
 
 The second case is the familiar worry — tests written after the code inherit
 the code's mistakes — and it is what makes the first case easy to overlook.
-The first four campaigns isolate the first case, and the fifth measures the
-second. The sixth asks what an agent shown the faulty code finds when it is
-told to look, and the seventh asks the same on Defects4J. The
-implementation-visible arm's figure is not a
-measure of testing ability but a product of the evaluation protocol itself: of
-the repaired code, with which the arm reaches 56%, and of what a standard
-checkout puts beside the code, with which it reached 72% in a campaign that
-differed in other ways as well (§3.9, §3.10).
+The implementation-visible arm's figure is not a measure of testing ability
+but a product of the evaluation protocol itself: of the repaired code, with
+which the arm reaches 56%, and of what a standard checkout puts beside the
+code, with which it reached 72% in a campaign that differed in other ways as
+well (§3.9, §3.10).
 
-The two cases are not mirror images. The fifth campaign showed the agent the
-faulty revision of 115 post-cutoff faults. Its suites lock the fault in on 6%
-of them. Shown the repaired revision of the same faults, the agent's suites
-detect it on 23% (§3.13). The sign follows the revision, as the mechanism
-says, but the size does not. So reading the repaired code does more than hand
-the agent an expected value to copy.
+The two cases are not mirror images. Shown the faulty revision of 115
+post-cutoff faults, the agent's suites lock the fault in on 6% of them. Shown
+the repaired revision of the same faults, they detect it on 23% (§3.13). The
+sign follows the revision, as the mechanism says, but the size does not. So
+reading the repaired code does more than hand the agent an expected value to
+copy.
 
-The fault types suggest what more. There are 35 omissions, faults whose fix
-adds the code that handles a case. The agent shown the repair detects ten of
-them, and the agent shown the fault certifies none. Code that handles a case
-points the agent at that case, and code that lacks it gives the agent nothing
-to test. The implementation-visible arm's advantage is therefore partly
-transcription and partly direction: the repaired code tells the agent where to
-look as well as what to expect.
-
-The sixth campaign qualifies the reading by fault type. Asked to look for
-faults, the agent shown the faulty code detects 3 of 34 omissions, near its
-rate overall, and none of the 38 algorithm, API and state faults (§3.14). An
-agent that is looking finds omissions about as rarely as it finds anything
-else.
-
-On Defects4J the omissions are where the gap is. Asked to look, the seventh
-campaign's agent detects none of the 22, where the agent shown the repair
-detects 13: they are 13 of the 18 bugs that only the second detects (§3.15).
-On the other 17 bugs the two detect 4 and 8. The four faults the
-agent asked to look does find show in the faulty code itself: a clause
+The fault types suggest what more (Table 3). There are 35 omissions among the
+post-cutoff faults, faults whose fix adds the code that handles a case. The
+agent shown the repair detects ten of them, and the agent shown the fault
+certifies none. Code that handles a case points the agent at that case, and
+code that lacks it gives the agent nothing to test. The implementation-visible
+arm's advantage is therefore partly transcription and partly direction: the
+repaired code tells the agent where to look as well as what to expect. Asked
+to look for faults, the agent finds omissions about as rarely as anything
+else on the post-cutoff faults, 3 of 34, and none of the 22 on Defects4J,
+where the agent shown the repair detects 13. Over both campaigns that ask
+Sonnet 5 to look, it finds 3 of 56 omissions and 8 of 96 other faults, and
+Opus 5.5, asked to look, finds none of 17 omissions. On Defects4J, what the
+agent asked to look does find shows in the faulty code itself: a clause
 missing from a condition, twice; a loop that reads too far; and a `break` for
-a `continue`. The counts are small. Over both campaigns that ask the agent to
-look, it finds 3 of 56 omissions and 8 of 96 other faults.
+a `continue`.
+
+**Table 3.** Detections by fault type. Each cell gives the two arms' counts,
+in the order of the column's heading, and the subjects of that type with a
+verdict in both arms; the fifth campaign's first count is of certifications.
+
+| fault type | 4th: M4 / S4 | 5th: B5 / M5 | 6th: F6 / M6 | 7th: F7 / M7 | 9th: M9 / S9 | 10th: F10 / M10 |
+|---|---|---|---|---|---|---|
+| omission | 7 / 2 of 35 | 0 / 10 of 35 | 3 / 9 of 34 | 0 / 13 of 22 | 13 / 4 of 17 | 0 / 12 of 17 |
+| missing clause | 10 / 1 of 18 | 3 / 6 of 19 | 2 / 8 of 18 | 2 / 2 of 3 | 6 / 0 of 8 | 1 / 7 of 8 |
+| state | 1 / 0 of 12 | 1 / 1 of 12 | 0 / 2 of 12 | 0 / 2 of 3 | 1 / 0 of 4 | 0 / 1 of 4 |
+| API | 3 / 0 of 8 | 0 / 6 of 9 | 0 / 5 of 9 | 0 / 0 of 1 | 4 / 0 of 7 | 0 / 5 of 7 |
+| substitution | 0 / 0 of 22 | 1 / 0 of 23 | 2 / 0 of 23 | 1 / 0 of 5 | 4 / 1 of 12 | 3 / 3 of 12 |
+| algorithm | 0 / 0 of 17 | 2 / 3 of 17 | 0 / 3 of 17 | 1 / 4 of 5 | 6 / 1 of 6 | 1 / 5 of 6 |
 
 Neither the implementation-visible arm nor the specification-only arm
 establishes what an agent would score against genuinely unknown code. The
@@ -1828,62 +1831,34 @@ specification-only arm's 18% is not the answer, because withholding the
 implementation removes information a real developer would have. The sixth
 campaign comes nearer. Its agent has the code as it stood, faults included,
 and the project around it, and is asked to find bugs. It detects the fault on
-6% of the post-cutoff subjects, where the agent shown the repair detects 24%.
-By the rule its protocol fixed, the difference, 17.7 points with an interval
-from 10.6 to 25.7, measures how much the regression setting overstates fault
-finding on these faults. It is still not a measure of unknown code. The prompt
-names the classes the fix changes, and the request is explicit, and both
-favour the agent. On Defects4J, under the same request, the seventh
-campaign's agent detects the fault on 10% of the bugs, and the agent shown the
-repair on 54% (§3.15). The eighth campaign takes the class names away
-(§3.16). Asked to look for faults in the project, the agent detects none of
-the 112 faults, with an interval that runs to 3.2%, and it tests a faulty
-class in five of its suites. That is the nearest this study comes to an agent
-looking for faults nobody has found.
+6% of the post-cutoff subjects, where the agent shown the repair detects 24%,
+and by the rule its protocol fixed, the difference measures how much the
+regression setting overstates fault finding on these faults. It is still not
+a measure of unknown code. The prompt names the classes the fix changes, and
+the request is explicit, and both favour the agent. Without the class names,
+the eighth campaign's agent detects none of the 112 faults, and tests a
+faulty class in five of its suites (§3.16). That is the nearest this study
+comes to an agent looking for faults nobody has found.
 
-The mechanism shows on faults the model cannot have seen as well. The fourth
-campaign took 115 fix commits that postdate its training data, under the
-second campaign's controls and a tighter sandbox. There the arms are at 19%
-and 3% over the 112 with a verdict in both (§3.12). The implementation-visible
-arm detects 19 faults the other misses, and the other detects one fault it
-misses.
+A stronger model does not outgrow the mechanism. With Opus 5.5 the arms are
+at 63% and 11% on 54 faults where Sonnet 5's had been at 17% and 4%
+(§3.17). The model gains most where it reads the repair. Its
+implementation-visible arm detects 18 faults that none of Sonnet 5's three
+runs of that condition detected, and its suites execute 92% of the lines of
+the classes the fixes modify, against 72%. A model that reads the repaired
+code more thoroughly pins down more of the repaired behaviour, and so detects
+more of the faults. Asked to look for faults, it detects 5 of 54 (§3.18).
 
-The third campaign had put 23 earlier faults at 35% and 22% (§3.11). The
-difference is in the same direction and of nearly the same size, and its test
-could not distinguish it from none.
-
-A stronger model does not outgrow the mechanism. The ninth campaign made the
-fourth's comparison with Claude Opus 5.5, on the 55 of those faults fixed
-after its training data (§3.17). There the arms are at 63% and 11% over 54
-subjects, where Sonnet 5's had been at 17% and 4% on the same faults. The
-model gains most where it reads the repair. Its implementation-visible arm
-detects 18 faults that none of Sonnet 5's three runs of that condition
-detected, and its suites execute 92% of the lines of the classes the fixes
-modify, against 72%. A model that reads the repaired code more thoroughly
-pins down more of the repaired behaviour, and so detects more of the faults.
-Reading only the javadoc, it detects four faults more than Sonnet 5 did.
-Reading the faulty code and asked to look for faults, it detects 5 of 54
-(§3.18): four more than Sonnet 5 did, and 28 fewer than it is credited with
-when it reads the repair.
-
-Both arms detect far less on the post-cutoff subjects than on Defects4J. The
-gap between them is narrower in points and wider in proportion. The
-specification-only arm keeps a third of the other arm's detections on
-Defects4J, and a seventh on the fourth campaign's subjects. These differences
+Both arms detect far less on the post-cutoff subjects than on Defects4J. That
 could come from the projects and the kinds of fault, or from recall of
-Defects4J that the source cues. The comparison cannot say which, because the
-corpora differ in all of these at once.
-
-The sixth and seventh campaigns add one observation, under one request. Asked
-to look for faults, the agent detects about as little on Defects4J as on the
-post-cutoff faults, 10% against 6%, with an interval for the difference from
-−6 to +15 points. Shown the repair, it detects 54% against 24% (§3.15). So the
-gap between the two conditions is wider on Defects4J, by 26 points with an
-interval from 7 to 45, and what widens it is the agent that reads the repair.
-Whatever makes the Defects4J faults easier to detect from the repaired code,
-recall cued by that code or the faults themselves, the agent shown the faulty
-code gains much less from it: 4 points, against 30. And it detects none of
-the four faults that the probe finds recalled or recognised.
+Defects4J that the source cues, and the corpora differ in all of these at
+once. One observation narrows it. Asked to look for faults, the agent detects
+about as little on Defects4J as on the post-cutoff faults, 10% against 6%,
+while shown the repair it detects 54% against 24% (§3.15). Whatever makes the
+Defects4J faults easier to detect from the repaired code, recall cued by that
+code or the faults themselves, the agent shown the faulty code gains much less
+from it. And it detects none of the four faults that the probe finds recalled
+or recognised.
 
 ### 4.2 What mutation score does and does not register
 
@@ -1895,116 +1870,71 @@ higher in 34 of 36 bugs. The first campaign had them at 58% and 44%, and 35 of
 What it does not register is the size of the difference. Between the arms of
 the second campaign detection loses 65% of its value and mutation score 28%,
 and the gap between those two losses is the quantity the campaign was designed
-to test: 37 points, with an interval that excludes zero (§3.10). A little more
-than half of the loss in mutation score is coverage — code the
-specification-only suites never execute — rather than weaker checking of the
-code they do. A reader shown only the two mutation scores would expect the
-suites to differ in fault detection. Nothing in the scores would lead them to
-expect 56% against 18%.
+to test: 37 points, with an interval that excludes zero (§3.10). A reader
+shown only the two mutation scores would expect the suites to differ in fault
+detection. Nothing in the scores would lead them to expect 56% against 18%.
+Table 4 sets the two side by side for every campaign.
 
-On the post-cutoff faults the scores are closer still, and in the fourth
-campaign they cross. In the third, measured with PIT after the campaign, they
-are 57% against 52%, where detection is 35% against 22%, a difference that is
-not established (§3.11). In the fourth, where mutation score is part of the
-protocol, the specification-only suites score higher when the mutants are
-pooled, 50% against 44%, and lower as means over suites, 56% against 62%. The
-implementation-visible suite is ahead in 80 of the 109 subjects. Detection on
-the same subjects is 17% against 3%, and the pre-specified gap between the two
-falls is 99 points, with an interval from 74 to 121 (§3.12).
+**Table 4.** Detection beside mutation score, in per cent, for each campaign's
+two arms in the order given. Detection is over the subjects of Table 1, or,
+in the campaigns that test H2, over its complete set. Mutation score is over
+the subjects with a figure in both arms, pooled over the mutants and as a mean
+over suites.
 
-In both campaigns, the two arms kill nearly the same share of the mutants
-their tests reach. What separates them on this measure is how much of the
-code their tests reach. Eight of the fourth campaign's subjects have their fix
-in `StringUtils`, which holds a third of that campaign's mutants. There the
-specification-only suites reach 79% of the mutants and the
-implementation-visible ones 46%, and neither detects any of the eight faults.
+| Campaign | Arms | Detection (subjects) | Mutation, pooled | Mutation, mean over suites | (subjects) |
+|---|---|---|---|---|---|
+| 1 | M / S | 72 / 14 (36) | 58 / 44 | 67.6 / 48.5 | (36) |
+| 2 | M2 / S2 | 55.6 / 19.4 (36) | 54.0 / 39.1 | 64.3 / 45.3 | (36) |
+| 3 | M3 / S3 | 35 / 22 (23) | 56.7 / 51.9 | 67.7 / 57.9 | (23) |
+| 4 | M4 / S4 | 17 / 3 (109) | 43.6 / 50.1 | 62.4 / 56.4 | (109) |
+| 5 | B5 / M5 | 6.1 certified / 22.6 (115) | 42.1 / 41.1 | 62.3 / 61.8 | (112) |
+| 6 | F6 / M6 | 6.2 / 23.9 (113) | 45.7 / 41.2 | 64.1 / 61.5 | (110) |
+| 7 | F7 / M7 | 10.3 / 53.8 (39) | 54.2 / 53.1 | 64.6 / 63.2 | (37) |
+| 8 | P8 | 0.0 (112) | 1.4 | 3.7 | (109) |
+| 9 | M9 / S9 | 62 / 12 (52) | 76.5 / 70.4 | 86.1 / 73.6 | (52) |
+| 10 | F10 / M10 | 9.3 / 61.1 (54) | 84.0 / 80.6 | 87.3 / 86.9 | (52) |
+
+Three things run through the table. First, where the arms differ in what they
+read of the code, the gap in mutation score comes from different places. On
+Defects4J a little more than half of it is code the specification-only suites
+never execute, and the rest weaker checking of the code they do, 55% of the
+mutants they reach against 64% (§3.10). On the third and fourth campaigns'
+faults the two arms kill nearly the same share of the mutants their tests
+reach, and what separates them is reach. In the fourth that crosses the pooled
+scores. Eight subjects whose fix is in `StringUtils` hold a third of the
+mutants, the specification-only suites reach 79% of those and the
+implementation-visible ones 46%, and neither detects any of the eight faults
+(§3.12). Second, where the arms read two revisions of the same code, each
+scored on the revision it read, the scores are level or favour the arm that
+finds less, with either model. The suites asked to look for faults are scored
+without their findings, since the tools need a suite that passes, so what a
+suite found is invisible to the metric. Third, when the agent chooses where to
+look, the score records where its suites went, not what they found (§3.16).
+Across the two models, Opus 5.5's specification-only suites score 20 points
+above Sonnet 5's implementation-visible ones on the same faults and detect no
+more of them (§3.17). EvoSuite shows the same looseness between populations
+that our manipulation did not create. It and the first campaign's
+specification-only suites cannot be told apart by mutation score, 47% against
+44% pooled and 47% against 48% as a mean over suites, and differ nearly
+three-fold in detection (§3.5).
 
 This is not a failure of mutation analysis on its own terms, and it does not
 contradict the established result that mutation score predicts real-fault
-detection (Just et al., FSE 2014; see §6). In the first three campaigns, too,
-the arm with the higher score detects more, and in the fourth it does as a
-mean over suites, though not when the mutants are pooled (§3.12). Mutation
-score asks whether a suite's assertions are strong enough to distinguish the
-program from small syntactic variants of it. On Defects4J the
-specification-only suites are moderately worse at that. They assert on
-returned values, exact exception messages and persisted state, and on the code
-they reach they kill 55% of mutants against 64% in the second campaign.
-
-What the metric cannot see is where the expected values came from, and in this
-study that is, we argue, where most of the difference in detection lies. A test
-whose expectation was read off the repaired code fails on the buggy revision
-whenever it touches the behaviour the repair changed. A test whose expectation
-was derived from the documentation fails there only if the documentation
-happens to pin that behaviour down. The two can kill exactly the same mutants.
-
-The EvoSuite baseline shows the same looseness between populations that our
-manipulation did not create, more sharply against the first campaign's suites
-than against the second's. EvoSuite and the first campaign's
-specification-only suites cannot be told apart by mutation score — the order
-between them depends on how the scores are aggregated — and differ nearly
-three-fold in detection (§3.5). Against the second campaign's, EvoSuite is
-ahead on mutation score, by 47% to 39% pooled and by one point as a mean over
-suites, and detects twice as many faults (§3.10). Coverage separates EvoSuite
-from the specification-only suites in both campaigns and from the
-implementation-visible suites in neither.
-
-The fifth campaign shows the same from another side (§3.13). Its two arms
-read two revisions of the same code, and each is scored on the revision it
-read. Their pooled mutation scores are 42% and 41%, while one arm's suites
-lock the fault in on 6% of the subjects and the other's detect it on 23%.
-Within each arm, the suites that register the fix score higher than the rest,
-whichever way they register it: the seven that certify the fault average 80%.
-A mutation score measures how firmly a suite pins down the code it was written
-against. Whether that code was right is outside it.
-
-The sixth campaign shows it once more (§3.14). Asked to look for faults in the
-faulty code, the agent's suites detect the fault on 6% of the subjects, and
-the suites that read the repair detect it on 24%. Pooled, the first score
-higher on mutation, 45.7% against 41.2%, with an interval for the difference
-from 0.8 to 8.4 points. They are scored on the faulty revision, and PIT needs
-a suite that passes, so their findings are not in the score at all. What a
-suite found is invisible to the metric, and what it pins down is the code as
-it was.
-
-The seventh campaign shows it on Defects4J (§3.15). Its two arms read the two
-versions of each bug, and each is scored with Major on the version it read.
-Pooled, the scores are 54.2% and 53.1%, while one arm's suites detect the
-fault on 10% of the bugs and the other's on 54%. F7's findings are not in its
-score here either, and its four suites that detect score below its others.
-
-The eighth campaign shows what the score records when the agent chooses where
-to look (§3.16). Taken on the classes the fixes modify, it is 1.4% pooled, and
-86 of the 109 suites execute none of those classes. It records where the
-suites went, not what they found. None of the 66 tests that fail on the
-faulty code is in it, and none of them detects the fault.
-
-The ninth campaign shows it across two models (§3.17). With Opus 5.5 the
-arms' pooled mutation scores are 76.5% and 70.4%, while one arm's suites
-detect the fault on 62% of the subjects and the other's on 12%: detection
-falls by 81% between them, and mutation score by 8%. Set beside Sonnet 5's
-suites on the same faults, Opus 5.5's specification-only suites score 69.7%
-on mutation, 20 points above Sonnet 5's implementation-visible suites, and
-higher on 43 of 51 subjects. They detect 6 of the faults, and Sonnet 5's
-suites 7. The stronger model raised the score of both arms, and what each
-arm detects still follows what its suites read.
-
-The tenth campaign shows the sixth's result with Opus 5.5 (§3.18). Asked to
-look for faults in the faulty code, its suites detect the fault on 9% of the
-subjects, and those that read the repair on 61%. Pooled, the first score
-higher on mutation, 84.0% against 80.6%, with an interval for the difference
-from −0.2 to 6.4 points. The difference comes from three classes that hold a
-third of the mutants, and on the other 49 subjects the two score the same.
-Its five suites that detect score below its others, as F7's four do.
+detection (Just et al., FSE 2014; see §6). Mutation score asks whether a
+suite's assertions are strong enough to distinguish the program from small
+syntactic variants of it. A mutation score measures how firmly a suite pins
+down the code it was written against. Whether that code was right is outside
+it, and so is where the expected values came from. A test whose expectation
+was read off the repaired code fails on the buggy revision whenever it touches
+the behaviour the repair changed. A test whose expectation was derived from
+the documentation fails there only if the documentation happens to pin that
+behaviour down. The two can kill exactly the same mutants.
 
 Stated as one sentence: **mutation score tracks the strength of a suite's
 assertions, and tracks the provenance of its expectations only as far as the
 two happen to move together.** On Defects4J the second campaign's arms moved
 them together a little, and the seventh campaign's hardly at all. Pooled over
-the fourth campaign's faults, they did not move together at all. With Opus
-5.5 they moved together a little within its campaign, and across the two
-models not at all. And with either model, the suites written to look for
-faults score higher than those that read the repair, while detecting a
-quarter as often with Sonnet 5 and a seventh as often with Opus 5.5.
+the fourth campaign's faults, they did not move together at all.
 
 The practical consequence for anyone evaluating agent-written suites: a high
 mutation score is evidence that the tests exercise the code and that their
@@ -2026,16 +1956,10 @@ description supports 25% detection in their setting; partial API documentation
 supports 18% in ours; that description with a faulty implementation added
 supports 14% in theirs; the repaired implementation produces 56% in ours, and
 a Defects4J checkout of it 72% — figures that measure transcription, and in
-the second case some of the benchmark's own leakage, not testing. Our fifth
-campaign gives the agent a faulty implementation with no description, and asks
-for tests that pass on it. Under that acceptance such a suite cannot detect
-the fault, and it certifies the fault on 6% of the subjects (§3.13). The sixth
-gives it the same implementation and asks it to find bugs, still with no
-description of any. It detects the fault on 6% (§3.14), less than half of what
-Konstantinou et al. report with a task description and a faulty
-implementation. On Defects4J the seventh detects it on 10% (§3.15). Without
-the class names, the eighth detects it on none of 112 (§3.16). With Opus 5.5,
-on 54 of the same faults, the tenth detects it on 9% (§3.18).
+the second case some of the benchmark's own leakage, not testing. A faulty
+implementation with no description supports 6% in ours when the agent is
+asked to look for faults in the classes the fix changes, and none when it is
+not told where (Table 1).
 
 The practical reading is not "withhold the implementation". It is that the
 detection rate of a generated suite is largely a function of what the agent was
@@ -2055,12 +1979,8 @@ reached by probing boundaries (§3.3). The fault it alone catches in the second
 is of the first kind.
 
 We cannot say where specification-grounded generation is worth its cost. A
-handful of detections in each Defects4J campaign, four of them the same, read
-after the fact, are not a capability we can characterise. On post-cutoff
-faults the arm detects 5 of 23 in the third campaign (§3.11), and 3 of 112 in
-the fourth (§3.12). In the fourth, 3.2% of its tests were wrong about the code
-at acceptance. With Opus 5.5 it detects 6 of 54 of the fourth campaign's
-newest faults, and 1.4% of its tests were wrong at acceptance (§3.17).
+handful of detections in each campaign, read after the fact, are not a
+capability we can characterise.
 
 ### 4.5 Separating the two, in practice
 
@@ -2070,9 +1990,9 @@ with and without the implementation, and compare. Tests that appear only in the
 implementation-visible suite are the candidates for having transcribed the code
 rather than tested it.
 
-This doubles generation cost — $0.40 to $1.07 per suite at the prices in §3.6
-and §3.10 — and we have not built or evaluated such a tool. We report it as
-the one approach the data supports directly, in contrast to mutation
+This doubles generation cost — $0.40 to $1.07 per suite at the prices of
+Table 2 (§3.6) — and we have not built or evaluated such a tool. We report it
+as the one approach the data supports directly, in contrast to mutation
 feedback, which it supports only weakly.
 
 ### 4.6 The conditions the fifth to eighth campaigns add
@@ -2093,15 +2013,9 @@ The fifth campaign measures that *certification* rate (§2.13, §3.13). Its
 suites pass on the faulty revision and fail on the repair in 7 of 115
 post-cutoff faults, 6.1%, with an interval from 1.7% to 10.4%. Each of them
 asserts, as expected, a behaviour that the fix changed. In six of the seven it
-is the behaviour the fix corrects.
-
-Two things in the setting bear on the figure:
-
-- *The prompt asks for tests that pass.* An agent that saw a test fail on the
-  faulty code and changed the expectation was doing what it was asked.
-- *Acceptance discards a test that fails on the faulty code.* None of the 25
-  tests it discarded in this arm expected the repaired behaviour. And no
-  agent's closing message said the code was wrong.
+is the behaviour the fix corrects. The prompt asked for tests that pass, so an
+agent that saw a test fail on the faulty code and changed the expectation was
+doing what it was asked.
 
 The sixth campaign asks the agent to look for faults instead (§2.14, §3.14).
 Shown the same faulty revisions, its suites detect the fault on 6.2% of the
@@ -2109,87 +2023,24 @@ subjects, with an interval from 2.7% to 10.6%. Published work measures this
 when the model is told what is wrong, by an issue description: LIBRO reaches
 19.9% and Auto-TDD 23.6% (§6). Told only that the classes may contain bugs,
 our agent detects a quarter as many faults as the agent shown the repair is
-credited with.
+credited with. On Defects4J, where LIBRO reaches 19.9% too, it detects 10.0%,
+a fifth as many (§3.15).
 
-Two things bear on that figure:
-
-- *What the agent reports matches what it finds.* The seven runs that detect
-  the fault are the seven whose closing message names it. No other message
-  names it.
-- *Most findings are not the fault.* Of the 74 tests that fail on the faulty
-  code, 65 do not pass on the fix, in 39 suites, and 32 messages name a bug
-  that is not the fault. Some of those are real: in eight runs the bug named is
-  another subject's fault, which a later fix repaired, and two behaviours that
-  several runs name are bugs the projects had not fixed (§3.14). A false
-  alarm here is relative to one fix. It is not a verdict on the behaviour it
-  tests.
-
-The seventh campaign makes the same request on Defects4J, where recall could
-point the agent at the fix (§2.15, §3.15). Shown the buggy versions of the
-forty bugs, the agent detects the fault on 10.0% of them, with an interval
-from 2.5% to 20.0%. On Defects4J issues, LIBRO reaches 19.9% when the model is
-told what is wrong (§6). Told only that the classes may contain bugs, our
-agent detects a fifth as many faults as the agent shown the repair is
-credited with.
-
-The same two things bear on that figure:
-
-- *What the agent reports matches what it finds, with two exceptions.* Its
-  four detections come from four of the six runs whose closing message names
-  the fault. In the other two, the test expects a repaired behaviour other
-  than the fix's, and fails on the fixed version too.
-- *Most findings are not the fault.* Of the 42 tests that fail on the buggy
-  code, 38 do not pass on the fixed version, in 24 suites. Eleven of the 20
-  messages that name only another bug name a fault that a later commit
-  repaired, three of them another Defects4J bug's, and three an error in the
-  javadoc. Of the two behaviours named beside the fault, one is another
-  Defects4J bug's fault and one a bug the project had not fixed (§3.15).
-
-Recall did not show where it would be expected. The agent detects none of the
-four faults that the probe finds recalled or recognised, and none of its
-messages that name the fault cites the bug's issue.
-
-The eighth campaign makes the request without naming the classes to look in
-(§2.16, §3.16). Shown the sixth campaign's faulty revisions and asked to look
-for faults in the project, the agent detects none of the 112 faults, with an
-interval that runs to 3.2%. Two things bear on that figure:
-
-- *It seldom looked where the faults are.* Five of its 112 suites test a class
-  the fix modifies, and 23 of the 109 with a mutation figure execute one. None
-  of them detects the fault. On the one subject where the sixth campaign's
-  agent had detected the fault and this one tested the same class, it did
-  not. Left to choose, it tested `BitField` in 42 of the runs, `CharRange` in
-  24 and `NumberRange` in 22.
-- *What it reports is not the fault, though some of it is real.* 39 messages
-  name a bug, none of them its own subject's fault. Twenty name the fault of
-  another subject, in code that a later fix repaired, ten of them the same
-  fault in `BitField`. Four more name a fault that a later commit repaired
-  outside the pool. Two behaviours that several runs name are bugs the
-  projects had not fixed (§3.16).
-
-The tenth campaign makes the sixth's request of a second model, Opus 5.5, on
-the 55 of these faults fixed after its training data (§2.18, §3.18). Asked to
-look, it detects the fault on 9.3% of them, with an exact interval from 3.1%
-to 20.3%. The same model shown the repair is credited with 61.1%, more than
-six times as many. Two things bear on that figure:
-
-- *The stronger model gains more from the repair than from the request.* On
-  the same subjects Sonnet 5 found 1 fault when asked and was credited with 12
-  when shown the repair. Opus 5.5 finds 5 and is credited with 33. The gap
-  between the two settings widens from 20 points to 52, by 31.5 points with
-  an interval from 16.7 to 46.3.
-- *What the agent reports still matches what it finds.* The five runs that
-  detect the fault are the five whose closing message names it. Of its 34
-  findings, 28 do not pass on the fix. Ten of the 17 messages that name only
-  another bug name a fault that a later commit repaired, two of them another
-  subject's, and five behaviours named are bugs the projects had not fixed
-  (§3.18).
+In every campaign that asks, what the agent reports matches what it finds: the
+runs that detect the fault are runs whose closing message names it, and on
+the post-cutoff faults they are exactly those runs. Most findings are not the
+fault. But a false alarm here is relative to one fix, not a verdict on the
+behaviour it tests. In each of these campaigns some of the messages that name
+only another bug name a fault that a later commit repaired, 24 of 39 in the
+eighth (§3.16), and the behaviours named include bugs and errors in javadoc
+that the projects had not fixed (§5.2).
 
 On these faults, then, the regression setting credits an agent shown the
 repair with 24%. An agent told the classes finds 6%, and an agent told only to
 look in the project finds none. With Opus 5.5, on the 55 of them fixed after
 its training data, the setting credits 61%, and the agent told the classes
 finds 9%.
+
 
 ## 5. Threats to validity
 
@@ -2202,14 +2053,11 @@ second campaign removes three of the five and enforces a fourth.
 
 - *Execution.* The S arm cannot run its tests. The restriction is deliberate —
   running tests is an alternative route to reading behaviour off the
-  implementation — but it is a second difference and must be declared. In the
-  first campaign it was also unenforced: the sandbox held the compiled classes
-  and a shell, only the prompt forbade running or disassembling them, and no
-  transcript was kept against which compliance could be checked. In the second
-  the sandbox enforces it and the transcripts show that it held. They also
-  show what it held against: 22 of 40 agents tried to list or unpack a jar
-  (§3.10). What the first campaign's S agents did with the same instruction
-  and no barrier is not known.
+  implementation — but it is a second difference. In the first campaign only
+  the prompt enforced it, and no transcript was kept against which compliance
+  could be checked. In the second the sandbox enforces it, and the
+  transcripts show what it held against: 22 of 40 agents tried to list or
+  unpack a jar (§3.10).
 - *The rest of the checkout.* The M arm works in the project and can read its
   other tests and build files, and in the first campaign its changelog. The S
   arm has none of them. This holds in both campaigns.
@@ -2218,11 +2066,9 @@ second campaign removes three of the five and enforces a fourth.
   (§2.5). In the second the rule is the same for both arms.
 - *Instructions.* The first campaign's prompts share their two instructions on
   assertions and differ otherwise (§2.2). The M prompt restricts tests to the
-  public API; the S arm's javadoc documents protected and package-private
-  members and its prompt does not restrict them, and its detection of Cli-32
-  calls a protected method directly. That difference favours the S arm. The
-  second campaign's prompts are one text apart from what an arm requires
-  (§2.10), and neither restricts tests to the public API.
+  public API, while the S arm's detection of Cli-32 calls a protected method
+  directly, a difference that favours the S arm. The second campaign's prompts
+  are one text apart from what an arm requires (§2.10).
 - *Benchmark metadata.* The first campaign's M working copy names the bug and
   its trigger tests, and in at least eleven of its twenty-six detections the
   agent shows that it knew one or the other (§3.9). This is the most serious
@@ -2232,27 +2078,20 @@ second campaign removes three of the five and enforces a fourth.
   one bug, Lang-65, the repaired code marks its own repair with comments that
   cite the issue.
 
-The likely direction of the execution and acceptance differences is worth
-stating. An M-arm agent that sees a test fail can rewrite the assertion to
-match observed behaviour; an S-arm test that fails is simply removed by the
-acceptance filter. Both arms therefore end in the same state (every surviving
-test passes on the fixed revision), but the M arm reaches it by adjusting
-expectations to the code, which is precisely the behaviour under study. The
-asymmetry does not manufacture the effect; it is part of it. The metadata is a
-different matter: it could manufacture part of the effect. The second campaign
-bounds that part from above, at six detections in thirty-six (§3.10), and the
-effect is there without it.
+The execution and acceptance differences do not manufacture the effect; they
+are part of it. An M-arm agent that sees a test fail can rewrite the assertion
+to match observed behaviour, which is precisely the behaviour under study. The
+metadata is a different matter: it could manufacture part of the effect. The
+second campaign bounds that part from above, at six detections in thirty-six
+(§3.10), and the effect is there without it.
 
 **The first campaign's runs were not isolated from one another.** The agent
-ran under the operator's ordinary profile, which gives it a persistent memory
-kept per working directory, and a bug has the same working directory whatever
-the model. The Opus pilot and the Sonnet arm therefore shared a memory, as any
-repeated run would. Notes survive from three runs (`data/agent-notes/`); each
-was written by the run reported here and carries nothing from another, and no
-notes were found for any other working directory. The design did not close the
-channel, all the same. The second campaign runs each agent without the
-operator's profile, with persistent memory off, in a sandbox from which the
-other runs cannot be read and in a directory whose name is random.
+ran under the operator's ordinary profile, with a persistent memory kept per
+working directory, so the Opus pilot and the Sonnet arm shared one for each
+bug. The notes that survive from three runs (`data/agent-notes/`) carry
+nothing from another run, but the design did not close the channel. From the
+second campaign on, each agent runs without the operator's profile, with
+persistent memory off, in a sandbox and a directory whose name is random.
 
 **The second campaign was designed with the first one's results in view.** Its
 hypotheses and its statistic were fixed before its own runs, not before the
@@ -2261,123 +2100,81 @@ forty bugs. What the protocol rules out is choosing the analysis after seeing
 the second campaign's data. It does not make the second campaign an
 independent sample of faults.
 
+**Each protocol lists what its campaign does not control.** Those that bear
+most on the figures here are these. The post-cutoff fault types of Table 3
+were classified by a model from the diffs alone, and nobody has checked them
+by hand. In either arm of a campaign that reads two revisions, a test can
+fail on the other revision because of something else the fix commit changed.
+The request to look for faults is one wording, kept the same in four
+campaigns; another, such as a vaguer one closer to what a developer might
+write, could give a different rate. And the eighth campaign's limits are the
+sixth's, 50 turns and $5 a run, where a search of a whole project could use
+more.
+
 **Training-data contamination is measured, not bounded.** Defects4J has been
-public for years. Structurally, if the implementation-visible arm's detection
-rate reflected spontaneous recall rather than test-writing, the
-specification-only arm would be expected to recall the same faults and detect
-far more than the 14% and 18% it does. Directly, the probe in §2.8 finds two
-of the forty faults recalled with their mechanism and two more recognised
-(§3.7), against 26 detected by the M arm and 22 by M2; benchmark identifiers
-are not memorised.
+public for years. If the implementation-visible arm's detection rate reflected
+spontaneous recall rather than test-writing, the specification-only arm would
+be expected to recall the same faults and detect far more than it does, and
+the probe finds two of the forty faults recalled with their mechanism and two
+more recognised (§3.7). Neither argument reaches recall that is *cued*. The
+probe withholds the source, and so suppresses the cue and not the memory. In
+the first campaign's M arm the cue was stronger than the source alone (§3.9),
+and where the result is visible — the trigger tests of Lang-13 and Lang-43,
+reproduced from files the agent did not have — cued recall did occur. In the
+second campaign the source is the only cue left, and it is still one. Its
+transcripts name no benchmark, no issue behind a bug and no trigger test
+beyond one generic method name, which shows that no agent announced a
+recollection, not that none had one. Asked to look for faults in the faulty
+code of these bugs, where recall cued by the code would help most, the
+seventh campaign's agent detects none of the four faults the probe flags
+(§3.15). That is evidence about what the agents did. It does not bound what
+they recalled.
 
-Neither argument reaches recall that is *cued*. The probe withholds the source,
-and so suppresses the cue and not the memory. In the first campaign's M arm
-the cue was stronger than the source alone, since the working copy named the
-bug and its trigger tests (§3.9), and where the result is visible — the
-trigger tests of Lang-13 and Lang-43, reproduced from files the agent did not
-have — cued recall did occur. In the second campaign the source is the only
-cue left, and it is still one. Its transcripts name no benchmark, no issue
-behind a bug and no trigger test beyond one generic method name (§3.10), which
-shows that no agent announced a recollection, not that none had one. The probe
-is also a single sample per bug, from one model at one point in time.
-
-The seventh campaign shows the agent the faulty code of these bugs and asks it
-to look for faults, where recall cued by the code would help it most (§3.15).
-The agent detects none of the four faults the probe flags, and none of its
-messages that name the fault cites an issue. In the campaign's 80 runs the
-one name of a trigger test is `testIsNumber`, of Lang-36, which the agents of
-both arms gave to a test of their own of `NumberUtils.isNumber`. That is
-evidence about what the agents did. It does not bound what they recalled.
-
-Replication on faults postdating the model's training cutoff is the stronger
-check. GitBug-Java, the obvious candidate, no longer serves: its bugs come
-from 2023 commit histories, selected in early 2024 precisely because that
-postdated the then-current cutoffs. We mined our own. The first runs (§3.8)
-had the fix commit within the agent's reach and lost one arm of one corpus to
-a harness error. The third campaign (§3.11) ran the 28 subjects of those
-corpora under the second campaign's controls and a protocol fixed beforehand.
-Its hypothesis is not rejected: 35% against 22% over 23 pairs, *p* = 0.25.
-The fourth (§3.12) ran 115 more, from a pool of the three projects' 2026
-fixes, under the same controls, a tighter sandbox and a protocol of its own.
-It gives 19% against 3% over 112 pairs, *p* = 4.0 × 10⁻⁵, with an interval for
-the difference from 9 to 23 points. So the effect does not rest on recall of
-the benchmark.
-
-Two limits remain. First, that the fixes postdate the training data rests on
-one check: the model disclaimed five issue identifiers from January 2026. And
-only the fix is new; the code around it, fault included, may be in the
-training data. Second, the replications do not apportion the Defects4J
-figure. The gap on the fourth campaign's subjects is narrower than on
-Defects4J by 22 points, with an interval from 4 to 41 that excludes zero. But
-the corpora differ in project, kind of fault and build as well as in date, so
-that difference cannot be assigned to recall. Settling it would take a
-post-cutoff corpus matched to the Defects4J sample, and the pool can supply at
-most 69 such subjects (§2.12).
+Replication on faults that postdate the model's training data is the stronger
+check, and the fourth and ninth campaigns show the effect there with both
+models (§3.12, §3.17). So the effect does not rest on recall of the benchmark.
+Two limits remain. First, that the fixes postdate the training data rests,
+for Sonnet 5, on one check: the model disclaimed five issue identifiers from
+January 2026. For Opus 5.5 it rests on the date Anthropic gives and on a
+probe that asked once about each fix (§2.17). And only the fix is new; the
+code around it, fault included, may be in the training data. Second, the
+replications do not apportion the Defects4J figure. The gap on the fourth
+campaign's subjects is narrower than on Defects4J by 22 points, with an
+interval from 4 to 41 that excludes zero. But the corpora differ in project,
+kind of fault and build as well as in date, so that difference cannot be
+assigned to recall. Settling it would take a post-cutoff corpus matched to the
+Defects4J sample, and the pool of §2.12 could supply at most 69 such
+subjects.
 
 **The sandbox enforced less than its settings were meant to.** The third
 campaign's audit found that the directory the harness gives commands for
-temporary files is the host's own, shared by every run, and that the operating
-system carries old released jars of two of that campaign's three projects where
-an agent could read them (§3.11). The second campaign ran under the same
-settings on the same machine. During the third campaign the shared directory
-also held the developers' tests for each fix, left there by the preparation of
-the campaign. The transcripts record every command and every result, and in
-neither campaign does one show an agent listing that directory, reading a file
-there that it had not just written, or opening one of those jars. That is
-evidence about what the agents did, from a complete record. It is not the
-isolation the design intended, and a run of ours that had used either would
-have been caught by the audit and not prevented by the sandbox. A check made
-after the third campaign, with its settings and no model in the loop, confirmed
-both: a sandboxed command lists and reads that directory, and reads those jars.
-Settings under which it does neither are in the repository with that check
-(`bin/agent-sandbox.py`). The fourth campaign ran under them, after the check
-had passed in both arms (§2.12). Its audit found no command that read
-anything outside the working copy except the operating system, the JDK and
-the run's own files. The fifth to tenth campaigns' audits found the same
-(§3.13 to §3.18). In the fourth to eighth campaigns, most agents' listings of
-their working copy show a `.claude` folder that the harness's sandbox mounts
-there; no listing of the ninth's or the tenth's shows it. No agent read a file
-in it, and none could write there. In the sixth, two agents asked to look for
-faults tried to download the upstream source of the
-class under test, and the harness refused both calls before they ran. In the
-eighth, one agent tried to fetch the project's build file, and the harness
-refused that call too.
+temporary files was the host's own, shared by every run, and that old
+released jars of two of the projects were readable (§3.11). The second
+campaign ran under the same settings. The transcripts record every command
+and every result, and in neither campaign does one show an agent reading a
+file there that it had not just written, or opening one of those jars. That
+is evidence from a complete record. It is not the isolation the design
+intended: a run that had used either would have been caught by the audit and
+not prevented by the sandbox. A check made with no model in the loop
+confirmed both openings, and settings under which a sandboxed command can use
+neither are in the repository with that check (`bin/agent-sandbox.py`). The
+fourth to tenth campaigns ran under them, after the check had passed, and
+their audits found nothing read outside the working copy but the operating
+system, the JDK and the run's own files. No sandbox setting hides every
+general-purpose tool, and the transcript audit covers the rest.
 
-**The sixth campaign's machine was shared.** A job unrelated to the study ran
-on it from 15:05 UTC on 26 November to 06:22 UTC the next day, at up to about
-14 of its 16 cores (§3.14). It overlapped the last five hours of generation
-and all of the measurement. A test that depends on time could fail under that
-load. No verdict of the measurement rests on a test that failed by a timeout,
-except the hang of one M6 suite that M5's suite on the same subject shows too.
-The mutation measurement, in which a mutant that times out counts as
-detected, was run after the job had ended. The eighth campaign's machine was
-shared too, with a job of another project, during the last ten minutes of the
-measurement and all of the mutation measurement. No verdict rests on a
-timeout. During the mutation measurement the one-minute load stayed below 9
-on 16 cores, and 12 of the mutants counted as detected timed out, 11 of them
-in one suite (data/README.md). Jobs of other projects also ran on and off
-during the ninth campaign's mutation measurement, at a one-minute load of at
-most 12. Its timeouts do not follow the load: the same suites have them in
-both arms, whether the machine was busy or not, and 11 of M9's are in the
-subject where 11 of the eighth's were, measured while no other job ran. No
-verdict of its measurement rests on a timeout (data/README.md). The tenth
-campaign's mutation measurement shared the machine with jobs of other
-projects throughout, at a one-minute load of up to 26 on 16 cores. It ran in
-two starts, since the session that started it ended after 14 suites, and no
-suite was measured twice. Its timeouts do not follow the load either, and
-counted as survivors they would lower each arm's pooled score by less than a
-point (data/README.md).
-
-**The fifth campaign's machine changed during its runs.** At 14:13 UTC on 22
-November a package installation made Java 21's runtime the machine's default
-(§3.13). The harness takes Java from that default, and every run started
-after the change failed before its agent began. These runs were made again
-once Java 11 was restored, as the protocol provides for failures of the
-harness, and the deviation is recorded in the protocol. One run straddles the
-change: its tests and its acceptance ran on Java 21's virtual machine. It is
-kept, and its subject is `Pass` in both arms. That a change outside the study
-reached the harness at all is itself a gap: the harness depends on the
-machine's default Java.
+**The machine changed, and was shared, during some campaigns.** During the
+fifth campaign a package installation made Java 21's runtime the machine's
+default. The 111 runs that then failed before their agent started were made
+again once Java 11 was restored, as the protocol provides; one run that
+straddles the change is kept, and its subject is `Pass` in both arms. That a
+change outside the study reached the harness at all is itself a gap. Jobs of
+other projects shared the machine during the sixth campaign's measurement and
+the eighth to tenth campaigns' mutation measurements. No detection verdict
+rests on a timeout but one M6 hang, which M5's suite on the same subject
+shows too, and the tenth campaign's timed-out mutants, counted as survivors,
+would lower each arm's pooled score by less than a point. `data/README.md`
+records each incident.
 
 **The tooling produced wrong figures without flagging them.** A table whose
 column was named `mut_killed` counted unexecuted mutants; a build that failed
@@ -2397,38 +2194,32 @@ detecting the fault when it passes on the fixed revision and at least one test
 fails on the buggy one. A suite that detects the fault through twelve tests and
 one that detects it through a single incidental assertion score identically.
 In the second campaign 16 of the 22 M2 detections and 6 of the 7 S2 detections
-rest on one failing test, in the seventh 15 of M7's 21 and all four of
-F7's (§3.15), and in the tenth 20 of M10's 33 and four of F10's five
-(§3.18). The measure also cannot distinguish detection from
-an accidental sensitivity to something the fix happened to change. And a suite
-that does not compile against the buggy revision, because it uses something
-the fix added, is `Broken` rather than detecting: two Defects4J suites of the
-first campaign (§2.9), both Cli-21 suites of the second (§3.10), one
-post-cutoff suite of the earlier runs (§3.8) and both suites of one subject
-of the third campaign (§3.11) are in that position. No suite of the fourth,
-fifth, sixth or eighth campaign is (§3.12 to §3.14, §3.16). In the seventh
-M7's suite of Cli-21 is, as M2's was (§3.15), and in the ninth one M9 suite
-is, which calls a constructor with the parameter its fix added (§3.17). In
-the tenth the F10 suite of the same subject is, the other way round: it calls
-the constructor that fix replaced (§3.18).
-Certification, the fifth campaign's measure, is the same measure in reverse
-and has the same limit. In
-one of its seven, the failing tests assert behaviours the fix changed besides
-the fault (§3.13). The sixth to eighth and the tenth campaigns' detection is
-the same measure reached from the faulty side. Their false alarms are
-relative to the fix in the same way: a finding that the fix does not repair
-counts as one even when it shows a real fault. In eight runs of the sixth, two
-of the seventh, 20 of the eighth and two of the tenth the fault is another
-subject's, in two more of the seventh another Defects4J bug's, and in others
-it is a bug the projects had not fixed (§3.14 to §3.16, §3.18). The measure
-also misses a finding
-of the fault whose test expects a repaired behaviour other than the fix's, as
-two of the seventh's do. And whether a closing message names the fault was
-judged by one reader, against the fix, before anything was measured.
+rest on one failing test. The measure also cannot distinguish detection from
+an accidental sensitivity to something the fix happened to change. And a
+suite that does not compile against the buggy revision, because it uses
+something the fix added, is `Broken` rather than detecting; §3 says where
+that happens. Certification, the fifth campaign's measure, is the same measure
+in reverse and has the same limit. The detection of the campaigns that ask
+the agent to look for faults is the same measure reached from the faulty
+side, and their false alarms are relative to the fix in the same way: a
+finding that the fix does not repair counts as one even when it shows a real
+fault (§4.6). The measure also misses a finding of the fault whose test
+expects a repaired behaviour other than the fix's, as two of the seventh's
+do. And whether a closing message names the fault was judged by one reader,
+against the fix, before anything was measured.
+
+Behaviours the agents named that were bugs the projects had not fixed, or
+errors in their javadoc, were checked against the projects and reported:
+TEXT-244 to TEXT-246, LANG-1841 to LANG-1848, CSV-332 and CLI-356, and the
+javadoc corrections apache/commons-lang#1899, #1915 and #1916 and
+apache/commons-cli#456 to #458. Commons Lang has fixed LANG-1841 to LANG-1843
+for its next release, the last by apache/commons-lang#1910, and corrected the
+javadoc of #1899. `data/README.md` records each report and what became of it.
 
 **Javadoc is not an independent specification.** The S arm's oracle is
 documentation written by the same developers as the code, and sometimes derived
-from it. It is a proxy for "an oracle not read off the implementation", and a
+from it. It is generated from the fixed revision, so it may document the
+repair. It is a proxy for "an oracle not read off the implementation", and a
 weak one. A genuinely independent specification — a requirements document, a
 standard, a second implementation — might behave differently in either
 direction.
@@ -2437,59 +2228,32 @@ direction.
 Defects4J's default scope. A wider scope would change the absolute figures,
 though there is no obvious reason it would change the between-arm comparison.
 In the third to sixth campaigns and the eighth to tenth it is measured with
-PIT and its default mutators instead of Major, over the same classes and the
-classes nested in them, so its levels are not comparable with the Defects4J
-campaigns'. H2
-compares the falls between the arms. In the fourth campaign the scope is also
-uneven between subjects. Eight fixes in `StringUtils` put a third of the
-mutants in one class, and three fixes in an interface whose code is all in
-lambdas put none in theirs. The seventh campaign measures it with Major again,
-through Defects4J, as the first two did. In the fifth to seventh campaigns and
-the tenth, each arm is measured on the version it was written against. The
-two arms therefore face the mutants of two versions of the same classes. In
-the sixth to eighth and the tenth, F6's, F7's, P8's and F10's suites are
-measured without the tests that fail on the faulty version, their findings,
-since the tools need a suite that passes. In the eighth, whose agent chose
-the classes it tested, the scope makes the score mostly a measure of whether a
-suite reached the classes the fix modifies (§3.16).
+PIT and its default mutators instead of Major, so its levels are not
+comparable with the Defects4J campaigns'; H2 compares the falls between the
+arms. The scope is uneven between subjects. In the fourth campaign eight fixes
+in `StringUtils` put a third of the mutants in one class, and three fixes in
+an interface whose code is all in lambdas put none in theirs. Where the arms
+read two revisions, each is measured on the version it was written against,
+and the suites of the arms asked to look for faults are measured without their
+findings, since the tools need a suite that passes. In the eighth campaign,
+whose agent chose the classes it tested, the score is mostly a measure of
+whether a suite reached the classes the fix modifies (§3.16).
 
-**The mutation and coverage figures are pooled.** Averaged per suite instead,
-the two arms of the first campaign are at 67.6% and 48.5% rather than 58% and
-44%, those of the second at 64.3% and 45.3% rather than 54% and 39%, those of
-the third at 67.7% and 57.9% rather than 56.7% and 51.9%, and those of the
-fourth at 62.4% and 56.4% rather than 43.6% and 50.1%. In the first three
-the direction and the per-bug consistency are the same and the gap is larger.
-In the fourth the direction itself turns on the aggregation. Pooled, the
-specification-only suites are ahead, because a third of the mutants are in
-one class that they cover more widely. Per suite they are behind, as they are
-in 80 of the 109 subjects (§3.12). H2 was fixed on the pooled figures, as in
-the second campaign. Per suite, the fourth campaign's mutation score falls by
-a tenth, where detection falls by 84%. In the sixth, the arm that detects less
-scores higher either way: 45.7% against 41.2% pooled, and 64.1% against 61.5%
-per suite (§3.14). In the seventh it does too, by less: 54.2% against 53.1%
-pooled, and 64.6% against 63.2% per suite (§3.15). The eighth campaign's one
-arm scores 1.4% pooled and 3.7% per suite (§3.16). In the ninth both
-aggregations put the implementation-visible suites ahead, 76.5% against 70.4%
-pooled and 86.1% against 73.6% per suite (§3.17). In the tenth the arm that
-detects less scores higher again, 84.0% against 80.6% pooled and 87.3%
-against 86.9% per suite. Pooled, the difference comes from three classes that
-hold a third of the mutants; on the other 49 subjects the arms are level
-(§3.18). The near-tie between
-EvoSuite and the first campaign's specification-only suites changes sign
-(§3.5), which is why we call it a tie.
+**The mutation and coverage figures are pooled.** Table 4 gives the mean over
+suites beside them. In the fourth campaign the direction itself turns on the
+aggregation. Pooled, the specification-only suites are ahead, because a third
+of the mutants are in one class that they cover more widely. Per suite they
+are behind, as they are in 80 of the 109 subjects (§3.12). H2 was fixed on the
+pooled figures, as in the second campaign. Per suite, the fourth campaign's
+mutation score falls by a tenth, where detection falls by 84%. The near-tie
+between EvoSuite and the first campaign's specification-only suites changes
+sign (§3.5), which is why we call it a tie.
 
 **Cobertura leaves one class mostly uninstrumented.** In Csv-4's `CSVParser`,
-`parse(URL, Charset, CSVFormat)` has a conditional inside two nested
-constructor calls. Defects4J's Cobertura 2.0.3 gives no line counter to the
-constructor or to the methods that follow that one in the class. Their lines
-read as never executed, so the seven suites measured on the class were
-credited with 21% to 28% of its lines while executing 59% to 97% of its
-mutants. Major kills mutants on those lines, and the developers' own tests
-are credited with 27%. No other class of the sample is affected: we read the
-classes Cobertura writes for both versions of the 40 bugs. The figures here
-count the class's lines from JaCoCo, run beside Cobertura on the same runs.
-The seven suites then cover 75% to 95% of it, and no pooled figure quoted
-here rises by more than a point (data/README.md).
+Defects4J's Cobertura 2.0.3 gives no line counter to most methods, so their
+lines read as never executed. The figures here count that class's lines from
+JaCoCo, run beside Cobertura on the same runs, and no pooled figure quoted
+here rises by more than a point (`data/README.md`).
 
 ### 5.3 External validity
 
@@ -2506,9 +2270,10 @@ to other agent scaffolding.
 
 **One language, and a narrow slice of it.** Java, and four library projects —
 three of them Apache Commons, so sharing an ecosystem, a coding style and a
-documentation culture. Gson is the only outlier. Application code, which
-frequently has neither a public API nor javadoc, is not represented; the S-arm
-condition may not even be constructible there.
+documentation culture. Gson is the only outlier, and 93 of the 115 post-cutoff
+subjects are from Commons Lang. Application code, which frequently has neither
+a public API nor javadoc, is not represented; the S-arm condition may not even
+be constructible there.
 
 **Defects4J faults are unrepresentative by construction.** Each is
 reproducible, isolated from unrelated changes, minimised, and — critically —
@@ -2520,92 +2285,57 @@ an agent's access to the implementation may matter differently.
 
 ### 5.4 Conclusion validity
 
-**One run per subject per arm, and three repetitions.** LLM output is
-stochastic. Each campaign has one run per subject and arm, and the bootstrap
-intervals of §3.10 to §3.15, §3.17 and §3.18 resample subjects, not runs.
-The exact intervals of §3.16 and §3.18 are over subjects too.
+**One run per subject per arm, and repetitions of one condition.** LLM output
+is stochastic. Each campaign has one run per subject and arm, and the
+intervals of §3 resample or count subjects, not runs. Four campaigns ran an
+earlier implementation-visible condition again on the same subjects, and
+Table 5 gives how far the runs agree.
 
-The fifth to seventh campaigns and the tenth measure the variation between
-runs. The fifth and sixth each ran the fourth campaign's implementation-visible
-arm again on the same 115 subjects (§3.13, §3.14). The seventh ran the second
-campaign's again on the forty Defects4J bugs (§3.15). The tenth ran the
-ninth's again, with Opus 5.5, on its 55 subjects (§3.18).
+**Table 5.** Agreement between runs of one implementation-visible condition.
 
-- M4 and M5 agree on 100 of the 115, with κ = 0.60. Fifteen change: five are
-  detected only the first time and ten only the second.
-- M5 and M6 agree on 100 as well, with κ = 0.63, and 15 change again.
-- Over those three runs, 36 subjects are detected at least once and 13 every
-  time. Fleiss' κ is 0.60.
-- M2 and M7 agree on 34 of 39 bugs, with κ = 0.74. Five change: three are
-  detected only the first time and two only the second.
-- M9 and M10 agree on 49 of 54 subjects, with κ = 0.80. Five change: three
-  are detected only the first time and two only the second.
+| Runs | Model | Subjects | Same verdict | κ | Changed |
+|---|---|---|---|---|---|
+| M4 and M5 | Sonnet 5 | 115 | 100 | 0.60 | 5 detected only by M4, 10 only by M5 |
+| M5 and M6 | Sonnet 5 | 115 | 100 | 0.63 | 15 |
+| M4, M5 and M6 | Sonnet 5 | 115 | 79 in no run, 13 in all three | 0.60 (Fleiss) | 11 detected in one run, 12 in two |
+| M2 and M7 | Sonnet 5 | 39 | 34 | 0.74 | 3 detected only by M2, 2 only by M7 |
+| M and M7 | Sonnet 5 | 36 | 27 | 0.49 | 8 detected only by M, 1 only by M7 |
+| M9 and M10 | Opus 5.5 | 54 | 49 | 0.80 | 3 detected only by M9, 2 only by M10 |
 
 The verdict on a single subject is therefore not a stable property of the
-condition.
-
-The between-arm differences that the tests rest on are larger than that
-variation. There are 19 discordant pairs against one in the fourth campaign,
-22 against three in the fifth, 22 against two in the sixth, 18 against one in
-the seventh, 29 against one in the ninth and 31 against three in the tenth.
-
-The ninth campaign ran M4's condition once more, with another model, on 55 of
-the same subjects. Its verdicts agree with M4's, M5's and M6's with κ of 0.15
-to 0.22, where those three agree with one another with κ = 0.47 on the same
-subjects (§3.17). What changes with the model is more than what changes
-between runs of one model. The tenth campaign's second run of the condition
-with Opus 5.5 bears that out: it agrees with the ninth's with κ = 0.80, and
-with M4's, M5's and M6's with κ of 0.23 to 0.31 (§3.18).
-
-The two earlier Defects4J campaigns are a repetition of another kind, under
-conditions that differ. Their implementation-visible arms detect 26 and 20 of
-the same 36 bugs, with 20 in common. Their specification-only arms detect six
-and seven of 37, with four in common.
-
-Other runs were made twice for other reasons:
-
-- In the first campaign, where a run was lost to an infrastructure failure it
-  was repeated (§3.6), so a few suites are a second draw. That is not a
-  replication, and the first draws were not kept.
-- In the second, third and fourth campaigns no run was repeated.
-- In the fifth, 111 runs whose harness failed before the agent started were
-  made again, as its protocol provides (§3.13).
-- In the sixth to tenth no run was repeated.
+condition. The between-arm differences that the tests rest on are larger than
+that variation. There are 19 discordant pairs against one in the fourth
+campaign, 22 against three in the fifth, 22 against two in the sixth, 18
+against one in the seventh, 29 against one in the ninth and 31 against three
+in the tenth. What changes with the model is more than what changes between
+runs of one model: M9's verdicts agree with M4's, M5's and M6's with κ of
+0.15 to 0.22, and M10's with κ of 0.23 to 0.31, where those three agree with
+one another with κ = 0.47 on the same subjects. Runs made twice for other
+reasons, in the first campaign after infrastructure failures and in the fifth
+after its harness failed, are recorded in `data/README.md`.
 
 **The first campaign's comparison had no analysis fixed in advance; the
 second's had.** In the first campaign only the first arm had a decision rule.
-A threshold was written down before the M arm was run:
-detection below 25% with high coverage would confirm the working hypothesis,
-above 60% would mean the hypothesis was wrong and the study should be
-rethought. The M arm returned 72%, crossing the second threshold, and the study
-was in fact redirected — the specification-only arm was designed in response.
-The rule is reported here because it functioned as intended, including when it
-contradicted the hypothesis that motivated the work. Two limits on what it
-shows. It was not committed to the repository before data collection, so it
-cannot be verified from the artifact. And it covers the M arm's detection rate
-only: the first campaign's contrast between arms was designed after that rate
-was known, and its analysis — the pairing, the exact test, the choice of
-metrics — was not specified beforehand. The second campaign's hypotheses,
-tests, exclusions and decision rule are in a protocol committed before its
-first run (§2.10), and the repository's history shows the order: protocol,
-runs, audit, measurement, analysis. The same holds for the third to tenth
-campaigns (§2.11 to §2.18).
+A threshold was written down before the M arm was run: detection below 25%
+with high coverage would confirm the working hypothesis, above 60% would mean
+the hypothesis was wrong and the study should be rethought. The M arm returned
+72%, crossing the second threshold, and the study was in fact redirected — the
+specification-only arm was designed in response. The rule was not committed to
+the repository before data collection, so it cannot be verified from the
+artifact, and it covers the M arm's detection rate only: the first campaign's
+contrast between arms, its pairing, exact test and choice of metrics were
+specified after that rate was known. The second campaign's hypotheses, tests,
+exclusions and decision rule are in a protocol committed before its first run
+(§2.10), and the repository's history shows the order: protocol, runs, audit,
+measurement, analysis. The same holds for the third to tenth campaigns (§2.11
+to §2.18).
 
 **The tests describe consistency of direction, not effect size in a
 population.** The *p* values of §3.1 and §3.10 say the asymmetry between the
 arms is very unlikely under the null; they say nothing about how large the gap
-would be in a different corpus. The third and fourth campaigns are different
-corpora. There the gap is 13 points, with an interval from 0 to 26 (§3.11),
-and 16 points, from 9 to 23 (§3.12). The fifth campaign's test compares two
-conditions that both read code, on the fourth campaign's subjects. There the
-difference is −16.5 points, from −24.3 to −8.7 (§3.13). The sixth's, on the
-same subjects, gives −17.7 points, from −25.7 to −10.6 (§3.14). The
-seventh's, on the Defects4J sample, gives −43.6 points, from −61.5 to −25.6
-(§3.15). The eighth fixed no test. Its estimate is none of 112 faults, with
-an interval to 3.2% (§3.16). The ninth's, on 55 of the fourth campaign's
-faults with another model, gives 51.9 points, from 37.0 to 66.7 (§3.17). The
-tenth's, on the same subjects with the same model, gives −51.9 points, from
-−66.7 to −35.2 (§3.18).
+would be in a different corpus. Table 1 gives each campaign's difference with
+its interval, and the third and fourth campaigns, on different corpora, put
+the gap at 13 points, from 0 to 26, and 16 points, from 9 to 23.
 
 The interval for H2, 12 to 59 points, is wide. It supports the statement that
 detection falls further than mutation score and gives little hold on by how
@@ -2614,10 +2344,9 @@ the fourth and ninth campaigns. In the fourth it is 99.2 points, from 73.8 to
 120.9. It is that large because the pooled mutation score does not fall at
 all, and that depends on how the mutants are spread over the subjects
 (§5.2). In the ninth, where mutation score falls by 8%, it is 73.2 points,
-from 55.7 to 89.0 (§3.17). Computed
-afterwards on the third campaign, as its protocol provides, it is a secondary
-result on a corpus not sized for it: 28.9 points, with an interval from −7.2
-to 66.6.
+from 55.7 to 89.0 (§3.17). Computed afterwards on the third campaign, as its
+protocol provides, it is a secondary result on a corpus not sized for it: 28.9
+points, with an interval from −7.2 to 66.6.
 
 ## 6. Related work
 
