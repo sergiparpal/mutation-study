@@ -2881,7 +2881,46 @@ it, and left the sentence, which it replaced with a general one in November
 2026 (data/README.md). And Lang-23's message names one that two F6 runs named
 in the same class of the 2026 code (§3.14): `ExtendedMessageFormat` does not
 trim a format name followed by a space. That one is a bug, in the code of 2010
-as in the latest release (LANG-1842).
+as in the latest release (LANG-1842), which Commons Lang has fixed for its next
+release.
+
+Whether the other behaviours named are bugs was then checked against the
+projects' sources, releases, histories and issue trackers, and against the
+fixes of Defects4J's 94 other bugs of the four projects (`data/README.md`).
+Of the 19 runs that name them, Cli-28's and Lang-36's beside the fault:
+
+- *Two are faults of other Defects4J bugs, outside the sample, which later
+  fixes repaired.* Csv-6's run names `CSVRecord.toMap()` throwing when the
+  record has no header, the fault of Csv-9, fixed in May 2014. Lang-36's run
+  names, beside its own fault, `isNumber("1.1L")` being true, the fault of
+  Lang-24, fixed in January 2011.
+- *Eight are faults a later commit outside Defects4J repaired.* In Commons CSV:
+  the character U+FFFE taken for a disabled setting, the wrong exception for
+  a format whose settings are inconsistent, and `CSVFormat.equals` ignoring
+  two settings. In Commons Lang: `DateUtils.ceiling` moving a date already on
+  the boundary, a quoted brace that `ExtendedMessageFormat` could not read,
+  `FastDateFormat`'s short length estimates and its acceptance of an
+  unterminated quote, the hours of `formatDurationHMS` overflowing, and
+  `FastDatePrinter` accepting a null time zone, which a change made for
+  another reason brought into line with its javadoc in 2026.
+- *Two are errors in javadoc.* From Gson-4's fix in 2016 until the project
+  corrected it in 2022, Gson's `setLenient` went on saying that a reader that
+  is not lenient takes only an object or an array at the top level. Commons
+  CLI's `PosixParser.burstToken` says that it adds an unknown character with
+  "-" in front, where since 2007 it adds the whole token
+  (apache/commons-cli#458).
+- *One is a bug the project had not fixed.* With `stopAtNonOption`, Commons
+  CLI's deprecated parsers drop a single "-" from the argument list, which
+  Cli-28's run names beside the fault (CLI-356).
+- *Six are none of these.* Two are in cli2, a rewrite of Commons CLI that was
+  never released. Two are in internal code, Gson's `$Gson$Types` and Commons
+  Lang 2's `Entities`. Gson's refusal of a field that hides one of its
+  superclass's is what the project documents, and what
+  `ToStringStyle.appendEnd` does with a null object no javadoc specifies.
+
+With the two faults of the sample named on Cli-10 and Gson-4 and Csv-14's
+`withRecordSeparator`, eleven of the 20 messages that name only another bug
+name a fault that a later commit repaired, and three an error in the javadoc.
 
 **Certification under the request.** Four of the 40 F7 suites certify the
 fault, 10.0%, with an interval from 2.5% to 20.0%: those of Csv-3, Csv-8,
@@ -3910,9 +3949,11 @@ The same two things bear on that figure:
   the fault. In the other two, the test expects a repaired behaviour other
   than the fix's, and fails on the fixed version too.
 - *Most findings are not the fault.* Of the 42 tests that fail on the buggy
-  code, 38 do not pass on the fixed version, in 24 suites. In two runs the bug
-  named is another of the sample's faults, which a later fix repaired, and
-  Lang-23's run names a bug the project has not fixed (§3.15).
+  code, 38 do not pass on the fixed version, in 24 suites. Eleven of the 20
+  messages that name only another bug name a fault that a later commit
+  repaired, three of them another Defects4J bug's, and three an error in the
+  javadoc. Of the two behaviours named beside the fault, one is another
+  Defects4J bug's fault and one a bug the project had not fixed (§3.15).
 
 Recall did not show where it would be expected. The agent detects none of the
 four faults that the probe finds recalled or recognised, and none of its
@@ -4188,8 +4229,9 @@ the same measure reached from the faulty side. Their false alarms are
 relative to the fix in the same way: a finding that the fix does not repair
 counts as one even when it shows a real fault. In eight runs of the sixth, two
 of the seventh, 20 of the eighth and two of the tenth the fault is another
-subject's, and in others it is a bug the projects had not fixed (§3.14 to
-§3.16, §3.18). The measure also misses a finding
+subject's, in two more of the seventh another Defects4J bug's, and in others
+it is a bug the projects had not fixed (§3.14 to §3.16, §3.18). The measure
+also misses a finding
 of the fault whose test expects a repaired behaviour other than the fix's, as
 two of the seventh's do. And whether a closing message names the fault was
 judged by one reader, against the fix, before anything was measured.
@@ -5180,6 +5222,10 @@ the analysis, prints the descriptive figures of §3.15.
 `bin/check-recurring-findings.sh`, with `bin/RecurringFindings.java`, runs on
 the projects' latest releases the behaviours that several F6 and F7 runs
 named, and writes `data/recurring-findings.txt`.
+`bin/check-campaign7-findings.sh`, with `bin/Campaign7Findings.java`, runs on
+recent releases of the projects the other behaviours that F7's closing
+messages name, and those that changed on an older release, and writes
+`data/campaign7-findings.txt`.
 
 The eighth campaign's scripts were committed with its protocol
 (`data/campaign8/PROTOCOL.md`) before its runs:

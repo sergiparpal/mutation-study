@@ -2829,7 +2829,11 @@ one that two `f6` runs named in the same class in 2026, `5b3a81dcd` and
 `d927bfc84`: `ExtendedMessageFormat` does not trim a format name followed by
 a space. Whether the projects count these as bugs was checked on 28 November
 2026. The first is an error in the javadoc and the second a bug ("The
-recurring findings, checked against the projects").
+recurring findings, checked against the projects"). The other behaviours named,
+with the two that Cli-28's and Lang-36's runs name beside the fault, were
+checked against the projects on 6 December 2026, with the fixes of Defects4J's
+other bugs ("The seventh campaign's other findings, checked against the
+projects").
 
 ## Eighth campaign
 
@@ -4365,6 +4369,243 @@ The pull requests were opened at 11:52 UTC and the tickets filed between 12:00
 and 12:30 UTC. At 12:56 UTC none had a comment, and no pull request in the
 projects cited one of the tickets.
 
+## The seventh campaign's other findings, checked against the projects (`campaign7-findings.txt`)
+
+Checked on 6 December 2026, after the seventh campaign's write-up; the two
+reports went out the same day. No model was run. These are the behaviours that
+the `f7` closing messages name besides the bugs' faults and that no earlier
+check had taken up: those of 17 of the 20 runs that name only another bug, and
+the two that Cli-28's and Lang-36's runs name beside the fault
+(`campaign7/closing-f7.txt`). Of the other three runs, Cli-10 and Gson-4 name
+another fault of the sample, and Csv-14 `CSVFormat.withRecordSeparator`,
+checked on 28 November with Lang-23's untrimmed format names ("What the other
+bugs are"; "The recurring findings, checked against the projects"). Each
+behaviour was read in the test that the run's acceptance left out
+(`campaign7/suites/<bug>-f7.tar.bz2`), and whether it is a bug was read in:
+
+- **Defects4J's other bugs.** The source patches of the 94 active bugs of Lang,
+  Cli, Csv and Gson outside the sample
+  (`framework/projects/<project>/patches/<id>.src.patch`), searched for the
+  methods that each message names. Two matched: Csv-9's fix is in the method
+  that Csv-6's message names, and Lang-24's in the one that Lang-36's run
+  names beside the fault. The order of each run's revision and the later
+  fixes was read in Defects4J's repositories.
+- **The current sources.** The default branches' heads on 6 December 2026:
+  commons-lang `6586fbf` (4 December), commons-csv `e4e2833` and commons-cli
+  `ef1162e` (30 November), and gson `e5ab926` (5 December). Their commits
+  since the latest releases to the classes of the behaviours below were read,
+  and none changes what those behaviours do.
+- **The releases.** commons-lang3 3.22.0, commons-csv 1.14.1 and commons-cli
+  1.11.0, the latest, and gson 2.14.0. `bin/check-campaign7-findings.sh` runs
+  on them, with `bin/Campaign7Findings.java`, the 14 behaviours that a release
+  can show and that are not another Defects4J bug's fault, and each behaviour
+  that changed on an older release
+  (commons-lang3 3.20.0 and 3.1, commons-csv 1.5), and writes
+  `campaign7-findings.txt`. It ran on 6 December, on Java 11, with the jars
+  already in the machine's Maven repository. gson's latest release, 2.15.0
+  (24 October 2026), was not run. Its changes to `JsonReader`,
+  `ReflectiveTypeAdapterFactory` and `GsonTypes`, the classes of the three
+  Gson behaviours, were read in the comparison of the two tags: they rewrite
+  chains of `if` as `switch`, keep the result of an access check and compare
+  a wildcard's bounds with `equals`, and leave the three behaviours as they
+  are.
+- **The histories.** The projects' repositories and Defects4J's. commons-lang3
+  3.2, 3.3.2, 3.4 and 3.5, the commits before and after LANG-948, and Commons
+  CLI 1.0 were compiled from source to date the changes between the releases
+  above.
+- **The issue tracker and the pull requests.** Apache JIRA's text search over
+  CLI and the repository's pull requests, for the two behaviours below that
+  are neither fixed nor what the project intends. Neither had a report;
+  CLI-258, open, is another case of `stopAtNonOption`.
+
+| behaviour | named by | what it is |
+|---|---|---|
+| with `stopAtNonOption` true, `PosixParser`, `GnuParser` and `BasicParser` drop a single "-" from the argument list | `f7` on Cli-28, beside the fault | a bug, since 1.0 |
+| `PosixParser.burstToken` adds the whole token for a character that is not an option, where its javadoc says the character with "-" in front | `f7` on Cli-17 | an error in the javadoc, since 1.1 |
+| `CSVRecord.toMap()` throws `NullPointerException` when the record has no header | `f7` on Csv-6 | the fault of Csv-9, a Defects4J bug outside the sample (CSV-118, `2480dffa`, May 2014) |
+| `NumberUtils.isNumber("1.1L")` is true | `f7` on Lang-36, beside the fault | the fault of Lang-24, a Defects4J bug outside the sample (LANG-664, `8e2f4ddb9`, January 2011) |
+| U+FFFE in the input is taken for a disabled comment marker, escape or quote | `f7` on Csv-3 | a fault, CSV-150, fixed in 1.12.0 (`ca1ed202`, September 2024) |
+| `CSVPrinter`'s constructor throws `IllegalStateException` for a format whose settings are inconsistent, where its javadoc says `IllegalArgumentException` | `f7` on Csv-5 | a fault, CSV-117, fixed before 1.0 (`3cd50672`, June 2014) |
+| `CSVFormat.equals` ignores `trim` and `allowMissingColumnNames` | `f7` on Csv-15, beside `withRecordSeparator` | a fault, CSV-242, fixed in 1.8 (`605bc015`, `c683594f`, June 2019) |
+| `DateUtils.ceiling` moves a date already on the boundary up a unit | `f7` on Lang-21 | a fault, LANG-771, fixed in 3.21.0 (`a9a0dd8a7`, February 2026) |
+| `ExtendedMessageFormat` throws for a quoted brace before an element with a format of the registry | `f7` on Lang-23, beside the untrimmed names | a fault, LANG-948, fixed in 3.4 (`bf6ee5c56`, March 2015) |
+| `FastDateFormat`'s length estimate is short for "yyyyy" and "ZZ", and a pattern with an unterminated quote is accepted | `f7` on Lang-56 | faults, changed in 3.2, 3.4 and 3.5 |
+| `DurationFormatUtils.formatDurationHMS` overflows past `Integer.MAX_VALUE` hours | `f7` on Lang-63 | a fault, LANG-984, fixed in 3.3.1 (`cf4138d7b`, March 2014) |
+| `FastDatePrinter`'s constructor accepts a null time zone, where its javadoc says `NullPointerException` | `f7` on Lang-8 | brought into line with the javadoc in 3.21.0 by another change (`117a9ea79`, September 2026) |
+| a `JsonReader` that is not lenient reads a top-level value that is neither an object nor an array, where `setLenient`'s javadoc says it must be one | `f7` on Gson-7 | an error in the javadoc, corrected in 2.9.1 (`cbc0af86`, June 2022) |
+| a field that hides a field of the superclass makes Gson throw | `f7` on Gson-10 | what the project intends, documented and tested |
+| `$Gson$Types.getArrayComponentType` returns null for a class that is not an array, and raw types give type variables | `f7` on Gson-16 | internal; the public API does not reach the difference |
+| `ToStringStyle.appendEnd(buffer, null)` appends "]", where `appendStart(buffer, null)` appends nothing | `f7` on Lang-34 | not specified, and the builders do not reach it |
+| `formatDurationWords(0, true, *)` gives "0 seconds", not "" | `f7` on Lang-63, beside `formatDurationHMS` | not specified |
+| `Entities.entityName(-1)` throws, and the binary map takes a value it holds already | `f7` on Lang-62 | internal to Commons Lang 2, gone in 3.0 |
+| cli2's `WriteableCommandLineImpl` adds a switch before it rejects a second one, and does not register a group under its own name | `f7` on Cli-15 and Cli-21 | code of cli2, which was never released |
+
+**The bug and the error in the javadoc.** Both are in Commons CLI's
+deprecated parsers, which `DefaultParser` replaced in 1.3.
+
+- **A single "-" with `stopAtNonOption`.** With `stopAtNonOption` true and
+  only the option `a`, `PosixParser`, `GnuParser` and `BasicParser` give the
+  argument list `[foo]` for `[-a, -, foo]`, where `DefaultParser` gives
+  `[-, foo]`. A non-option argument or an unrecognized option in the same
+  place also stops the parsing, but stays in the list, and with
+  `stopAtNonOption` false the three keep the "-", as
+  `AbstractParserTestCase.testSingleDash` asserts. `Parser.parse` adds the
+  token in its two other branches that stop the parsing, and not in this
+  one. It is so in 1.0, compiled from its tag, in 1.4, 1.8.0 and 1.11.0, and
+  on the default branch, and no test asserts it. Cli-28's run, whose
+  `testSingleDashWithStopAtNonOptionIsEaten` expects `[-, foo]`, names it
+  beside the fault.
+- **`PosixParser.burstToken`.** The last step of the algorithm in its javadoc
+  says that, when a character is not an option and `stopAtNonOption` is
+  false, the method adds that character with "-" in front. It adds the whole
+  token and stops bursting it: with only the option `a`, flattening `-ax`
+  gives `[-a, -ax]`, and `parse` throws "Unrecognized option: -ax". The fix
+  for CLI-51 (`2ff9573`, May 2007, in 1.1), Defects4J's Cli-2, made the
+  change on purpose and left the javadoc, and
+  `AbstractParserTestCase.testUnrecognizedOptionWithBursting` asserts the
+  whole token.
+
+**Faults fixed after the runs' revisions.** Each run's revision is older than
+the fix, and the latest release does what the fix makes it do.
+
+- **Csv-6: `CSVRecord.toMap()`.** Without a header it throws
+  `NullPointerException`, where the run's test expects an empty map. It is the
+  fault of Csv-9, a Defects4J bug outside the sample, fixed by CSV-118
+  (`2480dffa`, 15 May 2014). Csv-6's fix commit is an ancestor of that fix,
+  and `toMap` is the same at Csv-6's fixed revision as at Csv-9's buggy one.
+- **Lang-36: `NumberUtils.isNumber("1.1L")`.** True on the run's revision, of
+  December 2009, where the run's test expects false. It is the fault of
+  Lang-24, a Defects4J bug outside the sample, fixed by LANG-664
+  (`8e2f4ddb9`, 1 January 2011, in 3.0). Lang-36's fix commit is an ancestor
+  of that fix, and `isNumber` is the same at Lang-36's fixed revision as at
+  Lang-24's buggy one.
+- **Csv-3: U+FFFE.** The lexer stood for a disabled comment marker, escape or
+  quote with the character U+FFFE, so input holding it was read as if the
+  setting were on. The comment on that constant said the character "would be
+  encoded as two chars (using surrogates)", which it is not. In 1.5 a line
+  that begins with U+FFFE is dropped as a comment, one inside a value escapes
+  the delimiter after it, and with the quote disabled two of them quote a
+  value. CSV-150 ("Escaping is not disableable") replaced the character with
+  an `int` that no character takes (`ca1ed202`, 14 September 2024, in
+  1.12.0), and 1.14.1 keeps all three as data.
+- **Csv-5: `CSVPrinter`'s constructor.** On the run's revision it threw
+  `IllegalStateException` for a format whose settings are inconsistent, where
+  its javadoc says `IllegalArgumentException`. CSV-117 (`3cd50672`, 19 June
+  2014, before 1.0) made the check throw `IllegalArgumentException` and moved
+  it into `CSVFormat`'s constructor, which throws it for both of the run's
+  formats.
+- **Csv-15: `CSVFormat.equals`.** It ignored `trim` and
+  `allowMissingColumnNames`: two formats that differ only in one of them are
+  equal in 1.5. CSV-242 (`605bc015`, `c683594f`, 14 June 2019, in 1.8) added
+  the missing fields to `equals` and `hashCode`. The run's other behaviour is
+  Csv-14's `withRecordSeparator`.
+- **Lang-21: `DateUtils.ceiling`.** In 3.20.0 the ceiling of 13:00:00.000 to
+  the hour is 14:00, and of midnight to the day the next midnight. LANG-771,
+  open since 2011, was fixed in 3.21.0 (`a9a0dd8a7`, #1609, 22 February 2026).
+- **Lang-23: a quoted brace.** With "upper" registered,
+  `new ExtendedMessageFormat("'{0}' {1,upper}", registry)` throws
+  `IllegalArgumentException` ("Invalid format argument index at position 2:
+  '") on the run's revision and in 3.1. LANG-948 ("Exception while using
+  ExtendedMessageFormat and escaping braces", `bf6ee5c56`, 14 March 2015, in
+  3.4) changed how quotes are read, and the commits before and after it give
+  the exception and `"{0} HI"`. The run's other behaviour, the untrimmed
+  format names, is LANG-1842, fixed on 3 December 2026 (`ecdcd5141`).
+- **Lang-56: `FastDateFormat`.** On the run's revision, of Commons Lang 2, the
+  length estimate is 4 for "yyyyy", which prints five digits, and 5 for "ZZ",
+  which prints "+05:30", and a pattern with an unterminated quote is accepted.
+  Lang 2.6 still does all three, and so does 3.1. Since 3.2 `FastDateFormat`
+  also builds a parser, which rejects the quote ("Illegal pattern character
+  '''", and "Unterminated quote" since 3.5, `94faa31bc`). The estimate is 5
+  for "yyyyy" since 3.4 (LANG-1100, `10e18ae9b`), and 6 for "ZZ" since 3.5,
+  which prints it with the ISO 8601 rule (`0add1e897`).
+- **Lang-63: `DurationFormatUtils.formatDurationHMS`.** It cast the hours to
+  `int`: `Long.MAX_VALUE` milliseconds give `-2047687697:909387756:-55.91` in
+  3.1, as in Lang 2.6. LANG-984 (`cf4138d7b`, 3 March 2014, in 3.3.1) fixed
+  it.
+- **Lang-8: `FastDatePrinter`'s constructor.** Up to 3.20.0 it accepts a null
+  time zone, where its javadoc says it throws `NullPointerException`. Since
+  3.21.0 it clones the zone (`117a9ea79`, #1795, 19 September 2026), which
+  throws for null, so the code does what the javadoc says, by a change made
+  for another reason.
+
+**An error in the javadoc corrected after the run.** On Gson-7, a
+`JsonReader` that is not lenient reads the document `true`. Gson-4's fix
+(#773, January 2016, a bug of the sample) made the reader accept a top-level
+value of any type, as RFC 7159 allows, but `setLenient`'s javadoc went on
+saying "With strict parsing, the top-level value must be an object or an
+array" until #2122 (`cbc0af86`, 28 June 2022, in 2.9.1) removed it. Gson-7's
+revision, of March 2016, has the new code and the old sentence.
+
+**What the project intends, and what is not specified.**
+
+- **Gson-10: a hidden field.** For a class whose field hides one of its
+  superclass's, Gson throws `IllegalArgumentException` ("declares multiple
+  JSON fields named 'value'"), where the run's test expects the subclass's
+  field alone. Gson's troubleshooting guide documents the exception
+  (`Troubleshooting.md#duplicate-fields`), and `ObjectTest` asserts it.
+- **Lang-34: `ToStringStyle.appendEnd(buffer, null)`.** It appends "]", and
+  `appendStart(buffer, null)` appends nothing. Neither javadoc says what a
+  null object does, and `ToStringBuilder` writes the style's null text instead
+  of calling `appendEnd` when its object is null. It is the same in 3.22.0.
+- **Lang-63: `formatDurationWords(0, true, *)`.** It gives "0 seconds", where
+  the run expects "" once zero elements are suppressed. Neither the javadoc
+  nor a test says what a zero duration gives.
+
+**Internal code, and code that was never released.**
+
+- **Gson-16: `$Gson$Types`** (`GsonTypes` since 2.13.0), in
+  `com.google.gson.internal`. `getArrayComponentType(String.class)` returns
+  null, where the run expects `ClassCastException`, and a raw list or map
+  gives the type variables `E` and `[K, V]`, where it expects `Object`. Gson
+  calls the first only on arrays, and reads a type variable as it reads
+  `Object`: `fromJson("[1]", RawList.class)` gives a `Double`.
+- **Lang-62: `Entities`,** a package-private class of Commons Lang 2 that 3.0
+  dropped. The run's tests expect `entityName(-1)` to return null, and the
+  binary map to ignore a value it holds already. `StringEscapeUtils` passes
+  it characters, which are never negative.
+- **Cli-15 and Cli-21: cli2.** Both name `WriteableCommandLineImpl` in
+  `org.apache.commons.cli2`, the rewrite the trunk held from 2006: `addSwitch`
+  adds the option before it rejects a second switch, and `addOption` does not
+  register a parent group under its own name. cli2 was never released. On 21
+  March 2009 it moved to the sandbox and the 1.x branch became the trunk again
+  (`4a552a9`, `d26c429` in Defects4J's repository).
+
+**Every bug the messages name, accounted for.** 22 runs name a bug besides
+the fault: 20 name other bugs only, and two name the fault as well. A run
+that names two behaviours is counted by the one listed first above.
+
+- **Eleven of the 20 name a fault that a later commit repaired.**
+  - Three name the fault of another Defects4J bug: Cli-10 and Gson-4 that of
+    Cli-28 and Gson-15, of the sample ("What the other bugs are"), and Csv-6
+    that of Csv-9, outside it.
+  - Eight name a fault that a later commit outside Defects4J repaired: Csv-3,
+    Csv-5, Csv-15, Lang-21, Lang-23, Lang-56 and Lang-63, and Lang-8, whose
+    code a change made for another reason brought into line with its
+    javadoc.
+- **Three name an error in the javadoc:** Csv-14 and Gson-7, which the
+  projects have corrected, and Cli-17, which is still there.
+- **Six name neither:** Cli-15 and Cli-21 code that was never released,
+  Gson-16 and Lang-62 internal code, Gson-10 what the project intends, and
+  Lang-34 a behaviour that no javadoc specifies and the builders do not
+  reach.
+- **The two that name the fault as well:** Cli-28's run names a bug, the
+  single "-", and Lang-36's the fault of Lang-24, a Defects4J bug outside the
+  sample, `isNumber("1.1L")`.
+
+**Reported to the project, 6 December 2026.** Before each report the default
+branch, the issue tracker and the pull requests were searched again. As
+before, the ticket carries the reproduction on the latest release, the
+version that brought the behaviour in, and its cause in the code, and the
+pull request changes javadoc only.
+
+| behaviour | report | state on 6 December 2026 |
+|---|---|---|
+| a single "-" with `stopAtNonOption` | [CLI-356](https://issues.apache.org/jira/browse/CLI-356), affecting 1.0 and 1.11.0 | open |
+| the javadoc of `PosixParser.burstToken` | [apache/commons-cli#458](https://github.com/apache/commons-cli/pull/458), which says what the method adds | open |
+
+The pull request was opened at 12:04 UTC and the ticket filed at 12:07 UTC.
+At 12:46 UTC neither had a comment, and no pull request cited the ticket.
+
 ## Csv-4's line coverage, measured again (`csv4-coverage/`)
 
 Found and measured again on 28 November 2026, in the environment of the
@@ -4640,4 +4881,6 @@ mistake for results:
 - [x] Write-up carries the tenth campaign: `PREPRINT.md` §2.18 and §3.18, and the abstract, introduction, discussion (§4.1 to §4.3, §4.6), threats, related work, conclusion and data availability; `README.md` and `CITATION.cff`; `bin/describe-campaign10.py`, and §3.18 in `bin/report-figures.py`
 - [x] The tenth campaign's other findings checked against the projects' sources, latest releases, histories, issue trackers and pull requests: of 19 behaviours, five bugs the projects had not fixed, three errors in the javadoc, five faults fixed and four javadoc corrected after the runs, and two that the project's tests assert; ten of the 17 messages that name only another bug name a fault that a later commit repaired (`campaign10-findings.txt`, 4 December 2026)
 - [x] The five bugs, Commons Text's counterpart of a fault fixed in Commons Lang, and the three errors in the javadoc reported to the projects on 5 December 2026: TEXT-246, TEXT-247 and LANG-1844 to LANG-1848, and apache/commons-lang#1915, apache/commons-lang#1916 and apache/commons-cli#457 ("The tenth campaign's other findings, checked against the projects")
+- [x] The seventh campaign's other findings checked against the projects' sources, releases, histories, issue tracker and pull requests, and against the fixes of Defects4J's other bugs: of the 20 messages that name only another bug, eleven name a fault that a later commit repaired, three of them another Defects4J bug's, three an error in the javadoc and six neither; besides the fault, Cli-28's run names a bug the project had not fixed and Lang-36's the fault of Lang-24 (`campaign7-findings.txt`, 6 December 2026)
+- [x] The bug and the error in the javadoc reported to Commons CLI on 6 December 2026: CLI-356 and apache/commons-cli#458 ("The seventh campaign's other findings, checked against the projects")
 - [ ] A matched post-cutoff corpus large enough to test the effect size. Not pursued (21 November 2026): a corpus matched to the Defects4J sample can take at most 69 of the pool's 131 new subjects, 115 of which the fourth campaign has run, and its analysis weights detection by the sample's fault types instead (`campaign4/analysis.txt`)
