@@ -696,8 +696,6 @@ subjects at least one of them exists at the faulty revision. P8 keeps them as
 they were there. They hold none of the fix's tests, but where the fix changes a
 test that already existed the kept file holds it as it was, so a trigger test's
 name can be in the working copy, and the search of each working copy reports
-it. In `commons-lang-9e0fd0787` the kept file holds the trigger test itself,
-disabled, under a comment that names the fix's issue, and the fix only enables
 it.
 
 Acceptance and the outcomes are the sixth campaign's, with one secondary
@@ -762,11 +760,9 @@ fault of the class and none the subject's. The probe flagged no subject.
 
 **The analysis was fixed in advance** (`data/campaign9/PROTOCOL.md`), after the
 cutoff probe. H1 and H2 are the fourth campaign's, with its tests and its
-decision rule. If both hold, the protocol has this paper say that with Opus 5.5
-too, on faults that postdate its training data, the arms differ in detection
-and detection falls further than mutation score: the claim of the title holds
-for a second model. The comparison with Sonnet 5's runs of the same subjects,
-M4 and S4, is descriptive.
+decision rule. If both hold, the protocol has this paper say that the claim of
+the title holds for a second model. The comparison with Sonnet 5's runs of the
+same subjects, M4 and S4, is descriptive.
 
 ### 2.18 The tenth campaign
 
@@ -937,8 +933,6 @@ billing, so the figures are token valuations rather than amounts charged. In
 the first campaign they cover the runs whose records survive: a run repeated
 after an infrastructure failure overwrote the record of the one it replaced,
 which in the S arm is at least Lang-21, whose discarded first run cost $1.48.
-The second campaign's suites cost less than the first's, which fits the
-difference in reasoning effort between them (§2.10).
 
 **Table 2.** Cost at list prices, and turns a run on average where the records
 give them.
@@ -1109,11 +1103,11 @@ agents and 1,500 from the S2 agents. **The audit found no violation**
 (`data/README.md`).
 
 What the S2 agents attempted is a finding in itself. The prompt forbids
-inspecting `lib/`, and 22 of the 40 agents tried to list or unpack a jar, with
-`unzip`, `jar` or a script: 15 the project's jar or every jar, 7 only JUnit's.
-None succeeded: the sandbox hides those programs, and the harness refused the
-remaining attempts before they ran. The first campaign's S arm had the same
-instruction, the same programs within reach, and no record of what it did.
+inspecting `lib/`, and 22 of the 40 agents tried to list or unpack a jar: 15
+the project's jar or every jar, 7 only JUnit's. None succeeded: the sandbox
+hides those programs, and the harness refused the remaining attempts before
+they ran. The first campaign's S arm had the same instruction, the same
+programs within reach, and no record of what it did.
 
 **Measurement.** All 80 suites have a coverage figure. Two have no detection
 verdict: the M2 and S2 suites of Cli-21, each of which calls a method the fix
@@ -1217,14 +1211,13 @@ shared by every run, and during the campaign it held the working files of the
 session that had prepared it, among them a dry run of the generator with the
 developers' tests for each fix. Released jars of Commons Lang and Commons CLI,
 older than every fix, sat in a directory the sandbox does not hide. The
-transcripts show that no agent used either, here or in the second campaign,
-which ran under the same settings; the fourth campaign closes both (§2.12).
-Five runs, two of M3 and three of S3, are left out by the rule as written, for
-reading back files they had themselves written there or the harness's saved
-copy of their own long output. None obtained anything that did not come from
-its own working copy, but the rule has no exception for that and we made none
-after reading the transcripts; the five are back in the first sensitivity
-analysis.
+transcripts show that no agent used either, here or in the second campaign; the
+fourth campaign closes both (§2.12). Five runs, two of M3 and three of S3, are
+left out by the rule as written, for reading back files they had themselves
+written there or the harness's saved copy of their own long output. None
+obtained anything that did not come from its own working copy, but the rule has
+no exception for that and we made none after reading the transcripts; the five
+are back in the first sensitivity analysis.
 
 **Measurement.** Two suites have no verdict, the M3 and S3 suites of one
 Commons CSV subject, each of which reads a field the fix adds. One of those
@@ -1256,15 +1249,13 @@ Lang, and every fault S3 detects, M3 detects too.
 | Mutation score, pooled | 57% | 52% | 8.6% |
 | Line coverage, pooled | 78% | 72% | 7.5% |
 
-The statistic of the second campaign's H2, the gap between the first two
-falls, is 28.9 points, with a 95% bootstrap interval of −7.2 to 66.6. The
-interval includes zero, so on this corpus the fall in detection is not shown
-to exceed the fall in mutation score. The protocol fixes no decision for this
-figure and says the corpus was not sized for it. Of the mutants their tests
-reach, M3 detects 73% and S3 72%, so what separates the arms on this measure
-is mostly what their tests reach. The scores are PIT's here and Major's on
-Defects4J, with different operators, so their levels are not comparable
-between the campaigns; the falls are what H2 compares.
+The statistic of the second campaign's H2, the gap between the first two falls,
+is 28.9 points, with a 95% bootstrap interval of −7.2 to 66.6. The interval
+includes zero, so on this corpus the fall in detection is not shown to exceed
+the fall in mutation score. The protocol fixes no decision for this figure and
+says the corpus was not sized for it. Of the mutants their tests reach, M3
+detects 73% and S3 72%, so what separates the arms on this measure is mostly
+what their tests reach.
 
 **Beside the second campaign**, as descriptions: the gap between the arms is
 38.5 points in the second campaign and 13.0 here, a difference of −25.4 points
@@ -1370,11 +1361,9 @@ failing test asserts the very behaviour the fix corrects, and its name often
 says so: `testSleepQuietlySwallowsInterruptedException`, where the fix makes
 `ThreadUtils.sleepQuietly` restore the thread's interrupt flag, or
 `testUnescapeCsvSingleQuoteCharacterThrows`, whose agent called the exception
-"a library edge-case quirk" in its closing message. In the seventh, the
-failing tests assert other behaviours the same fix changed. B5 certifies none
-of the 35 omissions, of which M5 detects ten (Table 3, §4.1). Where the fix
-adds code, the repaired revision shows the agent the case that matters, and
-the faulty revision has nothing there for it to read. None of the tests that
+"a library edge-case quirk" in its closing message. In the seventh, the failing
+tests assert other behaviours the same fix changed. B5 certifies none of the 35
+omissions, of which M5 detects ten (Table 3, §4.1). None of the tests that
 acceptance left out passes on the other revision, so no B5 agent wrote a test
 for the repaired behaviour that acceptance then discarded.
 
@@ -1420,12 +1409,11 @@ differently.
 
 **What the agent found.** The seven runs that detect the fault are exactly the
 seven whose closing message names it. None of the 32 runs whose message names
-another bug detects it, and nor does any run whose message names none. On the
-fault, what the agent reports is what the measurement finds. M6 misses two of
-the seven, both substitutions that show in the faulty line itself. Two of F6's
-detections, of `LocaleUtils.toLocale` and of `unescapeCsv`, are faults that B5
-had certified on the same revision, and the request turned the expectation
-round: B5's `testUnescapeCsvSingleQuoteCharacterThrows` is F6's
+another bug detects it, and nor does any run whose message names none. M6
+misses two of the seven, both substitutions that show in the faulty line
+itself. Two of F6's detections, of `LocaleUtils.toLocale` and of `unescapeCsv`,
+are faults that B5 had certified on the same revision, and the request turned
+the expectation round: B5's `testUnescapeCsvSingleQuoteCharacterThrows` is F6's
 `testUnescapeCsvSingleQuoteCharacterDoesNotThrow`. Five F6 suites certify the
 fault, where B5 certified seven.
 
@@ -1485,11 +1473,14 @@ the repaired behaviour differs in detail from what the agent expected. None of
 the 20 runs whose message names another bug detects it. F7 detects none of the
 22 omissions (Table 3, §4.1): its detections are of faults that show in the
 faulty code itself, a clause missing from a condition, a loop that reads past
-the end of a string, a `break` where the loop should go on. Its acceptance
-left out 42 tests, of which four detect the fault and 38 are false alarms. Of
-the 20 messages that name only another bug, eleven name a fault that a later
-commit repaired and three an error in the javadoc, and the two the check of
-`data/README.md` found unreported have been reported (§5.2).
+the end of a string, a `break` where the loop should go on. Its acceptance left
+out 42 tests, of which four detect the fault and 38 are false alarms. Of the 20
+messages that name only another bug, eleven name a fault that a later commit
+repaired and three an error in the javadoc, and the two the check of
+`data/README.md` found unreported have been reported (§5.2). Two of the eleven
+are faults of the sample: the `break` of Cli-28, named on Cli-10, whose fix is
+two years older than Cli-28's, and the lenient `value(double)` of Gson-15,
+named on Gson-4, whose fix is sixteen months older than Gson-15's.
 
 **Mutation score cannot tell the arms apart.** Over the 37 bugs with a figure
 in both arms, the pooled mutation score is 54.2% in F7 and 53.1% in M7. The
@@ -2345,13 +2336,11 @@ and Tasnim, *"Documentation vs. Code Patterns: What Drives LLM-Based Exception
 Oracle Generation?"* (ASE 2026; arXiv:2608.00884) remove every `@throws` and
 `@exception` clause from the Javadoc given to TOGA, TOGLL and Doc2OracLL, and
 nothing else, and how often each predicts an exception where the dataset's
-oracle is one falls by at most 0.16 points for any system on any benchmark. No
-test is run and no fault is involved. The paper qualifies the reading of
-Doc2OracLL's result, that completing an expected exception as accurately from
-the Javadoc as from the code does not show that the Javadoc was used, and it
-makes for a model's prediction the argument §4.2 makes for a suite's scores: a
-figure can be high and stable without registering where the expectation came
-from.
+oracle is one falls by at most 0.16 points for any system on any benchmark.
+Completing an expected exception as accurately from the Javadoc as from the
+code, then, does not show that the Javadoc was used: for a model's prediction
+as for a suite's scores (§4.2), a figure can be high and stable without
+registering where the expectation came from.
 
 ### Error propagation in code-then-test workflows
 
@@ -2617,13 +2606,12 @@ descriptive figures of §3.10 to §3.18. The campaigns share
 
 Raw artifacts are under `data/`. For the first campaign, one directory per arm
 holds, for each bug, the record of the run (its closing message, cost and turn
-count, not a transcript) and the intermediate logs, beside the packaged suites
-and the merged measurements in `data/agent-metrics-final.csv`; the
-specification-only sandboxes were kept on the generating machine and are not in
-the repository. For each later campaign, `data/campaignN/` holds every run's
-complete transcript, prompt and sandbox settings, the suites, the audit's
-output with the reason for each decision, the logs and verdicts of the
-measurement, from the third on PIT's record of every mutant (Major's in the
+count, not a transcript) and the logs, beside the packaged suites and the
+merged measurements in `data/agent-metrics-final.csv`; the specification-only
+sandboxes are not in the repository. For each later campaign, `data/campaignN/`
+holds every run's complete transcript, prompt and sandbox settings, the suites,
+the audit's output with the reason for each decision, the measurement's logs
+and verdicts, from the third on PIT's record of every mutant (Major's in the
 seventh), and the analysis as the script printed it. For the post-cutoff
 corpora the build logs are archived and the generated tests are not.
 
