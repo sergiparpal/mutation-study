@@ -8,149 +8,25 @@
 
 ## Abstract
 
-Evaluations of automated test generation on Defects4J generate a suite against
-the **fixed** revision of a bug and then check it against the buggy one. For a
-language-model agent this is not neutral: the agent reads the code it is
-writing tests for, and on the fixed revision that code already contains the
-repair.
-
-We generate two suites per bug with the same agent and model, in two
-conditions. In the implementation-visible arm the agent works in the project's
-source tree; in the specification-only arm it works from generated javadoc and
-a compiled jar, sees no source, and cannot execute its tests. We ran the
-comparison twice over the same forty bugs from four Java projects. The first
-campaign used Defects4J checkouts as they come. The second is the controlled
-one: its working copies hold nothing of the benchmark's own, a sandbox
-enforces what the first campaign only asked for, every message of every run is
-kept and audited, and its hypotheses, tests and exclusions were fixed before
-its first run.
-
-In the second campaign, over the 39 bugs with a verdict in both arms,
-real-fault detection falls from **56% to 18%** (exact McNemar, *p* = 2.7 ×
-10⁻⁴). **The metrics ordinarily reported alongside detection move far less.**
-On the 36 bugs that also have a mutation score in both arms, mutation score
-falls from 54% to 39% and line coverage from 85% to 71%: detection loses 65%
-of its value, mutation score 28% and coverage 16%. The gap between the first
-two losses is 37 points, with a 95% bootstrap interval of 12 to 59. That is
-the pre-specified test of the claim in the title.
-
-Mutation score and coverage measure how much of a program a suite exercises
-and how hard it checks what it exercises. Neither measures where the expected
-values came from, and between these arms that is what detection follows. This
-bears on how agent-written suites are evaluated, and on proposals to improve
-them by feeding mutation results back to the generating agent — a loop that
-optimises a quantity only loosely tied to the distinction.
-
-The first campaign gave 72% against 14%, and what separates it from the second
-is a finding of its own. A Defects4J checkout carries Defects4J's metadata,
-which names the bug and its trigger tests. In eleven of that campaign's
-twenty-six implementation-visible detections the suite or the agent's closing
-report shows it knew one or the other. Without the metadata the arm detects
-twenty of the same thirty-six bugs, every one of them among the twenty-six;
-the campaigns differ in other respects too, so six is an upper bound on what
-the metadata added. Nor did a prompt keep the specification-only agent away
-from the compiled classes: in the second campaign 22 of 40 agents tried to
-list or unpack a jar, and only the sandbox stopped them.
-
-Two further campaigns took the second's conditions, each under a protocol
-also fixed beforehand, to fix commits of three of the projects that postdate
-the model's training data. On the first 28 such faults the arms detect 35%
-and 22% over 23 subjects, a difference the test does not reject (*p* =
-0.25). The fourth campaign tightened the sandbox after that campaign's audit
-and made mutation score part of its protocol. On 115 more faults it puts the
-arms at **19% and 3%** over 112 subjects: 19 faults are detected by the
-implementation-visible arm alone and one by the other (*p* = 4.0 × 10⁻⁵). The
-difference is 16 points, with an interval from 9 to 23.
-
-The test of the claim in the title holds there too. Pooled over every mutant,
-the specification-only suites score higher on mutation, 50% against 44%,
-while detecting 3 of the faults against 19. That comes from one class that
-holds a third of the mutants, which they cover more widely. As means over
-suites the order is the usual one, 62% against 56%.
-
-Recall of the benchmark therefore does not account for the effect. Both arms
-detect far less on these faults than on Defects4J, and the gap between them is
-narrower in points. The corpora differ in more than the date of their faults,
-so they cannot say how much of the Defects4J figure recall does account for.
-
-A fifth campaign ran the condition the others leave out: the
-implementation-visible agent shown the faulty revision of the same 115
-faults, beside the arm that reads the repair, run again. Shown the fault and
-asked for passing tests, its suites lock the fault in on **7 of the 115
-(6%)**. They pass on the faulty code and fail on the repair. Shown the repair,
-the suites detect the fault on 26 (23%; *p* = 1.6 × 10⁻⁴). The sign of the
-effect follows the revision the agent reads, but its size does not. The two
-arms' pooled mutation scores are 42% and 41%. Run twice, the arm that reads
-the repair changes its verdict on 15 of the 115 faults.
-
-A sixth campaign showed the agent the same faulty revision and asked it to
-look for faults. Its failing tests were kept as findings. They detect the
-fault on **7 of 113 subjects (6%)**, against 27 (24%) for the arm that reads
-the repair, run a third time (*p* = 3.6 × 10⁻⁵). Of its 74 findings, 65 do
-not pass on the fix, though in eight runs the bug named is another subject's
-fault, which a later fix repaired. The seven runs that detect are the seven
-whose closing message names the fault. So, on these faults, the regression
-setting credits the agent with about four times what it finds when asked to
-look. Its suites score higher on mutation, 46% against 41%, while detecting a
-quarter as often.
-
-A seventh campaign made the same request on Defects4J, where the model may
-recall a fault and its fix. Shown Defects4J's buggy versions of the forty bugs
-and asked to look for faults, the agent detects the fault on **4 of 39 bugs
-(10%)**. The second campaign's implementation-visible arm, run again beside
-it, detects 21 (54%; *p* = 7.6 × 10⁻⁵), where it had detected 22. On the
-benchmark it is usually reported on, the regression setting credits the agent
-with about five times what it finds when asked. The gap is wider than on the
-post-cutoff faults. The agent asked to look finds about as little on Defects4J
-as there, and the agent shown the repair detects far more. The agent asked to
-look detects none of the 22 omissions, and none of the four faults that the
-probe below finds recalled or recognised. The two arms' pooled mutation scores
-are 54% and 53%.
-
-An eighth campaign made the sixth's request without naming the classes the
-fix changes, as a developer looking for faults nobody has found would make it.
-Shown the same faulty revisions and asked to look for faults in the project,
-the agent detects **none of the 112 faults** with a verdict; the exact 95%
-interval runs to 3.2%. It tests a class the fix modifies in 5 of its 112
-suites, and does not detect the fault there either. All 66 of its findings are
-false alarms, though in 20 runs the bug named is another subject's fault,
-which a later fix repaired. Where both have a figure, its suites score 1.6% on
-the mutants of the faulty classes, against 45.6% for the agent told the
-classes.
-
-A ninth campaign made the fourth campaign's comparison with a second model,
-Claude Opus 5.5, in the same harness, on the 55 of its faults fixed after
-that model's training data ends. Asked about each fix, the model knew none.
-Its implementation-visible arm detects the fault on **34 of 54 subjects
-(63%)** and its specification-only arm on 6 (11%; *p* = 5.8 × 10⁻⁸), where
-Sonnet 5's arms had detected 9 and 2. The test of the claim in the title
-holds again: detection falls by 81% between the arms and mutation score by
-8%, a gap of 73 points with an interval from 56 to 89. Set beside Sonnet 5's
-suites on the same faults, Opus 5.5's specification-only suites score 20
-points higher on mutation than Sonnet 5's implementation-visible ones, and
-detect no more of the faults.
-
-A tenth campaign made the sixth campaign's request of Opus 5.5, on the ninth's
-55 faults. Shown the faulty revision and asked to look for faults, it detects
-the fault on **5 of 54 subjects (9%)**, against 33 (61%) for its
-implementation-visible arm, run again (*p* = 7.7 × 10⁻⁷). The stronger model
-finds more when asked than Sonnet 5 did on the same faults, 5 against 1, but
-gains far more from reading the repair. The gap between the two settings is
-52 points with Opus 5.5 and 20 with Sonnet 5, and the difference has an
-interval from 17 to 46. The five runs that detect are the five whose closing
-message names the fault, and 28 of the 34 findings are false alarms. Run
-twice, the implementation-visible condition gives the same verdict on 49 of
-the 54 faults with this model (κ = 0.80), where Sonnet 5's three runs agree
-on the same faults at κ = 0.47.
-
-Three further observations. An agent writing from javadoc alone is wrong about
-the code in one test out of fifteen, and catches seven faults, one of which the
-implementation-visible arm misses. An EvoSuite baseline sits between the arms
-on detection and on mutation score, 43% against 57% and 20% and 47% against
-54% and 39%, and finds five faults the implementation-visible agent does not.
-And a direct probe of what the model recalls with no code in context finds
-benchmark identifiers unmemorised and at least two of the forty faults
-recalled with their mechanism.
+Evaluations of test generation on Defects4J generate a suite on the fixed
+revision of a bug and run it on the buggy one. A language-model agent reads
+the code it tests, so there it reads the repair. We generated suites with
+Claude Code, with and without the implementation, in ten campaigns, the last
+nine under protocols fixed before their runs; eight use Claude Sonnet 5 and
+two Claude Opus 5.5. On 36 Defects4J bugs, real-fault detection falls from
+56% to 19% without the implementation, and mutation score from 54% to 39%:
+detection loses 65% of its value and mutation score 28%, a gap of 37 points
+(95% interval 12 to 59). On 112 faults fixed after the model's training data,
+detection is 19% against 3%, and the suites that detect less have the higher
+pooled mutation score. Shown the faulty revision of those faults and asked to
+look for faults, the agent detects 6%, where the regression setting credits
+it with 24%; asked for passing tests, its suites lock the fault in on 6%. On
+Defects4J, asked to look, it detects 10% against 54%; told only to look in
+the project, none of 112. With Claude Opus 5.5, on 54 faults fixed after its
+training data, the arms detect 63% and 11%, and asked to look it detects 9%
+against 61%. A mutation score measures how firmly a suite pins down the code
+it was written against, not whether that code was right, and detection
+figures for agent-written suites should state what the agent could read.
 
 ---
 
@@ -178,17 +54,16 @@ arm it works in the project's source tree at the fixed revision. In the
 **specification-only** arm it works in a sandbox containing generated javadoc
 and a compiled jar, never sees source, and cannot execute its tests.
 
-We made the comparison twice, on the same forty bugs. The first campaign ran
+We made the comparison twice on the same forty bugs. The first campaign ran
 both arms on Defects4J checkouts as they come. An audit of it (§3.9) found that
 such a checkout tells the agent more than the code does — Defects4J's own
 files name the bug and the tests that expose it — and that nothing enforced
 what the prompts forbade or recorded what the agents did. The second campaign
 (§2.10, §3.10) closes those gaps and was run under a protocol committed before
 its first run: hypotheses, tests, exclusions, and what the paper would say for
-each outcome, including withdrawing its title's claim. The second campaign is
-the result this paper rests on. The first is reported in full, as what a
-standard Defects4J checkout produces. In both, the arms differ in more than
-the one thing intended; §5.1 lists every difference we know of.
+each outcome, including withdrawing its title's claim. It is the result this
+paper rests on. In both, the arms differ in more than the one thing intended;
+§5.1 lists every difference we know of.
 
 In the second campaign, over the 39 bugs with a verdict in both arms,
 real-fault detection falls from **56% to 18%**. Sixteen faults are detected by
@@ -203,170 +78,94 @@ and coverage 16%; the gap between the first two losses is 37 points, with a
 implementation-visible ones on every count, but by nothing like a factor of
 three. What differs most is where their expectations came from.
 
-The first campaign had put the two arms at 72% and 14%. The difference between
-the campaigns is itself informative, and §3.10 sets them side by side.
-
 Both campaigns are on Defects4J, which is public and older than the model.
-Two more took the second's conditions to faults fixed upstream after the
-model's training data ends, each under a protocol likewise committed before
-its first run.
+The third and fourth campaigns (§2.11–§2.12, §3.11–§3.12) took the second's
+conditions to faults fixed upstream after the model's training data ends. On
+28 such faults the test does not reject (*p* = 0.25). On 115 more, in a
+sandbox tightened after the third's audit, the arms detect 19% and 3% over 112
+subjects (*p* = 4.0 × 10⁻⁵), and the claim in the title holds there too:
+pooled over the mutants, the specification-only suites score higher on
+mutation, 50% against 44%, while detecting 3 of the faults against 19. Recall
+of the benchmark therefore does not account for the effect, though the corpora
+differ in more than their date, and we cannot say how much of the Defects4J
+figure is recall that the source cues.
 
-The third campaign (§2.11, §3.11), on 28 such faults, puts the arms at 35% and
-22% over 23 subjects. Every fault the specification-only arm detects, the
-other detects too, and three more. The pre-specified test does not reject
-(*p* = 0.25).
+The regression setting shows the agent the repair. The fifth to eighth
+campaigns (§2.13–§2.16, §3.13–§3.16) showed it the faulty revision instead.
+Asked for passing tests, its suites lock the fault in on 7 of the 115
+post-cutoff subjects, where the arm that reads the repair detects it on 26:
+the sign of the effect follows the revision the agent reads, but its size
+does not. Asked to look for faults, the agent detects the fault on 7 of 113
+subjects against 27, and on Defects4J's buggy versions of the forty bugs on 4
+of 39 against 21. So the regression setting credits it with about four times
+what it finds when asked on the post-cutoff faults, and about five times on
+Defects4J. In these three comparisons the suites that find less score as high
+on mutation as those that read the repair, or higher. Asked to look for
+faults in the project, with no class named, the agent detects none of 112.
 
-The fourth (§2.12, §3.12) took 115 more from a pool counted afterwards, in a
-sandbox tightened after the third's audit. There the arms detect 19% and 3%
-over 112 subjects. The implementation-visible arm alone detects 19 faults and
-the other arm alone one, and the test rejects (*p* = 4.0 × 10⁻⁵).
+The ninth and tenth campaigns (§2.17–§2.18, §3.17–§3.18) made the fourth's and
+the sixth's comparisons with a second model, Claude Opus 5.5, on the 55 of the
+fourth campaign's faults fixed after its training data. Its arms detect the
+fault on 34 and 6 of 54 subjects (*p* = 5.8 × 10⁻⁸), where Sonnet 5's had
+detected 9 and 2, and the claim in the title holds again: detection falls by
+81% between the arms and mutation score by 8%. Asked to look for faults, it
+detects the fault on 5 subjects, against 33 when it reads the repair (*p* =
+7.7 × 10⁻⁷). It finds more than Sonnet 5 did when asked, 5 faults against 1,
+but the regression setting credits it with more again: with the stronger
+model the setting overstates more, not less. Table 1 lists the ten campaigns.
 
-The fourth campaign's second hypothesis, the claim in the title, holds there
-too. Pooled over the mutants, the specification-only suites score higher on
-mutation than the implementation-visible ones, 50% against 44%, while
-detecting 3 of the faults against 19. Recall of the benchmark therefore does
-not account for the effect. Both arms detect much less on the newer faults
-than on Defects4J, in corpora that differ in more than their date, and we
-cannot say how much of the Defects4J figure is recall that the source cues.
+**Table 1.** The ten campaigns. Detection counts the subjects whose fault the
+suites detect, over the subjects with a verdict in both arms; the fifth
+campaign's first arm is counted where its suite certifies the fault. The
+difference is the first arm's rate minus the second's, in points, with its
+95% bootstrap interval, and *p* is the exact McNemar test. H2 is the gap
+between the falls in detection and in mutation score (§2.10), in points,
+where it was computed.
 
-The fifth campaign (§2.13, §3.13) ran the condition the regression setting
-leaves out. It showed the implementation-visible agent the faulty revision of
-the same 115 faults, beside the fourth campaign's arm run again on the
-repair. Shown the fault, the agent's suites lock it in on 7 of the 115
-subjects. Shown the repair, they detect it on 26, and the test rejects
-(*p* = 1.6 × 10⁻⁴). The sign of the effect follows the revision the agent
-reads, but its size does not, and the omissions suggest why (§4.1). The two
-arms' mutation scores are within a point of each other.
-
-The sixth campaign (§2.14, §3.14) asked the agent shown the faulty revision
-to look for faults, and kept the tests that fail there as its findings.
-Beside the arm that reads the repair, run a third time, it detects the fault
-on 7 of 113 subjects against 27, and the test rejects (*p* = 3.6 × 10⁻⁵). The
-seven runs that detect are those whose closing message names the fault, and
-most findings do not pass on the fix. On these faults, then, the regression
-setting credits the agent with about four times what it finds when asked.
-
-The seventh campaign (§2.15, §3.15) made the same request on Defects4J's buggy
-versions of the forty bugs, where recall could point the agent at the fix.
-Beside the second campaign's implementation-visible arm, run again on the
-fixed versions, it detects the fault on 4 of 39 bugs against 21, and the test
-rejects (*p* = 7.6 × 10⁻⁵). The gap is wider than on the post-cutoff faults.
-Asked to look, the agent finds about as little on Defects4J as there, 10%
-against 6%. Shown the repair, it detects far more, 54% against 24%, and its
-second run agrees with the first on 34 of the 39 bugs.
-
-The eighth campaign (§2.16, §3.16) made the sixth's request without naming the
-classes the fix changes. Shown the same faulty revisions and asked to look for
-faults in the project, the agent detects none of the 112 faults with a
-verdict, with an exact 95% interval from 0 to 3.2%. It seldom looked where the
-faults are: 5 of its 112 suites test a class the fix modifies, and they do not
-detect the fault either. On the same subjects the agent told the classes had
-detected 7 faults, and the agent shown the repair 35 in at least one of its
-three runs.
-
-The ninth campaign (§2.17, §3.17) made the fourth campaign's comparison with a
-second model, Claude Opus 5.5, in the same harness. Its subjects are the 55
-of the fourth campaign's faults fixed after that model's training data ends,
-and a probe found none of their fixes in its memory. The
-implementation-visible arm detects the fault on 34 of 54 subjects and the
-specification-only arm on 6, and the test rejects (*p* = 5.8 × 10⁻⁸). The
-claim in the title holds again: detection falls by 81% between the arms and
-mutation score by 8%. On the same subjects Sonnet 5's arms had detected 9 and
-2. The stronger model gains most where it reads the repair.
-
-The tenth campaign (§2.18, §3.18) made the sixth campaign's request of Opus
-5.5, on the ninth's subjects. Beside its implementation-visible arm, run
-again, the agent asked to look detects the fault on 5 of 54 subjects against
-33, and the test rejects (*p* = 7.7 × 10⁻⁷). The regression setting credits
-this model with more than six times what it finds when asked. It finds more
-than Sonnet 5 did, 5 faults against 1, but the gap between the two settings is
-wider, 52 points against 20. Run twice, the implementation-visible condition
-agrees with itself with κ = 0.80.
+| Campaign | Subjects | Model | Arms: what the agent reads | Detection | Difference [95% CI] | *p* | H2 [95% CI] |
+|---|---|---|---|---|---|---|---|
+| 1 (§3.1) | 40 Defects4J bugs | Sonnet 5 | fixed revision / javadoc | 26/36 vs 5/36 | — | 9.5 × 10⁻⁷ | — |
+| 2 (§3.10) | the same 40 | Sonnet 5 | fixed / javadoc | 22/39 vs 7/39 | 38.5 [20.5, 56.4] | 2.7 × 10⁻⁴ | 37.3 [12.0, 59.0] |
+| 3 (§3.11) | 28 post-cutoff faults | Sonnet 5 | fixed / javadoc | 8/23 vs 5/23 | 13.0 [0.0, 26.1] | 0.25 | 28.9 [−7.2, 66.6], computed afterwards |
+| 4 (§3.12) | 115 post-cutoff faults | Sonnet 5 | fixed / javadoc | 21/112 vs 3/112 | 16.1 [8.9, 23.2] | 4.0 × 10⁻⁵ | 99.2 [73.8, 120.9] |
+| 5 (§3.13) | the fourth's 115 | Sonnet 5 | faulty, asked for passing tests / fixed | 7/115 certified vs 26/115 | −16.5 [−24.3, −8.7] | 1.6 × 10⁻⁴ | — |
+| 6 (§3.14) | the fourth's 115 | Sonnet 5 | faulty, asked to look for faults / fixed | 7/113 vs 27/113 | −17.7 [−25.7, −10.6] | 3.6 × 10⁻⁵ | — |
+| 7 (§3.15) | the 40 Defects4J bugs | Sonnet 5 | faulty, asked to look for faults / fixed | 4/39 vs 21/39 | −43.6 [−61.5, −25.6] | 7.6 × 10⁻⁵ | — |
+| 8 (§3.16) | the fourth's 115 | Sonnet 5 | faulty, asked to look in the project | 0/112, exact interval to 3.2% | — | — | — |
+| 9 (§3.17) | 55 of the fourth's | Opus 5.5 | fixed / javadoc | 34/54 vs 6/54 | 51.9 [37.0, 66.7] | 5.8 × 10⁻⁸ | 73.2 [55.7, 89.0] |
+| 10 (§3.18) | the ninth's 55 | Opus 5.5 | faulty, asked to look for faults / fixed | 5/54 vs 33/54 | −51.9 [−66.7, −35.2] | 7.7 × 10⁻⁷ | — |
 
 Contributions:
 
-1. A controlled measurement of how much of an agent's apparent fault-detection
-   ability on Defects4J depends on its reading the repaired implementation, on
-   real faults from four real projects, with the conditions enforced and the
-   analysis fixed in advance: about two thirds of it. That the regression
-   evaluation setting flatters generated suites is not a new observation —
-   Dinella et al. state it in 2022 and Huang et al. measure it for prompted
-   models (§6) — but to our knowledge it has not been quantified for an agent
-   that reads the codebase.
-2. The finding, tested as a pre-specified hypothesis on Defects4J and again on
-   faults that postdate the model's training data, that the metrics reported
-   alongside detection register far less of the difference than detection
-   does. This bears directly on how agent-written suites are currently
+1. A controlled measurement of how much of an agent's apparent
+   fault-detection ability depends on its reading the repaired implementation,
+   with the conditions enforced and the analysis fixed in advance: on
+   Defects4J, about two thirds of it. That the regression evaluation setting
+   flatters generated suites is not a new observation — Dinella et al. state
+   it in 2022 and Huang et al. measure it for prompted models (§6) — but to
+   our knowledge it has not been quantified for an agent that reads the
+   codebase.
+2. The finding, tested as a pre-specified hypothesis on Defects4J, on faults
+   that postdate the model's training data and with a second model, that the
+   metrics reported alongside detection register far less of the difference
+   than detection does (§4.2). This bears on how agent-written suites are
    evaluated and on proposals to use mutation feedback to improve them.
-3. A bound on what a standard Defects4J checkout adds on top of the repaired
-   code. The checkout ships the fix commit in its git history, with a subject
-   line naming the fault, and Defects4J's own metadata: the bug identifier,
-   the names of the trigger tests and backup copies of developer test classes.
-   In the first campaign the agent used the metadata, and we report the
-   evidence (§3.9). With all of it removed, in a campaign that differs from
-   the first in other ways as well, the implementation-visible arm detects 20
-   of the 36 bugs it had detected 26 of.
-4. Evidence that an instruction is not a control. Told not to inspect the
-   compiled classes, 22 of 40 specification-only agents tried, in runs where a
-   sandbox stopped them and a transcript shows it. Studies that restrict an
-   agent by prompt alone, as our first campaign did, cannot know.
-5. A characterisation of what specification-only generation does catch: seven
-   faults in the second campaign, one of them missed by the agent that reads
-   the code, with one test in fifteen wrong about the code it describes.
-6. An EvoSuite baseline over the same subjects, which shows the two approaches
-   to be complementary rather than ordered: 10 faults are found only by the
-   agent of the second campaign and 5 only by EvoSuite.
-7. A direct probe of what the model recalls about each fault with no code in
-   context, which finds at least two of forty recalled with their mechanism.
-8. Two replications under the same controls on faults that postdate the
-   model's training data, each with its analysis fixed in advance and every
-   transcript kept. On 28 faults the test does not reject: 35% against 22%
-   over 23 subjects. On 115 more, in a sandbox that closes what the first
-   one's audit found open, both hypotheses hold: 19% against 3% over 112
-   subjects. Pooled, the mutation score there is higher for the suites that
-   detect less.
-9. The condition the regression setting leaves out, measured on real faults.
-   Shown the faulty revision of 115 post-cutoff faults and asked for passing
-   tests, the agent's suites certify the fault on 6% of them, a quarter as
-   often as the same agent detects it from the repair. The two arms' mutation
-   scores are level. The same campaign makes the study's first measurement of
-   variation between runs: run twice, the implementation-visible arm changes
-   verdict on 15 of 115 subjects.
-10. A measurement of what the regression setting overstates. Shown the same
-    faulty revisions and asked to find bugs, the agent detects the fault on 6%
-    of the subjects, against 24% when it reads the repair. Its closing
-    messages name the fault exactly where it detects it. Its suites score
-    higher on mutation than those that detect four times as often. Run a third
-    time, the implementation-visible arm's verdicts agree with Fleiss' κ of
-    0.60.
-11. The same measurement on Defects4J. Shown the buggy versions of the forty
-    bugs and asked to find bugs, the agent detects the fault on 10% of them,
-    against 54% when it reads the repair. The gap is wider than on the
-    post-cutoff faults. The agent asked to look detects none of the 22
-    omissions, and none of the four faults the probe finds recalled or
-    recognised. Run a second time on Defects4J, the implementation-visible
-    arm's verdicts agree with the first run's with Cohen's κ of 0.74.
-12. The same request without the class names. Shown the faulty revisions of
-    the 115 post-cutoff faults and asked to look for faults in the project,
-    with nothing said about where, the agent detects none of the 112 with a
-    verdict, with an interval up to 3.2%. It tests a faulty class in 5 of its
-    suites. Where both have a figure, its suites score 1.6% on the mutants of
-    the faulty classes, against 45.6% for the agent told the classes.
-13. The comparison made with a second model. On 55 faults fixed after its
-    training data, Claude Opus 5.5, in the same harness, detects the fault on
-    63% of the subjects when it reads the repaired code and on 11% when it
-    reads the javadoc, where Sonnet 5 detected 17% and 4%. Both of the fourth
-    campaign's hypotheses hold again. The specification-only suites of the
-    stronger model score 20 points higher on mutation than the
-    implementation-visible suites of the other, and detect no more faults.
-14. The measurement of what the regression setting overstates, made with the
-    second model. Shown the faulty revisions of the same 55 faults and asked
-    to find bugs, Claude Opus 5.5 detects the fault on 9% of the subjects,
-    against 61% when it reads the repair, where Sonnet 5 detected 2% and 22%.
-    The stronger model gains far more from reading the repair than from being
-    asked. Its closing messages name the fault exactly where it detects it,
-    and its two runs of the implementation-visible condition agree with
-    κ = 0.80.
+3. The condition the regression setting leaves out, measured on real faults:
+   the agent shown the faulty revision, asked for passing tests or asked to
+   look for faults, with and without the classes named (§3.13–§3.16, §3.18,
+   §4.6).
+4. A bound on what a standard Defects4J checkout adds on top of the repaired
+   code (§3.9, §3.10), and evidence that an instruction is not a control:
+   told not to inspect the compiled classes, 22 of 40 specification-only
+   agents tried, in runs where a sandbox stopped them and a transcript shows
+   it.
+5. What specification-only generation does catch (§3.3, §3.4), beside an
+   EvoSuite baseline that finds faults the agent does not (§3.5) and a probe
+   of what the model recalls with no code in context (§3.7).
+6. A record that can be checked: for every campaign after the first, a
+   protocol committed before its runs, every message of every run kept and
+   audited, and scripts that recompute the figures from the kept data (Data
+   availability).
 
 ---
 
