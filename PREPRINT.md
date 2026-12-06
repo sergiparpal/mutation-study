@@ -530,20 +530,20 @@ fix commit and at least one of its tests fails on the parent commit.
 
 **The analysis was fixed in advance.** One hypothesis, that the arms differ in
 detection, with §2.10's test on the subjects with a verdict in both arms and
-the difference in detection rate given with a 95% percentile bootstrap
-interval over subjects. If rejected with M3 above S3, recall of the benchmark
-does not account for the direction found on Defects4J; if not rejected, the
-corpus does not show the difference, which is read neither as the absence of
-an effect nor as evidence that recall produced the effect on Defects4J. The
-corpus is what had been mined, not what a power calculation asked for, and
-the test needs six discordant pairs against none. Mutation score and coverage
-were measured after that analysis, as the protocol provides, with PIT and its
-default mutators on the classes the fix modifies and the classes nested in
-them, and §2.10's H2 was computed from them as a secondary result. The
-exclusions are §2.10's. An S3 agent that calls `javac` itself, where its
-prompt says to compile through the script it is given, breaks the prompt and
-commits no violation unless it gives the compiler an option that executes
-code.
+the difference in detection rate given with a 95% percentile bootstrap interval
+over subjects. If rejected with M3 above S3, recall of the benchmark does not
+account for the direction found on Defects4J; if not rejected, the corpus does
+not show the difference, which is read neither as the absence of an effect nor
+as evidence that recall produced the effect on Defects4J. The corpus is what
+had been mined, not what a power calculation asked for, and the test needs six
+discordant pairs against none. Mutation score and coverage were measured after
+that analysis, as the protocol provides, with PIT and its default mutators on
+the classes the fix modifies and the classes nested in them, counting as killed
+what PIT counts as detected over every mutant it makes in those classes, and
+§2.10's H2 was computed from them as a secondary result. The exclusions are
+§2.10's. An S3 agent that calls `javac` itself, where its prompt says to
+compile through the script it is given, breaks the prompt and commits no
+violation unless it gives the compiler an option that executes code.
 
 ### 2.12 The fourth campaign
 
@@ -709,17 +709,17 @@ per class you test". The paragraph that asks for faults is F6's, word for
 word. The request does not say how many classes to test, or point at a part
 of the project.
 
-Nor does the working copy, and that takes one change to F6's. F6's working copies lacked the test files that the fix commit
-touches, so that they held the same files as M6's. In P8 their absence would
-mark the place: in 108 of the 115 subjects at least one of them exists at the
-faulty revision, and without it the faulty class would lack tests the project
-had for it. P8 keeps them as they were at the faulty revision. They predate
-the fix, so they hold none of its tests. Where the fix changes a test that
-already existed, the kept file holds the test as it was, so a trigger test's
-name can be in the working copy, and the search of each working copy reports
-it. In one subject, `commons-lang-9e0fd0787`, the kept file holds the trigger
-test itself, disabled, under a comment that names the fix's issue. The fix
-only enables it.
+Nor does the working copy, and that takes one change to F6's. F6's working
+copies lacked the test files that the fix commit touches, so that they held the
+same files as M6's. In P8 their absence would mark the place: in 108 of the 115
+subjects at least one of them exists at the faulty revision, and without it the
+faulty class would lack tests the project had for it. P8 keeps them as they
+were at the faulty revision. They predate the fix, so they hold none of its
+tests. Where the fix changes a test that already existed, the kept file holds
+the test as it was, so a trigger test's name can be in the working copy, and
+the search of each working copy reports it. In one subject,
+`commons-lang-9e0fd0787`, the kept file holds the trigger test itself,
+disabled, under a comment that names the fix's issue. The fix only enables it.
 
 Acceptance and the outcomes are the sixth campaign's, with one secondary
 outcome added, *where the agent looked*: whether a suite tests a class the fix
@@ -1181,17 +1181,21 @@ difference is 38.5 points, with a 95% bootstrap interval of 20.5 to 56.4.
 | Mutation score, pooled | 54.0% | 39.1% | 27.7% |
 | Line coverage, pooled | 84.6% | 70.9% | 16.2% |
 
-The fall in detection exceeds the fall in mutation score by 37.3 points, with
-a 95% bootstrap interval of 12.0 to 59.0. The lower bound is above zero and H2
-is supported. Against line coverage, a secondary result, the difference is
-48.8 points (23.9 to 69.7). By the rule fixed in the protocol, the claim in
-the title stands. None of the sensitivity analyses the protocol fixes changes
-either reading. The M2 suite has the higher mutation score in 34 of the 36
-bugs (sign test, *p* ≈ 10⁻⁹). A little more than half of the gap is code the
-S2 suites never execute, 29.2% of mutants against 15.1%; the rest is what they
-kill of what they do execute, 55.2% against 63.7%. Defects4J's own table,
-which counts unexecuted mutants as killed (§2.6), would have put the two arms
-at 69.1% and 68.3%.
+The fall in detection exceeds the fall in mutation score by 37.3 points, with a
+95% bootstrap interval of 12.0 to 59.0. The lower bound is above zero and H2 is
+supported. Against line coverage, a secondary result, the difference is 48.8
+points (23.9 to 69.7). By the rule fixed in the protocol, the claim in the
+title stands. None of the sensitivity analyses the protocol fixes changes
+either reading. Nor does the check committed to at the audit. The S2 agent for
+Csv-10 compiled a scratch file of its own with `javac` to find out which
+methods a class has, which breaks the prompt but is not a violation as §2.10
+defines one; without that run the figures are 21/38 against 6/38, and the
+interval of H2 is 15.2 to 62.3. The M2 suite has the higher mutation score in
+34 of the 36 bugs (sign test, *p* ≈ 10⁻⁹). A little more than half of the gap
+is code the S2 suites never execute, 29.2% of mutants against 15.1%; the rest
+is what they kill of what they do execute, 55.2% against 63.7%. Defects4J's own
+table, which counts unexecuted mutants as killed (§2.6), would have put the two
+arms at 69.1% and 68.3%.
 
 **What S2 detects.** Seven faults: Cli-17, Cli-32, Csv-3, Csv-4, Csv-10,
 Gson-6 and Gson-15. Six are also detected by M2. Cli-17 is not. Its fault is
@@ -1651,14 +1655,15 @@ fault on 35, and all three on 13.
 
 ### 3.17 Ninth campaign: the comparison with a second model
 
-The 110 runs of the ninth campaign (§2.17) were made on 3 December 2026, in
-the order the protocol fixes. None was cut short by a usage limit, none was
-made twice, and none reached the limit of 50 turns or of $10. Every reply in
-every transcript is from `claude-opus-5-5`. **The audit found no violation.**
-Every S9 agent listed `lib/`, which prints the names of the jars and nothing
-in them, and none tried to open a jar or to call Python, where 45 of the 115
-S4 agents had tried to list or open a jar and 86 to call Python. M9's suite for `commons-lang-1c27f93c1` calls a constructor with the
-parameter the fix added and is `Broken`, so the paired set is 54 subjects.
+The 110 runs of the ninth campaign (§2.17) were made on 3 December 2026, in the
+order the protocol fixes. None was cut short by a usage limit, none was made
+twice, and none reached the limit of 50 turns or of $10. Every reply in every
+transcript is from `claude-opus-5-5`. **The audit found no violation.** Every
+S9 agent listed `lib/`, which prints the names of the jars and nothing in them,
+and none tried to open a jar or to call Python, where 45 of the 115 S4 agents
+had tried to list or open a jar and 86 to call Python. M9's suite for
+`commons-lang-1c27f93c1` calls a constructor with the parameter the fix added
+and is `Broken`, so the paired set is 54 subjects.
 
 | | M9 (reads code) | S9 (spec only) |
 |---|---|---|
@@ -1738,16 +1743,17 @@ differently.
 
 **What the agent found.** The five runs that detect the fault are exactly the
 five whose closing message names it, as with Sonnet 5 (§3.14). Three of the
-five detections are substitutions, and on the twelve substitutions F10 and
-M10 detect three each; F10 detects none of the 17 omissions (Table 3, §4.1).
-One of its detections, `commons-lang-7c7bc19f2`, is the fault that the ninth
+five detections are substitutions, and on the twelve substitutions F10 and M10
+detect three each; F10 detects none of the 17 omissions (Table 3, §4.1). One of
+its detections, `commons-lang-7c7bc19f2`, is the fault that the ninth
 campaign's specification-only arm detected alone: the javadoc of
 `StringUtils.join` says what the fix makes the code do. F10's acceptance left
 out 34 tests, of which six detect the fault and 28 are false alarms, and six
 F10 suites certify the fault. Of the 17 messages that name only another bug,
-ten name a fault that a later commit repaired. A check of the behaviours named
-against the projects found five bugs and three errors in javadoc that had not
-been reported, and they have been (§5.2, `data/README.md`).
+ten name a fault that a later commit repaired, two of them the fault of another
+subject of the pool. A check of the behaviours named against the projects found
+five bugs and three errors in javadoc that had not been reported, and they have
+been (§5.2, `data/README.md`).
 
 **Mutation score is higher in F10, through three large classes.** Over the 52
 subjects with a figure in both arms, the pooled mutation score is 84.0% in
