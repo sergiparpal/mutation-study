@@ -2679,347 +2679,85 @@ The metrics around that number move in the same direction and nowhere near as
 far. Mutation score falls from 54% to 39% and coverage from 85% to 71%.
 Detection loses two thirds of its value and mutation score a little over a
 quarter, and the difference between the two losses is above zero with 95%
-confidence, by a test fixed before the runs. A suite's assertions can be
-strong while its expectations were copied from the program they are meant to
-judge, and the scores reflect the difference only in part.
+confidence, by a test fixed before the runs. A suite's assertions can be strong
+while its expectations were copied from the program they are meant to judge,
+and the scores reflect the difference only in part.
 
-A first campaign, on Defects4J checkouts as they come, had given 72% against
+The later campaigns (Table 1) put the result where it could fail. On the first
+28 faults fixed after the model's training data ends, the test fixed beforehand
+does not reject. On 115 more the arms detect 19% and 3% over 112 subjects, and
+the suites that detect less have the higher pooled mutation score, so recall of
+the benchmark does not account for the effect, though the corpora differ from
+Defects4J in more than their date. Shown the faulty revision of those faults,
+the agent asked for passing tests locks the fault in on 6% of the subjects, and
+the agent asked to look for faults detects it on 6%, against 24% when it reads
+the repair; on Defects4J's buggy versions it detects 10% against 54%. In these
+three comparisons the suites that find less score as high on mutation as those
+that read the repair, or higher. Told only to look in the project, the agent
+detects none of 112. With a second model, Claude Opus 5.5, though from the same
+maker and in the same harness, the arms detect 63% and 11% where Sonnet 5's had
+detected 17% and 4%, and detection falls by 81% between them and mutation score
+by 8%. Asked to look for faults, Opus 5.5 detects 9% against 61%: the stronger
+model gains most where it reads the repair, and with it the regression setting
+overstates more, not less.
+
+The first campaign, on Defects4J checkouts as they come, had given 72% against
 14%. The benchmark's own files name each bug and the tests that expose it, and
-the agent read them; without them it detects six fewer of thirty-six faults.
-In that campaign only a prompt kept the specification-only agent from the
-compiled classes. In the second, where a sandbox did, more than half of the
-agents tried.
-
-Two more campaigns took the second's conditions to faults fixed after the
-model's training data ends. On the first 28 such faults the arms detect 35%
-and 22% over 23 subjects, and the test fixed beforehand does not reject (*p* =
-0.25). On 115 more, in a sandbox closed further, they detect 19% and 3% over
-112, and the test rejects (*p* = 4.0 × 10⁻⁵). There the pre-specified test of
-the title's claim holds too. Pooled over the mutants, the suites that detect
-3 of the faults against 19 have the higher mutation score, though not as a
-mean over suites. So recall of the benchmark does not account for the effect.
-Both arms detect far less on the newer faults, in corpora that differ from
-Defects4J in more than their date, and we cannot say how much of the
-Defects4J figure is recall that the source cues.
-
-A fifth campaign showed the agent the faulty revision of the same 115 faults,
-beside the arm that reads the repair, run again. Shown the fault, the suites
-lock it in on 6% of the subjects. Shown the repair, they detect it on 23%,
-and the test fixed beforehand rejects (*p* = 1.6 × 10⁻⁴). The sign of the
-effect follows the revision the agent reads, but its size does not: the
-repaired code also shows the agent where to look. Mutation score puts the two
-arms within a point of each other. Run twice, the arm that reads the repair
-gives a different verdict on 15 of the 115 faults.
-
-A sixth campaign showed the agent the same faulty revisions and asked it to
-find bugs, keeping its failing tests as findings. It detects the fault on 6%
-of the subjects, against 24% for the arm that reads the repair, run a third
-time, and the test fixed beforehand rejects (*p* = 3.6 × 10⁻⁵). Where it
-detects the fault its closing message says so, and nowhere else. On these
-faults the regression setting credits an agent with about four times what it
-finds when asked to look, and the suites that find less score higher on
-mutation.
-
-A seventh campaign made the same request on Defects4J's buggy versions of the
-forty bugs, beside the second campaign's implementation-visible arm, run
-again. The agent asked to look detects the fault on 10% of them, about as
-rarely as on the post-cutoff faults. The arm that reads the repair detects
-54%, against 56% the first time, and the test fixed beforehand rejects
-(*p* = 7.6 × 10⁻⁵). On the benchmark where the regression setting is usually
-reported, it credits an agent with about five times what the agent finds when
-asked. The gap is wider there than on the post-cutoff faults, not narrower,
-and the agent asked to look detects none of the four faults the probe finds
-recalled or recognised. Mutation score puts the two arms within two points of
-each other.
-
-An eighth campaign made the sixth's request without naming the classes, as a
-developer looking for faults nobody has found would make it. Asked to look for
-faults in the project, the agent detects none of the 112 faults, with an exact
-95% interval that runs to 3.2%. It tested a class the fix modifies in five of
-its suites, and its suites score 1.4% on the mutants of those classes. On
-these faults the regression setting credits an agent shown the repair with
-24%, an agent told the classes finds 6%, and an agent told only to look in
-the project finds none.
-
-A ninth campaign made the fourth campaign's comparison with a second model,
-Claude Opus 5.5, on the 55 of its faults fixed after that model's training
-data. The arms detect 63% and 11% over 54 subjects, and the test fixed
-beforehand rejects (*p* = 5.8 × 10⁻⁸). Detection falls by 81% between them
-and mutation score by 8%, so the claim of the title holds for a second model,
-though both are Anthropic's and ran in the same harness. Sonnet 5 had
-detected 17% and 4% on the same faults. The stronger model gains most where
-it reads the repair, and its specification-only suites outscore Sonnet 5's
-implementation-visible ones on mutation by 20 points while detecting no more
-faults.
-
-A tenth campaign made the sixth's request of Opus 5.5, on the same 55 faults.
-Asked to look, it detects the fault on 9% of the subjects, against 61% for the
-same model shown the repair, and the test fixed beforehand rejects
-(*p* = 7.7 × 10⁻⁷). Where it detects the fault its closing message says so,
-and nowhere else. It finds more than Sonnet 5 did when asked, 5 faults against
-1, but the regression setting credits it with more again, 33 against 12: with
-the stronger model the setting overstates more, not less. Run twice on the
-repaired code, its verdicts agree with κ = 0.80.
-
-The third campaign's audit also found the sandbox leaving a shared directory
+the agent read them; without them it detects six fewer of thirty-six faults. In
+that campaign only a prompt kept the specification-only agent from the compiled
+classes, and in the second, where a sandbox did, more than half of the agents
+tried. The third campaign's audit found the sandbox leaving a shared directory
 open, which only the transcripts show that no agent used: a sandbox's settings
 are a claim, and the record of what the agents did is the check on it.
 
 The immediate consequence is for evaluation: figures reported for generated
 suites on real-fault benchmarks should state what the generator was allowed to
 read — which on Defects4J is more than the source tree suggests — and what
-stopped it reading more, and should not be read as capability without both.
-The longer consequence is for tooling.
-Mutation feedback sees only a fraction of the difference, so closing the
-generation loop on it optimises a weak proxy. The only mechanism our data
-supports for separating the two cases is the counterfactual — generate twice,
-with and without the implementation, and compare — which we have measured but
-not built.
+stopped it reading more, and should not be read as capability without both. The
+longer consequence is for tooling. Mutation feedback sees only a fraction of
+the difference, so closing the generation loop on it optimises a weak proxy.
+The only mechanism our data supports for separating the two cases is the
+counterfactual — generate twice, with and without the implementation, and
+compare — which we have measured but not built.
 
 ## Data availability
 
 Everything is in **https://github.com/sergiparpal/mutation-study**, under MIT
-for the code and CC BY 4.0 for the data.
+for the code and CC BY 4.0 for the data. The README's "What is here" describes
+most of the files. Six that it does not name are named here:
+`bin/prune-failing-tests.py`, the first campaign's per-method acceptance
+filter; `bin/JacocoLines.java`, with which `bin/remeasure-csv4-coverage.sh`
+measures Csv-4's line coverage again (§5.2); and `bin/RecurringFindings.java`,
+`bin/Campaign7Findings.java`, `bin/Campaign8Findings.java` and
+`bin/Campaign10Findings.java`, which the scripts that check the agents' other
+findings run on the projects' releases. The method record, including the
+deviations and tooling failures encountered, is in `data/README.md`, and the
+fuller readings of §6 are in `data/related-work.md`.
 
-Generation: `bin/run-agent-suites.sh` (implementation-visible arm),
-`bin/run-spec-suites.sh` (specification-only arm, including sandbox
-construction) and `bin/prune-failing-tests.py` (the per-method acceptance
-filter). The search-based baseline was produced with Defects4J's own
-`gen_tests.pl`; that invocation was not scripted (§2.7). Measurement:
-`bin/analyze-agent-suites.sh`, which wraps `run_bug_detection.pl`,
-`run_coverage.pl` and `run_mutation.pl`, and `bin/merge-agent-metrics.py`,
-which merges their tables and recomputes the mutation columns from Major's
-per-mutant output. `bin/remeasure-cli-evosuite.sh` repeats the measurement of
-the five EvoSuite suites of §2.7 with Defects4J's JUnit path corrected; its
-output is kept apart from Defects4J's own tables, and the merged file marks
-the rows taken from it. `bin/check-cobertura-instrumentation.py` reads the
-classes Cobertura writes for the sample's 40 bugs and says which methods have
-no line counter, and compiles the versions of Csv-4's `CSVParser` that locate
-the cause (§5.2). `bin/remeasure-csv4-coverage.sh`, with
-`bin/JacocoLines.java`, measures the line coverage of Csv-4's seven suites
-again with JaCoCo beside Cobertura. Their output is in `data/csv4-coverage/`;
-the tables keep Cobertura's figures, and `bin/report-figures.py` counts the
-new ones. The post-cutoff corpora are mined by `bin/mine-postcutoff.sh`, run
-by `bin/run-postcutoff.sh` and tallied from their logs by
-`bin/tally-postcutoff.py`.
+The second to tenth campaigns each ran under a protocol,
+`data/campaignN/PROTOCOL.md`, committed with the campaign's scripts before its
+runs. The second campaign's are `bin/generate-suites.sh`,
+`bin/run-campaign2.sh`, `bin/audit-transcripts.py` and
+`bin/analyze-campaign2.py`. From the third on they are named
+`bin/*-campaignN.*` and `bin/campaignN-lib.sh`, but for the third's generator,
+`bin/generate-postcutoff.sh`; the third's mutation scripts were committed after
+its runs, as its protocol provides, and before they were run on any subject. A
+`bin/describe-campaignN.py`, written after each campaign's analysis, prints the
+descriptive figures of §3.10 to §3.18. The campaigns share
+`bin/campaign3-lib.sh`, `bin/AgentTestRunner.java`,
+`bin/ExcludedTestsFilter.java` and, from the fourth on, `bin/agent-sandbox.py`.
 
-The second campaign has its own scripts, all but the last committed before its
-runs: `bin/generate-suites.sh`, which builds both working copies and the
-sandbox settings and runs the agent; `bin/run-campaign2.sh`, which fixes the
-order of the runs; `bin/audit-transcripts.py`; and `bin/analyze-campaign2.py`,
-the analysis. `bin/describe-campaign2.py`, written after the runs, prints the
-descriptive figures of §3.10. The protocol is `data/campaign2/PROTOCOL.md`.
-
-The third campaign's scripts were committed with its protocol
-(`data/campaign3/PROTOCOL.md`) before its runs: `bin/generate-postcutoff.sh`,
-`bin/run-campaign3.sh`, `bin/audit-campaign3.py`, `bin/measure-campaign3.sh`,
-`bin/analyze-campaign3.py`, `bin/campaign3-lib.sh` and
-`bin/AgentTestRunner.java`, the runner used in the agent's script, at
-acceptance and at measurement. `bin/describe-campaign3.py`, written after the
-runs, prints the descriptive figures of §3.11. The mutation score and coverage
-of its suites were measured afterwards, as its protocol provides, by
-`bin/mutation-campaign3.sh` with `bin/ExcludedTestsFilter.java`, and analysed
-by `bin/analyze-mutation-campaign3.py`, both committed before they were run on
-any subject. `bin/agent-sandbox.py`, also written after the runs, holds
-sandbox settings that give each run a temporary directory of its own and hide
-the operating system's jars, and a check of what a sandboxed command can reach
-that calls no model; what it prints under those settings and under the
-campaigns' own is in `data/sandbox/`.
-
-The fourth campaign's scripts were committed with its protocol
-(`data/campaign4/PROTOCOL.md`) before its runs: `bin/subjects-campaign4.py`,
-which writes the subjects' records from the pool; `bin/generate-campaign4.sh`,
-which runs the agent under the settings of `bin/agent-sandbox.py`;
-`bin/run-campaign4.sh`; `bin/audit-campaign4.py`; `bin/measure-campaign4.sh`;
-`bin/mutation-campaign4.sh`; and `bin/analyze-campaign4.py`. They use the
-third campaign's `bin/campaign3-lib.sh`, `bin/AgentTestRunner.java` and
-`bin/ExcludedTestsFilter.java` unchanged. `bin/describe-campaign4.py`,
-written after the analysis, prints the descriptive figures of §3.12. The pool
-the subjects come from is counted by `bin/count-postcutoff-pool.py` and
-classified by fault type with `bin/classify-postcutoff-pool.py`, under
-`data/postcutoff-pool/`.
-
-The fifth campaign's scripts were committed with its protocol
-(`data/campaign5/PROTOCOL.md`) before its runs:
-
-- `bin/subjects-campaign5.py`, which writes its subject list from the fourth
-  campaign's;
-- `bin/generate-campaign5.sh`, which gives each arm its revision;
-- `bin/run-campaign5.sh`;
-- `bin/audit-campaign5.py`;
-- `bin/measure-campaign5.sh`, which runs each suite on its own revision and on
-  the other;
-- `bin/mutation-campaign5.sh`;
-- `bin/analyze-campaign5.py`.
-
-They use `bin/campaign3-lib.sh`, `bin/AgentTestRunner.java`,
-`bin/ExcludedTestsFilter.java` and `bin/agent-sandbox.py` unchanged.
-`bin/probe-saved-copies.py` checks how far the one exception left in the
-sandbox reaches. `bin/describe-campaign5.py`, written after the analysis,
-prints the descriptive figures of §3.13.
-
-The sixth campaign's scripts were committed with its protocol
-(`data/campaign6/PROTOCOL.md`) before its runs: `bin/subjects-campaign6.py`,
-`bin/generate-campaign6.sh`, which gives F6 its request and its rules of
-acceptance, `bin/run-campaign6.sh`, `bin/audit-campaign6.py`, which also prints
-F6's closing messages, `bin/measure-campaign6.sh`, which runs F6's findings on
-both revisions, `bin/mutation-campaign6.sh` and `bin/analyze-campaign6.py`.
-They use the same four shared files unchanged. `bin/describe-campaign6.py`,
-written after the analysis, prints the descriptive figures of §3.14.
-
-The seventh campaign's scripts were committed with its protocol
-(`data/campaign7/PROTOCOL.md`) before its runs:
-
-- `bin/subjects-campaign7.py`, which writes its list of the sample's bugs;
-- `bin/generate-campaign7.sh`, which makes each arm's working copy from
-  Defects4J's version of the bug, as the second campaign's generator does;
-- `bin/run-campaign7.sh`;
-- `bin/audit-campaign7.py`, which also prints F7's closing messages;
-- `bin/measure-campaign7.sh`, which runs each suite on both versions and F7's
-  findings on both;
-- `bin/mutation-campaign7.sh`, which measures mutation score and coverage
-  through Defects4J, with `bin/disable-tests-campaign7.py`;
-- `bin/analyze-campaign7.py`;
-- `bin/campaign7-lib.sh` and `bin/AgentTestRunner4.java`, the runner for
-  JUnit 4, which the generator and the measurement share.
-
-They use `bin/agent-sandbox.py`, `bin/merge-agent-metrics.py` and helpers of
-`bin/campaign3-lib.sh` unchanged. `bin/describe-campaign7.py`, written after
-the analysis, prints the descriptive figures of §3.15.
-`bin/check-recurring-findings.sh`, with `bin/RecurringFindings.java`, runs on
-the projects' latest releases the behaviours that several F6 and F7 runs
-named, and writes `data/recurring-findings.txt`.
-`bin/check-campaign7-findings.sh`, with `bin/Campaign7Findings.java`, runs on
-recent releases of the projects the other behaviours that F7's closing
-messages name, and those that changed on an older release, and writes
-`data/campaign7-findings.txt`.
-
-The eighth campaign's scripts were committed with its protocol
-(`data/campaign8/PROTOCOL.md`) before its runs:
-
-- `bin/subjects-campaign8.py`, which writes its subject list from the fourth
-  campaign's;
-- `bin/generate-campaign8.sh`, which gives P8 its request, keeps the test
-  files the fix touches, and records the classes each suite tests;
-- `bin/run-campaign8.sh`;
-- `bin/audit-campaign8.py`, which also prints P8's closing messages;
-- `bin/measure-campaign8.sh`, which runs each suite and its findings on both
-  revisions;
-- `bin/mutation-campaign8.sh`;
-- `bin/analyze-campaign8.py`;
-- `bin/campaign8-lib.sh`, which checks the Java and the CLI before a step
-  starts.
-
-They use `bin/campaign3-lib.sh`, `bin/AgentTestRunner.java`,
-`bin/ExcludedTestsFilter.java` and `bin/agent-sandbox.py` unchanged.
-`bin/describe-campaign8.py`, written after the analysis, prints the
-descriptive figures of §3.16. `bin/check-campaign8-findings.sh`, with
-`bin/Campaign8Findings.java`, runs on the projects' latest releases the other
-behaviours that P8's closing messages name, and writes
-`data/campaign8-findings.txt`.
-
-The ninth campaign's scripts were committed with its protocol
-(`data/campaign9/PROTOCOL.md`) before its runs:
-
-- `bin/subjects-campaign9.py`, which writes its subject list from the fourth
-  campaign's;
-- `bin/generate-campaign9.sh`, the fourth campaign's generator with the
-  model, the effort and the limit on cost;
-- `bin/run-campaign9.sh`;
-- `bin/audit-campaign9.py`, which also counts the replies a transcript
-  attributes to another model;
-- `bin/measure-campaign9.sh`;
-- `bin/mutation-campaign9.sh`;
-- `bin/analyze-campaign9.py`, which sets the campaign beside Sonnet 5's runs
-  of the same subjects;
-- `bin/probe-cutoff-campaign9.sh` and `bin/grade-cutoff-campaign9.py`, the
-  cutoff probe and its screen;
-- `bin/probe-requests-campaign9.py`, which records what the harness asks of
-  the model, against a stand-in for the API;
-- `bin/campaign9-lib.sh`.
-
-They use `bin/campaign8-lib.sh`, `bin/campaign3-lib.sh`,
-`bin/AgentTestRunner.java`, `bin/ExcludedTestsFilter.java`,
-`bin/agent-sandbox.py` and `bin/probe-saved-copies.py` unchanged.
-`bin/describe-campaign9.py`, written after the analysis, prints the
-descriptive figures of §3.17.
-
-The tenth campaign's scripts were committed with its protocol
-(`data/campaign10/PROTOCOL.md`) before its runs:
-
-- `bin/subjects-campaign10.py`, which writes its subject list from the ninth
-  campaign's;
-- `bin/generate-campaign10.sh`, the sixth campaign's generator with the ninth
-  campaign's model, effort and limit on cost;
-- `bin/run-campaign10.sh`;
-- `bin/audit-campaign10.py`, which also prints F10's closing messages;
-- `bin/measure-campaign10.sh`, which runs each suite on both revisions and
-  F10's findings on both;
-- `bin/mutation-campaign10.sh`;
-- `bin/analyze-campaign10.py`, which sets the campaign beside Sonnet 5's and
-  Opus 5.5's earlier runs of the same subjects;
-- `bin/campaign10-lib.sh`.
-
-They use `bin/campaign8-lib.sh`, `bin/campaign3-lib.sh`,
-`bin/AgentTestRunner.java`, `bin/ExcludedTestsFilter.java`,
-`bin/agent-sandbox.py`, `bin/probe-saved-copies.py` and
-`bin/probe-requests-campaign9.py` unchanged. `bin/describe-campaign10.py`,
-written after the analysis, prints the descriptive figures of §3.18.
-`bin/check-campaign10-findings.sh`, with `bin/Campaign10Findings.java`, runs
-on the projects' latest releases the other behaviours that F10's closing
-messages name, and those that changed on the release before the change, and
-writes `data/campaign10-findings.txt`.
-
-Raw artifacts are under `data/`. For the first campaign: one directory per arm
-holding, for each bug, the record of the run (its closing message, cost and
-turn count, not a transcript) and the intermediate logs; the packaged suites;
-and the merged per-suite measurements in `data/agent-metrics-final.csv`. The
-notes three runs left in the agent's memory are in `data/agent-notes/`. The
-specification-only sandboxes were kept on the generating machine as an audit
-trail and are not in the repository. For the second campaign, under
-`data/campaign2/`: for every run, the complete transcript, the prompt, the
-sandbox settings and, in S2, the javadoc the agent was given; the packaged
-suites; the audit's output and the list of violations, with the reason for
-each decision; Defects4J's tables and logs; and the analysis as the script
-printed it. For the post-cutoff corpora the build logs are archived and the
-generated tests are not. For the third campaign, under `data/campaign3/`: the
-same record of every run as for the second; the suites as the agents wrote
-them, with the list of tests left out at acceptance; the audit's output, the
-list of violations and the list of direct compiler calls, with the reason for
-each decision; the log of every build, compilation and run of the
-measurement, and its table of verdicts; and the analysis as the script
-printed it. For the fourth campaign, under `data/campaign4/`: the same record
-of every run as for the third, with what the run left in its own temporary
-directory; the suites as the agents wrote them; the audit's output, the list
-of violations, which is empty, and the list of direct compiler calls, with
-the reason for each decision; the logs and verdicts of the measurement; PIT's
-log and its record of every mutant for every suite; and the analysis as the
-script printed it. For the fifth campaign, under `data/campaign5/`:
-
-- the same record of every run as for the fourth, with the first attempts of
-  the 111 runs the harness failed, in `runs-b5/harness-failed/` and
-  `runs-m5/harness-failed/`;
-- the suites;
-- the audit's output, and the lists of violations and of closing messages,
-  both empty, with the reason for each decision;
-- the logs and verdicts of the measurement;
-- PIT's log and its record of every mutant;
-- the analysis as the script printed it.
-
-For the sixth campaign, under `data/campaign6/`, the same, with the list of F6
-closing messages that name a bug in place of B5's, and no failed attempts: no
-run was made twice. For the seventh, under `data/campaign7/`, the same as for
-the sixth, with Major's record of every mutant and the check run of each
-archive in place of PIT's log. For the eighth, under `data/campaign8/`, the
-same as for the sixth for its one arm, with the record of the classes each
-suite tests. For the ninth, under `data/campaign9/`, the same as for the
-fourth, with the cutoff probe's answers and readings, the record of what the
-harness sends the model, and the first design's protocol and records in
-`defects4j/`. For the tenth, under `data/campaign10/`, the same as for the
-sixth, with the record of what the harness sends the model.
-
-The method record, including the deviations and tooling failures encountered,
-is in `data/README.md`.
+Raw artifacts are under `data/`. For the first campaign, one directory per arm
+holds, for each bug, the record of the run (its closing message, cost and turn
+count, not a transcript) and the intermediate logs, beside the packaged suites
+and the merged measurements in `data/agent-metrics-final.csv`; the
+specification-only sandboxes were kept on the generating machine and are not in
+the repository. For each later campaign, `data/campaignN/` holds every run's
+complete transcript, prompt and sandbox settings, the suites, the audit's
+output with the reason for each decision, the logs and verdicts of the
+measurement, from the third on PIT's record of every mutant (Major's in the
+seventh), and the analysis as the script printed it. For the post-cutoff
+corpora the build logs are archived and the generated tests are not.
 
 **The figures need neither model access nor a Defects4J installation.**
 `bin/report-figures.py` recomputes most of the figures of §3 from the files
@@ -3027,19 +2765,8 @@ under `data/`, and `bin/audit-trigger-leaks.py` the evidence of §3.9. The
 classification of §3.3 is recorded in `data/contract-violation.md` and
 `data/contract-violation.csv`, and some other figures are quoted from records
 under `data/`, among them the cost of a run whose record was overwritten
-(§3.6) and the fault types of the Defects4J sample (§3.8). Re-measuring
-from the packaged suites in `data/agent-suites/` and `data/campaign2/suites/`
-needs Defects4J (`bin/analyze-agent-suites.sh`), and so does re-measuring the
-suites in `data/campaign7/suites/` (`bin/measure-campaign7.sh`,
-`bin/mutation-campaign7.sh`), and Csv-4's line coverage
-(`bin/remeasure-csv4-coverage.sh`, which also needs Maven to fetch JaCoCo).
-Re-measuring those in `data/campaign3/suites/` to `data/campaign6/suites/`
-and `data/campaign8/suites/` to `data/campaign10/suites/` needs clones of the
-three upstream repositories, Java 11, and Maven with the projects'
-dependencies in its local repository (`bin/measure-campaign3.sh` to
-`bin/measure-campaign6.sh` and `bin/measure-campaign8.sh` to
-`bin/measure-campaign10.sh`). Their mutation score also needs PIT, which
-`bin/mutation-campaign3.sh` to `bin/mutation-campaign6.sh` and
-`bin/mutation-campaign8.sh` to `bin/mutation-campaign10.sh` fetch once and
-check against the hashes written in them. Regenerating the suites needs the
-model.
+(§3.6). Re-measuring the suites needs Defects4J for the first, second and
+seventh campaigns, and for the others clones of the three upstream
+repositories, Java 11, Maven with the projects' dependencies and, for mutation
+score, PIT, which the mutation scripts fetch once and check against the hashes
+written in them. Regenerating the suites needs the model.
