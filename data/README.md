@@ -4369,7 +4369,7 @@ version a LANG ticket can give ("The recurring findings, checked against the
 projects"), and their text says since when. The pull requests change javadoc
 only.
 
-| behaviour | report | state on 5 December 2026 |
+| behaviour | report | state on 7 December 2026 |
 |---|---|---|
 | the reader of `asReader()` | [TEXT-246](https://issues.apache.org/jira/browse/TEXT-246), for `TextStringBuilder` and Commons Text's `StrBuilder`, affecting 1.0 and 1.15.0; [LANG-1844](https://issues.apache.org/jira/browse/LANG-1844), for Commons Lang's `StrBuilder`, affecting 2.6 and 3.22.0 | open |
 | `ArrayUtils.removeAll` with a null array of indices | [LANG-1845](https://issues.apache.org/jira/browse/LANG-1845), affecting 3.15.0 and 3.22.0 | open |
@@ -4377,13 +4377,13 @@ only.
 | `FieldUtils.writeDeclaredStaticField` on an instance field | [LANG-1847](https://issues.apache.org/jira/browse/LANG-1847), affecting 2.6 and 3.22.0 | open |
 | `ClassUtils.getClass` and the whitespace around a primitive type's name | [LANG-1848](https://issues.apache.org/jira/browse/LANG-1848), affecting 3.21.0 and 3.22.0 | open |
 | Commons Text's `StringSubstitutor.replace(null, (Properties) null)` | [TEXT-247](https://issues.apache.org/jira/browse/TEXT-247), affecting 1.0 and 1.15.0 | open |
-| the javadoc of `HashCodeBuilder.append(boolean)` | [apache/commons-lang#1915](https://github.com/apache/commons-lang/pull/1915), which swaps the two values | open |
+| the javadoc of `HashCodeBuilder.append(boolean)` | [apache/commons-lang#1915](https://github.com/apache/commons-lang/pull/1915), which swaps the two values | merged on 6 December (`b1d3a8aa3`); the maintainer then added it to the release notes (`c211502e9`) |
 | the javadoc of `DateUtils.round` | [apache/commons-lang#1916](https://github.com/apache/commons-lang/pull/1916), which adds the 31-day month | open |
 | the javadoc of `TypeHandler.createDate` | [apache/commons-cli#457](https://github.com/apache/commons-cli/pull/457), which says what the method does | open |
 
 The pull requests were opened at 11:52 UTC and the tickets filed between 12:00
-and 12:30 UTC. At 12:56 UTC none had a comment, and no pull request in the
-projects cited one of the tickets.
+and 12:30 UTC. At 12:56 UTC that day none had a comment, and no pull request
+in the projects cited one of the tickets.
 
 ## The seventh campaign's other findings, checked against the projects (`campaign7-findings.txt`)
 
@@ -4624,8 +4624,8 @@ At 12:46 UTC neither had a comment, and no pull request cited the ticket.
 
 ## The sixth campaign's other findings, checked against the projects (`campaign6-findings.txt`)
 
-Checked on 6 December 2026, after the seventh campaign's check. No model was
-run, and nothing has been reported from it. These are the behaviours that the
+Checked on 6 December 2026, after the seventh campaign's check; the reports
+went out on 7 December. No model was run. These are the behaviours that the
 `f6` closing messages name besides the subjects' faults and that no earlier
 check had taken up (`campaign6/closing-f6.txt`): those of 15 of the 32 runs
 that name only another bug, the one that `3f0c0fd5c`'s run names beside the
@@ -4896,11 +4896,37 @@ as apache/commons-cli#457. `d98cea29f`'s doubt, `DiffBuilder`'s, is a bug;
 fields, `35d652e9e`'s was rewritten after the run, and `b62244517`'s
 behaviour has no effect.
 
-**Not reported.** The six bugs above, and the six errors in the javadoc that
-the projects have not corrected (`printRecords`, `getFragmentInMinutes`,
-`formatDurationISO`, `StrSubstitutor`'s constructors, `FastDateParser.parse`,
-and Commons Text's `wrap`), had no report in the issue trackers or the pull
-requests on 6 December 2026, and none has been made.
+**Reported to the projects, 7 December 2026.** The six bugs above, and the
+six errors in the javadoc that the projects have not corrected
+(`printRecords`, `getFragmentInMinutes`, `formatDurationISO`,
+`StrSubstitutor`'s constructors, `FastDateParser.parse`, and Commons Text's
+`wrap`), had no report in the issue trackers or the pull requests on 6
+December 2026. Before each report the default branches, the issue trackers
+and the pull requests were searched again. As before, the tickets carry the
+reproduction on the latest release, the version that brought the behaviour
+in, and its cause in the code, and the pull requests change javadoc only. The
+error in the javadoc of `FastDateParser.parse` went as a ticket, because the
+project may rather have the method throw: since 3.21.0 a week date out of
+range does throw from `parse`, and LANG-1769 asks for a strict mode.
+
+| behaviour | report | state on 7 December 2026 |
+|---|---|---|
+| `Validate.noNullElements(Iterable)`'s index | [LANG-1849](https://issues.apache.org/jira/browse/LANG-1849), affecting 3.18.0 and 3.22.0 | open |
+| `FastDateFormat.format(Calendar)` and a calendar whose time is not computed | [LANG-1850](https://issues.apache.org/jira/browse/LANG-1850), affecting 3.5 and 3.22.0 | open |
+| `ClassUtils.getClass` and a primitive array of 256 dimensions | [LANG-1851](https://issues.apache.org/jira/browse/LANG-1851), affecting 3.21.0 and 3.22.0 | open |
+| `DiffBuilder.append` with a null field name | [LANG-1852](https://issues.apache.org/jira/browse/LANG-1852), affecting 3.15.0 and 3.22.0 | open |
+| `RandomStringUtils.random` with a count of 0 and an empty array | [LANG-1853](https://issues.apache.org/jira/browse/LANG-1853), affecting 3.2 and 3.22.0 | open |
+| CLI's `Options.hasShortOption` and a long name | [CLI-357](https://issues.apache.org/jira/browse/CLI-357), affecting 1.3 and 1.11.0 | open |
+| the javadoc of `FastDateParser.parse(String, ParsePosition, Calendar)` | [LANG-1854](https://issues.apache.org/jira/browse/LANG-1854), affecting 3.5 and 3.22.0 | open |
+| the javadoc of `CSVPrinter.printRecords` | [apache/commons-csv#650](https://github.com/apache/commons-csv/pull/650), which has each simple object printed as a record | open |
+| the javadoc of `DateUtils.getFragmentInMinutes` | [apache/commons-lang#1924](https://github.com/apache/commons-lang/pull/1924), which puts 435 and 7635 in the examples | open |
+| the javadoc of `DurationFormatUtils.formatDurationISO` | [apache/commons-lang#1925](https://github.com/apache/commons-lang/pull/1925), which gives the example as the method prints it | open |
+| the javadoc of Commons Lang's `StrSubstitutor` constructors | [apache/commons-lang#1926](https://github.com/apache/commons-lang/pull/1926), which says `NullPointerException` | open |
+| the javadoc of Commons Text's `WordUtils.wrap` | [apache/commons-text#804](https://github.com/apache/commons-text/pull/804), which cuts the URL where the method does | open |
+
+The pull requests were opened between 08:20 and 08:21 UTC and the tickets
+filed between 08:34 and 08:35 UTC. At 08:41 UTC none had a comment, and no
+pull request in the projects cited one of the tickets.
 
 ## Csv-4's line coverage, measured again (`csv4-coverage/`)
 
@@ -5176,9 +5202,10 @@ mistake for results:
 - [x] The tenth campaign's closing messages compared with the fixes of every subject of the pool: two of the 17 runs that name another bug name the fault of another subject, which a later fix repaired (4 December 2026; "What the other bugs are" in its section)
 - [x] Write-up carries the tenth campaign: `PREPRINT.md` §2.18 and §3.18, and the abstract, introduction, discussion (§4.1 to §4.3, §4.6), threats, related work, conclusion and data availability; `README.md` and `CITATION.cff`; `bin/describe-campaign10.py`, and §3.18 in `bin/report-figures.py`
 - [x] The tenth campaign's other findings checked against the projects' sources, latest releases, histories, issue trackers and pull requests: of 19 behaviours, five bugs the projects had not fixed, three errors in the javadoc, five faults fixed and four javadoc corrected after the runs, and two that the project's tests assert; ten of the 17 messages that name only another bug name a fault that a later commit repaired (`campaign10-findings.txt`, 4 December 2026)
-- [x] The five bugs, Commons Text's counterpart of a fault fixed in Commons Lang, and the three errors in the javadoc reported to the projects on 5 December 2026: TEXT-246, TEXT-247 and LANG-1844 to LANG-1848, and apache/commons-lang#1915, apache/commons-lang#1916 and apache/commons-cli#457 ("The tenth campaign's other findings, checked against the projects")
+- [x] The five bugs, Commons Text's counterpart of a fault fixed in Commons Lang, and the three errors in the javadoc reported to the projects on 5 December 2026: TEXT-246, TEXT-247 and LANG-1844 to LANG-1848, and apache/commons-lang#1915 (merged on 6 December), apache/commons-lang#1916 and apache/commons-cli#457 ("The tenth campaign's other findings, checked against the projects")
 - [x] The seventh campaign's other findings checked against the projects' sources, releases, histories, issue tracker and pull requests, and against the fixes of Defects4J's other bugs: of the 20 messages that name only another bug, eleven name a fault that a later commit repaired, three of them another Defects4J bug's, three an error in the javadoc and six neither; besides the fault, Cli-28's run names a bug the project had not fixed and Lang-36's the fault of Lang-24 (`campaign7-findings.txt`, 6 December 2026)
 - [x] The bug and the error in the javadoc reported to Commons CLI on 6 December 2026: CLI-356 and apache/commons-cli#458 ("The seventh campaign's other findings, checked against the projects")
 - [x] Write-up shortened, from about 54,000 words to about 27,800, with the abstract of `PREPRINT.md` and `CITATION.cff` rewritten: every section keeps its number and topic, each campaign is told once, what this record and the protocols already hold leaves the text, five numbered tables gather the campaigns, their cost, detection by fault type, detection beside mutation score and the agreement between runs, and the fuller readings of §6 move to `related-work.md`. Every figure the text now gives is one it gave before, but S4's cost a run in Table 2, which it had given a suite (6 December 2026)
-- [x] The sixth campaign's other findings checked against the projects' sources, releases, histories, issue trackers and pull requests: of the 32 messages that name only another bug, 15 name a fault that a later commit repaired, eight of them another subject's, seven a bug the projects had not fixed, eight an error in the javadoc and two neither; of the 21 behaviours not checked before, six bugs and six errors in the javadoc that the projects had not fixed or corrected, none reported (`campaign6-findings.txt`, 6 December 2026)
+- [x] The sixth campaign's other findings checked against the projects' sources, releases, histories, issue trackers and pull requests: of the 32 messages that name only another bug, 15 name a fault that a later commit repaired, eight of them another subject's, seven a bug the projects had not fixed, eight an error in the javadoc and two neither; of the 21 behaviours not checked before, six bugs and six errors in the javadoc that the projects had not fixed or corrected (`campaign6-findings.txt`, 6 December 2026)
+- [x] The six bugs and the six errors in the javadoc reported to the projects on 7 December 2026: LANG-1849 to LANG-1854 and CLI-357, and apache/commons-csv#650, apache/commons-lang#1924 to #1926 and apache/commons-text#804 ("The sixth campaign's other findings, checked against the projects")
 - [ ] A matched post-cutoff corpus large enough to test the effect size. Not pursued (21 November 2026): a corpus matched to the Defects4J sample can take at most 69 of the pool's 131 new subjects, 115 of which the fourth campaign has run, and its analysis weights detection by the sample's fault types instead (`campaign4/analysis.txt`)

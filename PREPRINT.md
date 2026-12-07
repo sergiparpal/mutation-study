@@ -1432,8 +1432,8 @@ fault named: in three a fault outside the pool, and in four one of two bugs
 that Commons Lang fixed after they were reported (§5.2). So 15 of the 32
 messages name a fault that a later commit repaired. Checked against the
 projects (`data/README.md`), the other behaviours named include one more bug
-and three errors in javadoc that have been reported, and six bugs and six
-errors in javadoc that have not.
+and three errors in javadoc that had been reported, and six bugs and six
+errors in javadoc that had not been reported, and they have been (§5.2).
 
 **Mutation score is higher in F6.** Over the 110 subjects with a figure in
 both arms, the pooled mutation score is 45.7% in F6 and 41.2% in M6. The
@@ -2126,15 +2126,13 @@ measured.
 
 Behaviours the agents named that were bugs the projects had not fixed, or
 errors in their javadoc, were checked against the projects and reported:
-TEXT-244 to TEXT-247, LANG-1841 to LANG-1848, CSV-332 and CLI-356, and the
-javadoc corrections apache/commons-lang#1899, #1915 and #1916,
-apache/commons-csv#645 and apache/commons-cli#456 to #458. Commons Lang has
-fixed LANG-1841 to LANG-1843 for its next release, the last by
-apache/commons-lang#1910, and corrected the javadoc of #1899; Commons CSV
-closed #645 and rewrote that javadoc itself. `data/README.md` records each
-report and what became of it. The six bugs and six errors in javadoc found
-last, among the behaviours that the sixth campaign's runs name, have not been
-reported.
+TEXT-244 to TEXT-247, LANG-1841 to LANG-1854, CSV-332, CLI-356 and CLI-357,
+and the javadoc corrections apache/commons-lang#1899, #1915, #1916 and #1924
+to #1926, apache/commons-csv#645 and #650, apache/commons-cli#456 to #458 and
+apache/commons-text#804. Commons Lang has fixed LANG-1841 to LANG-1843 for its
+next release, the last by apache/commons-lang#1910, and corrected the javadoc
+of #1899 and #1915; Commons CSV closed #645 and rewrote that javadoc itself.
+`data/README.md` records each report and what became of it.
 
 **Javadoc is not an independent specification.** The S arm's oracle is
 documentation written by the same developers as the code, and sometimes derived
