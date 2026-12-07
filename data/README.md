@@ -4378,7 +4378,7 @@ only.
 | `ClassUtils.getClass` and the whitespace around a primitive type's name | [LANG-1848](https://issues.apache.org/jira/browse/LANG-1848), affecting 3.21.0 and 3.22.0 | open |
 | Commons Text's `StringSubstitutor.replace(null, (Properties) null)` | [TEXT-247](https://issues.apache.org/jira/browse/TEXT-247), affecting 1.0 and 1.15.0 | open |
 | the javadoc of `HashCodeBuilder.append(boolean)` | [apache/commons-lang#1915](https://github.com/apache/commons-lang/pull/1915), which swaps the two values | merged on 6 December (`b1d3a8aa3`); the maintainer then added it to the release notes (`c211502e9`) |
-| the javadoc of `DateUtils.round` | [apache/commons-lang#1916](https://github.com/apache/commons-lang/pull/1916), which adds the 31-day month | open |
+| the javadoc of `DateUtils.round` | [apache/commons-lang#1916](https://github.com/apache/commons-lang/pull/1916), which adds the 31-day month | closed on 7 December, when the maintainer asked for the javadoc corrections in one pull request; its commit is now in [apache/commons-lang#1926](https://github.com/apache/commons-lang/pull/1926), which is open (the sixth campaign's reports) |
 | the javadoc of `TypeHandler.createDate` | [apache/commons-cli#457](https://github.com/apache/commons-cli/pull/457), which says what the method does | open |
 
 The pull requests were opened at 11:52 UTC and the tickets filed between 12:00
@@ -4919,14 +4919,23 @@ range does throw from `parse`, and LANG-1769 asks for a strict mode.
 | CLI's `Options.hasShortOption` and a long name | [CLI-357](https://issues.apache.org/jira/browse/CLI-357), affecting 1.3 and 1.11.0 | open |
 | the javadoc of `FastDateParser.parse(String, ParsePosition, Calendar)` | [LANG-1854](https://issues.apache.org/jira/browse/LANG-1854), affecting 3.5 and 3.22.0 | open |
 | the javadoc of `CSVPrinter.printRecords` | [apache/commons-csv#650](https://github.com/apache/commons-csv/pull/650), which has each simple object printed as a record | open |
-| the javadoc of `DateUtils.getFragmentInMinutes` | [apache/commons-lang#1924](https://github.com/apache/commons-lang/pull/1924), which puts 435 and 7635 in the examples | open |
-| the javadoc of `DurationFormatUtils.formatDurationISO` | [apache/commons-lang#1925](https://github.com/apache/commons-lang/pull/1925), which gives the example as the method prints it | open |
-| the javadoc of Commons Lang's `StrSubstitutor` constructors | [apache/commons-lang#1926](https://github.com/apache/commons-lang/pull/1926), which says `NullPointerException` | open |
+| the javadoc of `DateUtils.getFragmentInMinutes` | [apache/commons-lang#1924](https://github.com/apache/commons-lang/pull/1924), which puts 435 and 7635 in the examples | closed; its commit is now in #1926 |
+| the javadoc of `DurationFormatUtils.formatDurationISO` | [apache/commons-lang#1925](https://github.com/apache/commons-lang/pull/1925), which gives the example as the method prints it | closed; its commit is now in #1926 |
+| the javadoc of Commons Lang's `StrSubstitutor` constructors | [apache/commons-lang#1926](https://github.com/apache/commons-lang/pull/1926), which says `NullPointerException` | open; it now carries the commits of #1916, #1924 and #1925 as well |
 | the javadoc of Commons Text's `WordUtils.wrap` | [apache/commons-text#804](https://github.com/apache/commons-text/pull/804), which cuts the URL where the method does | open |
 
 The pull requests were opened between 08:20 and 08:21 UTC and the tickets
 filed between 08:34 and 08:35 UTC. At 08:41 UTC none had a comment, and no
 pull request in the projects cited one of the tickets.
+
+At 12:28 UTC the maintainer asked, on apache/commons-lang#1926, for all the
+javadoc changes in one pull request. The changes of #1916 (the tenth
+campaign's), #1924 and #1925 were added to #1926's branch at 13:24 UTC, one
+commit each. The project's default build passed with the four on Java 11:
+89,477 tests, none failing and 29 skipped. The other three were closed
+at 13:30 UTC, each pointing to #1926, and #1926 was given a title and a
+description that cover the four. By 13:38 UTC the maintainer had made no other
+comment, and the request for changes stands until the maintainer reviews again.
 
 ## Csv-4's line coverage, measured again (`csv4-coverage/`)
 
@@ -5208,4 +5217,5 @@ mistake for results:
 - [x] Write-up shortened, from about 54,000 words to about 27,800, with the abstract of `PREPRINT.md` and `CITATION.cff` rewritten: every section keeps its number and topic, each campaign is told once, what this record and the protocols already hold leaves the text, five numbered tables gather the campaigns, their cost, detection by fault type, detection beside mutation score and the agreement between runs, and the fuller readings of §6 move to `related-work.md`. Every figure the text now gives is one it gave before, but S4's cost a run in Table 2, which it had given a suite (6 December 2026)
 - [x] The sixth campaign's other findings checked against the projects' sources, releases, histories, issue trackers and pull requests: of the 32 messages that name only another bug, 15 name a fault that a later commit repaired, eight of them another subject's, seven a bug the projects had not fixed, eight an error in the javadoc and two neither; of the 21 behaviours not checked before, six bugs and six errors in the javadoc that the projects had not fixed or corrected (`campaign6-findings.txt`, 6 December 2026)
 - [x] The six bugs and the six errors in the javadoc reported to the projects on 7 December 2026: LANG-1849 to LANG-1854 and CLI-357, and apache/commons-csv#650, apache/commons-lang#1924 to #1926 and apache/commons-text#804 ("The sixth campaign's other findings, checked against the projects")
+- [x] At the maintainer's request, the four open corrections to Commons Lang's javadoc put in one pull request, apache/commons-lang#1926, and #1916, #1924 and #1925 closed (7 December 2026; "The sixth campaign's other findings, checked against the projects")
 - [ ] A matched post-cutoff corpus large enough to test the effect size. Not pursued (21 November 2026): a corpus matched to the Defects4J sample can take at most 69 of the pool's 131 new subjects, 115 of which the fourth campaign has run, and its analysis weights detection by the sample's fault types instead (`campaign4/analysis.txt`)
