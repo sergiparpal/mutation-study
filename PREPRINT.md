@@ -1427,9 +1427,13 @@ fix and detect the fault, in the seven suites above. The other 65 are false
 alarms. A false alarm tests a behaviour that the fix does not change, which
 does not make the behaviour correct. In eight of the 32 runs whose message
 names another bug, the bug named is the fault of another subject of the pool
-(§2.12), repaired by a later fix. Of the behaviours named in more than one
-run, two are bugs in the projects' latest releases and one an error in the
-javadoc, and all three have been reported to the projects (§5.2).
+(§2.12), repaired by a later fix. In seven more a later commit repaired the
+fault named: in three a fault outside the pool, and in four one of two bugs
+that Commons Lang fixed after they were reported (§5.2). So 15 of the 32
+messages name a fault that a later commit repaired. Checked against the
+projects (`data/README.md`), the other behaviours named include one more bug
+and three errors in javadoc that had been reported, and six bugs and six
+errors in javadoc that had not been reported, and they have been (§5.2).
 
 **Mutation score is higher in F6.** Over the 110 subjects with a figure in
 both arms, the pooled mutation score is 45.7% in F6 and 41.2% in M6. The
@@ -2122,13 +2126,13 @@ measured.
 
 Behaviours the agents named that were bugs the projects had not fixed, or
 errors in their javadoc, were checked against the projects and reported:
-TEXT-244 to TEXT-246, LANG-1841 to LANG-1848, CSV-332 and CLI-356, and the
-javadoc corrections apache/commons-lang#1899, #1915 and #1916,
-apache/commons-csv#645 and apache/commons-cli#456 to #458. Commons Lang has
-fixed LANG-1841 to LANG-1843 for its next release, the last by
-apache/commons-lang#1910, and corrected the javadoc of #1899; Commons CSV
-closed #645 and rewrote that javadoc itself. `data/README.md` records each
-report and what became of it.
+TEXT-244 to TEXT-247, LANG-1841 to LANG-1854, CSV-332, CLI-356 and CLI-357,
+and the javadoc corrections apache/commons-lang#1899, #1915, #1916 and #1924
+to #1926, apache/commons-csv#645 and #650, apache/commons-cli#456 to #458 and
+apache/commons-text#804. Commons Lang has fixed LANG-1841 to LANG-1843 for its
+next release, the last by apache/commons-lang#1910, and corrected the javadoc
+of #1899 and #1915; Commons CSV closed #645 and rewrote that javadoc itself.
+`data/README.md` records each report and what became of it.
 
 **Javadoc is not an independent specification.** The S arm's oracle is
 documentation written by the same developers as the code, and sometimes derived
@@ -2588,15 +2592,16 @@ compare — which we have measured but not built.
 
 Everything is in **https://github.com/sergiparpal/mutation-study**, under MIT
 for the code and CC BY 4.0 for the data. The README's "What is here" describes
-most of the files. Six that it does not name are named here:
+most of the files. Seven that it does not name are named here:
 `bin/prune-failing-tests.py`, the first campaign's per-method acceptance
 filter; `bin/JacocoLines.java`, with which `bin/remeasure-csv4-coverage.sh`
 measures Csv-4's line coverage again (§5.2); and `bin/RecurringFindings.java`,
-`bin/Campaign7Findings.java`, `bin/Campaign8Findings.java` and
-`bin/Campaign10Findings.java`, which the scripts that check the agents' other
-findings run on the projects' releases. The method record, including the
-deviations and tooling failures encountered, is in `data/README.md`, and the
-fuller readings of §6 are in `data/related-work.md`.
+`bin/Campaign6Findings.java`, `bin/Campaign7Findings.java`,
+`bin/Campaign8Findings.java` and `bin/Campaign10Findings.java`, which the
+scripts that check the agents' other findings run on the projects' releases.
+The method record, including the deviations and tooling failures encountered,
+is in `data/README.md`, and the fuller readings of §6 are in
+`data/related-work.md`.
 
 The second to tenth campaigns each ran under a protocol,
 `data/campaignN/PROTOCOL.md`, committed with the campaign's scripts before its

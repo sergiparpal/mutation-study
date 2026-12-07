@@ -1,0 +1,151 @@
+commons-lang3 3.22.0, commons-text 1.15.0, commons-csv 1.14.1, commons-cli 1.11.0
+
+1. Validate.noNullElements(Iterable): the javadoc says that the message ends with the index of the null element
+noNullElements(Arrays.asList("a", null)) -> IllegalArgumentException: "The validated collection contains null element at index: 0"
+noNullElements(Arrays.asList("a", "b", null)) -> IllegalArgumentException: "The validated collection contains null element at index: 0"
+noNullElements(new String[] {"a", null}), the array form, for reference -> IllegalArgumentException: "The validated array contains null element at index: 1"
+
+2. A UTC FastDateFormat "yyyy-MM-dd HH:mm:ss" formats a Tokyo calendar set by set() to 5:30 on 1 January 2021, which is 20:30 on 31 December 2020 UTC
+format(calendar) -> 2021-01-01 05:30:00
+format(calendar, new StringBuilder()) -> 2021-01-01 05:30:00
+format(calendar, new StringBuffer()) -> 2020-12-31 20:30:00
+format(calendar) after calendar.getTimeInMillis() -> 2020-12-31 20:30:00
+format(calendar.getTime()), for reference -> 2020-12-31 20:30:00
+DateFormatUtils.format(calendar, "yyyy-MM-dd HH:mm:ss", UTC) -> 2021-01-01 05:30:00
+
+3. ClassUtils.getClass: since 3.21.0 the javadoc says IllegalArgumentException if "the class name represents an array with more dimensions than the JVM supports, 255"
+getClass(256 '[' and "I") -> ClassNotFoundException: "{256 x '['}I"
+getClass(256 '[' and "Ljava.lang.String;") -> IllegalArgumentException: "Array dimension greater than JVM specification maximum of 255."
+getClass("int" and 256 "[]") -> IllegalArgumentException: "Array dimension greater than JVM specification maximum of 255."
+getClass(255 '[' and "I") -> a class of 255 array dimensions
+
+4. DiffBuilder of "left" and "right": the javadoc of each append says NullPointerException if the field name is null
+append(null, true, true) -> returns
+append(null, "a", "a") -> returns
+append(null, true, false) -> NullPointerException: "fieldName"
+
+5. RandomStringUtils.random(count, start, end, letters, numbers, chars, random): the javadoc says IllegalArgumentException if "the provided chars array is empty"
+random(0, 0, 0, false, false, new char[0], new Random(1)) -> ""
+random(1, 0, 0, false, false, new char[0], new Random(1)) -> IllegalArgumentException: "The chars array must not be empty"
+
+6. Commons CLI's Options with one option, new Option(null, "import", false, "desc"): hasShortOption's javadoc says its argument is the short name
+hasShortOption("import") -> true
+hasLongOption("import") -> true
+getOption("import").getOpt() -> null
+DefaultParser parses [-import], then hasOption("import") -> true
+
+7. CSVPrinter on CSVFormat.DEFAULT: the javadoc of printRecords says that simple objects are printed as a single record, like printRecord
+printRecords(Arrays.asList("a", "b", "c")) -> "a\r\nb\r\nc\r\n", getRecordCount() 3
+printRecords("a", "b", "c") -> "a\r\nb\r\nc\r\n", getRecordCount() 3
+printRecords(Stream.of("a", "b", "c")) -> "a\r\nb\r\nc\r\n", getRecordCount() 3
+printRecord(Arrays.asList("a", "b", "c")), for reference -> "a,b,c\r\n", getRecordCount() 1
+
+8. DateUtils.getFragmentInMinutes: the javadoc says January 1, 2008 7:15:10.538 gives 15 and January 6 gives 435 (7*60 + 15) with Calendar.MONTH
+getFragmentInMinutes(January 1, 2008 7:15:10.538, Calendar.MONTH) -> 435
+getFragmentInMinutes(January 6, 2008 7:15:10.538, Calendar.MONTH) -> 7635
+getFragmentInHours(January 6, 2008 7:15:10.538, Calendar.MONTH), whose javadoc gives 127 (5*24 + 7) -> 127
+
+9. DurationFormatUtils.formatDurationISO: the javadoc says it uses "the days and lower fields of the ISO format pattern, such as P7D6TH5M4.321S"
+formatDurationISO(7 days, 6 hours, 5 minutes and 4.321 seconds) -> P0Y0M7DT6H5M4.321S
+formatDurationISO(0) -> P0Y0M0DT0H0M0.000S
+
+10. Commons Lang's StrSubstitutor: the javadoc of its constructors says IllegalArgumentException "if the prefix or suffix is null"
+new StrSubstitutor(map, null, "}") -> NullPointerException: "prefix"
+new StrSubstitutor(map, "${", null) -> NullPointerException: "suffix"
+Commons Text's new StringSubstitutor(map, null, "}"), for reference -> IllegalArgumentException: "Variable prefix must not be null!"
+
+11. FastDateFormat in UTC, parsing into a calendar that is not lenient: the javadoc of DateParser's and FastDateParser's parse(String, ParsePosition, Calendar) says IllegalArgumentException "when Calendar has been set to be not lenient, and a parsed field is out of range"
+"yyyy-MM-dd": parse("2021-13-01", new ParsePosition(0), calendar), then calendar.getTime() -> returns true, then getTime() IllegalArgumentException: "MONTH"
+"yyyy-MM-dd": parse("2021-02-30", new ParsePosition(0), calendar), then calendar.getTime() -> returns true, then getTime() IllegalArgumentException: "MONTH: 1 -> 2"
+"YYYY-ww", a week year and its week: parse("2021-60", new ParsePosition(0), calendar), then calendar.getTime() -> IllegalArgumentException
+
+12. NumberUtils.toScaledBigDecimal(Float): "a BigDecimal with a scale of two that has been rounded using RoundingMode.HALF_EVEN"
+toScaledBigDecimal(Float.valueOf(0.045f)) -> 0.05
+new BigDecimal(0.045f), the float's exact value, for reference -> 0.04500000178813934326171875
+new BigDecimal(0.045f).setScale(2, RoundingMode.HALF_EVEN), for reference -> 0.05
+toScaledBigDecimal(Float.valueOf(23.515f)), which the project's test expects to be 23.51 "because of roundoff error" -> 23.51
+
+13. MethodUtils.getMatchingMethod: the javadoc says IllegalStateException "if there is no unique result"
+getMatchingMethod(AmbiguousImpl.class, "foo", String.class), IfaceA and IfaceB each declaring foo(CharSequence) -> IfaceB.foo(CharSequence)
+getMatchingMethod(SameClass.class, "bar", String.class, String.class), for reference -> IllegalStateException: "Found multiple candidates for method bar(class java.lang.String,class java.lang.String) on class Campaign6Findings$SameClass : [public void Campaign6Findings$SameClass.bar(java.lang.CharSequence,java.lang.Object),public void Campaign6Findings$SameClass.bar(java.lang.Object,java.lang.CharSequence)]"
+
+14. ClassUtils.getPackageName of an encoded array name, whose code strips the leading "L" and not the trailing ";"
+getPackageName("[Ljava.lang.String;") -> "java.lang"
+getPackageName("[[Lorg.example.Foo;") -> "org.example"
+getPackageName("[LFoo;") -> ""
+
+15. RandomStringUtils with a count of 1 and the range [0x10000, 0x10001), whose one code point takes two chars
+random(1, 0x10000, 0x10001, false, false) -> IllegalArgumentException: "No acceptable code points found in range [65,536, 65,537) within 128 attempts."
+secure().next(1, 0x10000, 0x10001, false, false) -> IllegalArgumentException: "No acceptable code points found in range [65,536, 65,537) within 128 attempts."
+random(2, 0x10000, 0x10001, false, false), for reference -> [U+10000], 2 chars
+
+16. ArrayUtils.hashCode(null): up to 3.20.0 the javadoc says "null returns zero"
+hashCode(null) -> 629
+
+17. DurationFormatUtils.formatPeriod from 15 January to 10 March 2023 UTC; up to 3.20.0 the javadoc says it chooses 1 month and 23 days
+formatPeriod(start, end, "M'M 'd'D'", true, UTC) -> 1M 26D
+java.time.Period.between, for reference -> P1M23D
+
+18. FastDateFormat "yyyy-MM-dd'T'HH:mm:ssZZ" in UTC: up to 3.21.0 FastDateParser's javadoc says "all patterns are compatible with SimpleDateFormat"
+parse("2020-01-01T10:00:00-0800") -> ParseException: "Unparseable date: '2020-01-01T10:00:00-0800', parse position = java.text.ParsePosition[index=19,errorIndex=19]"
+parse("2020-01-01T10:00:00-08:00") -> 2020-01-01 18:00:00.000 UTC
+SimpleDateFormat's parse("2020-01-01T10:00:00-0800"), for reference -> 2020-01-01 18:00:00.000 UTC
+format of that instant with "ZZ" in America/Los_Angeles, for reference -> -08:00
+
+19. FastDateFormat with a null locale: up to 3.22.0 FastDatePrinter's constructor says NullPointerException "if pattern, timeZone, or locale is null"
+getInstance("yyyy-MM-dd", UTC, null).getLocale(), the default being en-US -> en_US
+
+20. Strings.indexOf("abc", "", 9): up to 3.22.0 the javadoc says that a start past the end "only matches an empty search CharSequence", and its examples give 3 for Strings.CS and -1 for Strings.CI
+Strings.CI.indexOf("abc", "", 9) -> -1
+Strings.CS.indexOf("abc", "", 9) -> 3
+StringUtils.indexOfIgnoreCase("abc", "", 9), for reference -> -1
+
+21. WordUtils.wrap("Click here to jump to the commons website - https://commons.apache.org", 20, "\n", true): the javadoc gives the last two lines as "https://commons.apach" and "e.org"
+Commons Lang's text.WordUtils -> "Click here to jump\nto the commons\nwebsite -\nhttps://commons.apac\nhe.org"
+Commons Text's WordUtils -> "Click here to jump\nto the commons\nwebsite -\nhttps://commons.apac\nhe.org"
+
+Items 3, 11 and 15 on commons-lang3 3.20.0, the release before 3.21.0
+
+commons-lang3 3.20.0
+
+3. ClassUtils.getClass: since 3.21.0 the javadoc says IllegalArgumentException if "the class name represents an array with more dimensions than the JVM supports, 255"
+getClass(256 '[' and "I") -> ClassNotFoundException: "{256 x '['}I"
+getClass(256 '[' and "Ljava.lang.String;") -> ClassNotFoundException: "{256 x '['}Ljava$lang$String;"
+getClass("int" and 256 "[]") -> ClassNotFoundException: "int{256 x '[]'}"
+getClass(255 '[' and "I") -> a class of 255 array dimensions
+
+11. FastDateFormat in UTC, parsing into a calendar that is not lenient: the javadoc of DateParser's and FastDateParser's parse(String, ParsePosition, Calendar) says IllegalArgumentException "when Calendar has been set to be not lenient, and a parsed field is out of range"
+"yyyy-MM-dd": parse("2021-13-01", new ParsePosition(0), calendar), then calendar.getTime() -> returns true, then getTime() IllegalArgumentException: "MONTH"
+"yyyy-MM-dd": parse("2021-02-30", new ParsePosition(0), calendar), then calendar.getTime() -> returns true, then getTime() IllegalArgumentException: "MONTH: 1 -> 2"
+"YYYY-ww", a week year and its week: parse("2021-60", new ParsePosition(0), calendar), then calendar.getTime() -> returns true, then getTime() IllegalArgumentException: "WEEK_OF_YEAR"
+
+15. RandomStringUtils with a count of 1 and the range [0x10000, 0x10001), whose one code point takes two chars
+random(1, 0x10000, 0x10001, false, false) -> still running after 10 seconds
+secure().next(1, 0x10000, 0x10001, false, false) -> still running after 10 seconds
+random(2, 0x10000, 0x10001, false, false), for reference -> [U+10000], 2 chars
+
+Item 1 on commons-lang3 3.17.0, the release before 3.18.0
+
+commons-lang3 3.17.0
+
+1. Validate.noNullElements(Iterable): the javadoc says that the message ends with the index of the null element
+noNullElements(Arrays.asList("a", null)) -> IllegalArgumentException: "The validated collection contains null element at index: 1"
+noNullElements(Arrays.asList("a", "b", null)) -> IllegalArgumentException: "The validated collection contains null element at index: 2"
+noNullElements(new String[] {"a", null}), the array form, for reference -> IllegalArgumentException: "The validated array contains null element at index: 1"
+
+Item 4 on commons-lang3 3.14.0, the release before 3.15.0
+
+commons-lang3 3.14.0
+
+4. DiffBuilder of "left" and "right": the javadoc of each append says NullPointerException if the field name is null
+append(null, true, true) -> NullPointerException: "fieldName"
+append(null, "a", "a") -> NullPointerException: "fieldName"
+append(null, true, false) -> NullPointerException: "fieldName"
+
+Item 10 on commons-lang3 3.12.0, the release before 3.13.0
+
+commons-lang3 3.12.0
+
+10. Commons Lang's StrSubstitutor: the javadoc of its constructors says IllegalArgumentException "if the prefix or suffix is null"
+new StrSubstitutor(map, null, "}") -> IllegalArgumentException: "Variable prefix must not be null."
+new StrSubstitutor(map, "${", null) -> IllegalArgumentException: "Variable suffix must not be null."

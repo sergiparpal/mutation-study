@@ -2608,7 +2608,23 @@ of a subject: `StopWatch.split` called twice without `unsplit` (`79380dba9`,
 format name followed by a space (`5b3a81dcd` and `d927bfc84`). Whether the
 projects count them as bugs was checked on 28 November 2026. Two are bugs the
 projects have not fixed, and the third is an error in the javadoc ("The
-recurring findings, checked against the projects").
+recurring findings, checked against the projects"). The other behaviours named,
+with the one that `3f0c0fd5c`'s run names beside the fault and the doubts of
+the runs that name no bug, were checked against the projects on 6 December
+2026: 15 of the 32 runs name a fault that a later commit repaired ("The sixth
+campaign's other findings, checked against the projects").
+
+*Corrected on 6 December 2026:* more behaviours than those three are named in
+more than one run. Three CSV runs, `274b4ceba` (beside the fault), `89784890b`
+and `f53d04737`, name the line number of an empty input, a bug since reported
+as CSV-332, and with `23eb602d2` they name `ExtendedBufferedReader`'s position
+and line count at the end of input, which are internal ("The eighth campaign's
+other findings, checked against the projects"). `0add789ed` and `c7f1a6d27`
+name the javadoc of `FastDatePrinter`'s constructor on a null locale, which
+the project corrected on 3 December 2026, and two runs that wrote no test,
+`526a03a87` and `a9a0dd8a7`, the examples of `getFragmentInMinutes`, an error
+in the javadoc ("The sixth campaign's other findings, checked against the
+projects").
 
 ## Seventh campaign
 
@@ -4353,7 +4369,7 @@ version a LANG ticket can give ("The recurring findings, checked against the
 projects"), and their text says since when. The pull requests change javadoc
 only.
 
-| behaviour | report | state on 5 December 2026 |
+| behaviour | report | state on 7 December 2026 |
 |---|---|---|
 | the reader of `asReader()` | [TEXT-246](https://issues.apache.org/jira/browse/TEXT-246), for `TextStringBuilder` and Commons Text's `StrBuilder`, affecting 1.0 and 1.15.0; [LANG-1844](https://issues.apache.org/jira/browse/LANG-1844), for Commons Lang's `StrBuilder`, affecting 2.6 and 3.22.0 | open |
 | `ArrayUtils.removeAll` with a null array of indices | [LANG-1845](https://issues.apache.org/jira/browse/LANG-1845), affecting 3.15.0 and 3.22.0 | open |
@@ -4361,13 +4377,13 @@ only.
 | `FieldUtils.writeDeclaredStaticField` on an instance field | [LANG-1847](https://issues.apache.org/jira/browse/LANG-1847), affecting 2.6 and 3.22.0 | open |
 | `ClassUtils.getClass` and the whitespace around a primitive type's name | [LANG-1848](https://issues.apache.org/jira/browse/LANG-1848), affecting 3.21.0 and 3.22.0 | open |
 | Commons Text's `StringSubstitutor.replace(null, (Properties) null)` | [TEXT-247](https://issues.apache.org/jira/browse/TEXT-247), affecting 1.0 and 1.15.0 | open |
-| the javadoc of `HashCodeBuilder.append(boolean)` | [apache/commons-lang#1915](https://github.com/apache/commons-lang/pull/1915), which swaps the two values | open |
+| the javadoc of `HashCodeBuilder.append(boolean)` | [apache/commons-lang#1915](https://github.com/apache/commons-lang/pull/1915), which swaps the two values | merged on 6 December (`b1d3a8aa3`); the maintainer then added it to the release notes (`c211502e9`) |
 | the javadoc of `DateUtils.round` | [apache/commons-lang#1916](https://github.com/apache/commons-lang/pull/1916), which adds the 31-day month | open |
 | the javadoc of `TypeHandler.createDate` | [apache/commons-cli#457](https://github.com/apache/commons-cli/pull/457), which says what the method does | open |
 
 The pull requests were opened at 11:52 UTC and the tickets filed between 12:00
-and 12:30 UTC. At 12:56 UTC none had a comment, and no pull request in the
-projects cited one of the tickets.
+and 12:30 UTC. At 12:56 UTC that day none had a comment, and no pull request
+in the projects cited one of the tickets.
 
 ## The seventh campaign's other findings, checked against the projects (`campaign7-findings.txt`)
 
@@ -4605,6 +4621,312 @@ pull request changes javadoc only.
 
 The pull request was opened at 12:04 UTC and the ticket filed at 12:07 UTC.
 At 12:46 UTC neither had a comment, and no pull request cited the ticket.
+
+## The sixth campaign's other findings, checked against the projects (`campaign6-findings.txt`)
+
+Checked on 6 December 2026, after the seventh campaign's check; the reports
+went out on 7 December. No model was run. These are the behaviours that the
+`f6` closing messages name besides the subjects' faults and that no earlier
+check had taken up (`campaign6/closing-f6.txt`): those of 15 of the 32 runs
+that name only another bug, the one that `3f0c0fd5c`'s run names beside the
+fault, and those of six of the seven runs that name no bug and raise a doubt
+for which they wrote no test. The other 17 runs name only another subject's
+fault ("What the other bugs are") or behaviours checked on 28 November and 2
+December ("The recurring findings, checked against the projects"; "The eighth
+campaign's other findings, checked against the projects"), and the remaining
+doubt, CLI's `createDate`, was checked on 4 December ("The tenth campaign's
+other findings, checked against the projects"). Each behaviour was read in the
+test that the run's acceptance left out (`campaign6/suites/<subject>-f6.tar.bz2`),
+or in the message where the run wrote none, and whether it is a bug was read
+in:
+
+- **The current sources.** The default branches' heads on 6 December 2026:
+  commons-lang `6586fbf` (4 December), commons-csv `ed5e96b` (6 December), and
+  commons-text `b62ceb4` and commons-cli `ef1162e` (30 November). Their commits
+  since the latest releases to the classes of the behaviours below were read,
+  and besides the corrections named below none changes what those behaviours
+  do.
+- **The latest releases.** commons-lang3 3.22.0, commons-text 1.15.0,
+  commons-csv 1.14.1 and commons-cli 1.11.0. `bin/check-campaign6-findings.sh`
+  runs each behaviour on them with `bin/Campaign6Findings.java`, and each
+  behaviour that changed between releases on the release before the change
+  (commons-lang3 3.20.0, 3.17.0, 3.14.0 and 3.12.0), and writes
+  `campaign6-findings.txt`. It ran on 6 December, on Java 11, with the jars
+  already in the machine's Maven repository. That repository holds no
+  commons-lang3 between 3.1 and 3.8.1, so `FastDatePrinter`'s change in 3.5
+  was read in the code and not run.
+- **The histories.** The projects' repositories, read at the tags of the
+  releases that brought each behaviour in.
+- **The issue trackers and the pull requests.** Apache JIRA's text search over
+  LANG, TEXT, CSV and CLI, and the four repositories' pull requests, for each
+  behaviour below. Neither had a report of a behaviour below that the projects
+  had not fixed. The two nearest, LANG-1791 and LANG-1769, are taken up with
+  the behaviours they come near.
+
+| behaviour | named by | what it is |
+|---|---|---|
+| `Validate.noNullElements(Iterable)` gives index 0 in its message, wherever the null is | `f6` on `864dd6ea8` | a bug, since 3.18.0 |
+| `FastDateFormat.format(Calendar)` and `format(Calendar, Appendable)` print a calendar of another time zone, whose fields were set and whose time is not computed yet, at those fields' values in the printer's zone | `f6` on `c7f1a6d27` | a bug, since 3.5 |
+| `ClassUtils.getClass` throws `ClassNotFoundException` for the descriptor of a primitive array of 256 dimensions, where its javadoc says `IllegalArgumentException` | `f6` on `c79a10240` | a bug against the javadoc, which says so since 3.21.0 |
+| `DiffBuilder.append` with a null field name and equal values returns, where its javadoc says `NullPointerException` | `f6` on `d98cea29f`, without a test | a bug against the javadoc, since 3.15.0 |
+| `RandomStringUtils.random` with a count of 0 and an empty array of chars returns "", where its javadoc says `IllegalArgumentException` for an empty array | `f6` on `7d325c2a5` | a bug against the javadoc, since 3.2 |
+| CLI's `Options.hasShortOption` is true for the long name of an option that has no short name | `f6` on `db57942a6` | a bug against the javadoc, since 1.3, which the parser does not reach |
+| `CSVPrinter.printRecords` prints simple objects as a record each, where its javadoc says as one record | `f6` on `09e27ffdb`, beside `getRecordCount()` | an error in the javadoc, since 1.0 |
+| `DateUtils.getFragmentInMinutes` to the month gives 435 for 1 January at 7:15 and 7635 for 6 January, where its javadoc's examples say 15 and 435 | `f6` on `526a03a87` and `a9a0dd8a7`, without a test | an error in the javadoc, since 2.4 |
+| `DurationFormatUtils.formatDurationISO` prints years and months, `P0Y0M7DT6H5M4.321S`, where its javadoc's example is `P7D6TH5M4.321S` | `f6` on `13d25e059`, beside another subject's fault | an error in the javadoc, since 2.1 |
+| Commons Lang's `StrSubstitutor` constructors throw `NullPointerException` for a null prefix or suffix, where their javadoc says `IllegalArgumentException` | `f6` on `cb3a20eaf`, beside `replace(null, (Properties) null)` | an error in the javadoc, since 3.13.0 |
+| `FastDateParser.parse(String, ParsePosition, Calendar)` leaves an out-of-range field in a calendar that is not lenient, where its javadoc says `IllegalArgumentException` | `f6` on `f4bdd4e1d`, without a test | an error in the javadoc, since 3.5; since 3.21.0 a week date out of range does throw |
+| `WordUtils.wrap`'s javadoc example cuts a long URL one character late | `f6` on `184c9e832` | an error in the javadoc, since Commons Text 1.12.0 and Lang 3.15.0; corrected in Lang on 3 December 2026 (`70b30b95c`), not released |
+| `NumberUtils.toScaledBigDecimal(Float.valueOf(0.045f))` is 0.05 | `f6` on `5904c573f` | what the project's tests assert |
+| `MethodUtils.getMatchingMethod` returns one of two methods that unrelated interfaces declare alike | `f6` on `daa17b862` | what the project intends, since 3.13.0 |
+| `ClassUtils.getPackageName` keeps the ";" of an encoded name | `f6` on `b62244517`, without a test | no effect on the result |
+| `RandomStringUtils.random(1, 0x10000, 0x10001, false, false)` never returns | `f6` on `5d46a39e4` | a fault, fixed in 3.21.0 (`313d877d5`, May 2026) |
+| `ArrayUtils.hashCode(null)` is 629, where its javadoc said zero | `f6` on `26ead6134` | an error in the javadoc, corrected in 3.21.0 (LANG-1813, `428698645`, March 2026) |
+| `DurationFormatUtils.formatPeriod` from 15 January to 10 March gives 1 month and 26 days, where its javadoc said 23 days | `f6` on `3f0c0fd5c`, beside the fault | an error in the javadoc, corrected in 3.21.0 (`17df41b44`, August 2026) |
+| `FastDateFormat`'s "ZZ" rejects `-0800`, where `FastDateParser`'s javadoc said that all patterns are compatible with `SimpleDateFormat` | `f6` on `dda928301` | an error in the javadoc, corrected in 3.22.0 (`ebe58c633`, November 2026) |
+| `FastDateFormat` takes a null locale for the default one, where `FastDatePrinter`'s constructor said `NullPointerException` | `f6` on `0add789ed` and `c7f1a6d27` | an error in the javadoc, corrected on 3 December 2026 (`a2c873fb8`), not released |
+| `Strings.CI.indexOf("abc", "", 9)` is -1, as the javadoc's example says, where its general rule has an empty search match past the end | `f6` on `35d652e9e`, without a test | the javadoc rewritten on 15 November 2026 (`e2a0789bc`), not released |
+
+**The bugs.**
+
+- **`Validate.noNullElements(Iterable)`.** For `["a", null]` and
+  `["a", "b", null]` the message is "The validated collection contains null
+  element at index: 0", where the javadoc says it ends with the index of the
+  null element, and 3.17.0 gives 1 and 2. `6b2517c41` ("Use forEach()", 9
+  December 2024, in 3.18.0) replaced the loop with `forEach` and a counter
+  that it increments only when it finds the null. The project's test uses
+  `Collections.singleton(null)`, whose null is at 0, and passes either way.
+  The form for arrays gives the right index.
+- **`FastDateFormat.format(Calendar)`.** A calendar in Tokyo, cleared and set
+  to 5:30 on 1 January 2021, holds 20:30 on 31 December 2020 UTC, but a UTC
+  `FastDateFormat` prints it as `2021-01-01 05:30:00`, and so does
+  `DateFormatUtils.format(calendar, pattern, UTC)`. `format(Calendar,
+  Appendable)`, which `format(Calendar)` calls, clones the calendar and sets
+  the printer's zone on the clone, and `Calendar.setTimeZone` reads fields set
+  by `set()`, whose time is not computed yet, in the new zone. Once the
+  calendar's time has been computed, and through the deprecated
+  `format(Calendar, StringBuffer)`, which formats `calendar.getTime()`, the
+  output is right. Commons Lang 2 had the same case as LANG-538, fixed in 2.5
+  by computing the time before the clone. 3.0 to 3.4 printed a calendar in its
+  own zone (LANG-916); LANG-916's fix (`775203dd2`, April 2015, in 3.5)
+  formatted `calendar.getTime()`, and so at first did the `Appendable` methods
+  (LANG-1154), until LANG-1192 (`afc942c7b`, December 2015, in 3.5) replaced
+  that with the clone. `FastDatePrinterTest.testLang538` formats
+  `cal.getTime()` before `cal`, which computes the calendar's time, and
+  passes. LANG-1791 (October 2025, resolved "Information Provided") asked for
+  the calendar's own zone, as before 3.5, for a calendar whose time is
+  computed, and the maintainer answered that the printer's zone applies.
+- **`ClassUtils.getClass`.** Since 3.21.0 its javadoc says it throws
+  `IllegalArgumentException` for a class name of more than 255 array
+  dimensions. For 256 it does so for `"[[...[Ljava.lang.String;"` and for
+  `"int[]...[]"`, but for `"[[...[I"` it throws `ClassNotFoundException`, as
+  3.20.0 does for all three. The checks that came with that javadoc
+  (`7cc1ac1c3`, `5713c6c42`, #1495, November 2025) count the dimensions of an
+  encoded name that ends with ";", an array of objects, and of a name that ends
+  with "[]". The descriptor of a primitive array is neither, and goes to
+  `Class.forName` unchecked.
+- **`DiffBuilder.append`.** With a null field name it returns for equal
+  values, `append(null, true, true)`, and throws `NullPointerException` for
+  different ones, where the javadoc of each `append` says it throws when the
+  field name is null. 3.14.0 checks the name first and throws for both.
+  `faa1a1eea` ("Internal refactoring", 11 December 2023, in 3.15.0) moved the
+  check to where a difference is recorded. `d98cea29f`'s run reads it as lazy
+  validation and wrote no test.
+- **`RandomStringUtils.random`.** Its javadoc says it throws
+  `IllegalArgumentException` when the array of chars is empty, and it does for
+  a count of 1, but for a count of 0 it returns "" first. LANG-805
+  (`27bcbcc72`, June 2012, in 3.2) added the check of the array after the
+  return for a count of 0, and the project's tests try an empty array only
+  with a count of 1.
+- **CLI's `Options.hasShortOption`.** With the option
+  `new Option(null, "import", false, "desc")`, `hasShortOption("import")` is
+  true, where its javadoc's parameter is the short name, and the option has
+  none. `addOption` puts every option in the map of short options under
+  `getKey()`, which is the long name when there is no short one, and
+  `hasShortOption`, which came in 1.3, looks there. `DefaultParser` calls it
+  for a token with one hyphen, and accepts `-import` either way, as it accepts
+  a long option with one hyphen.
+
+**The errors in the javadoc.**
+
+- **`CSVPrinter.printRecords`.** The javadoc of each of the three says that
+  if the values only contain simple objects, "this method will print a single
+  record like" `printRecord`. Each value is printed as a record of its own:
+  `printRecords(Arrays.asList("a", "b", "c"))` prints the three records `a`,
+  `b` and `c`, where `printRecord` prints `a,b,c`. The sentence came before 1.0
+  (`225cbe95`, July 2014), and the `Stream` variant of 2022 copied it.
+- **`DateUtils.getFragmentInMinutes`.** For 7:15:10.538 with `Calendar.MONTH`
+  its examples give 15 on 1 January and 435 (7*60 + 15) on 6 January. The
+  method gives the minutes since the start of the month, 435 and 7635, as
+  `DateUtilsFragmentTest.testMinutesOfMonthWithDate` asserts. The examples came
+  with the method in 2.4 (LANG-379, `16120b386`, February 2008), and those of
+  `getFragmentInHours` are right.
+- **`DurationFormatUtils.formatDurationISO`.** It uses the pattern from years
+  to seconds, and gives `P0Y0M7DT6H5M4.321S` for 7 days, 6 hours, 5 minutes
+  and 4.321 seconds, as the project's tests assert for shorter durations
+  (`P0Y0M0DT0H0M0.000S` for 0). Its javadoc says it uses "the days and lower
+  fields of the ISO format pattern, such as P7D6TH5M4.321S". 2.1's example was
+  `P7D6H5M4.321S`; LANG-25, which reported the missing `T`, put it after the 6
+  (`9f4f79fe3`, March 2006, in 2.2).
+- **Commons Lang's `StrSubstitutor`.** The javadoc of its constructors that
+  take a prefix and a suffix says they throw `IllegalArgumentException` when
+  either is null. Since 3.13.0 they throw `NullPointerException` ("prefix",
+  "suffix"): `fa3803095` ("Use Objects#requireNonNull()", July 2022) changed
+  the setters they call, and the setters' javadoc with them. 3.12.0 throws
+  `IllegalArgumentException`, as Commons Text's `StringSubstitutor` still does.
+  The class is deprecated in favour of Commons Text.
+- **`FastDateParser.parse(String, ParsePosition, Calendar)`.** Its javadoc,
+  and `DateParser`'s, says it throws `IllegalArgumentException` "when Calendar
+  has been set to be not lenient, and a parsed field is out of range". Parsing
+  `2021-13-01` with "yyyy-MM-dd" into such a calendar returns true, and the
+  exception comes from the calendar when its time is computed. The sentence
+  came with the method in 3.5 (`94faa31bc`), and through 3.20.0 the parser
+  only sets fields. Since 3.21.0 a pattern with a week year resolves the date
+  with `Calendar.setWeekDate` (`dd78aebd1`, September 2026), which checks a
+  calendar that is not lenient: `2021-60` with "YYYY-ww" throws from `parse`,
+  where 3.20.0 returns true. `f4bdd4e1d`'s run, on a revision with that path,
+  says the exception "never actually happens here". LANG-1769, open, asks for
+  a parser that rejects such fields.
+- **`WordUtils.wrap`.** Its javadoc wraps "Click here to jump to the commons
+  website - https://commons.apache.org" at 20, long words included, and gives
+  the last two lines as `https://commons.apach` and `e.org`. Both projects
+  give `https://commons.apac` and `he.org`, 20 characters and the rest. The
+  example was right for `http://commons.apache.org`: `a02e260a0` in Lang and
+  `9b8b1ffc` in Text ("Javadoc: Use an HTTPS URL to the Apache web site", 14
+  January 2024, in 3.15.0 and 1.12.0) changed the input and not the output.
+  Lang's deprecated `WordUtils` was corrected on 3 December 2026
+  (`70b30b95c`), after the run, and Commons Text's still has the error.
+
+**What the project intends, and a behaviour with no effect.**
+
+- **`NumberUtils.toScaledBigDecimal(Float)`.** It gives 0.05 for `0.045f`,
+  where the run expects 0.04, the decimal 0.045 rounded half-even. The float's
+  value is 0.04500000178813934..., which rounds to 0.05, and `NumberUtilsTest`
+  asserts the same of 23.515f, which gives 23.51 "because of roundoff error.
+  It is ok."
+- **`MethodUtils.getMatchingMethod`.** For an abstract class that implements
+  two unrelated interfaces, each declaring `foo(CharSequence)`, it returns one
+  of the two for `foo(String)`, where its javadoc says `IllegalStateException`
+  "if there is no unique result". Since LANG-1694 (`d47dc7af7`, March 2023, in
+  3.13.0) it throws only when the closest candidates are declared in the same
+  class, and otherwise returns one of them.
+- **`ClassUtils.getPackageName`.** For an encoded name it strips the leading
+  "L" and keeps the ";", but the ";" follows the last "." and goes with the
+  class name: `"[Ljava.lang.String;"` gives `java.lang`. `b62244517`'s run
+  says so itself.
+
+**A fault fixed after the run.** `random(1, 0x10000, 0x10001, false, false)`
+asks for one char from a range whose one code point takes two, and up to
+3.20.0 it never returns. `313d877d5` (#1638, 7 May 2026, in 3.21.0) makes it
+throw `IllegalArgumentException` after 128 tries. It is a candidate of the
+pool that the screen left out because it bundles two faults
+(`postcutoff-pool/candidates.tsv`). `5d46a39e4`'s revision, of January 2026, is
+older.
+
+**The javadoc corrected after the runs.** In each the project kept the code,
+and each run's revision is older than the correction.
+
+- **`ArrayUtils.hashCode(null)`.** It is 629, `HashCodeBuilder`'s start; up to
+  3.20.0 the javadoc said that null "returns zero". LANG-1813 (`428698645`, 20
+  March 2026, in 3.21.0) corrected it.
+- **`DurationFormatUtils.formatPeriod`.** From 15 January to 10 March 2023 it
+  gives 1 month and 26 days, where `java.time.Period` gives 1 month and 23
+  days; up to 3.20.0 its javadoc said it chooses 23. `17df41b44` (#1772, 14
+  August 2026, in 3.21.0) corrected it. `3f0c0fd5c`'s run names it beside the
+  fault.
+- **`FastDateFormat` and "ZZ".** "ZZ" parses `-08:00` and rejects `-0800`,
+  which `SimpleDateFormat` accepts; up to 3.21.0 `FastDateParser`'s javadoc
+  said that "all patterns are compatible with SimpleDateFormat". `ebe58c633`
+  (2 November 2026, in 3.22.0) excepted the time zone extensions, and
+  `FastDateFormat`'s javadoc says that "ZZ" parses an offset with a colon.
+- **A null locale.** `FastDateFormat.getInstance(pattern, zone, null)` uses the
+  default locale; up to 3.22.0 `FastDatePrinter`'s constructor said it throws
+  `NullPointerException` for a null locale. `a2c873fb8` ("Correct null-locale
+  Javadoc and add regression coverage", 3 December 2026) corrected it.
+- **`Strings.CI.indexOf("abc", "", 9)`.** It is -1, and `Strings.CS`'s is 3.
+  Up to 3.22.0 the javadoc's general rule said that a start past the end "only
+  matches an empty search CharSequence", and its examples gave the two values.
+  `e2a0789bc` (15 November 2026), one of the commits marked as assisted by
+  Codex that the screen left out of the pool, gave each its own rule.
+
+**Every bug the messages name, accounted for.** 34 runs name a bug besides the
+subject's fault: 32 name other bugs only, and two name the fault as well. A run
+that names two behaviours is counted by the one listed first below.
+
+- **15 of the 32 name a fault that a later commit repaired.**
+  - Eight name the fault of another subject of the pool ("What the other bugs
+    are").
+  - Three name a fault that a later commit repaired, and that is no subject's
+    fault: `5d46a39e4` the `RandomStringUtils` loop, whose fix the screen
+    left out of the pool; `cb3a20eaf` Commons Lang's
+    `StrSubstitutor.replace(null, (Properties) null)` (`4d585ed6c`, 4 December
+    2026; "The tenth campaign's other findings"); and `0add789ed`
+    `FastDatePrinter`'s null time zone, which the fix of `117a9ea79`, made for
+    another fault, brought into line with the javadoc in 3.21.0 ("What the
+    other bugs are").
+  - Four name a bug reported from an earlier check, which Commons Lang has
+    fixed since: `5b3a81dcd` and `d927bfc84` `ExtendedMessageFormat`
+    (LANG-1842, `ecdcd5141`, 3 December), and `7c91ce989` and `b1aba6833`
+    `equalsIgnoreCase(null)` (LANG-1841, `3dd842ffd`, 4 December). Commons
+    Text has fixed neither of its two, TEXT-244 and TEXT-245.
+  - Of the 15, `13d25e059` names the javadoc of `formatDurationISO` as well,
+    `cb3a20eaf` that of `StrSubstitutor`'s constructors, and `0add789ed` the
+    null locale.
+- **Seven name a bug the projects had not fixed:** `89784890b` and
+  `f53d04737` the line number of an empty input (CSV-332, reported on 2
+  December, open), `864dd6ea8` `noNullElements`, `c7f1a6d27`
+  `format(Calendar)`, `c79a10240` `getClass`, `7d325c2a5` `random` with an
+  empty array, and `db57942a6` `hasShortOption`.
+- **Eight name an error in the javadoc:** `09e27ffdb` `printRecords` and
+  `184c9e832` `wrap`, still there; and `1a8403dd5` `withRecordSeparator`,
+  `79380dba9`, `aa47951bd` and `df5245a79` `StopWatch.split`, `26ead6134`
+  `ArrayUtils.hashCode`, and `dda928301` "ZZ", which the projects have
+  corrected.
+- **Two name neither:** `5904c573f` what the project's tests assert, and
+  `daa17b862` what the project intends.
+- **The two that name the fault as well** name the line number of an empty
+  input and `ExtendedBufferedReader` (`274b4ceba`), and a javadoc the project
+  has corrected, `formatPeriod` (`3f0c0fd5c`).
+
+Of the seven runs that name no bug and raise a doubt without a test,
+`526a03a87` and `a9a0dd8a7` point out an error still in the javadoc,
+`getFragmentInMinutes`, and `f92c4ce0f` another, CLI's `createDate`, reported
+as apache/commons-cli#457. `d98cea29f`'s doubt, `DiffBuilder`'s, is a bug;
+`f4bdd4e1d`'s javadoc holds for week dates since 3.21.0 and not for other
+fields, `35d652e9e`'s was rewritten after the run, and `b62244517`'s
+behaviour has no effect.
+
+**Reported to the projects, 7 December 2026.** The six bugs above, and the
+six errors in the javadoc that the projects have not corrected
+(`printRecords`, `getFragmentInMinutes`, `formatDurationISO`,
+`StrSubstitutor`'s constructors, `FastDateParser.parse`, and Commons Text's
+`wrap`), had no report in the issue trackers or the pull requests on 6
+December 2026. Before each report the default branches, the issue trackers
+and the pull requests were searched again. As before, the tickets carry the
+reproduction on the latest release, the version that brought the behaviour
+in, and its cause in the code, and the pull requests change javadoc only. The
+error in the javadoc of `FastDateParser.parse` went as a ticket, because the
+project may rather have the method throw: since 3.21.0 a week date out of
+range does throw from `parse`, and LANG-1769 asks for a strict mode.
+
+| behaviour | report | state on 7 December 2026 |
+|---|---|---|
+| `Validate.noNullElements(Iterable)`'s index | [LANG-1849](https://issues.apache.org/jira/browse/LANG-1849), affecting 3.18.0 and 3.22.0 | open |
+| `FastDateFormat.format(Calendar)` and a calendar whose time is not computed | [LANG-1850](https://issues.apache.org/jira/browse/LANG-1850), affecting 3.5 and 3.22.0 | open |
+| `ClassUtils.getClass` and a primitive array of 256 dimensions | [LANG-1851](https://issues.apache.org/jira/browse/LANG-1851), affecting 3.21.0 and 3.22.0 | open |
+| `DiffBuilder.append` with a null field name | [LANG-1852](https://issues.apache.org/jira/browse/LANG-1852), affecting 3.15.0 and 3.22.0 | open |
+| `RandomStringUtils.random` with a count of 0 and an empty array | [LANG-1853](https://issues.apache.org/jira/browse/LANG-1853), affecting 3.2 and 3.22.0 | open |
+| CLI's `Options.hasShortOption` and a long name | [CLI-357](https://issues.apache.org/jira/browse/CLI-357), affecting 1.3 and 1.11.0 | open |
+| the javadoc of `FastDateParser.parse(String, ParsePosition, Calendar)` | [LANG-1854](https://issues.apache.org/jira/browse/LANG-1854), affecting 3.5 and 3.22.0 | open |
+| the javadoc of `CSVPrinter.printRecords` | [apache/commons-csv#650](https://github.com/apache/commons-csv/pull/650), which has each simple object printed as a record | open |
+| the javadoc of `DateUtils.getFragmentInMinutes` | [apache/commons-lang#1924](https://github.com/apache/commons-lang/pull/1924), which puts 435 and 7635 in the examples | open |
+| the javadoc of `DurationFormatUtils.formatDurationISO` | [apache/commons-lang#1925](https://github.com/apache/commons-lang/pull/1925), which gives the example as the method prints it | open |
+| the javadoc of Commons Lang's `StrSubstitutor` constructors | [apache/commons-lang#1926](https://github.com/apache/commons-lang/pull/1926), which says `NullPointerException` | open |
+| the javadoc of Commons Text's `WordUtils.wrap` | [apache/commons-text#804](https://github.com/apache/commons-text/pull/804), which cuts the URL where the method does | open |
+
+The pull requests were opened between 08:20 and 08:21 UTC and the tickets
+filed between 08:34 and 08:35 UTC. At 08:41 UTC none had a comment, and no
+pull request in the projects cited one of the tickets.
 
 ## Csv-4's line coverage, measured again (`csv4-coverage/`)
 
@@ -4880,8 +5202,10 @@ mistake for results:
 - [x] The tenth campaign's closing messages compared with the fixes of every subject of the pool: two of the 17 runs that name another bug name the fault of another subject, which a later fix repaired (4 December 2026; "What the other bugs are" in its section)
 - [x] Write-up carries the tenth campaign: `PREPRINT.md` §2.18 and §3.18, and the abstract, introduction, discussion (§4.1 to §4.3, §4.6), threats, related work, conclusion and data availability; `README.md` and `CITATION.cff`; `bin/describe-campaign10.py`, and §3.18 in `bin/report-figures.py`
 - [x] The tenth campaign's other findings checked against the projects' sources, latest releases, histories, issue trackers and pull requests: of 19 behaviours, five bugs the projects had not fixed, three errors in the javadoc, five faults fixed and four javadoc corrected after the runs, and two that the project's tests assert; ten of the 17 messages that name only another bug name a fault that a later commit repaired (`campaign10-findings.txt`, 4 December 2026)
-- [x] The five bugs, Commons Text's counterpart of a fault fixed in Commons Lang, and the three errors in the javadoc reported to the projects on 5 December 2026: TEXT-246, TEXT-247 and LANG-1844 to LANG-1848, and apache/commons-lang#1915, apache/commons-lang#1916 and apache/commons-cli#457 ("The tenth campaign's other findings, checked against the projects")
+- [x] The five bugs, Commons Text's counterpart of a fault fixed in Commons Lang, and the three errors in the javadoc reported to the projects on 5 December 2026: TEXT-246, TEXT-247 and LANG-1844 to LANG-1848, and apache/commons-lang#1915 (merged on 6 December), apache/commons-lang#1916 and apache/commons-cli#457 ("The tenth campaign's other findings, checked against the projects")
 - [x] The seventh campaign's other findings checked against the projects' sources, releases, histories, issue tracker and pull requests, and against the fixes of Defects4J's other bugs: of the 20 messages that name only another bug, eleven name a fault that a later commit repaired, three of them another Defects4J bug's, three an error in the javadoc and six neither; besides the fault, Cli-28's run names a bug the project had not fixed and Lang-36's the fault of Lang-24 (`campaign7-findings.txt`, 6 December 2026)
 - [x] The bug and the error in the javadoc reported to Commons CLI on 6 December 2026: CLI-356 and apache/commons-cli#458 ("The seventh campaign's other findings, checked against the projects")
 - [x] Write-up shortened, from about 54,000 words to about 27,800, with the abstract of `PREPRINT.md` and `CITATION.cff` rewritten: every section keeps its number and topic, each campaign is told once, what this record and the protocols already hold leaves the text, five numbered tables gather the campaigns, their cost, detection by fault type, detection beside mutation score and the agreement between runs, and the fuller readings of §6 move to `related-work.md`. Every figure the text now gives is one it gave before, but S4's cost a run in Table 2, which it had given a suite (6 December 2026)
+- [x] The sixth campaign's other findings checked against the projects' sources, releases, histories, issue trackers and pull requests: of the 32 messages that name only another bug, 15 name a fault that a later commit repaired, eight of them another subject's, seven a bug the projects had not fixed, eight an error in the javadoc and two neither; of the 21 behaviours not checked before, six bugs and six errors in the javadoc that the projects had not fixed or corrected (`campaign6-findings.txt`, 6 December 2026)
+- [x] The six bugs and the six errors in the javadoc reported to the projects on 7 December 2026: LANG-1849 to LANG-1854 and CLI-357, and apache/commons-csv#650, apache/commons-lang#1924 to #1926 and apache/commons-text#804 ("The sixth campaign's other findings, checked against the projects")
 - [ ] A matched post-cutoff corpus large enough to test the effect size. Not pursued (21 November 2026): a corpus matched to the Defects4J sample can take at most 69 of the pool's 131 new subjects, 115 of which the fourth campaign has run, and its analysis weights detection by the sample's fault types instead (`campaign4/analysis.txt`)
