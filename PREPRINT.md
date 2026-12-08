@@ -2130,9 +2130,9 @@ TEXT-244 to TEXT-247, LANG-1841 to LANG-1854, CSV-332, CLI-356 and CLI-357,
 and the javadoc corrections apache/commons-lang#1899, #1915, #1916 and #1924
 to #1926 (the last four now in #1926, at the maintainer's request),
 apache/commons-csv#645 and #650, apache/commons-cli#456 to #458 and
-apache/commons-text#804. Commons Lang has fixed LANG-1841 to LANG-1843 for its
-next release, the last by apache/commons-lang#1910, and corrected the javadoc
-of #1899 and #1915; Commons CSV closed #645 and rewrote that javadoc itself.
+apache/commons-text#804. Commons Lang has fixed LANG-1841 to LANG-1851 for its
+next release, changed its javadoc for LANG-1853, and merged #1899, #1915 and
+#1926; Commons CSV closed #645 and rewrote that javadoc itself.
 `data/README.md` records each report and what became of it.
 
 **Javadoc is not an independent specification.** The S arm's oracle is
