@@ -2,7 +2,7 @@
 
 ### Agent-Generated Test Suites on Defects4J and on Post-Cutoff Faults, With and Without the Implementation
 
-*Draft.*
+*Version 1.0.0, 10 December 2026.*
 
 ---
 
