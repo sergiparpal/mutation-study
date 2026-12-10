@@ -648,13 +648,15 @@ table above:
   outside the pool repaired the fault the findings show. In the tenth, 28 of
   the 34 do not pass on the fix, and in two runs they show another subject's
   fault. In eight more runs of the tenth, a later commit repaired a fault the
-  findings show. Four behaviours that several runs name, five more that the
-  tenth's runs name, six that the sixth's runs name and one that a seventh
-  campaign run names are bugs the projects had not fixed, reported to them in
-  November and December 2026 (`data/README.md`). The count of false alarms is
-  an upper bound on the findings that show no fault, not a measure of them. In
-  the other direction, two seventh campaign runs name the fault and do not
-  detect it: their tests expect a repaired behaviour other than the fix's.
+  findings show. The runs that show a fault a later commit repaired are
+  counted as each check found them, from 2 to 6 December 2026. Four behaviours
+  that several runs name, five more that the tenth's runs name, six that the
+  sixth's runs name and one that a seventh campaign run names are bugs the
+  projects had not fixed, reported to them in November and December 2026
+  (`data/README.md`). The count of false alarms is an upper bound on the
+  findings that show no fault, not a measure of them. In the other direction,
+  two seventh campaign runs name the fault and do not detect it: their tests
+  expect a repaired behaviour other than the fix's.
 - **Verdicts vary between runs.** Each campaign has one run per subject and
   arm. The fifth and sixth campaigns ran the fourth's implementation-visible
   arm again on the same 115 subjects. Between the first two runs 15 verdicts

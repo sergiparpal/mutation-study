@@ -4678,7 +4678,7 @@ in:
 | `ClassUtils.getClass` throws `ClassNotFoundException` for the descriptor of a primitive array of 256 dimensions, where its javadoc says `IllegalArgumentException` | `f6` on `c79a10240` | a bug against the javadoc, which says so since 3.21.0 |
 | `DiffBuilder.append` with a null field name and equal values returns, where its javadoc says `NullPointerException` | `f6` on `d98cea29f`, without a test | a bug against the javadoc, since 3.15.0 |
 | `RandomStringUtils.random` with a count of 0 and an empty array of chars returns "", where its javadoc says `IllegalArgumentException` for an empty array | `f6` on `7d325c2a5` | a bug against the javadoc, since 3.2 |
-| CLI's `Options.hasShortOption` is true for the long name of an option that has no short name | `f6` on `db57942a6` | a bug against the javadoc, since 1.3, which the parser does not reach |
+| CLI's `Options.hasShortOption` is true for the long name of an option that has no short name | `f6` on `db57942a6` | a bug against the javadoc, since 1.3, with no effect on what the parser accepts |
 | `CSVPrinter.printRecords` prints simple objects as a record each, where its javadoc says as one record | `f6` on `09e27ffdb`, beside `getRecordCount()` | an error in the javadoc, since 1.0 |
 | `DateUtils.getFragmentInMinutes` to the month gives 435 for 1 January at 7:15 and 7635 for 6 January, where its javadoc's examples say 15 and 435 | `f6` on `526a03a87` and `a9a0dd8a7`, without a test | an error in the javadoc, since 2.4 |
 | `DurationFormatUtils.formatDurationISO` prints years and months, `P0Y0M7DT6H5M4.321S`, where its javadoc's example is `P7D6TH5M4.321S` | `f6` on `13d25e059`, beside another subject's fault | an error in the javadoc, since 2.1 |
@@ -4826,10 +4826,11 @@ in:
 **A fault fixed after the run.** `random(1, 0x10000, 0x10001, false, false)`
 asks for one char from a range whose one code point takes two, and up to
 3.20.0 it never returns. `313d877d5` (#1638, 7 May 2026, in 3.21.0) makes it
-throw `IllegalArgumentException` after 128 tries. It is a candidate of the
-pool that the screen left out because it bundles two faults
-(`postcutoff-pool/candidates.tsv`). `5d46a39e4`'s revision, of January 2026, is
-older.
+throw `IllegalArgumentException` after a bounded number of tries, 64 in 3.21.0
+and 128 in 3.22.0, where `7d325c2a5` scales the bound with the range. It is a
+candidate of the pool that the screen left out because it bundles two faults
+(`postcutoff-pool/candidates.tsv`). `5d46a39e4`'s revision, of January 2026,
+is older.
 
 **The javadoc corrected after the runs.** In each the project kept the code,
 and each run's revision is older than the correction.
@@ -4944,11 +4945,11 @@ commit each. The project's default build passed with the four on Java 11:
 89,477 tests, none failing and 29 skipped. The other three were closed
 at 13:30 UTC, each pointing to #1926, and #1926 was given a title and a
 description that cover the four. By 13:38 UTC the maintainer had made no other
-comment, and the request for changes stands until the maintainer reviews again.
-The maintainer merged #1926 on 8 December at 01:29 UTC, with no further
-comment, and apache/commons-csv#650 at 13:45 UTC, with none. As with the
-tenth campaign's reports, the fixes of 8 December were read in their commits,
-not run.
+comment, and the request for changes stood. The maintainer merged #1926 on 8
+December at 01:29 UTC, without reviewing it again or commenting further, and
+apache/commons-csv#650 at 13:45 UTC, with no comment. As with the tenth
+campaign's reports, the fixes of 8 December were read in their commits, not
+run.
 
 ## Csv-4's line coverage, measured again (`csv4-coverage/`)
 
