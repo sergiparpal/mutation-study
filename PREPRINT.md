@@ -2134,7 +2134,10 @@ apache/commons-text#804. Commons Lang has fixed LANG-1841 to LANG-1852 for its
 next release, changed its javadoc for LANG-1853 and LANG-1854, and merged
 #1899, #1915 and #1926; Commons CSV has fixed CSV-332 for its next release,
 merged #650, and closed #645 and rewritten that javadoc itself.
-`data/README.md` records each report and what became of it.
+`data/README.md` records each report and what became of it. The counts in
+§3.14 to §3.18 of the messages that name a fault a later commit repaired are
+as each check found them, from 2 to 6 December 2026; the fixes made since are
+recorded there and not counted.
 
 **Javadoc is not an independent specification.** The S arm's oracle is
 documentation written by the same developers as the code, and sometimes derived
