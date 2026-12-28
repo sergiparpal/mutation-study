@@ -3966,7 +3966,7 @@ been reported to the projects.
 default branches, the issue tracker and the pull requests were searched again:
 none of the four behaviours had been changed or reported.
 
-| behaviour | report | state on 8 December 2026 |
+| behaviour | report | state on 28 December 2026 |
 |---|---|---|
 | `equalsIgnoreCase(null)` throws | [TEXT-244](https://issues.apache.org/jira/browse/TEXT-244), for `TextStringBuilder` and Commons Text's `StrBuilder`; [LANG-1841](https://issues.apache.org/jira/browse/LANG-1841), for Commons Lang's `StrBuilder` | TEXT-244 open. LANG-1841 fixed on 4 December for 3.23.0 by [apache/commons-lang#1912](https://github.com/apache/commons-lang/pull/1912) (`3dd842ffd`), which returns false for `null`. On the snapshot built after both fixes, `3.23.0-20261204.130850-5`, the ticket's example returns false, and the ticket was closed on 5 December |
 | `ExtendedMessageFormat` does not trim a format name followed by a space | [TEXT-245](https://issues.apache.org/jira/browse/TEXT-245); [LANG-1842](https://issues.apache.org/jira/browse/LANG-1842) | TEXT-245 open. LANG-1842 fixed on 3 December for 3.23.0 by `ecdcd5141`, which trims the name whether or not a style follows. On the same snapshot all five of the ticket's patterns work, and the ticket was closed on 5 December |
@@ -4131,11 +4131,11 @@ each run's revision is older than its fix.
 **Reported to the projects, 2 December 2026.** Before each report the default
 branches, the issue trackers and the pull requests were searched again.
 
-| behaviour | report | state on 8 December 2026 |
+| behaviour | report | state on 28 December 2026 |
 |---|---|---|
 | `RandomStringUtils`'s message for a negative count | [LANG-1843](https://issues.apache.org/jira/browse/LANG-1843), affecting 3.21.0 and 3.22.0 | fixed on 3 December for 3.23.0 by [apache/commons-lang#1910](https://github.com/apache/commons-lang/pull/1910) (`037407f30`), which passes the count to the message. The snapshot built after it, `3.23.0-20261203.180159-4`, gives -5 for the ticket's three examples, and the ticket was closed on 4 December |
 | `CSVParser.getCurrentLineNumber()` after an empty input | [CSV-332](https://issues.apache.org/jira/browse/CSV-332), affecting 1.9.0 and 1.14.1 | fixed on 8 December for 1.15.0 by [apache/commons-csv#646](https://github.com/apache/commons-csv/pull/646) (`c693b0425`), which no longer counts the end of input as the end of a line when nothing has been read before it, so that an empty input stays at line 0 |
-| the javadoc of `Option.getValues()` | [apache/commons-cli#456](https://github.com/apache/commons-cli/pull/456), which puts `null` back in it | open; its checks pass except the experimental build on Java 28's early access, which fails on the default branch too |
+| the javadoc of `Option.getValues()` | [apache/commons-cli#456](https://github.com/apache/commons-cli/pull/456), which puts `null` back in it | closed on 27 December without merging: the maintainer made the correction in `1afa5c828`, which also refers `getValues()` and `getValuesList()` to each other, corrects the javadoc of the internal `isValuesEmpty()`, which said the opposite of what it tests, and adds the null to a test |
 
 As in November, the tickets carry the reproduction on the latest release, the
 version that brought the behaviour in, and its cause in the code. The two
@@ -4143,7 +4143,8 @@ errors in internal javadoc were not reported.
 
 The fix of CSV-332 was read in its commit, not run: by 8 December no snapshot
 of Commons CSV had been built after it, the latest being
-`1.15.0-20261129.170620-16`.
+`1.15.0-20261129.170620-16`. The correction to `Option.getValues()` was read in
+its commit too.
 
 ## The tenth campaign's other findings, checked against the projects (`campaign10-findings.txt`)
 
@@ -4373,7 +4374,7 @@ version a LANG ticket can give ("The recurring findings, checked against the
 projects"), and their text says since when. The pull requests change javadoc
 only.
 
-| behaviour | report | state on 8 December 2026 |
+| behaviour | report | state on 28 December 2026 |
 |---|---|---|
 | the reader of `asReader()` | [TEXT-246](https://issues.apache.org/jira/browse/TEXT-246), for `TextStringBuilder` and Commons Text's `StrBuilder`, affecting 1.0 and 1.15.0; [LANG-1844](https://issues.apache.org/jira/browse/LANG-1844), for Commons Lang's `StrBuilder`, affecting 2.6 and 3.22.0 | TEXT-246 open. LANG-1844 fixed on 8 December for 3.23.0 by [apache/commons-lang#1922](https://github.com/apache/commons-lang/pull/1922) (`618ab31f8`), which compares the skip with the characters left instead of adding it to the position |
 | `ArrayUtils.removeAll` with a null array of indices | [LANG-1845](https://issues.apache.org/jira/browse/LANG-1845), affecting 3.15.0 and 3.22.0 | fixed on 7 December for 3.23.0 by [apache/commons-lang#1918](https://github.com/apache/commons-lang/pull/1918) (`a8825dd8d`), which takes a null array of indices as an empty one, so that the result keeps every element. The ticket is still open |
@@ -4383,7 +4384,7 @@ only.
 | Commons Text's `StringSubstitutor.replace(null, (Properties) null)` | [TEXT-247](https://issues.apache.org/jira/browse/TEXT-247), affecting 1.0 and 1.15.0 | open |
 | the javadoc of `HashCodeBuilder.append(boolean)` | [apache/commons-lang#1915](https://github.com/apache/commons-lang/pull/1915), which swaps the two values | merged on 6 December (`b1d3a8aa3`); the maintainer then added it to the release notes (`c211502e9`) |
 | the javadoc of `DateUtils.round` | [apache/commons-lang#1916](https://github.com/apache/commons-lang/pull/1916), which adds the 31-day month | closed on 7 December, when the maintainer asked for the javadoc corrections in one pull request; its commit went into [apache/commons-lang#1926](https://github.com/apache/commons-lang/pull/1926), merged on 8 December (the sixth campaign's reports) |
-| the javadoc of `TypeHandler.createDate` | [apache/commons-cli#457](https://github.com/apache/commons-cli/pull/457), which says what the method does | open |
+| the javadoc of `TypeHandler.createDate` | [apache/commons-cli#457](https://github.com/apache/commons-cli/pull/457), which says what the method does | closed on 27 December without merging: the maintainer had corrected the javadoc the day before in `e0309918b`, among others, so that it says that the method converts the string with `Converter.DATE` and throws `IllegalArgumentException` if it cannot, and then added a test of the exception (`1d165a039`) |
 
 The pull requests were opened at 11:52 UTC and the tickets filed between 12:00
 and 12:30 UTC. At 12:56 UTC that day none had a comment, and no pull request
@@ -4391,7 +4392,8 @@ in the projects cited one of the tickets.
 
 The fixes of 7 and 8 December were read in their commits, not run: by 8
 December no snapshot had been built after them, the latest being
-`3.23.0-20261204.130850-5`.
+`3.23.0-20261204.130850-5`. The correction to `TypeHandler.createDate` was read
+in its commit too.
 
 ## The seventh campaign's other findings, checked against the projects (`campaign7-findings.txt`)
 
@@ -4607,7 +4609,7 @@ that names two behaviours is counted by the one listed first above.
     code a change made for another reason brought into line with its
     javadoc.
 - **Three name an error in the javadoc:** Csv-14 and Gson-7, which the
-  projects have corrected, and Cli-17, which is still there.
+  projects have corrected, and Cli-17, corrected on 27 December.
 - **Six name neither:** Cli-15 and Cli-21 code that was never released,
   Gson-16 and Lang-62 internal code, Gson-10 what the project intends, and
   Lang-34 a behaviour that no javadoc specifies and the builders do not
@@ -4622,13 +4624,16 @@ before, the ticket carries the reproduction on the latest release, the
 version that brought the behaviour in, and its cause in the code, and the
 pull request changes javadoc only.
 
-| behaviour | report | state on 8 December 2026 |
+| behaviour | report | state on 28 December 2026 |
 |---|---|---|
-| a single "-" with `stopAtNonOption` | [CLI-356](https://issues.apache.org/jira/browse/CLI-356), affecting 1.0 and 1.11.0 | open |
-| the javadoc of `PosixParser.burstToken` | [apache/commons-cli#458](https://github.com/apache/commons-cli/pull/458), which says what the method adds | open |
+| a single "-" with `stopAtNonOption` | [CLI-356](https://issues.apache.org/jira/browse/CLI-356), affecting 1.0 and 1.11.0 | fixed on 27 December for 1.12.0 by `5fb28b1f2`, which takes up [apache/commons-cli#459](https://github.com/apache/commons-cli/pull/459): the three parsers add the "-" to the argument list whether or not `stopAtNonOption` is true |
+| the javadoc of `PosixParser.burstToken` | [apache/commons-cli#458](https://github.com/apache/commons-cli/pull/458), which says what the method adds | closed on 27 December without merging: the maintainer made the correction in `c92d9f80d`, which rewrites the method's javadoc, says what it adds with `stopAtNonOption` true and false, and gives an example of each |
 
 The pull request was opened at 12:04 UTC and the ticket filed at 12:07 UTC.
 At 12:46 UTC neither had a comment, and no pull request cited the ticket.
+
+The changes of 27 December were read in their commits. The snapshot built after
+them, `1.12.0-20261227.131904-10`, was not run.
 
 ## The sixth campaign's other findings, checked against the projects (`campaign6-findings.txt`)
 
@@ -4900,8 +4905,8 @@ that names two behaviours is counted by the one listed first below.
 Of the seven runs that name no bug and raise a doubt without a test,
 `526a03a87` and `a9a0dd8a7` point out an error in the javadoc,
 `getFragmentInMinutes`, corrected on 8 December, and `f92c4ce0f` another,
-CLI's `createDate`, reported as apache/commons-cli#457. `d98cea29f`'s doubt,
-`DiffBuilder`'s, is a bug;
+CLI's `createDate`, reported as apache/commons-cli#457 and corrected on 26
+December. `d98cea29f`'s doubt, `DiffBuilder`'s, is a bug;
 `f4bdd4e1d`'s javadoc holds for week dates since 3.21.0 and not for other
 fields, `35d652e9e`'s was rewritten after the run, and `b62244517`'s
 behaviour has no effect.
@@ -4919,14 +4924,14 @@ error in the javadoc of `FastDateParser.parse` went as a ticket, because the
 project may rather have the method throw: since 3.21.0 a week date out of
 range does throw from `parse`, and LANG-1769 asks for a strict mode.
 
-| behaviour | report | state on 8 December 2026 |
+| behaviour | report | state on 28 December 2026 |
 |---|---|---|
 | `Validate.noNullElements(Iterable)`'s index | [LANG-1849](https://issues.apache.org/jira/browse/LANG-1849), affecting 3.18.0 and 3.22.0 | fixed on 8 December for 3.23.0 by [apache/commons-lang#1928](https://github.com/apache/commons-lang/pull/1928) (`3d8a53a41`), which counts every element, so that the message gives the null element's index |
 | `FastDateFormat.format(Calendar)` and a calendar whose time is not computed | [LANG-1850](https://issues.apache.org/jira/browse/LANG-1850), affecting 3.5 and 3.22.0 | fixed on 8 December for 3.23.0 by [apache/commons-lang#1933](https://github.com/apache/commons-lang/pull/1933) (`f89ff186c`), which always formats a copy of the calendar and computes the copy's time before changing its time zone |
 | `ClassUtils.getClass` and a primitive array of 256 dimensions | [LANG-1851](https://issues.apache.org/jira/browse/LANG-1851), affecting 3.21.0 and 3.22.0 | fixed on 8 December for 3.23.0 by [apache/commons-lang#1930](https://github.com/apache/commons-lang/pull/1930) (`caf4ffe30`), which throws `IllegalArgumentException` for a primitive array of more than 255 dimensions |
 | `DiffBuilder.append` with a null field name | [LANG-1852](https://issues.apache.org/jira/browse/LANG-1852), affecting 3.15.0 and 3.22.0 | fixed on 8 December for 3.23.0 by [apache/commons-lang#1935](https://github.com/apache/commons-lang/pull/1935) (`58a253f05`), which checks the field name in every `append` before comparing the values, so that a null name throws `NullPointerException` whether or not they differ. The ticket is still open |
 | `RandomStringUtils.random` with a count of 0 and an empty array | [LANG-1853](https://issues.apache.org/jira/browse/LANG-1853), affecting 3.2 and 3.22.0 | documented on 8 December for 3.23.0 by [apache/commons-lang#1932](https://github.com/apache/commons-lang/pull/1932) (`e7ded3222`), which keeps the code and changes the javadoc: a count of 0 gives an empty string, and an empty array throws only for a positive count. The ticket is still open |
-| CLI's `Options.hasShortOption` and a long name | [CLI-357](https://issues.apache.org/jira/browse/CLI-357), affecting 1.3 and 1.11.0 | open |
+| CLI's `Options.hasShortOption` and a long name | [CLI-357](https://issues.apache.org/jira/browse/CLI-357), affecting 1.3 and 1.11.0 | fixed on 27 December for 1.12.0 by `1ce79e955`, which takes up [apache/commons-cli#460](https://github.com/apache/commons-cli/pull/460): `hasShortOption` is false for an option that has no short name, and `DefaultParser` asks a new internal method, `hasOptionKey`, so as to go on accepting the same options |
 | the javadoc of `FastDateParser.parse(String, ParsePosition, Calendar)` | [LANG-1854](https://issues.apache.org/jira/browse/LANG-1854), affecting 3.5 and 3.22.0 | corrected on 8 December for 3.23.0 by [apache/commons-lang#1939](https://github.com/apache/commons-lang/pull/1939) (`9a8671622`), which keeps the code and changes the javadoc: a parse can leave a non-lenient calendar with invalid field values, which the calendar may reject only when it computes its time, and the method throws `IllegalArgumentException` only if the calendar detects them while a week date is applied |
 | the javadoc of `CSVPrinter.printRecords` | [apache/commons-csv#650](https://github.com/apache/commons-csv/pull/650), which has each simple object printed as a record | merged on 8 December (`084db4e1f`); the maintainer then added it to the release notes (`25f831e09`), and rewrote more of the three methods' javadoc, keeping the correction, and added tests of them (`c3b8d4b1a`) |
 | the javadoc of `DateUtils.getFragmentInMinutes` | [apache/commons-lang#1924](https://github.com/apache/commons-lang/pull/1924), which puts 435 and 7635 in the examples | closed; its commit went into #1926 |
@@ -4949,7 +4954,7 @@ comment, and the request for changes stood. The maintainer merged #1926 on 8
 December at 01:29 UTC, without reviewing it again or commenting further, and
 apache/commons-csv#650 at 13:45 UTC, with no comment. As with the tenth
 campaign's reports, the fixes of 8 December were read in their commits, not
-run.
+run, and so was that of CLI-357 (27 December).
 
 ## Csv-4's line coverage, measured again (`csv4-coverage/`)
 
@@ -5214,7 +5219,7 @@ mistake for results:
 - [x] Account usage redacted in seven published archives of the fourth to sixth campaigns: the two flags of the CLI's state file, as in the eighth campaign (2 December 2026; "Account usage in the runs' temporary directories")
 - [x] The closing messages of the sixth and eighth campaigns compared with the fixes of every subject of the pool, not only the 115: eight of the sixth's 32 runs that name another bug, and 20 of the eighth's 39 that name a bug, name the fault of another subject, which a later fix repaired (2 December 2026; "What the other bugs are" in each campaign's section)
 - [x] The eighth campaign's other findings checked against the projects' sources, latest releases, histories, issue trackers and pull requests: two bugs the projects had not fixed, `RandomStringUtils`'s message for a negative count and the line number of an empty CSV input, an error in the javadoc of CLI's `Option.getValues()`, two faults fixed in commons-lang3 3.21.0, and the rest internal or asserted by the projects' tests; 24 of the 39 messages name a fault that a later commit repaired (`campaign8-findings.txt`, 2 December 2026)
-- [x] The two bugs and the javadoc error reported to the projects on 2 December 2026: LANG-1843 (fixed for 3.23.0), CSV-332 (fixed for 1.15.0) and apache/commons-cli#456 ("The eighth campaign's other findings, checked against the projects")
+- [x] The two bugs and the javadoc error reported to the projects on 2 December 2026: LANG-1843 (fixed for 3.23.0), CSV-332 (fixed for 1.15.0) and apache/commons-cli#456 (closed on 27 December, when the maintainer made the correction) ("The eighth campaign's other findings, checked against the projects")
 - [x] Ninth campaign prepared: protocol, scripts, checks without the model on the fourth campaign's 55 subjects fixed from 1 July 2026, a pilot, and a cutoff probe in which `claude-opus-5-5` knows none of the 55 fixes; its first design, on the Defects4J sample, left after its memorisation probe (`campaign9/`)
 - [x] Ninth campaign's protocol fixed before any run on the subjects (`campaign9/PROTOCOL.md`)
 - [x] Ninth campaign run: the 55 subjects in both arms, 110 runs with `claude-opus-5-5`, audited, measured and analysed. `m9` detects 63.0% (34/54) against `s9`'s 11.1% (6/54), and H1 is rejected with `m9` above `s9` (*p* = 5.77 × 10⁻⁸); H2 is supported, +73.2 points [+55.7, +89.0], with pooled mutation scores of 76.5% and 70.4%. On the same subjects Sonnet 5's arms detect 9 and 2 of 54. No deviation; three archives redacted; jobs of other projects shared the machine during the mutation measurement (`campaign9/`)
@@ -5225,11 +5230,11 @@ mistake for results:
 - [x] The tenth campaign's closing messages compared with the fixes of every subject of the pool: two of the 17 runs that name another bug name the fault of another subject, which a later fix repaired (4 December 2026; "What the other bugs are" in its section)
 - [x] Write-up carries the tenth campaign: `PREPRINT.md` §2.18 and §3.18, and the abstract, introduction, discussion (§4.1 to §4.3, §4.6), threats, related work, conclusion and data availability; `README.md` and `CITATION.cff`; `bin/describe-campaign10.py`, and §3.18 in `bin/report-figures.py`
 - [x] The tenth campaign's other findings checked against the projects' sources, latest releases, histories, issue trackers and pull requests: of 19 behaviours, five bugs the projects had not fixed, three errors in the javadoc, five faults fixed and four javadoc corrected after the runs, and two that the project's tests assert; ten of the 17 messages that name only another bug name a fault that a later commit repaired (`campaign10-findings.txt`, 4 December 2026)
-- [x] The five bugs, Commons Text's counterpart of a fault fixed in Commons Lang, and the three errors in the javadoc reported to the projects on 5 December 2026: TEXT-246, TEXT-247 and LANG-1844 to LANG-1848 (the Lang tickets fixed for 3.23.0), and apache/commons-lang#1915 (merged on 6 December), apache/commons-lang#1916 (merged with #1926 on 8 December) and apache/commons-cli#457 ("The tenth campaign's other findings, checked against the projects")
+- [x] The five bugs, Commons Text's counterpart of a fault fixed in Commons Lang, and the three errors in the javadoc reported to the projects on 5 December 2026: TEXT-246, TEXT-247 and LANG-1844 to LANG-1848 (the Lang tickets fixed for 3.23.0), and apache/commons-lang#1915 (merged on 6 December), apache/commons-lang#1916 (merged with #1926 on 8 December) and apache/commons-cli#457 (closed on 27 December, after the maintainer had made the correction) ("The tenth campaign's other findings, checked against the projects")
 - [x] The seventh campaign's other findings checked against the projects' sources, releases, histories, issue tracker and pull requests, and against the fixes of Defects4J's other bugs: of the 20 messages that name only another bug, eleven name a fault that a later commit repaired, three of them another Defects4J bug's, three an error in the javadoc and six neither; besides the fault, Cli-28's run names a bug the project had not fixed and Lang-36's the fault of Lang-24 (`campaign7-findings.txt`, 6 December 2026)
-- [x] The bug and the error in the javadoc reported to Commons CLI on 6 December 2026: CLI-356 and apache/commons-cli#458 ("The seventh campaign's other findings, checked against the projects")
+- [x] The bug and the error in the javadoc reported to Commons CLI on 6 December 2026: CLI-356 (fixed for 1.12.0) and apache/commons-cli#458 (closed on 27 December, when the maintainer made the correction) ("The seventh campaign's other findings, checked against the projects")
 - [x] Write-up shortened, from about 54,000 words to about 27,800, with the abstract of `PREPRINT.md` and `CITATION.cff` rewritten: every section keeps its number and topic, each campaign is told once, what this record and the protocols already hold leaves the text, five numbered tables gather the campaigns, their cost, detection by fault type, detection beside mutation score and the agreement between runs, and the fuller readings of §6 move to `related-work.md`. Every figure the text now gives is one it gave before, but S4's cost a run in Table 2, which it had given a suite (6 December 2026)
 - [x] The sixth campaign's other findings checked against the projects' sources, releases, histories, issue trackers and pull requests: of the 32 messages that name only another bug, 15 name a fault that a later commit repaired, eight of them another subject's, seven a bug the projects had not fixed, eight an error in the javadoc and two neither; of the 21 behaviours not checked before, six bugs and six errors in the javadoc that the projects had not fixed or corrected (`campaign6-findings.txt`, 6 December 2026)
-- [x] The six bugs and the six errors in the javadoc reported to the projects on 7 December 2026: LANG-1849 to LANG-1854 (LANG-1849 to LANG-1852 fixed for 3.23.0, and the javadoc changed for LANG-1853 and LANG-1854) and CLI-357, and apache/commons-csv#650 (merged on 8 December), apache/commons-lang#1924 to #1926 (merged as #1926 on 8 December) and apache/commons-text#804 ("The sixth campaign's other findings, checked against the projects")
+- [x] The six bugs and the six errors in the javadoc reported to the projects on 7 December 2026: LANG-1849 to LANG-1854 (LANG-1849 to LANG-1852 fixed for 3.23.0, and the javadoc changed for LANG-1853 and LANG-1854) and CLI-357 (fixed for 1.12.0), and apache/commons-csv#650 (merged on 8 December), apache/commons-lang#1924 to #1926 (merged as #1926 on 8 December) and apache/commons-text#804 ("The sixth campaign's other findings, checked against the projects")
 - [x] At the maintainer's request, the four open corrections to Commons Lang's javadoc put in one pull request, apache/commons-lang#1926, and #1916, #1924 and #1925 closed (7 December 2026; merged on 8 December; "The sixth campaign's other findings, checked against the projects")
 - [ ] A matched post-cutoff corpus large enough to test the effect size. Not pursued (21 November 2026): a corpus matched to the Defects4J sample can take at most 69 of the pool's 131 new subjects, 115 of which the fourth campaign has run, and its analysis weights detection by the sample's fault types instead (`campaign4/analysis.txt`)
